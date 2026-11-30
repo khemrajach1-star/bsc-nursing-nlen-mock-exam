@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Midwifery — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Midwifery — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Midwifery only · Model questions prepared from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>100</b><span>Questions</span></div>
+            <div class="fact"><b>1 hr 40 min</b><span>Duration</span></div>
+            <div class="fact"><b>100</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>100 multiple-choice questions</b> on Midwifery. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>1 hour 40 minutes (100 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Antenatal Care & Pregnancy (25)</td><td>25</td></tr>
+            <tr><td>Labour & Delivery (25)</td><td>25</td></tr>
+            <tr><td>Postnatal, Newborn & Family Planning (25)</td><td>25</td></tr>
+            <tr><td>Reproductive Health & Safe Motherhood (25)</td><td>25</td></tr>
+            <tr><td>Total</td><td>100</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Midwifery — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">1:40:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 100 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Midwifery Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 100</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Midwifery Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Antenatal Care & Pregnancy (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following is a positive (absolute) sign of pregnancy?", o:["Amenorrhoea","Quickening felt by the mother","Visualisation of the fetal heart on ultrasound","Enlargement of the abdomen"], a:2, e:"Positive signs are those directly attributable to the fetus: fetal heart sounds heard separately from the mother's, fetal movements felt by the examiner, and ultrasound visualisation of the fetus. Amenorrhoea, quickening and abdominal enlargement are only probable or presumptive signs.", rq:"Auscultation of the fetal heart with a fetoscope (Pinard) is usually possible from which week of gestation?", ra:"18-20 weeks", re:"The fetal heart can be heard with a Pinard stethoscope from about 18-20 weeks, whereas Doppler detects it earlier, at 10-12 weeks."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Using Naegele's rule, the expected date of delivery (EDD) for a woman whose last menstrual period (LMP) began on 10 January 2026 is:", o:["17 October 2026","3 October 2026","17 November 2026","10 October 2026"], a:0, e:"Naegele's rule: EDD = LMP + 7 days + 9 months (or minus 3 months plus 7 days plus 1 year). 10 January + 7 days = 17 January, + 9 months = 17 October 2026.", rq:"Naegele's rule is most accurate when the woman's menstrual cycle is:", ra:"A regular 28-day cycle", re:"The rule assumes ovulation on day 14 of a regular 28-day cycle; longer or irregular cycles make the calculated EDD less accurate."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The bluish discolouration of the vaginal mucosa in early pregnancy is known as:", o:["Hegar's sign","Goodell's sign","Chadwick's sign","Osiander's sign"], a:2, e:"Chadwick's sign is the bluish/violet discolouration of the cervix, vagina and vulva due to increased vascularity, seen from about 6-8 weeks. Goodell's sign is softening of the cervix and Hegar's sign is softening of the lower uterine segment.", rq:"Hegar's sign, elicited on bimanual examination, refers to softening of which part of the uterus?", ra:"The lower uterine segment (isthmus)", re:"At 6-10 weeks the softened isthmus makes the cervix and uterine body feel like separate masses on bimanual palpation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"During pregnancy, which physiological change in the cardiovascular system is normal?", o:["Decrease in cardiac output","Fall in heart rate by 15-20 beats/min","Rise in systemic vascular resistance","Increase in blood volume by about 30-50%"], a:3, e:"Plasma volume rises by about 40-50% and red cell mass by about 20-30%, giving a total blood volume increase of 30-50% and a physiological fall in haemoglobin concentration (haemodilution). Cardiac output also increases and peripheral resistance falls.", rq:"Because plasma volume rises more than red cell mass, the lowest haemoglobin level in normal pregnancy is usually seen at around:", ra:"28-32 weeks of gestation", re:"Haemodilution is maximal in the late second/early third trimester, so haemoglobin normally reaches its nadir at about 28-32 weeks."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The hormone mainly responsible for maintaining pregnancy in the first trimester before the placenta takes over is produced by the corpus luteum and is called:", o:["Oestrogen","Progesterone","Human chorionic gonadotropin (hCG)","Prolactin"], a:1, e:"Progesterone from the corpus luteum maintains the endometrium and prevents uterine contractions until the placenta takes over production at about 10-12 weeks (luteoplacental shift). hCG from the trophoblast rescues and maintains the corpus luteum.", rq:"hCG levels in a normal early pregnancy approximately double every:", ra:"48 hours (2 days)", re:"In a viable intrauterine pregnancy serum beta-hCG roughly doubles every 48 hours in the first weeks; a slower rise suggests ectopic pregnancy or miscarriage."},
+    {s:"Midwifery & Gynaecological Nursing", q:"According to the Nepal Safe Motherhood protocol / WHO focused antenatal care model followed in Nepal, the minimum number of recommended antenatal visits for a normal pregnancy is:", o:["4 visits","6 visits","8 visits","12 visits"], a:2, e:"Nepal has adopted the WHO recommendation of at least 8 antenatal contacts/visits (previously 4 focused visits at 16, 24-28, 32 and 36 weeks) to reduce perinatal mortality and improve detection of complications.", rq:"At each antenatal visit in Nepal, the 'birth preparedness and complication readiness' (BP/CR) package includes counselling on all EXCEPT:", ra:"Choosing the baby's name", re:"BP/CR covers choosing a skilled birth attendant and place of delivery, saving money, arranging transport and a blood donor, and recognising danger signs."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In Nepal, iron and folic acid (IFA) supplementation for a pregnant woman is routinely started from:", o:["The first trimester","After delivery only","Only if haemoglobin is below 10 g/dL","The second trimester (after 12-14 weeks)"], a:3, e:"In Nepal, prophylactic iron-folic acid (60 mg elemental iron + 400 mcg folic acid) is given daily from the second trimester (after the first trimester, when nausea settles) through pregnancy and continued into the postnatal period, for a total of 225 tablets. Folic acid alone is given periconceptionally/first trimester to prevent neural tube defects.", rq:"Folic acid supplementation before conception and in the first 12 weeks prevents mainly which congenital abnormality?", ra:"Neural tube defects (spina bifida and anencephaly)", re:"Folate is essential for closure of the neural tube by day 28 of gestation, so supplementation must start before or very early in pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"How many doses of tetanus-diphtheria (Td) vaccine are recommended for a pregnant woman in Nepal who has never been immunised against tetanus before?", o:["One dose","Two doses, 4 weeks apart","Three doses during pregnancy","No vaccine is given in pregnancy"], a:1, e:"An unimmunised pregnant woman receives two doses of Td at least 4 weeks apart, the second at least 2 weeks before delivery, to protect the newborn from neonatal tetanus. A woman with documented full childhood/adolescent immunisation needs only a booster as per schedule.", rq:"Neonatal tetanus most commonly enters the newborn through which route?", ra:"The umbilical cord stump (unclean cord cutting/care)", re:"Contamination of the cut cord with Clostridium tetani spores from unclean instruments or traditional applications causes neonatal tetanus, hence the 'clean cord' practices."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which investigation is routinely done at the first antenatal visit to detect a condition that can cause congenital infection and is treatable with penicillin?", o:["VDRL test for syphilis","Serum amylase","Kleihauer-Betke test","Coomb's test"], a:0, e:"VDRL (syphilis screening) is part of the routine first-visit panel along with haemoglobin, blood group/Rh, HIV, HBsAg and urine testing, because untreated syphilis causes miscarriage, stillbirth and congenital syphilis but is curable with benzathine penicillin.", rq:"A positive indirect Coomb's test in an Rh-negative pregnant woman indicates:", ra:"Presence of anti-D antibodies in maternal blood (Rh sensitisation)", re:"The indirect Coomb's (antibody screening) test detects maternal anti-D antibodies that can cross the placenta and cause haemolytic disease of the newborn."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Fundal height in centimetres approximately equals the weeks of gestation (after 20 weeks) when measured from the symphysis pubis. This measurement is used to assess:", o:["Fetal presentation","Fetal growth","Placental location","Liquor volume only"], a:1, e:"Symphysis-fundal height (SFH) tracks fetal growth: from about 20-36 weeks the measurement in cm roughly equals gestational age in weeks (±2 cm). A lag of more than 3 cm suggests intrauterine growth restriction and needs ultrasound evaluation.", rq:"McDonald's rule states that fundal height in cm multiplied by 2/7 gives:", ra:"Duration of pregnancy in lunar months", re:"McDonald's rule: fundal height (cm) × 2/7 = duration in lunar months, and × 8/7 gives duration in weeks."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The fetal heart rate baseline that is considered normal at term is:", o:["100-120 beats/min","90-110 beats/min","120-180 beats/min","110-160 beats/min"], a:3, e:"The normal baseline fetal heart rate is 110-160 beats/min. Sustained rates above 160 (tachycardia) or below 110 (bradycardia) may indicate fetal distress, infection or hypoxia and need further assessment.", rq:"On CTG, the most reassuring sign of fetal well-being during an antenatal assessment is:", ra:"Accelerations of the fetal heart rate with fetal movements", re:"Accelerations (a reactive trace) indicate an intact, well-oxygenated fetal central nervous system and are the basis of a reactive non-stress test."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which clinical finding most strongly suggests a twin (multiple) pregnancy during antenatal examination?", o:["Fundal height smaller than the period of amenorrhoea","Two distinct fetal heart sounds heard at different sites with different rates","Single fetal heart sound heard clearly","Fundal height exactly equal to gestational age"], a:1, e:"Multiple pregnancy is suggested when the uterus is larger than dates, many fetal parts are felt, and two fetal hearts are heard at separate sites with rates differing by at least 10 beats/min. Ultrasound confirms the diagnosis and chorionicity.", rq:"A primigravida normally feels fetal movements (quickening) for the first time at around:", ra:"18-20 weeks", re:"Quickening occurs at about 18-20 weeks in a primigravida and earlier, around 16 weeks, in a multigravida; in twin pregnancy the uterus grows faster than dates."},
+    {s:"Midwifery & Gynaecological Nursing", q:"At 36 weeks of gestation, which Leopold's manoeuvre is used to determine the presenting part and its engagement?", o:["Fundal grip","Umbilical grip","Pawlik's grip (third manoeuvre)","Pelvic grip (fourth manoeuvre)"], a:2, e:"Pawlik's grip (the third Leopold manoeuvre) grasps the lower pole of the uterus just above the symphysis pubis to identify the presenting part and whether the head is engaged. The fourth (pelvic) grip assesses descent and flexion of the head.", rq:"In Leopold's manoeuvres, the fetal back is located mainly by which grip?", ra:"The umbilical (lateral) grip", re:"The second manoeuvre palpates both sides of the uterus: the firm, smooth, resistant back on one side and the irregular small parts (limbs) on the other."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman complains of nausea and vomiting in the first trimester. Which advice by the nurse is most appropriate for this minor disorder?", o:["Eat small, frequent, dry carbohydrate meals and avoid fatty/spicy food","Avoid all food until vomiting stops","Take antiemetics daily throughout pregnancy","Drink a large volume of water with each meal"], a:0, e:"Morning sickness is managed conservatively with small frequent dry meals (e.g. toast/crackers before rising), avoiding fatty and spicy foods, and separating fluids from solids. Persistent vomiting with dehydration and weight loss is hyperemesis gravidarum, not a minor disorder.", rq:"Ginger and vitamin B6 (pyridoxine) are commonly recommended in early pregnancy mainly for:", ra:"Relief of nausea and vomiting of pregnancy", re:"Pyridoxine (vitamin B6), alone or with doxylamine, is a first-line, safe treatment for nausea and vomiting in pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Pica in pregnancy, commonly seen in Nepal as eating raw rice, clay or mud, is most often associated with which condition?", o:["Gestational diabetes","Urinary tract infection","Hyperthyroidism","Iron deficiency anaemia"], a:3, e:"Pica (craving for non-food substances such as clay, raw rice or soil) is strongly associated with iron deficiency anaemia in pregnancy and also carries a risk of parasitic infestation and lead exposure, so haemoglobin should be checked.", rq:"The most common cause of anaemia in pregnancy worldwide and in Nepal is:", ra:"Iron deficiency", re:"Increased iron demands of pregnancy combined with poor dietary intake make iron deficiency the leading cause of anaemia in pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman at 9 weeks of pregnancy has persistent vomiting, weight loss of 4 kg, dehydration and ketonuria. The diagnosis is:", o:["Normal morning sickness","Hyperemesis gravidarum","Acute gastroenteritis","Peptic ulcer disease"], a:1, e:"Hyperemesis gravidarum is severe nausea and vomiting in early pregnancy causing dehydration, weight loss of 5% or more, ketosis and electrolyte imbalance; it needs IV rehydration, antiemetics and thiamine. Simple morning sickness causes no dehydration or weight loss.", rq:"Before giving IV glucose-containing fluids to a woman with hyperemesis gravidarum, which vitamin must be given to prevent Wernicke's encephalopathy?", ra:"Thiamine (vitamin B1)", re:"Prolonged vomiting depletes thiamine; a glucose load without thiamine can precipitate Wernicke's encephalopathy, so thiamine is given first."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The recommended additional energy requirement for a pregnant woman in the second and third trimesters is approximately:", o:["No extra calories are needed","About 300-350 kcal/day extra","About 800 kcal/day extra","Double her normal intake ('eating for two')"], a:1, e:"Pregnancy needs only a modest increase of roughly 300-350 kcal/day in the second and third trimesters, with extra protein (about +10-15 g/day); total recommended weight gain for a normal-BMI woman is 11.5-16 kg.", rq:"Which nutrient requirement almost doubles in pregnancy and is critical for fetal brain development and prevention of cretinism in iodine-deficient areas like parts of Nepal?", ra:"Iodine", re:"Iodine deficiency in pregnancy causes miscarriage, stillbirth and congenital iodine deficiency (cretinism); use of iodised salt is promoted in Nepal."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman at 30 weeks has BP 150/100 mmHg on two readings 4 hours apart with proteinuria of 2+. The most likely diagnosis is:", o:["Chronic hypertension","Gestational hypertension","Pre-eclampsia","Eclampsia"], a:2, e:"Pre-eclampsia is BP ≥140/90 mmHg after 20 weeks of pregnancy with proteinuria (≥300 mg/24 hours or ≥1+ on dipstick) in a previously normotensive woman. Gestational hypertension has no proteinuria, and eclampsia requires convulsions.", rq:"Which of the following is a feature of SEVERE pre-eclampsia?", ra:"BP ≥160/110 mmHg (with headache, visual disturbance, epigastric pain or oliguria)", re:"Severe features include BP ≥160/110, severe headache, blurred vision, epigastric/right upper quadrant pain, oliguria, thrombocytopenia and raised liver enzymes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The drug of choice to prevent and treat convulsions in eclampsia is:", o:["Diazepam","Phenytoin","Magnesium sulfate (MgSO4)","Labetalol"], a:2, e:"Magnesium sulfate is the drug of choice for eclampsia and for seizure prophylaxis in severe pre-eclampsia (Pritchard or Zuspan regimen); it is a CNS depressant and vasodilator, superior to diazepam and phenytoin in preventing recurrent fits.", rq:"The specific antidote kept ready at the bedside to reverse magnesium sulfate toxicity is:", ra:"Calcium gluconate (10%, 10 mL IV)", re:"Signs of MgSO4 toxicity are loss of patellar reflexes, respiratory depression and oliguria; 10 mL of 10% calcium gluconate IV is the antidote, and reflexes, respiration and urine output are monitored before each dose."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman with severe pre-eclampsia suddenly develops epigastric pain, severe headache and blurred vision. The nurse recognises these as warning signs of:", o:["Imminent eclampsia (convulsions)","Placental abruption","Ruptured uterus","Hypoglycaemia"], a:0, e:"Cerebral and hepatic involvement — severe headache, visual disturbances (blurring, flashing lights) and epigastric/right upper quadrant pain from liver capsule stretching — herald imminent eclampsia and demand urgent treatment with MgSO4, antihypertensives and delivery planning.", rq:"The first nursing action when a woman has an eclamptic fit is to:", ra:"Protect the airway, turn her to the left lateral position and prevent injury (do not force anything into the mouth)", re:"During a fit the priorities are maintaining the airway, lateral positioning to prevent aspiration and aortocaval compression, oxygen, and calling for help; MgSO4 is given after the fit."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Painless, bright-red vaginal bleeding in the third trimester, with a soft, non-tender uterus, is most characteristic of:", o:["Placenta praevia","Abruptio placentae","Vasa praevia","Cervical polyp"], a:0, e:"Placenta praevia classically presents with painless, causeless, recurrent bright-red bleeding and a soft uterus with a high presenting part. Abruptio placentae causes painful, dark bleeding with a tense, tender 'woody' uterus. Digital vaginal examination is contraindicated in placenta praevia.", rq:"In placenta praevia, a per-vaginal (digital) examination is contraindicated because it may:", ra:"Provoke severe haemorrhage by separating the placenta", re:"A finger through the cervix can tear the low-lying placenta or its vessels and precipitate catastrophic bleeding; diagnosis is confirmed by ultrasound instead."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman at 34 weeks presents with severe abdominal pain, a tense tender uterus, dark vaginal bleeding and absent fetal heart sounds. The most likely diagnosis is:", o:["Placenta praevia","Uterine rupture","Threatened abortion","Abruptio placentae (accidental haemorrhage)"], a:3, e:"Abruptio placentae is premature separation of a normally situated placenta: painful dark bleeding (which may be concealed), a woody-hard tender uterus, shock out of proportion to visible bleeding, and fetal distress or death. It is strongly associated with pre-eclampsia and trauma.", rq:"A serious coagulation complication that may follow severe abruptio placentae with a dead fetus is:", ra:"Disseminated intravascular coagulation (DIC)", re:"Release of thromboplastin from the damaged placenta and retroplacental clot consumes clotting factors, causing DIC and worsening haemorrhage."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In pregnancy, anaemia is diagnosed (WHO) when the haemoglobin level falls below:", o:["12 g/dL","11 g/dL","10 g/dL","9 g/dL"], a:1, e:"WHO defines anaemia in pregnancy as haemoglobin below 11 g/dL (severe anaemia below 7 g/dL). In Nepal, a pregnant woman with Hb below 7 g/dL or symptomatic severe anaemia needs referral and possible transfusion, especially near term.", rq:"For a pregnant woman diagnosed with iron deficiency anaemia in Nepal, the therapeutic dose of iron is:", ra:"Double the prophylactic dose — 120 mg elemental iron (two IFA tablets) daily", re:"Treatment of established anaemia uses 120 mg elemental iron with 400 mcg folic acid daily until haemoglobin normalises, then prophylaxis continues."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Screening for gestational diabetes mellitus (GDM) at 24-28 weeks uses the 75 g oral glucose tolerance test. GDM is diagnosed when the 2-hour plasma glucose is equal to or more than:", o:["126 mg/dL","140 mg/dL","153 mg/dL","180 mg/dL"], a:2, e:"By IADPSG/WHO criteria a 75 g OGTT diagnoses GDM if fasting ≥92 mg/dL, 1-hour ≥180 mg/dL or 2-hour ≥153 mg/dL (any one value). Uncontrolled GDM causes macrosomia, polyhydramnios and neonatal hypoglycaemia.", rq:"The most common fetal complication of poorly controlled gestational diabetes is:", ra:"Macrosomia (large-for-gestational-age baby)", re:"Maternal hyperglycaemia causes fetal hyperinsulinaemia and excessive growth (macrosomia), increasing the risk of shoulder dystocia and caesarean delivery."},
+    {s:"Midwifery & Gynaecological Nursing", q:"An Rh-negative mother delivers an Rh-positive baby and has no anti-D antibodies. Anti-D immunoglobulin should be given to the mother within:", o:["24 hours of delivery","72 hours of delivery","1 week of delivery","Only during the next pregnancy"], a:1, e:"Anti-D immunoglobulin (300 mcg IM) must be given within 72 hours of delivery (and after any sensitising event such as abortion, ectopic pregnancy or amniocentesis) to prevent Rh sensitisation that would endanger future pregnancies.", rq:"Haemolytic disease of the newborn due to Rh incompatibility mainly occurs in:", ra:"Subsequent Rh-positive pregnancies after the mother has been sensitised", re:"The first Rh-positive baby usually sensitises the mother at delivery; maternal anti-D IgG then crosses the placenta in later pregnancies and destroys fetal red cells, causing erythroblastosis fetalis."},
+    /* ---------- Labour & Delivery (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"The first stage of labour extends from the onset of true labour pains to:", o:["Full dilatation of the cervix (10 cm)","Delivery of the baby","Rupture of membranes","Delivery of the placenta"], a:0, e:"The first stage begins with true labour pains and ends when the cervix is fully dilated (10 cm); the baby is delivered in the second stage and the placenta in the third.", rq:"What is the normal duration of the third stage of labour?", ra:"5-15 minutes (up to 30 minutes)", re:"With active management the third stage usually lasts 5-15 minutes; beyond 30 minutes the placenta is considered retained."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In the mechanism of normal labour (vertex, occipito-anterior), the movement that occurs immediately after internal rotation is:", o:["Flexion","Descent","Extension","Restitution"], a:2, e:"After internal rotation the occiput comes under the symphysis pubis and the head is born by extension, pivoting around the pubic bone.", rq:"Restitution is the movement in which the head:", ra:"Rotates 45 degrees to realign with the shoulders", re:"After delivery of the head, restitution untwists the neck so the occiput turns toward the mother's thigh on the side it originally lay."},
+    {s:"Midwifery & Gynaecological Nursing", q:"On a partograph, cervical dilatation in the active phase of the first stage should progress at a minimum rate of:", o:["0.5 cm per hour","2 cm per hour","1 cm per hour","3 cm per hour"], a:2, e:"In the active phase (from 4-5 cm dilatation) the cervix should dilate at least 1 cm per hour in a primigravida; slower progress plotted to the right of the alert line signals prolonged labour.", rq:"The action line on the partograph is drawn how many hours to the right of the alert line?", ra:"4 hours", re:"The action line lies 4 hours to the right of and parallel to the alert line; crossing it mandates intervention such as augmentation or referral."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The normal fetal heart rate (FHR) baseline in labour is:", o:["110-160 beats/min","90-110 beats/min","160-180 beats/min","100-120 beats/min"], a:0, e:"A normal baseline FHR is 110-160 beats/min; below 110 is bradycardia and above 160 is tachycardia, both of which may indicate fetal distress.", rq:"During intermittent auscultation in the active first stage, the fetal heart should be counted at least every:", ra:"30 minutes", re:"WHO recommends auscultating the FHR every 30 minutes in the active first stage and every 5 minutes in the second stage, counted for a full minute after a contraction."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Active management of the third stage of labour (AMTSL) consists of all of the following EXCEPT:", o:["Oxytocin 10 IU IM within 1 minute of birth","Controlled cord traction","Fundal massage/uterine massage after placenta delivery","Routine manual removal of the placenta"], a:3, e:"AMTSL includes a uterotonic (oxytocin 10 IU IM), controlled cord traction and uterine massage; manual removal is reserved for retained placenta, not done routinely.", rq:"Oxytocin for AMTSL should be given within what time after the birth of the baby?", ra:"Within 1 minute", re:"Giving oxytocin 10 IU IM within 1 minute of birth makes the uterus contract firmly and reduces the risk of postpartum haemorrhage."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Postpartum haemorrhage (PPH) after a vaginal birth is defined as blood loss of more than:", o:["300 mL","500 mL","750 mL","1000 mL"], a:1, e:"PPH is blood loss exceeding 500 mL after vaginal birth and exceeding 1000 mL after caesarean section, or any loss causing haemodynamic instability.", rq:"The most common cause of primary PPH is:", ra:"Uterine atony", re:"Failure of the uterus to contract (atony) accounts for about 70-80% of primary PPH — remembered in the 4 Ts as 'Tone'."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman delivers vaginally and the uterus feels soft and boggy with heavy bleeding. The FIRST nursing action is to:", o:["Massage the fundus until it becomes firm","Start an IV line and take blood for grouping","Give oral misoprostol","Prepare for manual removal of placenta"], a:0, e:"A soft, boggy uterus indicates atony; immediate fundal massage stimulates contraction and controls bleeding while IV access, uterotonics and help are arranged.", rq:"If oxytocin is not available for atonic PPH, the recommended alternative uterotonic is:", ra:"Misoprostol 800 mcg sublingually", re:"WHO recommends misoprostol 800 mcg sublingual for treatment of PPH when oxytocin is unavailable or bleeding continues."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common indication for performing an episiotomy is to:", o:["Shorten the first stage of labour","Prevent an imminent perineal tear and ease delivery in fetal distress","Routinely enlarge the outlet in all primigravidae","Prevent postpartum haemorrhage"], a:1, e:"Episiotomy is done selectively — for example to expedite delivery in fetal distress, in instrumental delivery, or when a rigid perineum threatens a severe tear — not routinely.", rq:"A mediolateral episiotomy is cut at what angle/direction from the midline?", ra:"At about 45-60 degrees, away from the midline", re:"The mediolateral cut angles away from the anus, reducing the risk of extension into the anal sphincter compared with a midline cut."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Before applying a vacuum extractor (ventouse), all of the following must be confirmed EXCEPT:", o:["Fully dilated cervix","Engaged head with known position","Ruptured membranes","Placenta praevia excluded by ultrasound in labour"], a:3, e:"Vacuum extraction requires a fully dilated cervix, ruptured membranes, an engaged cephalic head and an empty bladder; an intrapartum ultrasound to exclude placenta praevia is not a prerequisite (praevia would show as bleeding and is a contraindication assessed clinically).", rq:"The vacuum cup should be placed over which point on the fetal head?", ra:"The flexion point (over the sagittal suture, about 3 cm in front of the posterior fontanelle)", re:"Correct placement over the flexion point promotes flexion of the head so the smallest diameter (suboccipitobregmatic, 9.5 cm) presents."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A primigravida is admitted for induction of labour for post-datism. The Bishop score assesses:", o:["Fetal lung maturity","Cervical favourability (ripeness)","Placental function","Pelvic adequacy"], a:1, e:"The Bishop score grades cervical dilatation, effacement, consistency, position and station of the head; a score of 8 or more predicts successful vaginal delivery with induction.", rq:"A Bishop score of less than 6 usually indicates the need for:", ra:"Cervical ripening (e.g. with prostaglandin E2 or a Foley catheter)", re:"An unfavourable cervix (score <6) is ripened first, because induction on an unripe cervix greatly increases failed induction and caesarean section."},
+    {s:"Midwifery & Gynaecological Nursing", q:"While a woman is receiving an oxytocin infusion for augmentation of labour, the priority observation is for:", o:["Maternal hypertension","Uterine hyperstimulation and fetal distress","Hypoglycaemia","Urinary retention"], a:1, e:"Excess oxytocin causes tachysystole/hyperstimulation, which reduces placental perfusion and causes fetal hypoxia; contractions and FHR must be monitored continuously and the infusion stopped if hyperstimulation occurs.", rq:"Tachysystole is defined as more than how many contractions in 10 minutes?", ra:"More than 5 contractions in 10 minutes", re:"More than 5 contractions in 10 minutes (averaged over 30 minutes) is tachysystole and requires reducing or stopping the oxytocin infusion."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Umbilical cord prolapse is diagnosed and the fetal heart is still present. The immediate management includes all EXCEPT:", o:["Call for help and prepare for emergency caesarean section","Keep the presenting part lifted off the cord with a hand in the vagina","Place the woman in knee-chest or exaggerated Trendelenburg position","Push the cord back into the uterus and continue labour"], a:3, e:"The cord must never be replaced into the uterus (handling worsens spasm and infection); management is to relieve cord compression manually, position the mother knee-chest/Trendelenburg, fill the bladder if needed, and deliver urgently, usually by caesarean section.", rq:"Filling the urinary bladder with about 500 mL of saline in cord prolapse helps by:", ra:"Elevating the presenting part off the prolapsed cord", re:"A filled bladder lifts the presenting part and relieves cord compression while preparations for caesarean section are made."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Shoulder dystocia is recognised when, after delivery of the head:", o:["The placenta fails to separate","The cord is around the neck","There is excessive bleeding","The anterior shoulder fails to deliver with normal traction (turtle sign)"], a:3, e:"In shoulder dystocia the anterior shoulder is impacted behind the symphysis pubis; the head may retract against the perineum (turtle sign) and routine traction fails.", rq:"The first manoeuvre used to relieve shoulder dystocia is:", ra:"McRoberts manoeuvre (hyperflexing the mother's thighs onto her abdomen)", re:"McRoberts manoeuvre flattens the sacrum and rotates the symphysis upward, freeing the impacted shoulder in most cases, often combined with suprapubic pressure."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A multipara with an obstructed labour presents with a Bandl ring, haematuria and cessation of contractions followed by sudden abdominal pain and shock. The most likely diagnosis is:", o:["Ruptured uterus","Placenta praevia","Cord prolapse","Amniotic fluid embolism"], a:0, e:"Obstructed labour with a pathological retraction (Bandl) ring, blood-stained urine, then sudden pain, loss of contractions and shock is classic for uterine rupture.", rq:"The definitive management of a ruptured uterus is:", ra:"Immediate resuscitation and emergency laparotomy (repair or hysterectomy)", re:"Uterine rupture is a surgical emergency — rapid IV resuscitation, blood transfusion and laparotomy to repair the tear or perform hysterectomy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The placenta is considered retained if it is not delivered within:", o:["10 minutes of the baby","30 minutes of the baby (with active management)","45 minutes of the baby","2 hours of the baby"], a:1, e:"With active management, failure of placental delivery within 30 minutes defines retained placenta; with physiological management the limit is 60 minutes.", rq:"The definitive treatment for a retained placenta without heavy bleeding is:", ra:"Manual removal of the placenta under anaesthesia", re:"Manual removal in theatre under anaesthesia (with antibiotic cover and uterotonics) removes the retained placenta and prevents haemorrhage and infection."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Acute uterine inversion most commonly occurs due to:", o:["Excessive traction on the cord before placental separation","Giving oxytocin in the third stage","A short umbilical cord alone","Breech delivery"], a:0, e:"Pulling on the cord while the uterus is relaxed and the placenta still attached can drag the fundus down through the cervix, causing acute inversion — often with severe shock out of proportion to visible bleeding.", rq:"The first step in managing acute uterine inversion is to:", ra:"Replace the uterus manually (Johnson manoeuvre) before removing the placenta", re:"The inverted fundus is pushed back through the cervix immediately by hand; the placenta is removed only after replacement, and uterotonics are given afterwards."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Amniotic fluid embolism typically presents during or just after labour with:", o:["Gradual fever and tachycardia","Sudden dyspnoea, hypotension, seizures and DIC","Painless vaginal bleeding","Severe headache and visual disturbance"], a:1, e:"Amniotic fluid embolism is a sudden cardiorespiratory collapse with hypoxia, hypotension, seizures and disseminated intravascular coagulation (DIC) when amniotic fluid enters the maternal circulation.", rq:"The management of amniotic fluid embolism is mainly:", ra:"Supportive — oxygen, resuscitation and correction of DIC", re:"There is no specific cure; treatment is immediate CPR if needed, high-flow oxygen, IV fluids/vasopressors, blood products for DIC and urgent delivery."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common malpresentation encountered in labour is:", o:["Face presentation","Brow presentation","Breech presentation","Shoulder presentation"], a:2, e:"Breech is the commonest malpresentation, occurring in about 3-4% of term pregnancies; face, brow and shoulder presentations are much rarer.", rq:"At term, the recommended mode of delivery for most breech presentations in a first pregnancy is:", ra:"Planned (elective) caesarean section", re:"Evidence (Term Breech Trial) shows planned caesarean section reduces perinatal mortality and serious morbidity for term breech compared with planned vaginal birth."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A face presentation can deliver vaginally only when the position is:", o:["Mentoposterior","Mentotransverse","Mentoanterior","Any position"], a:2, e:"With mentoanterior the chin passes under the symphysis and the head is born by flexion; a persistent mentoposterior cannot deliver vaginally because the head cannot extend further, so caesarean section is needed.", rq:"In face presentation, the denominator is the:", ra:"Mentum (chin)", re:"The denominator is the part used to describe position — mentum for face, sacrum for breech, occiput for vertex and acromion for shoulder."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After a caesarean section, the nurse's priority observations in the first hours include all EXCEPT:", o:["Vital signs and level of consciousness","Vaginal bleeding and uterine tone","Surgical wound/dressing for oozing","Encouraging solid food immediately in recovery"], a:3, e:"Post-caesarean care focuses on vitals, fundal tone, lochia, wound, urine output and pain; oral intake is restarted gradually only after bowel sounds return and nausea settles, not solid food immediately.", rq:"Early ambulation after caesarean section is encouraged mainly to prevent:", ra:"Deep vein thrombosis (venous thromboembolism)", re:"Early mobilisation improves venous return and reduces the risk of DVT and pulmonary embolism, a leading cause of maternal death after caesarean birth."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For pain relief in labour, an epidural block is usually given at the level of:", o:["T10-L1","S2-S4 only","L3-L4 (or L2-L3) interspace","C7-T1"], a:2, e:"Labour epidurals are inserted at the L3-L4 (or L2-L3/L4-L5) lumbar interspace, below the end of the spinal cord, to block pain from T10 to the sacral segments.", rq:"A common complication of epidural analgesia the nurse must monitor for is:", ra:"Maternal hypotension", re:"Sympathetic blockade causes vasodilatation and hypotension, which can reduce placental perfusion — BP is monitored frequently and IV fluids given."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Late decelerations of the fetal heart in labour indicate:", o:["Head compression","Cord compression","Uteroplacental insufficiency","Normal second-stage pattern"], a:2, e:"Late decelerations begin after the peak of a contraction and recover after it ends, reflecting inadequate placental oxygen transfer (uteroplacental insufficiency) and fetal hypoxia.", rq:"Variable decelerations are most commonly caused by:", ra:"Umbilical cord compression", re:"Variable decelerations have an abrupt, variable shape and timing because they result from compression of the umbilical cord."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The latent phase of the first stage of labour ends and the active phase begins at a cervical dilatation of about:", o:["2 cm","10 cm","7 cm","4-5 cm"], a:3, e:"Current WHO guidance places the start of the active first stage at 5 cm dilatation (traditionally 4 cm); before this, the slower latent phase is characterised by effacement and gradual dilatation.", rq:"The maximum expected duration of the latent phase in a primigravida is about:", ra:"8 hours", re:"A latent phase longer than about 8 hours in a primigravida (6 hours in a multigravida) is considered prolonged and needs evaluation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Signs that the placenta has separated and is ready to be delivered include all EXCEPT:", o:["The uterus becomes globular, firm and rises in the abdomen","A gush of blood per vaginam","Lengthening of the visible umbilical cord","The uterus becomes soft and broadens sideways"], a:3, e:"Placental separation is shown by a firm, globular uterus rising up, a gush of blood and cord lengthening (Schroeder, Kustner and Ahlfeld signs); a soft, broad uterus suggests non-separation or atony.", rq:"Controlled cord traction (Brandt-Andrews method) should be applied only when:", ra:"The uterus is well contracted and signs of separation are present", re:"Traction on the cord of a relaxed uterus risks cord snapping and acute uterine inversion, so CCT is done only with a contracted uterus and counter-pressure above the symphysis."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman 30 minutes after vaginal delivery has continuous bright-red bleeding although the uterus is well contracted and the placenta looks complete. The most likely cause is:", o:["Genital tract trauma (cervical/vaginal tear)","Uterine atony","Retained placental tissue","Coagulopathy"], a:0, e:"Bleeding with a firmly contracted uterus and a complete placenta points to trauma — an unrepaired cervical, vaginal or perineal tear — which needs inspection under good light and suturing.", rq:"In the '4 Ts' of PPH causes, 'Thrombin' refers to:", ra:"Coagulation disorders (e.g. DIC, abruption-related clotting failure)", re:"The 4 Ts are Tone (atony), Trauma (tears), Tissue (retained placenta) and Thrombin (coagulopathy)."},
+    /* ---------- Postnatal, Newborn & Family Planning (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"The puerperium (postnatal period) normally lasts for:", o:["2 weeks after delivery","4 weeks after delivery","6 weeks after delivery","12 weeks after delivery"], a:2, e:"The puerperium is the 6 weeks (42 days) following childbirth, during which the reproductive organs return to their non-pregnant state; most postnatal contacts and complication screening are scheduled within this period.", rq:"By which day after a normal delivery is the uterus normally no longer palpable per abdomen?", ra:"By about day 10", re:"The fundus descends roughly 1 cm (one fingerbreadth) per day and sinks back into the pelvis by around day 10."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Lochia rubra, the red postnatal discharge, normally continues for:", o:["The first 3-4 days","The first 10 days","The first 3 weeks","Only the first 24 hours"], a:0, e:"Lochia rubra is red and mainly blood, lasting the first 3-4 days; it is followed by lochia serosa (pinkish-brown, days 4-10) and then lochia alba (whitish, up to 3-6 weeks).", rq:"Foul-smelling lochia in a postnatal mother most likely indicates:", ra:"Genital tract infection (endometritis)", re:"Normal lochia has only a fleshy, non-offensive odour; an offensive smell with fever and uterine tenderness points to infection."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common cause of subinvolution of the uterus is:", o:["Full urinary bladder","Early ambulation","Breastfeeding","Retained products of conception"], a:3, e:"Retained placental fragments or membranes are the commonest cause of subinvolution, keeping the uterus larger and softer than expected and predisposing to secondary postpartum haemorrhage and infection.", rq:"Subinvolution most characteristically presents with:", ra:"Prolonged or excessive lochia with a uterus larger than expected for the day", re:"Because the uterus fails to shrink at the normal rate, discharge continues longer and secondary PPH may occur."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Puerperal pyrexia (sepsis criterion) is defined as a temperature of 38°C or above:", o:["At any single reading in the first 24 hours","On two occasions after the first 24 hours, within the first 10 days after delivery","Only if it occurs after 6 weeks","Only when accompanied by rigors"], a:1, e:"Puerperal pyrexia is a temperature of 38°C or more arising on any two of the first 10 days after delivery, excluding the first 24 hours, and it mandates a search for puerperal sepsis and other causes.", rq:"The most common site of infection in puerperal sepsis is:", ra:"The genital tract, especially the endometrium (placental site)", re:"The raw placental site and any perineal or cervical tears provide an easy portal for ascending infection after delivery."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A postnatal mother on day 4 has fever, lower abdominal pain, uterine tenderness and foul-smelling lochia. The most likely diagnosis is:", o:["Endometritis","Mastitis","Urinary tract infection","Wound dehiscence"], a:0, e:"Endometritis classically presents 3-4 days after delivery with fever, uterine tenderness, subinvolution and offensive lochia, and it requires broad-spectrum antibiotics and supportive care.", rq:"The single most important measure to prevent puerperal sepsis is:", ra:"Strict aseptic technique during delivery and perineal care", re:"Most puerperal sepsis organisms are introduced during labour and delivery, so hand hygiene and sterile technique are the key preventive measures."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A breastfeeding mother develops a painful, red, wedge-shaped area on one breast with fever and flu-like symptoms on day 12. The organism most commonly responsible is:", o:["Escherichia coli","Staphylococcus aureus","Group B Streptococcus","Candida albicans"], a:1, e:"Acute mastitis is most often caused by Staphylococcus aureus entering through a cracked nipple from the baby's mouth or the mother's skin.", rq:"In mastitis, the mother should be advised to:", ra:"Continue breastfeeding, starting feeds on the affected side", re:"Regular emptying of the breast prevents milk stasis and abscess formation; stopping feeds suddenly makes mastitis worse."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A mother 10 days after delivery is sleepless, agitated, believes her baby is dead and hears voices telling her to harm the baby. This presentation is:", o:["Normal postnatal blues","Postnatal depression","Postpartum psychosis - a psychiatric emergency","Adjustment reaction"], a:2, e:"Postpartum psychosis usually begins within the first 2 weeks after delivery with delusions, hallucinations and disorganised behaviour; it is a psychiatric emergency because of the risk of harm to mother and baby.", rq:"Postnatal (baby) blues normally appear and resolve within:", ra:"Appear on days 3-5 and resolve within about 2 weeks without treatment", re:"Blues are mild, transient tearfulness and mood lability due to hormonal changes; symptoms persisting beyond 2 weeks suggest postnatal depression needing treatment."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Under Nepal's Aama Surakshya (Safe Motherhood) Programme, a woman delivering in a government health institution is entitled to:", o:["Free delivery care including caesarean section, plus a transport incentive","Only free antenatal check-ups","Payment only for the newborn's medicines","Free care only for her first delivery"], a:0, e:"The Aama Programme provides free institutional delivery care (normal, complicated and caesarean) in public facilities and a cash transport incentive, which differs by ecological region, to promote institutional delivery and reduce maternal deaths.", rq:"Nepal's safe motherhood programme promotes delivery by a:", ra:"Skilled Birth Attendant (SBA)", re:"Deliveries conducted by SBAs trained in midwifery competencies are a core strategy for reducing maternal and neonatal mortality in Nepal."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Exclusive breastfeeding is recommended for the first:", o:["3 months of life","4 months of life","6 months of life","9 months of life"], a:2, e:"WHO and Nepal's guidelines recommend exclusive breastfeeding (only breast milk, no water or other foods) for the first 6 months, then continued breastfeeding with complementary foods up to 2 years and beyond.", rq:"Complementary feeding should be started at:", ra:"6 completed months of age", re:"At 6 months breast milk alone no longer meets the infant's energy and iron needs, so family foods are added while breastfeeding continues."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Colostrum is especially valuable for the newborn because it is rich in:", o:["Vitamin D","Iron stores for one year","Fat and calories","Immunoglobulin A (IgA) and anti-infective factors"], a:3, e:"Colostrum, the thick yellowish milk of the first 2-3 days, is rich in secretory IgA, white cells and vitamin A, acting as the baby's first immunisation against infections.", rq:"Colostrum also helps the newborn by:", ra:"Acting as a mild laxative that clears meconium and reduces jaundice", re:"Its laxative effect speeds meconium passage, reducing enterohepatic circulation of bilirubin."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The hormone responsible for the milk ejection (let-down) reflex is:", o:["Prolactin","Oxytocin","Oestrogen","Progesterone"], a:1, e:"Oxytocin, released from the posterior pituitary when the baby suckles, contracts the myoepithelial cells around the alveoli and ejects milk; prolactin is responsible for milk production.", rq:"Milk production is mainly stimulated by:", ra:"Frequent and complete emptying of the breasts (supply-demand)", re:"Suckling raises prolactin and removes the feedback inhibitor of lactation, so the more the breast is emptied, the more milk is made."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Immediately after a normal vaginal birth, the FIRST essential newborn care action is to:", o:["Weigh the baby","Give vitamin K injection","Dry the baby thoroughly and keep warm skin-to-skin","Bathe the baby"], a:2, e:"Drying the baby immediately stimulates breathing and prevents heat loss; the baby is then placed skin-to-skin on the mother's chest and covered, while the cord is clamped and cut after 1-3 minutes.", rq:"The newborn's cord stump should be kept:", ra:"Clean and dry, with nothing applied (or chlorhexidine gel where recommended)", re:"Dry cord care prevents infection; Nepal recommends 4% chlorhexidine gel application on the cord in community settings to reduce neonatal sepsis."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In neonatal resuscitation, the 'golden minute' means that a baby who is not breathing should:", o:["Receive bag-and-mask ventilation by the end of the first minute of life","Be given oxygen by mask within 5 minutes","Be taken for a chest X-ray within one minute","Receive chest compressions first"], a:0, e:"The golden minute concept requires that assessment, drying, stimulation and, if needed, positive pressure ventilation are all achieved within the first 60 seconds, because effective ventilation is the key step in newborn resuscitation.", rq:"The most important and effective action in neonatal resuscitation is:", ra:"Ventilation of the lungs (bag-and-mask ventilation)", re:"Most asphyxiated newborns respond to adequate ventilation alone; drugs and compressions are rarely needed if ventilation is effective."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Bag-and-mask ventilation is indicated in a newborn when, after drying and stimulation, the baby:", o:["Cries loudly with good tone","Is apnoeic or gasping, or the heart rate is below 100 beats/min","Has a heart rate of 140 beats/min","Is pink with acrocyanosis only"], a:1, e:"Positive pressure ventilation is started if the baby is not breathing or is gasping, or if the heart rate remains below 100/min; chest compressions are added only if the heart rate stays below 60/min despite effective ventilation.", rq:"The correct ventilation rate for a newborn during resuscitation is:", ra:"40 breaths per minute", re:"Newborn bag-and-mask ventilation is delivered at about 40 breaths per minute, watching for gentle chest rise."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Kangaroo Mother Care (KMC) is primarily recommended for stable preterm and low birth weight babies weighing:", o:["Less than 2500 g","Less than 3000 g","Less than 2000 g","Only less than 1000 g"], a:2, e:"KMC is recommended for stable babies below 2000 g (and is beneficial for all preterm/LBW babies); it reduces hypothermia, infection and mortality while promoting breastfeeding and bonding.", rq:"In KMC, the baby is positioned:", ra:"Upright, skin-to-skin between the mother's breasts, under her clothing", re:"Continuous skin-to-skin contact keeps the baby warm, regulates breathing and heart rate, and supports exclusive breastfeeding."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Physiological jaundice of the newborn typically appears:", o:["Within the first 24 hours of life","On days 2-3 of life","Only after 2 weeks of life","At 6 weeks of life"], a:1, e:"Physiological jaundice appears after 24 hours, usually on day 2-3, peaks around day 4-5 and disappears within 1-2 weeks; it results from immature liver conjugation and breakdown of fetal red cells.", rq:"Jaundice appearing within the first 24 hours of life is:", ra:"Always pathological and needs urgent evaluation", re:"Early jaundice suggests haemolysis (ABO/Rh incompatibility) or infection and can rise rapidly to dangerous bilirubin levels."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Untreated severe neonatal hyperbilirubinaemia can permanently damage the brain, a condition called:", o:["Cerebral palsy from hypoxia only","Hydrocephalus","Meningitis","Kernicterus (bilirubin encephalopathy)"], a:3, e:"Very high unconjugated bilirubin crosses the blood-brain barrier and stains and damages the basal ganglia, causing kernicterus with permanent neurological disability; timely phototherapy prevents it.", rq:"The main treatment for significant neonatal jaundice is:", ra:"Phototherapy", re:"Blue light phototherapy converts unconjugated bilirubin into water-soluble forms that can be excreted without liver conjugation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following is a recognised danger sign in a young infant requiring urgent referral?", o:["Hiccups after feeding","Sneezing occasionally","Not feeding or sucking weakly, with severe chest indrawing","Passing urine 6 times a day"], a:2, e:"Newborn danger signs include inability to feed, convulsions, fast breathing (60/min or more) or severe chest indrawing, fever or hypothermia, lethargy, and pus or redness of the cord; any of these needs urgent facility care.", rq:"A respiratory rate counted as fast breathing in a baby under 2 months is:", ra:"60 breaths per minute or more", re:"The IMNCI cut-off for fast breathing in infants under 2 months is 60/min, higher than the 50/min used for 2-12 month infants."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A Copper-T 380A intrauterine contraceptive device (IUCD) is effective for:", o:["5 years","7 years","10 years","12 years"], a:3, e:"The Cu-T 380A is approved for 12 years of continuous use and is one of the most effective reversible methods, with a failure rate below 1 per 100 women in the first year.", rq:"A postplacental IUCD can be inserted within:", ra:"10 minutes after delivery of the placenta (and up to 48 hours after birth)", re:"Postplacental insertion within 10 minutes of placental delivery is safe and convenient, though expulsion rates are slightly higher than interval insertion."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Depo-Provera (DMPA) injectable contraceptive is given as 150 mg intramuscularly every:", o:["Month","2 months","3 months","6 months"], a:2, e:"DMPA 150 mg IM is repeated every 3 months (13 weeks); it suppresses ovulation and thickens cervical mucus, and return of fertility may be delayed by several months after stopping.", rq:"A common side effect of DMPA that women must be counselled about is:", ra:"Irregular bleeding followed by amenorrhoea", re:"Unscheduled spotting is common in the first months, after which most users become amenorrhoeic, which is harmless but must be explained in advance."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The Jadelle contraceptive implant, widely used in Nepal's family planning programme, remains effective for:", o:["5 years","3 years","7 years","10 years"], a:0, e:"Jadelle consists of two levonorgestrel rods placed under the skin of the upper arm and is effective for 5 years; the single-rod Implanon/Nexplanon lasts 3 years.", rq:"Contraceptive implants mainly act by:", ra:"Suppressing ovulation and thickening cervical mucus", re:"The steady release of progestin prevents the LH surge and makes cervical mucus hostile to sperm penetration."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Levonorgestrel emergency contraceptive pills are most effective when taken:", o:["Within 72 hours of unprotected intercourse","Only before intercourse","Within 2 weeks of a missed period","At the time of ovulation only"], a:0, e:"Levonorgestrel 1.5 mg emergency contraception works best within 72 hours of unprotected sex (with some effect up to 120 hours), mainly by delaying ovulation; it does not interrupt an established pregnancy.", rq:"The most effective method of emergency contraception is:", ra:"Copper IUCD inserted within 5 days", re:"A copper IUCD inserted within 5 days of unprotected intercourse is over 99% effective and provides continuing contraception."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After a no-scalpel vasectomy, a couple must use another contraceptive method until:", o:["The stitches dissolve","About 3 months have passed and azoospermia is confirmed","The next menstrual period","One week after the procedure"], a:1, e:"Vasectomy is not immediately effective because sperm remain stored above the ligated vas; backup contraception is needed for about 3 months (or about 20 ejaculations) until a semen examination confirms azoospermia.", rq:"Female sterilisation (minilaparotomy) in the postpartum period is ideally performed:", ra:"Within 7 days after delivery (or after 6 weeks as an interval procedure)", re:"The postpartum uterus keeps the tubes easily accessible just after delivery, but between 1 and 6 weeks the risk of failure and complications is higher."},
+    {s:"Midwifery & Gynaecological Nursing", q:"On day 3 a mother complains that both breasts are full, hard, warm and painful, but she has no fever and the skin is not red. The correct management of this breast engorgement is:", o:["Stop breastfeeding until the swelling settles","Apply warm compresses before feeds, cold compresses after feeds, and feed frequently","Give antibiotics routinely","Bind the breasts tightly and restrict fluids"], a:1, e:"Engorgement is bilateral venous and lymphatic congestion when milk comes in around day 3-4; frequent feeding with warm compresses before and cold compresses after feeds relieves it, unlike mastitis which is usually unilateral with fever and redness.", rq:"The best way to prevent sore and cracked nipples is:", ra:"Correct positioning and attachment of the baby at the breast", re:"Nipple damage is almost always caused by poor attachment, so fixing the latch treats and prevents cracking better than creams or rest."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A stable preterm baby of 34 weeks can swallow well but tires quickly and cannot sustain sucking at the breast. The most appropriate feeding method is:", o:["Bottle feeding with formula","Nothing by mouth for one week","Expressed breast milk given by cup (or paladai/spoon)","Intravenous fluids only"], a:2, e:"Expressed breast milk by cup or paladai is preferred for preterm babies who can swallow but cannot yet breastfeed fully; it maintains breast milk feeding and avoids the nipple confusion and infection risk of bottles.", rq:"Babies born before about 32 weeks who cannot coordinate sucking and swallowing are usually fed by:", ra:"Nasogastric (gavage) tube feeding with expressed breast milk", re:"Suck-swallow coordination matures around 32-34 weeks, so smaller preterm babies need tube feeds until they can feed orally."},
+    /* ---------- Reproductive Health & Safe Motherhood (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"Exchange of gases and nutrients between mother and fetus takes place across the:", o:["Chorionic villi in the intervillous space","Amniotic membrane","Umbilical cord vessels","Decidua basalis"], a:0, e:"The chorionic villi project into the intervillous space, which is filled with maternal blood; exchange occurs across the thin placental membrane separating maternal blood from fetal capillaries inside the villi.", rq:"The intervillous space of a mature placenta contains approximately how much maternal blood?", ra:"About 150 mL", re:"Roughly 150 mL of maternal blood fills the intervillous space and is replaced 3-4 times per minute."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In fetal circulation, the ductus venosus mainly functions to:", o:["Connect the pulmonary artery to the aorta","Carry blood from the placenta to the right atrium through the foramen ovale","Shunt oxygenated umbilical vein blood past the liver into the inferior vena cava","Supply blood to the fetal lungs"], a:2, e:"The ductus venosus shunts most of the oxygenated blood of the umbilical vein directly into the inferior vena cava, bypassing the hepatic circulation so well-oxygenated blood reaches the heart and brain first.", rq:"After birth, the ductus venosus closes and becomes the:", ra:"Ligamentum venosum", re:"With the cord clamped and umbilical flow stopped, the ductus venosus collapses and fibroses into the ligamentum venosum of the liver."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A normal umbilical cord contains:", o:["Two arteries and one vein, the vein carrying oxygenated blood to the fetus","One artery and two veins","Two veins carrying deoxygenated blood","Three arteries and one vein"], a:0, e:"The cord has two umbilical arteries, which carry deoxygenated blood from fetus to placenta, and one umbilical vein, which carries oxygenated, nutrient-rich blood from placenta to fetus - the reverse of the usual adult pattern.", rq:"The jelly-like substance that surrounds and protects the umbilical cord vessels is called:", ra:"Wharton's jelly", re:"Wharton's jelly, a mucoid connective tissue, prevents compression and kinking of the cord vessels."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The only immunoglobulin that crosses the placenta and gives the newborn passive immunity is:", o:["IgA","IgM","IgE","IgG"], a:3, e:"IgG is actively transported across the placenta, mainly in the last trimester, giving the newborn temporary passive immunity against infections the mother has encountered; the other classes are too large or not transported.", rq:"A baby born before the last trimester transfer of IgG is at higher risk mainly because of:", ra:"Reduced passive immunity and greater susceptibility to infection", re:"Most maternal IgG crosses after 32 weeks, so preterm babies miss much of this protection."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Fetal lung maturity is considered adequate when the lecithin:sphingomyelin (L:S) ratio in amniotic fluid reaches:", o:["1:2","4:1","1:1","2:1"], a:3, e:"An L:S ratio of 2:1 (usually reached around 35 weeks) indicates sufficient surfactant production and a low risk of respiratory distress syndrome if the baby is born.", rq:"Surfactant in the fetal lung is produced by:", ra:"Type II alveolar cells (pneumocytes)", re:"Type II pneumocytes secrete surfactant, which lowers alveolar surface tension and keeps the lungs expanded after birth."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Pelvic floor (Kegel) exercises taught during the antenatal period mainly help to:", o:["Increase fetal weight","Prevent varicose veins","Strengthen the pelvic floor muscles and prevent stress incontinence and prolapse","Shorten the first stage of labour"], a:2, e:"Regular pelvic floor exercises strengthen the muscles supporting the bladder, uterus and bowel, reducing stress incontinence in pregnancy and later uterine prolapse, and aiding postnatal recovery.", rq:"Antenatal perineal massage from about 34-35 weeks is advised mainly to:", ra:"Reduce perineal trauma and the need for episiotomy at birth", re:"Perineal massage improves tissue elasticity and has been shown to lower rates of perineal tearing, especially in primigravidae."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following is an essential element of a birth preparedness and complication readiness (BP/CR) plan?", o:["Identifying a skilled provider/facility, arranging transport and money, and identifying a potential blood donor","Stopping antenatal visits in the last month","Packing the baby's clothes only","Booking a private vehicle for a fixed date"], a:0, e:"A BP/CR plan made with the woman and family covers the place of birth and skilled provider, transport, funds for emergencies, a blood donor, and a decision-maker - it reduces the first and second delays in reaching care.", rq:"The 'second delay' in the three-delays model of maternal death is the delay in:", ra:"Reaching a health facility", re:"The three delays are: deciding to seek care, reaching a facility, and receiving adequate care once there."},
+    {s:"Midwifery & Gynaecological Nursing", q:"As part of anaemia prevention in pregnancy in Nepal, a single 400 mg dose of albendazole is given for deworming:", o:["Only if the woman has visible worms","At the first visit, whatever the gestation","Only after delivery","After the first trimester (from the second trimester onwards)"], a:3, e:"Hookworm infestation contributes to iron-deficiency anaemia; a single dose of albendazole 400 mg is given once after the first trimester, avoiding the period of organogenesis.", rq:"The most common nutritional cause of anaemia in pregnancy worldwide is:", ra:"Iron deficiency", re:"Increased iron demands of pregnancy, poor dietary intake and blood loss from hookworm make iron deficiency the leading cause."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Under Nepal's Aama Surakshya Programme, a woman delivering in a public health facility is entitled to:", o:["Payment only if she delivers at a private hospital","Free care only for her first baby","Free delivery care only for a normal birth","Free care for normal, complicated and caesarean deliveries, plus a transport incentive"], a:3, e:"The Aama Programme provides free institutional delivery care - normal, complicated and caesarean - at public facilities and listed private facilities, together with a transport incentive paid to the mother on discharge.", rq:"The Aama Programme was introduced in Nepal mainly to reduce:", ra:"Maternal and neonatal deaths by increasing institutional deliveries", re:"Removing user fees and paying transport costs encourages women to deliver with skilled care, a key strategy against maternal mortality."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A Skilled Birth Attendant (SBA) is best defined as:", o:["Any traditional birth attendant with long experience","A relative who has attended many home births","An accredited health professional (doctor, nurse or midwife) trained to proficiency in managing normal labour and birth and in identifying, managing and referring complications","A female community health volunteer"], a:2, e:"An SBA is an accredited professional - doctor, nurse, midwife or ANM who has completed recognised SBA training - competent to manage normal pregnancy, labour and the postnatal period and to recognise and refer complications.", rq:"In Nepal, the in-service SBA training for staff nurses and ANMs is of what duration?", ra:"2 months (60 days)", re:"The national SBA in-service training package for nurses and ANMs runs for about 2 months and includes supervised clinical practice."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A birthing centre at a health post in Nepal is expected to provide:", o:["Only antenatal check-ups","24-hour normal delivery care by SBAs with basic emergency obstetric care and referral linkage","Caesarean section services","Blood transfusion services"], a:1, e:"Birthing centres are established at health posts and PHCCs to give round-the-clock normal delivery services by SBAs close to the community, with stabilisation and timely referral of complications to higher centres.", rq:"Basic Emergency Obstetric and Newborn Care (BEmONC) includes how many signal functions?", ra:"Seven signal functions", re:"The seven BEmONC signal functions include parenteral antibiotics, uterotonics, anticonvulsants, manual removal of placenta, removal of retained products, assisted vaginal delivery and newborn resuscitation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Pregnancy in an adolescent (below 18 years) carries a higher risk of obstructed labour mainly because of:", o:["Excessive fetal weight in all adolescents","An immature, not fully grown pelvis causing cephalopelvic disproportion","High blood pressure in every case","Multiple pregnancy being usual"], a:1, e:"The adolescent pelvis may not have reached full adult size, so the fetal head cannot pass easily, increasing cephalopelvic disproportion, obstructed labour and obstetric fistula risk.", rq:"Adolescent pregnancy is also strongly associated with which fetal outcome?", ra:"Preterm birth and low birth weight", re:"Biological immaturity, anaemia and late antenatal booking make preterm delivery and low birth weight more common in adolescent mothers."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For a woman presenting with an incomplete abortion, the preferred method of uterine evacuation in post-abortion care up to 12 weeks of gestation is:", o:["Sharp curettage under general anaesthesia in all cases","Manual vacuum aspiration (MVA)","Oxytocin infusion alone","Laparotomy"], a:1, e:"MVA using a hand-held vacuum syringe is the recommended method for evacuating retained products up to 12 weeks: it is safe, effective, can be done with local anaesthesia and has fewer complications than sharp curettage.", rq:"Before discharge after post-abortion care, the most important counselling point besides danger signs is:", ra:"Post-abortion contraception, because fertility can return within about 2 weeks", re:"Ovulation may occur as early as 2 weeks after an abortion, so a contraceptive method should be offered and started before discharge if the woman wishes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"BCG vaccine given to a newborn at birth is administered:", o:["Intramuscularly in the thigh","Subcutaneously in the abdomen","Orally","Intradermally over the upper arm"], a:3, e:"BCG is given intradermally, usually over the left upper arm (deltoid area), at birth along with OPV-0; correct intradermal technique raises a small wheal and later leaves the characteristic scar.", rq:"BCG vaccination at birth protects the child mainly against:", ra:"Severe forms of tuberculosis - TB meningitis and miliary TB", re:"BCG is most effective at preventing disseminated and meningeal tuberculosis in young children."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The birth dose of hepatitis B vaccine should ideally be given:", o:["Only to babies of HBsAg-positive mothers at 1 month","At 9 months with measles vaccine","Within 24 hours of birth","At 6 weeks with the first pentavalent dose"], a:2, e:"A hepatitis B birth dose within 24 hours (given in Nepal as part of the birth-dose schedule along with BCG and OPV-0) prevents perinatal mother-to-child transmission, which is the route most likely to cause chronic infection.", rq:"Perinatal hepatitis B infection is serious mainly because it commonly leads to:", ra:"Chronic hepatitis B infection with later cirrhosis and liver cancer", re:"Up to 90% of infants infected at birth become chronic carriers, compared with only a small proportion of adults."},
+    {s:"Midwifery & Gynaecological Nursing", q:"According to the recommended postnatal care (PNC) visit schedule, the second postnatal visit for mother and newborn should be made:", o:["Within 24 hours of birth","On day 14","On day 3 (48-72 hours after birth)","At 3 months"], a:2, e:"The PNC schedule is: first visit within 24 hours, second on day 3 (48-72 hours), third on day 7 and the fourth at 6 weeks; most maternal and newborn deaths occur in the first week, so these early contacts are critical.", rq:"The 6-week postnatal visit is the key contact for starting or reviewing:", ra:"Family planning / contraception for the mother", re:"By 6 weeks fertility is returning, so contraceptive counselling and method provision are a core part of the late postnatal visit, along with checking mother and baby."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The main purpose of Maternal Death Surveillance and Response (MDSR) is to:", o:["Punish the staff involved in the death","Identify the causes and avoidable factors of each maternal death so that action is taken to prevent future deaths","Count deaths only for annual statistics","Replace clinical audit in hospitals"], a:1, e:"MDSR follows a no-name, no-blame approach: every maternal death is identified, notified and reviewed, and the findings are used to take corrective action at facility and community level to prevent similar deaths.", rq:"Under MDSR in Nepal, a suspected maternal death in a health facility should be notified within:", ra:"24 hours", re:"Prompt notification within 24 hours allows a timely review while records and memories are still fresh."},
+    {s:"Midwifery & Gynaecological Nursing", q:"When recording progress of labour on the partograph, cervical dilatation and descent of the fetal head are plotted using the symbols:", o:["Dilatation with an 'O' and descent with an 'X'","Dilatation with an 'X' and descent of the head with an 'O'","Both with dots","Dilatation in red and descent in green"], a:1, e:"By convention, cervical dilatation is marked with a cross (X) and descent of the presenting part with a circle (O) on the partograph, so progress can be read at a glance.", rq:"Apart from the cervicograph, the partograph is also used to record:", ra:"Fetal heart rate, contractions, maternal pulse, BP, temperature and drugs/fluids given", re:"The partograph is a complete record of fetal condition, labour progress and maternal condition in one chart."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Respectful maternity care includes the woman's right to:", o:["Be left alone without any information","Have a companion of her choice present during labour and birth","Deliver only in the lithotomy position","Be examined by any number of staff without consent"], a:1, e:"WHO promotes respectful maternity care: informed consent, privacy, confidentiality, freedom from abuse, and a companion of choice during labour, which is associated with better outcomes and satisfaction.", rq:"The practice of routinely shouting at, detaining or physically restraining women in labour is classified in maternity care as:", ra:"Disrespect and abuse (obstetric violence)", re:"Mistreatment during childbirth violates women's rights and discourages future use of skilled care, so facilities work to eliminate it."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman in labour at a birthing centre is found to have a transverse lie with the fetal arm prolapsed into the vagina. The correct midwifery action is:", o:["Attempt external cephalic version during labour","Perform internal podalic version","Give oxytocin to speed labour","Stabilise the woman and refer immediately to a facility with caesarean section capacity"], a:3, e:"A transverse lie in labour cannot deliver vaginally; version and oxytocin risk uterine rupture. The midwife keeps the woman comfortable, avoids vaginal manipulation, and arranges urgent referral for caesarean delivery.", rq:"A neglected transverse lie with a dead fetus and signs of obstruction is an emergency mainly because of the risk of:", ra:"Uterine rupture", re:"Continued strong contractions against an undeliverable presentation thin the lower uterine segment until it ruptures."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The chlorhexidine gel applied to the newborn's cord stump in Nepal (Navi Malam) contains:", o:["7.1% chlorhexidine digluconate, delivering 4% chlorhexidine","0.5% chlorhexidine solution","10% povidone-iodine","70% alcohol only"], a:0, e:"The cord-care gel is 7.1% chlorhexidine digluconate, equivalent to 4% chlorhexidine; a single application to the cord stump just after birth reduces cord infection and newborn deaths where hygiene is poor.", rq:"After applying chlorhexidine to the cord, the mother should be advised to:", ra:"Keep the cord clean and dry and apply nothing else (no oil, turmeric or ash) to the stump", re:"Traditional substances contaminate the stump and undo the benefit of chlorhexidine, so the cord is left exposed and dry until it falls off."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Delayed cord clamping after a normal birth means clamping the cord:", o:["After 30 minutes in every case","Immediately, before the baby's first breath","After 1-3 minutes, when cord pulsation has stopped","Only after the placenta is delivered"], a:2, e:"WHO recommends clamping not earlier than 1 minute and ideally at 1-3 minutes after birth; the extra placental transfusion improves the baby's iron stores for the first months of life.", rq:"An important benefit of delayed cord clamping for a preterm baby is:", ra:"Reduced need for blood transfusion and lower risk of intraventricular haemorrhage", re:"Better blood volume and red cell mass at birth stabilise the preterm baby's circulation and reduce complications."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Immediately after birth, a newborn loses the most heat by which mechanism, and the first warm-chain step is to dry the baby at once?", o:["Conduction","Convection","Evaporation of amniotic fluid from the wet skin","Radiation"], a:2, e:"A wet newborn loses heat rapidly by evaporation; immediate thorough drying removes the fluid, stimulates breathing and is the first step of the warm chain, followed by skin-to-skin contact and covering.", rq:"In the warm chain, the baby's first bath should be delayed at least:", ra:"24 hours", re:"Delaying the bath for at least 24 hours prevents heat loss and preserves the protective vernix on the skin."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A mother complains she has 'not enough milk'. Which finding best reassures her that her baby is getting enough breast milk?", o:["The baby passes urine 6 or more times and stools regularly in 24 hours, with steady weight gain","The baby feeds for a long time at each feed","The baby cries often in the evening","Her breasts feel soft after the first weeks"], a:0, e:"Adequate urine output (at least 6 wet nappies a day after day 4), regular stools and steady weight gain are the reliable signs of sufficient milk intake; crying and soft breasts are not reliable indicators.", rq:"Perceived insufficient milk is most often managed first by:", ra:"More frequent and effective breastfeeding (improving attachment and emptying the breast)", re:"Milk production works on demand and supply, so frequent effective removal of milk increases production."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The first and most important step in managing a breastfeeding mother with sore, cracked nipples is to:", o:["Stop breastfeeding from that side permanently","Apply antiseptic cream after every feed","Correct the baby's positioning and attachment so the baby takes a good mouthful of breast","Express and discard the milk until the nipples heal"], a:2, e:"Sore nipples are almost always caused by poor attachment, with the nipple being pinched instead of drawn deep into the baby's mouth; correcting position and attachment relieves pain and lets healing occur while feeding continues.", rq:"For healing, a mother with cracked nipples can apply after a feed:", ra:"A few drops of her own hind breast milk to the nipple and leave it to air-dry", re:"Breast milk has anti-infective and healing properties, and air-drying keeps the nipple skin healthy."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 100 * 60; /* 1 hour 40 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (50 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 100 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Midwifery Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

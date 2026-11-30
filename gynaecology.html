@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Gynaecological Nursing — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Gynaecological Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Gynaecological Nursing only · Model questions prepared from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>100</b><span>Questions</span></div>
+            <div class="fact"><b>1 hr 40 min</b><span>Duration</span></div>
+            <div class="fact"><b>100</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>100 multiple-choice questions</b> on Gynaecological Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>1 hour 40 minutes (100 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Menstrual Disorders & Benign Conditions (25)</td><td>25</td></tr>
+            <tr><td>Infections, Prolapse, Fistula & Infertility (25)</td><td>25</td></tr>
+            <tr><td>Gynae Oncology, Screening, Menopause & Procedures (25)</td><td>25</td></tr>
+            <tr><td>General Gynaecological Nursing (25)</td><td>25</td></tr>
+            <tr><td>Total</td><td>100</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Gynaecological Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">1:40:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 100 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Gynaecology Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 100</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Gynaecological Nursing Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Menstrual Disorders & Benign Conditions (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"In the menstrual cycle, follicle-stimulating hormone (FSH) secreted by the anterior pituitary primarily causes:", o:["Growth and maturation of the ovarian (Graafian) follicle","Rupture of the mature follicle at ovulation","Conversion of the ruptured follicle into the corpus luteum","Shedding of the endometrium during menstruation"], a:0, e:"FSH drives recruitment and growth of ovarian follicles in the follicular phase and stimulates the granulosa cells to produce oestrogen. The mid-cycle LH surge, not FSH, triggers ovulation.", rq:"The hormone responsible for the proliferative phase of the endometrium is:", ra:"Oestrogen", re:"Oestrogen from the growing follicle rebuilds and thickens the endometrium after menstruation until ovulation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In a regular 28-day menstrual cycle, ovulation occurs approximately:", o:["On day 7","Immediately after menstruation ends","About 24-36 hours after the LH surge, around day 14","Just before the next menstruation"], a:2, e:"A sharp LH surge triggers rupture of the mature follicle about 24-36 hours later, usually around day 14 of a 28-day cycle; in longer cycles ovulation is about 14 days before the next period.", rq:"The most fertile period in a 28-day cycle is:", ra:"About 2 days before to 1 day after ovulation (around days 12-16)", re:"Sperm survive up to 3-5 days and the ovum about 24 hours, so intercourse just before ovulation gives the highest chance of conception."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After ovulation, progesterone is secreted mainly by the:", o:["Anterior pituitary gland","Endometrium itself","Graafian follicle before rupture","Corpus luteum"], a:3, e:"The ruptured follicle becomes the corpus luteum, which secretes progesterone (and some oestrogen) for about 14 days; progesterone converts the endometrium into the secretory phase and maintains early pregnancy until the placenta takes over.", rq:"If fertilisation does not occur, the corpus luteum degenerates after about:", ra:"14 days (forming the corpus albicans)", re:"Without hCG support the corpus luteum regresses, progesterone falls, and menstruation follows."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Precocious puberty in a girl is defined as the appearance of secondary sexual characteristics before the age of:", o:["10 years","12 years","8 years","14 years"], a:2, e:"Puberty starting before 8 years in girls (and before 9 years in boys) is precocious and needs investigation for central (GnRH-dependent) or peripheral causes. Normal female puberty begins between 8 and 13 years.", rq:"The first sign of puberty in girls is usually:", ra:"Thelarche (breast budding)", re:"Breast development is normally the first pubertal change in girls, followed by pubarche, the growth spurt and then menarche."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Premenstrual dysphoric disorder (PMDD) differs from ordinary premenstrual syndrome (PMS) in that PMDD:", o:["Occurs after the menopause","Produces permanent infertility","Is caused by a bacterial infection","Causes severe mood symptoms that markedly interfere with daily life and work"], a:3, e:"Both PMS and PMDD occur in the luteal phase and settle within a few days of menstruation starting, but PMDD is dominated by severe depression, irritability and tension that disrupt functioning; SSRIs are a first-line treatment.", rq:"Symptoms of PMS characteristically improve:", ra:"Within a few days after menstruation begins", re:"PMS is tied to the luteal (premenstrual) phase, so symptoms resolve once menstrual flow starts."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Primary dysmenorrhoea is mainly caused by:", o:["Pelvic inflammatory disease","Endometriosis","Excess prostaglandin F2-alpha causing uterine hypercontractility","Fibroid uterus"], a:2, e:"Primary dysmenorrhoea begins within 1-2 years of menarche, has no pelvic pathology, and is driven by prostaglandins released from the endometrium causing painful uterine contractions and ischaemia; NSAIDs, which block prostaglandin synthesis, are first-line treatment.", rq:"The first-line drug treatment for primary dysmenorrhoea is:", ra:"NSAIDs such as ibuprofen or mefenamic acid", re:"NSAIDs inhibit prostaglandin production and relieve pain in most women; combined oral contraceptives are an alternative."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which finding most strongly suggests SECONDARY dysmenorrhoea rather than primary?", o:["Pain that began at age 30, worsens progressively and is associated with deep dyspareunia","Pain starting a few hours before the flow in a 17-year-old","Pain relieved by a hot water bottle","Pain limited to the first day of menstruation"], a:0, e:"Secondary dysmenorrhoea starts later in life and is due to pelvic pathology such as endometriosis, adenomyosis, fibroids or PID; new, progressive pain with dyspareunia or infertility must be investigated.", rq:"The commonest cause of secondary dysmenorrhoea is:", ra:"Endometriosis", re:"Ectopic endometrial tissue bleeding cyclically outside the uterus produces progressive dysmenorrhoea, dyspareunia and infertility."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A 24-year-old woman presents with 3 months of amenorrhoea. The FIRST investigation to perform is:", o:["Serum prolactin level","Pelvic ultrasound for PCOS","Urine pregnancy test","Thyroid function tests"], a:2, e:"Pregnancy is the commonest cause of secondary amenorrhoea in a woman of reproductive age and must always be excluded first before testing prolactin, thyroid function or other hormone levels.", rq:"Amenorrhoea present from birth with normal secondary sexual characters and a blind-ending vagina suggests:", ra:"Mullerian agenesis (MRKH syndrome)", re:"In MRKH the uterus and upper vagina fail to develop while ovaries and secondary sexual characters remain normal."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman with amenorrhoea and galactorrhoea (milky nipple discharge unrelated to breastfeeding) most likely has raised levels of:", o:["Prolactin","Progesterone","Testosterone","Thyroxine"], a:0, e:"Hyperprolactinaemia, commonly from a pituitary prolactinoma or drugs such as antipsychotics, suppresses GnRH causing amenorrhoea and produces galactorrhoea; serum prolactin and pituitary imaging are the key investigations, and TSH is also checked because hypothyroidism raises prolactin.", rq:"The drug of choice to treat hyperprolactinaemia due to prolactinoma is:", ra:"Cabergoline (or bromocriptine)", re:"Dopamine agonists suppress prolactin secretion, shrink the adenoma and restore ovulation and menstruation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"According to the Rotterdam criteria, polycystic ovary syndrome (PCOS) is diagnosed when a woman has at least:", o:["Only polycystic ovaries on ultrasound","Raised prolactin with galactorrhoea","Diabetes mellitus with obesity","Two of: oligo/anovulation, clinical or biochemical hyperandrogenism, and polycystic ovaries on ultrasound"], a:3, e:"Rotterdam requires any 2 of the 3 features after excluding other causes such as thyroid disease and hyperprolactinaemia. Ultrasound alone is not enough, as many normal women have polycystic-looking ovaries.", rq:"The classic hormonal finding in PCOS is:", ra:"Raised LH with an LH:FSH ratio of about 2-3:1", re:"Increased GnRH pulsatility raises LH relative to FSH, driving ovarian androgen production and anovulation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For an overweight woman with PCOS who wishes to conceive, the FIRST-LINE management is:", o:["Immediate IVF treatment","Lifestyle modification with weight loss of even 5-10% of body weight","Laparoscopic ovarian drilling","Long-term GnRH analogues"], a:1, e:"Weight loss through diet and exercise improves insulin sensitivity and restores spontaneous ovulation in many women with PCOS, and it is recommended before or alongside ovulation-induction drugs such as letrozole.", rq:"The first-line ovulation induction drug in PCOS is now:", ra:"Letrozole", re:"Letrozole gives higher live-birth rates than clomiphene in PCOS and is the recommended first-line agent."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Metformin is used in PCOS mainly because it:", o:["Directly destroys ovarian cysts","Improves insulin sensitivity and reduces hyperinsulinaemia, helping restore ovulation","Blocks all androgen production permanently","Acts as a contraceptive"], a:1, e:"Insulin resistance is central to PCOS; metformin lowers insulin and androgen levels, improves menstrual regularity and ovulation, and is especially useful in women with impaired glucose tolerance. Combined oral contraceptives are used instead when contraception and cycle control are the priority.", rq:"Combined oral contraceptive pills in PCOS are mainly prescribed to:", ra:"Regulate menstruation and reduce hirsutism and acne", re:"OCPs suppress LH and ovarian androgens and protect the endometrium from unopposed oestrogen, but they are not used when pregnancy is desired."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In the PALM-COEIN classification of abnormal uterine bleeding, the 'PALM' group represents:", o:["Hormonal causes only","Iatrogenic causes from medication","Causes related to pregnancy","Structural causes diagnosed by imaging or histology: Polyp, Adenomyosis, Leiomyoma, Malignancy"], a:3, e:"PALM covers structural lesions (Polyp, Adenomyosis, Leiomyoma, Malignancy/hyperplasia), while COEIN covers non-structural causes: Coagulopathy, Ovulatory dysfunction, Endometrial, Iatrogenic and Not yet classified.", rq:"In PALM-COEIN, AUB-O stands for bleeding due to:", ra:"Ovulatory dysfunction", re:"Ovulatory disorders, as in PCOS or thyroid disease, cause irregular, unpredictable bleeding from an unstable endometrium."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which type of uterine fibroid (leiomyoma) most commonly causes heavy menstrual bleeding and infertility?", o:["Subserous fibroid","Intramural fibroid","Submucous fibroid","Cervical fibroid"], a:2, e:"Submucous fibroids project into the uterine cavity, increasing the endometrial surface area and distorting implantation, so they cause menorrhagia, miscarriage and infertility even when small. Subserous fibroids mainly cause pressure symptoms.", rq:"The commonest site/type of fibroid overall is:", ra:"Intramural fibroid", re:"Intramural fibroids grow within the myometrium and are the most frequently encountered type."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman with a known fibroid develops severe localised pain over the fibroid, low-grade fever and tenderness at 24 weeks. The most likely diagnosis is:", o:["Red (carneous) degeneration of the fibroid","Placental abruption","Ovarian torsion","Acute appendicitis"], a:0, e:"Red degeneration occurs typically in pregnancy when the fibroid outgrows its blood supply, causing haemorrhagic infarction with severe pain, tenderness and mild fever; it is managed conservatively with rest, hydration and analgesia, and settles in a few days.", rq:"Red degeneration of a fibroid is most common during:", ra:"Pregnancy (especially the second half)", re:"Rapid fibroid growth and relative ischaemia in pregnancy precipitate red degeneration."},
+    {s:"Midwifery & Gynaecological Nursing", q:"GnRH analogues (such as leuprolide) are used before fibroid surgery mainly to:", o:["Permanently cure the fibroid","Shrink the fibroid and correct anaemia by temporarily stopping menstruation","Increase fertility permanently","Replace the need for surgery in all women"], a:1, e:"GnRH analogues create a temporary hypo-oestrogenic (pseudo-menopausal) state that shrinks fibroids and stops bleeding so haemoglobin recovers before myomectomy or hysterectomy; use is limited to a few months because of hot flushes and bone loss, and fibroids regrow after stopping.", rq:"A common side effect of GnRH analogue therapy is:", ra:"Hot flushes and bone density loss (menopausal symptoms)", re:"Profound oestrogen suppression mimics menopause, so treatment duration is limited or add-back therapy is given."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A 30-year-old nulliparous woman with a symptomatic fibroid who wishes to preserve fertility should be offered:", o:["Total hysterectomy","Myomectomy","Endometrial ablation","Radiotherapy"], a:1, e:"Myomectomy removes the fibroids while conserving the uterus, so it is the operation of choice when future pregnancy is desired; hysterectomy is reserved for women whose family is complete or with other indications.", rq:"After myomectomy, a woman is usually advised to:", ra:"Avoid pregnancy for about 3-6 months and may need caesarean delivery later", re:"The uterine scar needs time to heal, and a deep myometrial scar carries a rupture risk in labour similar to a classical caesarean scar."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A 'chocolate cyst' of the ovary is characteristic of:", o:["Dermoid cyst","Endometriosis (ovarian endometrioma)","Follicular cyst","Corpus luteal cyst"], a:1, e:"An endometrioma forms when ectopic endometrial tissue in the ovary bleeds repeatedly, filling the cyst with old altered blood that looks like chocolate. Endometriosis classically causes dysmenorrhoea, deep dyspareunia and infertility.", rq:"The gold standard investigation to diagnose endometriosis is:", ra:"Laparoscopy with biopsy", re:"Direct visualisation of ectopic implants with histological confirmation is definitive; ultrasound can detect endometriomas but misses superficial disease."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Adenomyosis is best described as:", o:["Endometrial tissue present within the myometrium, causing a bulky tender uterus with menorrhagia and dysmenorrhoea","A malignant tumour of the endometrium","Endometrial tissue growing on the ovary only","Prolapse of the uterus through the vagina"], a:0, e:"In adenomyosis, endometrial glands and stroma invade the myometrium, typically in multiparous women over 35, producing a uniformly enlarged, boggy, tender uterus with heavy painful periods; hysterectomy is the definitive treatment.", rq:"Adenomyosis most commonly affects women who are:", ra:"Multiparous and in their late 30s and 40s", re:"It is associated with parity and previous uterine surgery, unlike endometriosis which is commoner in younger nulliparous women."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A young woman presents with sudden severe unilateral pelvic pain, vomiting and a tender adnexal mass. The emergency diagnosis to exclude first is:", o:["Bartholin cyst","Bacterial vaginosis","Cervical polyp","Ovarian torsion"], a:3, e:"Ovarian torsion, often precipitated by a cyst such as a dermoid, twists the ovarian pedicle and cuts off its blood supply; it is a surgical emergency needing urgent laparoscopy to untwist and save the ovary.", rq:"Ovarian torsion most commonly occurs in association with:", ra:"A benign ovarian cyst or tumour, commonly a dermoid cyst", re:"A mobile cyst acts as the weight around which the ovary twists on its pedicle."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A dermoid cyst (mature cystic teratoma) of the ovary characteristically contains:", o:["Only clear watery fluid","Hair, sebaceous material and sometimes teeth or bone","Old chocolate-coloured blood","Malignant cells in all cases"], a:1, e:"Dermoid cysts arise from germ cells and contain tissues from all germ layers, especially skin, hair, sebum and teeth; they are the commonest benign ovarian tumour in young women and may undergo torsion.", rq:"The commonest functional ovarian cyst is the:", ra:"Follicular cyst", re:"A follicular cyst forms when a Graafian follicle fails to rupture or involute; most resolve spontaneously within a few cycles."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A painful, hot, fluctuant swelling at the posterolateral part of the vaginal introitus in a woman with fever is most likely a:", o:["Bartholin abscess","Skene gland cyst","Gartner duct cyst","Cervical fibroid"], a:0, e:"Blockage and infection of the Bartholin gland duct, whose opening is at the posterolateral introitus, forms a very painful abscess; treatment is incision and drainage, often with a Word catheter or marsupialisation to prevent recurrence.", rq:"Marsupialisation is the surgical treatment used for:", ra:"Recurrent Bartholin cyst or abscess", re:"Suturing the cyst wall open creates a permanent drainage opening so the gland does not block and refill again."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Thick, white, curdy vaginal discharge with intense vulval itching and no offensive odour is most characteristic of:", o:["Bacterial vaginosis","Trichomoniasis","Vulvovaginal candidiasis","Chlamydial infection"], a:2, e:"Candida infection produces a cottage-cheese-like discharge with marked pruritus and vulval redness, often after antibiotics, in pregnancy or in diabetes; it is treated with antifungals such as clotrimazole pessaries or oral fluconazole.", rq:"Vaginal pH in candidiasis is usually:", ra:"Normal (acidic, below 4.5)", re:"Candida grows in the normal acidic vaginal environment, whereas bacterial vaginosis and trichomoniasis raise the pH above 4.5."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Bacterial vaginosis is characterised by:", o:["Curdy white discharge with severe itching","Blood-stained discharge after intercourse","Frothy green-yellow discharge with a strawberry cervix","Thin grey-white discharge with a fishy odour, clue cells on microscopy and vaginal pH above 4.5"], a:3, e:"Bacterial vaginosis results from loss of lactobacilli and overgrowth of anaerobes such as Gardnerella; it gives a fishy-smelling thin discharge with clue cells and little itching, and is treated with metronidazole or clindamycin.", rq:"Clue cells are diagnostic of:", ra:"Bacterial vaginosis", re:"Clue cells are vaginal epithelial cells coated with bacteria so their borders look stippled and obscured under the microscope."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Frothy, greenish-yellow, offensive vaginal discharge with vulval itching and a 'strawberry cervix' indicates:", o:["Candidiasis","Bacterial vaginosis","Trichomoniasis","Atrophic vaginitis"], a:2, e:"Trichomonas vaginalis, a sexually transmitted flagellate, causes a frothy yellow-green discharge and punctate haemorrhages on the cervix (strawberry cervix); treatment is metronidazole, and the sexual partner must be treated simultaneously.", rq:"In trichomoniasis, treatment must also be given to:", ra:"The sexual partner", re:"Trichomoniasis is sexually transmitted, so treating both partners prevents reinfection (the 'ping-pong' effect)."},
+    /* ---------- Infections, Prolapse, Fistula & Infertility (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common long-term sequela of pelvic inflammatory disease (PID) is:", o:["Tubal-factor infertility","Uterine fibroid","Ovarian cancer","Endometrial hyperplasia"], a:0, e:"PID causes tubal scarring, adhesions and blockage, so infertility — especially tubal-factor infertility — is its commonest long-term sequela, along with ectopic pregnancy and chronic pelvic pain.", rq:"After one episode of PID, the risk of tubal infertility is approximately:", ra:"About 10-15%", re:"The risk rises with each repeated episode, reaching roughly 40-50% after three episodes of PID."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman with acute PID should be advised to:", o:["Avoid intercourse until treatment is complete and partners are treated","Continue normal sexual activity","Use only oral contraceptives for protection","Douche daily with antiseptic"], a:0, e:"Abstinence until therapy is completed and sexual partners are treated prevents reinfection and further ascending spread; partner treatment is essential in PID management.", rq:"The minimum criteria for starting empirical PID treatment include lower abdominal pain plus:", ra:"Cervical motion (excitation) tenderness", re:"Cervical motion tenderness with adnexal or uterine tenderness in a sexually active woman with pelvic pain justifies empirical treatment without waiting for reports."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Primary syphilis typically presents as:", o:["A single painless genital ulcer (chancre)","A painful grouped vesicular rash","Thick curdy white discharge","Multiple painful shallow ulcers"], a:0, e:"The chancre of primary syphilis is a single, painless, indurated ulcer with a clean base, appearing about 3 weeks after exposure, with painless regional lymphadenopathy.", rq:"The screening test commonly used for syphilis is:", ra:"VDRL (or RPR) test", re:"VDRL is a non-treponemal screening test; positive results are confirmed with a specific treponemal test such as TPHA."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Condylomata lata — broad, flat, moist wart-like lesions on the vulva — are a feature of:", o:["Primary syphilis","Genital herpes","Secondary syphilis","Molluscum contagiosum"], a:2, e:"Condylomata lata are highly infectious lesions of secondary syphilis, occurring with the generalised rash that characteristically involves the palms and soles.", rq:"The drug of choice for treating syphilis in pregnancy is:", ra:"Benzathine penicillin G", re:"Penicillin is the only treatment proven to prevent congenital syphilis; alternatives like doxycycline are contraindicated or unreliable in pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A newborn whose mother has gonococcal infection is at risk of:", o:["Ophthalmia neonatorum","Congenital cataract","Neonatal tetanus","Congenital rubella syndrome"], a:0, e:"Neisseria gonorrhoeae infects the newborn's eyes during vaginal delivery, causing ophthalmia neonatorum, a purulent conjunctivitis that can blind if untreated.", rq:"Gonorrhoea in women most commonly infects which site first?", ra:"The endocervix", re:"The gonococcus primarily infects columnar epithelium of the endocervix, often with few symptoms, and may ascend to cause PID."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common sexually transmitted infection worldwide, often asymptomatic in women and a leading cause of PID, is:", o:["Gonorrhoea","Genital herpes","Chlamydia trachomatis infection","Trichomoniasis"], a:2, e:"Chlamydia is the commonest bacterial STI; up to 70-80% of infected women are asymptomatic, yet it silently damages the tubes and causes infertility and ectopic pregnancy.", rq:"The drug of choice for uncomplicated chlamydial infection is:", ra:"Doxycycline (azithromycin in pregnancy)", re:"Doxycycline 100 mg twice daily for 7 days is first-line; azithromycin is used in pregnancy because doxycycline is contraindicated."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Painful grouped vesicles on the vulva that rupture into shallow ulcers are characteristic of:", o:["Syphilis","Chancroid","Genital herpes (HSV-2)","Lymphogranuloma venereum"], a:2, e:"Genital herpes presents with painful grouped vesicles and shallow ulcers with burning and dysuria; the virus remains latent in sacral ganglia and reactivates causing recurrences.", rq:"The antiviral drug used to treat genital herpes is:", ra:"Acyclovir", re:"Acyclovir shortens the duration and severity of episodes, especially the first episode, though it does not eradicate latent virus."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Genital warts (condylomata acuminata) are caused by:", o:["HPV types 16 and 18","Treponema pallidum","HPV types 6 and 11","Haemophilus ducreyi"], a:2, e:"Low-risk HPV types 6 and 11 cause over 90% of genital warts, whereas high-risk types 16 and 18 are responsible for most cervical cancers.", rq:"HPV vaccination (e.g. Gardasil/Cervarix) is most effective when given:", ra:"Before sexual debut, to young adolescents (around 9-14 years)", re:"The vaccine prevents new HPV infection but does not treat existing infection, so it works best before exposure to the virus."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In the syndromic management of reproductive tract infections, a woman with vaginal discharge and lower abdominal pain should be treated for:", o:["Only vaginitis","Only urinary tract infection","Vaginitis, cervicitis and PID","Only candidiasis"], a:2, e:"The WHO/Nepal syndromic flowchart directs that discharge with lower abdominal pain and cervical motion tenderness be covered for vaginitis, cervicitis (gonorrhoea/chlamydia) and PID, without waiting for laboratory results.", rq:"The main advantage of syndromic management of RTIs is:", ra:"Treatment is given at the first visit without laboratory tests", re:"Syndromic management uses clinical flowcharts so treatment starts immediately at peripheral facilities where microscopy and culture are unavailable."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman with HIV attending a gynaecology clinic should additionally be screened regularly for:", o:["Ovarian cysts","Uterine fibroid","Cervical cancer","Endometriosis"], a:2, e:"HIV-induced immunosuppression increases persistence of HPV and progression to cervical intraepithelial neoplasia and cancer, so regular cervical screening (VIA/Pap/HPV test) is essential.", rq:"Mother-to-child transmission of HIV can occur during:", ra:"Pregnancy, labour/delivery and breastfeeding", re:"Transmission risk exists in all three periods, and antiretroviral therapy for the mother greatly reduces it in each."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The commonest cause of a vesicovaginal fistula (VVF) in Nepal and other low-resource settings is:", o:["Pelvic surgery","Radiotherapy","Congenital anomaly","Prolonged obstructed labour"], a:3, e:"In obstructed labour the fetal head compresses the bladder base against the pubic bone for days, causing ischaemic necrosis and a fistula; surgical injury is the commoner cause in developed countries.", rq:"The classic symptom of a vesicovaginal fistula is:", ra:"Continuous leakage of urine through the vagina, day and night", re:"Urine drains constantly through the fistula into the vagina, unlike stress incontinence where leakage occurs only on coughing or straining."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The methylene blue (dye) test is used to:", o:["Confirm a urinary fistula and locate its opening","Test tubal patency","Diagnose cervical cancer","Assess ovarian reserve"], a:0, e:"Dilute methylene blue instilled into the bladder through a catheter stains a vaginal tampon/pad blue if a vesicovaginal fistula is present, confirming the diagnosis.", rq:"If the vaginal pad stays wet but does NOT turn blue in the dye test, the fistula is likely:", ra:"A ureterovaginal fistula", re:"Urine bypassing the bladder from an injured ureter leaks clear urine, so the pad is wet without blue staining from the bladder dye."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After prolonged obstructed labour, keeping an indwelling urinary catheter for 10-14 days helps to:", o:["Treat puerperal sepsis","Control postpartum haemorrhage","Induce involution of the uterus","Prevent vesicovaginal fistula formation"], a:3, e:"Continuous bladder drainage keeps the bladder empty and decompressed, allowing the ischaemic bladder wall to heal and preventing or even closing a small early fistula.", rq:"A small fresh VVF may heal conservatively with catheter drainage for about:", ra:"4-6 weeks", re:"Small, recent fistulae sometimes close with continuous catheterisation for 4-6 weeks; larger or persistent ones need surgical repair after about 3 months."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Third-degree uterine prolapse (procidentia) means:", o:["The cervix descends to the introitus","The uterus descends halfway down the vagina","Only the bladder bulges into the vagina","The entire uterus lies outside the vaginal introitus"], a:3, e:"In third-degree prolapse the whole uterus, with the cervix, protrudes completely outside the introitus; in first degree it descends within the vagina and in second degree the cervix reaches or passes the introitus.", rq:"A ring pessary used for prolapse must be changed/cleaned every:", ra:"About 3-6 months", re:"Regular removal, cleaning and refitting prevents vaginal ulceration, infection and fistula from a neglected pessary."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For an elderly woman with procidentia who is unfit for major surgery, the most suitable conservative management is:", o:["Estrogen cream alone","Pelvic floor exercises only","Manchester repair","A ring (or shelf) pessary"], a:3, e:"A pessary mechanically supports the prolapsed organs and is the main non-surgical option for women unfit for or declining surgery; it is combined with local oestrogen in atrophic vaginitis.", rq:"The definitive surgical treatment for uterovaginal prolapse in a woman who has completed her family is:", ra:"Vaginal hysterectomy with pelvic floor repair", re:"Removing the uterus vaginally with anterior/posterior colporrhaphy corrects the prolapse and associated cystocele/rectocele."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A cystocele is the prolapse of:", o:["The rectum into the posterior vaginal wall","The small bowel into the vaginal vault","The uterus through the cervix","The bladder into the anterior vaginal wall"], a:3, e:"A cystocele is herniation of the bladder through a weakened anterior vaginal wall (pubocervical fascia), often causing a bulge and incomplete bladder emptying.", rq:"A rectocele commonly causes which symptom?", ra:"Difficulty emptying the bowel, needing to press/splint the posterior vaginal wall", re:"Stool collects in the rectal pouch bulging into the vagina, so women often splint the perineum or posterior wall to defaecate."},
+    {s:"Midwifery & Gynaecological Nursing", q:"An enterocele differs from a rectocele because it contains:", o:["Bladder","Rectum","Omentum only","Small intestine (bowel loops) in a peritoneal sac"], a:3, e:"An enterocele is a true hernia of the pouch of Douglas containing loops of small bowel descending between the vagina and rectum, whereas a rectocele is the rectal wall bulging without a peritoneal sac of bowel.", rq:"Enterocele is most commonly seen after:", ra:"Hysterectomy (vault prolapse)", re:"Loss of uterine support after hysterectomy weakens the vaginal vault, allowing an enterocele and vault prolapse to develop."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman who leaks a small amount of urine when she coughs, laughs or lifts heavy objects most likely has:", o:["Urge incontinence","Overflow incontinence","Total incontinence from fistula","Stress urinary incontinence"], a:3, e:"Stress incontinence is involuntary leakage with raised intra-abdominal pressure due to weak pelvic floor and urethral support, without detrusor contraction.", rq:"The first-line treatment for stress urinary incontinence is:", ra:"Pelvic floor muscle training (Kegel exercises)", re:"Supervised pelvic floor exercises strengthen urethral support and cure or improve most mild-to-moderate stress incontinence before surgery is considered."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Urge urinary incontinence is characterised by:", o:["Leakage only during sleep","Leakage preceded by a sudden strong desire to void, due to detrusor overactivity","Continuous dribbling day and night","Leakage only on standing up"], a:1, e:"In urge incontinence an overactive detrusor contracts involuntarily, causing urgency, frequency and leakage before reaching the toilet; anticholinergics and bladder training are used.", rq:"A common drug used for overactive bladder/urge incontinence is:", ra:"Oxybutynin (an anticholinergic)", re:"Antimuscarinic drugs relax the detrusor muscle, increasing bladder capacity and reducing urgency episodes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In the investigation of an infertile couple, the test that should be done FIRST is:", o:["Hysterosalpingography","Semen analysis of the husband","Diagnostic laparoscopy","Endometrial biopsy"], a:1, e:"Semen analysis is simple, cheap and non-invasive, and male factor accounts for about one-third to one-half of infertility, so it is always assessed first.", rq:"According to WHO, the lower reference limit for normal sperm concentration is about:", ra:"15-16 million per mL", re:"WHO lower reference limits are roughly: concentration 15-16 million/mL, total motility 40-42% and normal forms 4% by strict criteria."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A mid-luteal serum progesterone test (day 21 of a 28-day cycle) is used to assess:", o:["Tubal patency","Whether ovulation has occurred","Ovarian tumour","Thyroid function"], a:1, e:"Progesterone rises after ovulation from the corpus luteum; a mid-luteal level above about 3 ng/mL (10 nmol/L) confirms that ovulation occurred in that cycle.", rq:"The most reliable simple sign that a woman is ovulating regularly is:", ra:"Regular, predictable menstrual cycles", re:"Regular cycles of 21-35 days are usually ovulatory, whereas irregular or absent periods suggest anovulation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Hysterosalpingography (HSG) is performed primarily to assess:", o:["Ovarian reserve","Patency of the fallopian tubes and the uterine cavity","Hormone levels","Cervical infection"], a:1, e:"Contrast injected through the cervix outlines the uterine cavity and tubes on X-ray; free peritoneal spill confirms tubal patency, and it also shows cavity defects like polyps or adhesions.", rq:"HSG is best scheduled in which phase of the cycle?", ra:"The follicular phase, after menstruation ends (about day 7-10)", re:"Doing HSG after bleeding stops but before ovulation avoids disturbing an early pregnancy and gives a clear view of the cavity."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Diagnostic laparoscopy with dye test in infertility is most useful for detecting:", o:["Male factor infertility","Peritubal adhesions and endometriosis","Ovarian reserve","Genetic abnormalities"], a:1, e:"Laparoscopy directly visualises the pelvis, so it detects endometriosis, peritubal adhesions and tubal damage, and methylene blue dye confirms tubal patency.", rq:"Endometriosis most often causes infertility by:", ra:"Distorting pelvic anatomy with adhesions and damaging the tubes/ovaries", re:"Endometriotic adhesions fix the tubes and ovaries, impairing egg pickup, while inflammation also affects egg and embryo quality."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following is a cause of male-factor infertility?", o:["Varicocele","Hyperthyroidism in the wife","Fibroid uterus","Cervical polyp"], a:0, e:"A varicocele raises scrotal temperature and impairs spermatogenesis, and is the commonest correctable cause of male infertility; other causes include infection, obstruction, endocrine disorders and heat/toxin exposure.", rq:"Oligospermia means:", ra:"A low sperm count (concentration below the normal reference range)", re:"Oligospermia is reduced sperm concentration, azoospermia is complete absence of sperm, and asthenospermia is reduced motility."},
+    {s:"Midwifery & Gynaecological Nursing", q:"When all standard investigations of an infertile couple are normal, the condition is called:", o:["Primary infertility","Unexplained infertility","Tubal infertility","Iatrogenic infertility"], a:1, e:"Unexplained infertility, found in about 10-15% of couples, means semen analysis, ovulation and tubal patency are all normal yet conception does not occur.", rq:"Intrauterine insemination (IUI) involves:", ra:"Placing washed, prepared sperm directly into the uterus around ovulation", re:"IUI bypasses the cervix and places concentrated motile sperm close to the tubes; IVF, by contrast, fertilises the egg in the laboratory."},
+    /* ---------- Gynae Oncology, Screening, Menopause & Procedures (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"The earliest symptom of carcinoma of the cervix is usually:", o:["Postmenopausal bleeding","Contact (postcoital) bleeding","Foul-smelling discharge","Pelvic pain"], a:1, e:"Early cervical cancer bleeds on contact because the friable tumour surface is traumatised during coitus or examination, so postcoital/contact bleeding is the classic earliest symptom; pain and foul discharge are late features.", rq:"Carcinoma of the cervix most commonly arises from which part of the cervix?", ra:"The transformation zone (squamocolumnar junction)", re:"Most cervical cancers develop where columnar epithelium undergoes metaplasia at the transformation zone, which is why screening samples are taken from there."},
+    {s:"Midwifery & Gynaecological Nursing", q:"CIN III (cervical intraepithelial neoplasia grade III) means:", o:["Abnormal cells in the lower third of the epithelium","Abnormal cells in the lower two-thirds of the epithelium","Full-thickness abnormality of the epithelium (carcinoma in situ)","Invasive cancer through the basement membrane"], a:2, e:"CIN is graded by the proportion of epithelial thickness occupied by undifferentiated abnormal cells: CIN I lower third, CIN II lower two-thirds, CIN III full thickness (including carcinoma in situ); once the basement membrane is breached it is invasive cancer.", rq:"A Pap report of HSIL (high-grade squamous intraepithelial lesion) corresponds to which CIN grades?", ra:"CIN II and CIN III", re:"In the Bethesda system, HSIL covers CIN II and CIN III, while LSIL corresponds to CIN I and HPV changes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For a satisfactory Pap smear, the sample should ideally be collected:", o:["From the transformation zone using an Ayre spatula and endocervical brush","During menstruation","Only from the posterior vaginal fornix","After douching the vagina"], a:0, e:"An adequate Pap sample must include cells from the transformation zone plus endocervical cells, collected with a spatula and brush and fixed immediately; sampling during menstruation or after douching reduces adequacy.", rq:"At what age does routine cervical cancer screening usually begin?", ra:"At 21 years (or as per national guideline, commonly 30 years for VIA-based programmes)", re:"Screening starts in early adulthood because HPV-related changes take years to progress, and Nepal's programme targets women aged 30-60 years for VIA screening."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In VIA (visual inspection with acetic acid), a positive result is:", o:["A blue discolouration of the cervix","A yellow area after applying iodine","Bleeding on touching the cervix","A white area appearing within one minute of applying 3-5% acetic acid"], a:3, e:"Applying 3-5% acetic acid makes dysplastic areas with high nuclear density turn dense acetowhite within about one minute; a well-defined acetowhite lesion at the transformation zone is VIA positive.", rq:"In VILI (visual inspection with Lugol's iodine), a suspicious area appears as:", ra:"A mustard-yellow, iodine-non-uptaking area", re:"Normal mature squamous epithelium is glycogen-rich and stains mahogany brown with iodine, while abnormal epithelium lacks glycogen and stays yellow."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The main advantage of the 'screen-and-treat' approach using cryotherapy is:", o:["It confirms the histological diagnosis","It treats invasive cancer","Precancerous lesions can be treated in the same visit, reducing loss to follow-up","No equipment is ever needed"], a:2, e:"In screen-and-treat, a VIA-positive eligible lesion is treated with cryotherapy (double-freeze technique) in the same visit, which is vital in low-resource settings where women may not return for a second visit.", rq:"Which lesion is NOT eligible for cryotherapy and needs referral?", ra:"A lesion covering more than 75% of the cervix or extending into the endocervical canal / suspected invasive cancer", re:"Cryotherapy can only treat small, fully visible lesions not extending into the canal; large lesions or suspected invasion need excision (LEEP) or referral."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The HPV vaccine protects primarily against which condition?", o:["Ovarian cancer","Cervical cancer","Endometrial cancer","Breast cancer"], a:1, e:"Prophylactic HPV vaccines (e.g. Gardasil, Cervarix) protect against oncogenic HPV types 16 and 18, which cause about 70% of cervical cancers, and are most effective when given before sexual debut.", rq:"HPV types 16 and 18 together account for approximately what proportion of cervical cancers?", ra:"About 70%", re:"HPV 16 and 18 are the dominant oncogenic types worldwide, which is why vaccines target them first."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A 58-year-old postmenopausal woman presents with vaginal bleeding. The most important condition to exclude is:", o:["Cervical polyp","Fibroid uterus","Atrophic vaginitis","Endometrial carcinoma"], a:3, e:"Any postmenopausal bleeding is abnormal and endometrial carcinoma must be excluded first, usually by transvaginal ultrasound (endometrial thickness) followed by endometrial sampling/biopsy.", rq:"An endometrial thickness of more than what measurement in a postmenopausal woman with bleeding is considered abnormal?", ra:"More than 4-5 mm", re:"A thin endometrium (4 mm or less) on transvaginal scan has a high negative predictive value, while a thicker stripe needs histological sampling."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following is a risk factor for endometrial carcinoma?", o:["Obesity and unopposed oestrogen exposure","Multiparity","Early menopause","Long-term combined oral contraceptive use"], a:0, e:"Endometrial cancer is an oestrogen-dependent tumour; obesity (peripheral conversion of androgens to oestrogen), unopposed oestrogen therapy, nulliparity, late menopause and diabetes all increase risk, while combined OCPs are protective.", rq:"The drug tamoxifen increases the risk of which cancer?", ra:"Endometrial carcinoma", re:"Tamoxifen is anti-oestrogenic in breast tissue but has a weak oestrogen-agonist effect on the endometrium, raising endometrial cancer risk."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Ovarian cancer is called the 'silent killer' because:", o:["Early symptoms are vague and it usually presents at an advanced stage","It never causes any symptoms at all","It spreads only through the blood","It occurs only in elderly women"], a:0, e:"Early ovarian cancer produces only vague symptoms such as abdominal bloating, early satiety and urinary frequency, so most women present at stage III-IV with ascites and peritoneal spread, giving it a poor prognosis.", rq:"Which tumour marker is most commonly used in epithelial ovarian cancer?", ra:"CA-125", re:"CA-125 is raised in most epithelial ovarian cancers and is used mainly for monitoring treatment response and detecting recurrence, not for population screening."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Regarding CA-125, the nurse should know that it:", o:["Is diagnostic of ovarian cancer on its own","Replaces the need for ultrasound","Is never raised in ovarian cancer","Can also be raised in benign conditions like endometriosis, fibroids and pregnancy"], a:3, e:"CA-125 lacks specificity: it rises in many benign conditions (endometriosis, PID, fibroids, menstruation, pregnancy) and in other cancers, so it must be interpreted together with ultrasound and clinical findings.", rq:"The most common type of ovarian cancer is:", ra:"Serous cystadenocarcinoma (epithelial ovarian cancer)", re:"About 90% of ovarian cancers are epithelial in origin, and the serous type is the commonest and most aggressive."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which of the following increases the risk of breast cancer?", o:["Early first childbirth","Late menopause and nulliparity","Breastfeeding for a long period","Early menarche is protective"], a:1, e:"Prolonged oestrogen exposure increases breast cancer risk: early menarche, late menopause, nulliparity or late first pregnancy, obesity and family history/BRCA mutations; breastfeeding and early childbearing are protective.", rq:"Inheritance of which gene mutation greatly increases breast and ovarian cancer risk?", ra:"BRCA1 (and BRCA2)", re:"BRCA1/2 are tumour-suppressor genes; inherited mutations cause hereditary breast and ovarian cancer syndrome."},
+    {s:"Midwifery & Gynaecological Nursing", q:"During clinical breast examination, the breast is best palpated with:", o:["The fingertips, pinching the tissue","Only the thumb","The flat pads of the middle three fingers in a systematic pattern","A stethoscope"], a:2, e:"CBE is done with the palmar pads of the middle three fingers using small circular motions in a systematic (e.g. vertical strip) pattern covering the whole breast and axilla; pinching tissue between fingers can falsely feel like a lump.", rq:"Breast self-examination is best performed at which time?", ra:"A few days after menstruation ends (about day 7-10 of the cycle)", re:"Breasts are least tender and nodular just after periods, making a lump easier to detect; postmenopausal women can pick a fixed day each month."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Mammography as a screening test is mainly recommended for:", o:["All women from age 20 yearly","Only pregnant women","Only women with a breast lump","Women aged about 40-50 years and above, as per guideline"], a:3, e:"Mammography is a low-dose X-ray screening tool most effective in older women (commonly from 40-50 years) whose breasts are less dense; in younger women ultrasound is often preferred for evaluating a lump.", rq:"The confirmatory (diagnostic) test for a suspicious breast lump is:", ra:"Tissue biopsy (core needle biopsy / histopathology)", re:"Imaging can only suggest malignancy; only histopathological examination of tissue confirms breast cancer."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The classic presentation of a complete hydatidiform mole includes:", o:["A large-for-dates uterus, vaginal bleeding and passage of grape-like vesicles","A small-for-dates uterus with low hCG","Normal hCG with fetal heart sounds","Severe abdominal pain with no bleeding"], a:0, e:"A complete mole shows a uterus larger than dates, very high hCG, bleeding with passage of hydropic grape-like vesicles, and absent fetus/fetal heart, often with hyperemesis and early pre-eclampsia.", rq:"Gestational trophoblastic disease arises from abnormal proliferation of which tissue?", ra:"Trophoblastic (placental) tissue", re:"GTD, including mole and choriocarcinoma, originates from the trophoblast of the placenta rather than from the fetus itself."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After evacuation of a hydatidiform mole, follow-up is done mainly by:", o:["Monthly ultrasound for 5 years","Daily haemoglobin estimation","Serial serum beta-hCG monitoring until it becomes negative","No follow-up is needed"], a:2, e:"Serial beta-hCG is followed weekly until negative and then monthly, because a plateau or rise indicates persistent trophoblastic disease/choriocarcinoma; pregnancy is avoided during follow-up so hCG results are not confused.", rq:"For how long should a woman avoid pregnancy after a molar pregnancy?", ra:"Until hCG has been normal for about 6 months (as per protocol)", re:"Avoiding pregnancy during hCG surveillance ensures a new pregnancy is not mistaken for malignant trophoblastic disease."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Choriocarcinoma is characterised by:", o:["It never metastasises","Early blood-borne spread, commonly to the lungs, with very high hCG","It arises only from normal term pregnancies","It does not respond to chemotherapy"], a:1, e:"Choriocarcinoma is a highly malignant trophoblastic tumour that spreads haematogenously, most often to the lungs (causing haemoptysis), produces very high hCG, and is fortunately highly sensitive to chemotherapy such as methotrexate.", rq:"Which drug is the mainstay of treatment for low-risk gestational trophoblastic neoplasia?", ra:"Methotrexate", re:"Single-agent methotrexate cures most low-risk GTN; high-risk disease needs multi-agent chemotherapy such as EMA-CO."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common symptom of menopause that brings a woman to the clinic is:", o:["Weight loss","Hot flushes (vasomotor symptoms)","Increased libido","Heavy periods"], a:1, e:"Oestrogen deficiency causes vasomotor symptoms — hot flushes and night sweats — in most menopausal women, along with sleep disturbance, vaginal dryness and mood changes.", rq:"Menopause is confirmed after how many months of amenorrhoea?", ra:"12 consecutive months", re:"Menopause is diagnosed retrospectively after 12 months without a period, at an average age of about 51 years."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In a woman with an intact uterus, why must a progestogen be added to oestrogen HRT?", o:["To improve sleep","To increase bone density further","To prevent breast cancer","To protect the endometrium from unopposed oestrogen hyperplasia and cancer"], a:3, e:"Unopposed oestrogen stimulates endometrial proliferation and increases endometrial cancer risk, so women with a uterus receive combined oestrogen-progestogen HRT; women after hysterectomy can take oestrogen alone.", rq:"Which women should receive oestrogen-only HRT?", ra:"Women who have had a hysterectomy", re:"Without a uterus there is no endometrium at risk, so progestogen is unnecessary."},
+    {s:"Midwifery & Gynaecological Nursing", q:"An absolute contraindication to hormone replacement therapy is:", o:["Undiagnosed vaginal bleeding / known oestrogen-dependent cancer and past venous thromboembolism","Mild hot flushes","Age over 60 alone","Family history of osteoporosis"], a:0, e:"HRT is contraindicated in undiagnosed vaginal bleeding, breast or endometrial cancer, previous VTE/stroke, active liver disease and pregnancy, because oestrogen increases clotting and tumour-growth risks.", rq:"The most serious risk increased by combined HRT is:", ra:"Venous thromboembolism (and breast cancer with long-term combined use)", re:"Combined HRT increases VTE risk and, with prolonged use, breast cancer risk, so it is used at the lowest effective dose for the shortest time."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most effective lifestyle measure to prevent postmenopausal osteoporosis is:", o:["Bed rest","Avoiding all dairy products","Regular weight-bearing exercise with adequate calcium and vitamin D","High-dose oestrogen for all women"], a:2, e:"Weight-bearing exercise (walking, stair climbing) stimulates bone formation, and adequate calcium (about 1000-1200 mg/day) and vitamin D, no smoking and limited alcohol slow postmenopausal bone loss.", rq:"Osteoporosis is diagnosed by DEXA scan when the T-score is:", ra:"-2.5 or lower", re:"A DEXA T-score of -2.5 or below defines osteoporosis; between -1 and -2.5 is osteopenia."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Before a dilatation and curettage (D&C), the nurse's priority check is:", o:["That the patient has eaten a full meal","Only the blood pressure","Informed consent, NPO status and ruling out pregnancy-related contraindications/allergy","That the bladder is full"], a:2, e:"D&C is done under anaesthesia/sedation, so the nurse confirms signed consent, fasting status, allergies, vital signs and investigations, and ensures the bladder is emptied just before the procedure.", rq:"The most common complication of D&C is:", ra:"Uterine perforation", re:"The curette or dilator can perforate the uterus, especially in a soft pregnant or postmenopausal uterus; infection and Asherman syndrome are other risks."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After a vaginal hysterectomy, the most important early complication the nurse must watch for is:", o:["Haemorrhage (vaginal bleeding / internal bleeding with falling BP and rising pulse)","Constipation after one week","Hair loss","Breast engorgement"], a:0, e:"Post-hysterectomy haemorrhage may be external (vaginal) or concealed (vault haematoma), so the nurse monitors pad/vaginal bleeding, pulse, BP and urine output closely in the first 24 hours.", rq:"A woman after abdominal hysterectomy is encouraged to ambulate early mainly to prevent:", ra:"Deep vein thrombosis (and chest complications)", re:"Early mobilisation improves circulation and ventilation, reducing DVT, pulmonary embolism and atelectasis after pelvic surgery."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman prepared for diagnostic laparoscopy should be told that post-operatively she may have shoulder-tip pain because of:", o:["A surgical injury to the shoulder","Tight bandaging","The anaesthetic drug","Gas (CO2) used to inflate the abdomen irritating the diaphragm"], a:3, e:"Laparoscopy uses CO2 pneumoperitoneum; residual gas irritates the diaphragm (phrenic nerve, C3-5), causing referred shoulder-tip pain that settles in 24-48 hours and is eased by mobilisation.", rq:"The position given during laparoscopy to visualise the pelvic organs is:", ra:"Trendelenburg (head-down) position", re:"Head-down tilt moves the bowel out of the pelvis so the uterus, tubes and ovaries can be seen clearly."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The drug combination used for medical abortion in early pregnancy is:", o:["Oxytocin followed by ergometrine","Mifepristone followed 24-48 hours later by misoprostol","Methotrexate followed by leucovorin","Misoprostol followed by mifepristone"], a:1, e:"Medical abortion uses mifepristone 200 mg (an antiprogestogen that detaches the pregnancy) followed 1-2 days later by misoprostol 800 micrograms, which causes uterine contractions and expulsion; it is used up to 9-10 weeks (and per protocol beyond).", rq:"MVA (manual vacuum aspiration) uses which instrument to evacuate the uterus?", ra:"A hand-held 60 mL syringe with a Karman cannula creating vacuum", re:"MVA is a safe, low-cost uterine evacuation method up to 12 weeks that needs no electricity and minimal dilatation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman returns 5 days after a medical abortion with heavy bleeding, fever and foul-smelling discharge. The most likely complication is:", o:["Incomplete abortion with infection (septic abortion)","Normal post-abortion course","Ectopic pregnancy","Cervical tear"], a:0, e:"Retained products of conception become infected, causing septic incomplete abortion with bleeding, fever, foul discharge and uterine tenderness — a medical emergency needing antibiotics, resuscitation and uterine evacuation.", rq:"After an abortion, a contraceptive method that can be started immediately is:", ra:"Almost all methods — e.g. pills, injectable, implant or IUCD (after evacuation) can start immediately", re:"Ovulation can return within about 2 weeks of an abortion, so post-abortion family planning counselling and method provision should happen at the same visit."},
+    /* ---------- General Gynaecological Nursing (25) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"A 16-year-old girl has never menstruated although her secondary sexual characters are well developed. This condition is called:", o:["Secondary amenorrhoea","Primary amenorrhoea","Oligomenorrhoea","Cryptomenorrhoea"], a:1, e:"Primary amenorrhoea is the failure of menstruation to start by 16 years of age in a girl with normal secondary sexual development (or by 14 years without secondary sexual characters).", rq:"Secondary amenorrhoea is defined as absence of menstruation for how long in a woman who previously menstruated regularly?", ra:"3 months or more (6 months if cycles were irregular)", re:"Cessation of previously regular periods for 3 months, or 6 months after irregular cycles, meets the definition of secondary amenorrhoea."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common cause of secondary amenorrhoea is:", o:["Polycystic ovarian syndrome","Premature ovarian failure","Pregnancy","Hyperprolactinaemia"], a:2, e:"Pregnancy is by far the commonest cause of secondary amenorrhoea, so a urine pregnancy test is the first investigation in any woman of reproductive age with missed periods.", rq:"The hormone mainly responsible for physiological amenorrhoea during breastfeeding is:", ra:"Prolactin", re:"Suckling raises prolactin, which suppresses GnRH and ovulation, producing lactational amenorrhoea."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Primary (spasmodic) dysmenorrhoea is mainly caused by:", o:["Prostaglandin F2-alpha released from the endometrium","Pelvic inflammatory disease","Endometriosis","Fibroid uterus"], a:0, e:"Primary dysmenorrhoea results from prostaglandin F2-alpha causing strong myometrial contractions and uterine ischaemia; it begins within 1-2 years of menarche once ovulatory cycles are established.", rq:"The first-line drug treatment for primary dysmenorrhoea is:", ra:"NSAIDs such as mefenamic acid or ibuprofen", re:"NSAIDs block prostaglandin synthesis, reducing uterine contractility and pain in most women."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Menorrhagia is best defined as:", o:["Bleeding between periods","Absence of periods for 3 months","Bleeding after menopause","Menstrual blood loss greater than 80 ml per cycle with regular cycles"], a:3, e:"Menorrhagia (heavy menstrual bleeding) is objectively a loss of more than 80 ml per cycle occurring at regular intervals; bleeding between periods is metrorrhagia/intermenstrual bleeding.", rq:"The most common organic cause of menorrhagia in a woman of reproductive age is:", ra:"Fibroid uterus (leiomyoma)", re:"Submucous and intramural fibroids increase endometrial surface area and impair myometrial contraction, causing heavy regular bleeding."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Which set of features is characteristic of polycystic ovarian syndrome (PCOS)?", o:["Weight loss, hirsutism and regular ovulation","Obesity, hirsutism, acne and oligo-anovulation","Galactorrhoea, headache and visual field defect","Hot flushes, vaginal dryness and low FSH"], a:1, e:"PCOS typically presents with obesity, hyperandrogenism (hirsutism, acne) and oligo/anovulation with polycystic ovaries on ultrasound; the Rotterdam criteria require two of these three features.", rq:"The first-line management for an obese woman with PCOS who wants to conceive is:", ra:"Weight loss through diet and exercise", re:"Losing even 5-10 percent of body weight restores ovulation in many women and improves response to ovulation-induction drugs like clomiphene/letrozole."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common benign tumour of the uterus is:", o:["Leiomyoma (fibroid)","Endometrial polyp","Ovarian cyst","Cervical polyp"], a:0, e:"Leiomyoma, commonly called fibroid, is the commonest benign tumour of the uterus and of the female pelvis, arising from smooth muscle of the myometrium and being oestrogen dependent.", rq:"Fibroids most commonly present with which symptom?", ra:"Menorrhagia (heavy menstrual bleeding)", re:"Increased endometrial surface area and venous congestion from the fibroid produce heavy, prolonged periods, often causing anaemia."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Endometriosis is best described as:", o:["Overgrowth of endometrium inside the uterine cavity","Benign tumour of the myometrium","Inflammation of the fallopian tubes","Presence of functioning endometrial tissue outside the uterus"], a:3, e:"Endometriosis is the presence of endometrial glands and stroma outside the uterus, commonly on the ovaries (chocolate cysts), pouch of Douglas and pelvic peritoneum, causing dysmenorrhoea, dyspareunia and infertility.", rq:"The definitive (gold standard) method to diagnose endometriosis is:", ra:"Laparoscopy with biopsy", re:"Direct visualisation of powder-burn or puckered lesions at laparoscopy, confirmed by histology, is the gold standard; ultrasound and CA-125 are only supportive."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Adenomyosis differs from endometriosis because in adenomyosis the endometrial tissue is found:", o:["On the ovary","Within the myometrium of the uterus","In the fallopian tube","On the pelvic peritoneum"], a:1, e:"In adenomyosis, endometrial glands and stroma invade the myometrium, producing a symmetrically enlarged, tender uterus with menorrhagia and dysmenorrhoea, typically in parous women over 35.", rq:"The definitive treatment of adenomyosis in a woman who has completed her family is:", ra:"Hysterectomy", re:"Because the lesions are diffuse within the muscle, only removal of the uterus cures adenomyosis; hormonal therapy gives temporary relief."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Pelvic inflammatory disease (PID) most commonly results from:", o:["Haematogenous spread from pulmonary tuberculosis","Direct spread from appendicitis only","Ascending infection from the lower genital tract, mainly Chlamydia trachomatis and Neisseria gonorrhoeae","Use of oral contraceptive pills"], a:2, e:"PID is usually an ascending sexually transmitted infection; chlamydia and gonococcus spread from the cervix to the endometrium and tubes, causing salpingitis that can lead to tubal infertility and ectopic pregnancy.", rq:"A serious long-term complication of untreated PID is:", ra:"Tubal-factor infertility", re:"Tubal scarring and blockage after salpingitis prevent fertilisation and also increase the risk of ectopic pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman presents with lower abdominal pain, fever, cervical motion tenderness and purulent vaginal discharge. The most likely diagnosis is:", o:["Acute pelvic inflammatory disease","Ectopic pregnancy","Ovarian torsion","Appendicitis"], a:0, e:"The clinical triad of lower abdominal pain, fever and cervical motion (excitation) tenderness with abnormal discharge is characteristic of acute PID and needs prompt broad-spectrum antibiotics.", rq:"In PID, antibiotics should ideally be started:", ra:"Immediately, without waiting for culture reports", re:"Early empirical treatment prevents tubal damage; delay increases the risk of infertility, chronic pelvic pain and Fitz-Hugh-Curtis syndrome."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The main causative agent of carcinoma of the cervix is:", o:["Herpes simplex virus type 2","Human papillomavirus (HPV), especially types 16 and 18","HIV","Chlamydia trachomatis"], a:1, e:"Persistent infection with high-risk HPV types 16 and 18 causes about 70 percent of cervical cancers, which is why HPV vaccination and screening are effective preventive measures.", rq:"HPV vaccine is most effective when given to girls at what age, as recommended in Nepal/WHO schedules?", ra:"9-14 years, before sexual debut", re:"Vaccinating before exposure to HPV gives maximum protection; WHO recommends 9-14 years as the primary target group."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In visual inspection with acetic acid (VIA) screening for cervical cancer, a positive result is indicated by:", o:["Greenish discoloration of the cervix","Bleeding on touch","White discharge on the cervix","Dense acetowhite area on the transformation zone after applying 3-5 percent acetic acid"], a:3, e:"VIA applies 3-5 percent acetic acid to the cervix; abnormal dysplastic epithelium with high nuclear density turns distinctly acetowhite within a minute, indicating a positive screen needing treatment or referral.", rq:"The main advantage of VIA over Pap smear in low-resource settings like Nepal is:", ra:"Results are immediate, allowing same-visit treatment (screen and treat)", re:"VIA needs no laboratory, so eligible lesions can be treated with cryotherapy/thermal ablation in the same visit, reducing loss to follow-up."},
+    {s:"Midwifery & Gynaecological Nursing", q:"While collecting a Pap smear, the nurse should advise the woman that the sample is taken from the:", o:["Vaginal wall","Endometrial cavity","Squamo-columnar junction (transformation zone) of the cervix","Urethra"], a:2, e:"Most cervical cancers arise in the transformation zone, so the Ayre spatula is rotated 360 degrees at the squamo-columnar junction to collect cells for cytology.", rq:"Before a Pap smear, the woman should be advised to avoid which of the following for 24-48 hours?", ra:"Vaginal douching, vaginal medicines and intercourse", re:"Douching and vaginal products wash away or alter the exfoliated cells and can make the smear unsatisfactory or falsely negative."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common early symptom of carcinoma of the cervix is:", o:["Contact bleeding (postcoital/intermenstrual bleeding)","Postmenopausal bleeding only","Severe pelvic pain","Urinary incontinence"], a:0, e:"Early cervical cancer commonly presents with contact bleeding such as postcoital or intermenstrual bleeding and abnormal discharge; pain and fistula are late features.", rq:"The most common histological type of cervical cancer is:", ra:"Squamous cell carcinoma", re:"About 80-85 percent of cervical cancers are squamous cell carcinomas arising from the ectocervix; most of the rest are adenocarcinomas."},
+    {s:"Midwifery & Gynaecological Nursing", q:"For early detection of breast cancer, women should be taught breast self-examination (BSE) ideally:", o:["During menstruation","Once a year only","Once a month, a few days after menstruation ends","Only after menopause"], a:2, e:"BSE is done monthly, ideally 3-5 days after the period ends when the breasts are least tender and lumpy; postmenopausal women choose a fixed date each month.", rq:"The confirmatory investigation for a suspicious breast lump is:", ra:"Biopsy (FNAC/core biopsy) - triple assessment with clinical exam and mammography", re:"No breast lump is finally diagnosed on examination or imaging alone; tissue diagnosis by biopsy confirms malignancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Third-degree uterovaginal prolapse (procidentia) means:", o:["The cervix descends into the vagina but stays inside","The cervix protrudes outside the introitus","Only the anterior vaginal wall descends","The entire uterus protrudes outside the vagina"], a:3, e:"In third-degree prolapse/procidentia the whole uterus comes out of the vagina; first degree stays within the vagina and second degree brings the cervix to or beyond the introitus while the body remains inside.", rq:"The commonest cause of uterovaginal prolapse in Nepal is:", ra:"Repeated childbirth with early resumption of heavy work and increased intra-abdominal pressure", re:"Multiparity, prolonged labour, early heavy lifting after delivery and chronic cough/constipation weaken pelvic supports, making prolapse very common among Nepali women."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A vesico-vaginal fistula (VVF) most commonly develops after:", o:["Caesarean section for fetal distress","Prolonged obstructed labour causing pressure necrosis of the bladder wall","Normal vaginal delivery","Cervical cancer screening"], a:1, e:"In obstructed labour the fetal head compresses the bladder against the pelvis for days, causing ischaemic necrosis and a fistula; the woman then leaks urine continuously through the vagina.", rq:"The classic presenting complaint of a woman with VVF is:", ra:"Continuous dribbling of urine through the vagina, day and night", re:"Unlike stress incontinence, fistula leakage is constant and painless, with a normal desire to void often absent because the bladder never fills."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Infertility is defined as failure to conceive after:", o:["12 months of regular unprotected intercourse","6 months of regular unprotected intercourse","2 years of marriage","3 months of trying"], a:0, e:"Infertility is the failure to achieve pregnancy after 12 months of regular unprotected intercourse; investigation of both partners usually starts after one year (earlier if the woman is over 35).", rq:"The first and simplest investigation done in an infertile couple is:", ra:"Semen analysis of the husband", re:"Male factor contributes to about one-third of cases, and semen analysis is cheap, non-invasive and should precede invasive tests on the woman."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The investigation used to check tubal patency in an infertile woman is:", o:["Pap smear","Colposcopy","Endometrial biopsy","Hysterosalpingography (HSG)"], a:3, e:"In HSG, radio-opaque dye is injected through the cervix and X-rays show the uterine cavity and whether dye spills from the tubes, demonstrating tubal patency or blockage.", rq:"HSG is ideally performed during which phase of the menstrual cycle?", ra:"Post-menstrual (follicular) phase, around day 7-10", re:"Doing HSG after bleeding stops and before ovulation avoids disturbing an early pregnancy and gives the clearest view of the tubes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Menopause is confirmed when a woman around 50 years has had amenorrhoea for:", o:["3 months","6 months","12 consecutive months","2 years"], a:2, e:"Menopause is a retrospective diagnosis after 12 months of amenorrhoea without another cause; the average age is about 47-51 years and FSH is characteristically raised.", rq:"The hormone whose level rises markedly after menopause is:", ra:"Follicle stimulating hormone (FSH)", re:"Loss of ovarian oestrogen removes negative feedback on the pituitary, so FSH (and LH) levels rise persistently after menopause."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Regarding hormone replacement therapy (HRT), which statement is correct?", o:["Oestrogen alone is safe for a woman with an intact uterus","A woman with an intact uterus needs combined oestrogen plus progestogen to protect the endometrium","HRT should be given to all postmenopausal women for life","HRT is the first-line treatment for osteoporosis in all women"], a:1, e:"Unopposed oestrogen increases endometrial hyperplasia and cancer risk, so women with a uterus receive added progestogen; oestrogen alone is used only after hysterectomy.", rq:"The most common indication for HRT is:", ra:"Relief of vasomotor symptoms (hot flushes and night sweats)", re:"HRT is most effective for troublesome vasomotor symptoms and urogenital atrophy, prescribed at the lowest effective dose for the shortest needed duration."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A patient is posted for abdominal hysterectomy. The most important pre-operative nursing action on the morning of surgery is to:", o:["Give a heavy breakfast","Remove the urinary catheter","Start oral antibiotics at home","Ensure informed consent is signed, the patient is kept nil per oral, and pre-operative checks/vitals are recorded"], a:3, e:"Before major gynae surgery the nurse verifies written informed consent, NPO status (usually 6-8 hours), vital signs, investigations, blood grouping/cross-match and site preparation to ensure safe anaesthesia and surgery.", rq:"After abdominal hysterectomy, the nurse should monitor most carefully for which early complication?", ra:"Haemorrhage (vaginal/peritoneal bleeding and falling BP with rising pulse)", re:"Bleeding from pedicles is the main early post-hysterectomy risk, detected by pad checks, abdominal distension, tachycardia and hypotension."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Dilatation and curettage (D&C) is commonly performed for:", o:["Treatment of cervical cancer","Tubal ligation","Diagnostic evaluation of abnormal uterine bleeding and removal of retained products of conception","Repair of prolapse"], a:2, e:"D&C dilates the cervix and curettes the endometrium to obtain tissue for histopathology in abnormal bleeding and to evacuate retained products after incomplete abortion or delivery.", rq:"A serious complication of D&C that the nurse should watch for after the procedure is:", ra:"Uterine perforation and haemorrhage", re:"Sharp curettage can perforate the soft uterus, causing bleeding and peritonitis, so post-procedure monitoring includes vitals, pain and vaginal bleeding."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Under the law of Nepal, abortion on the request of the pregnant woman is legally permitted up to:", o:["12 weeks of pregnancy","8 weeks of pregnancy","18 weeks of pregnancy","28 weeks of pregnancy"], a:0, e:"Nepal's Safe Motherhood and Reproductive Health Rights Act permits abortion on request up to 12 weeks; up to 28 weeks is allowed in specified conditions such as rape/incest, risk to the woman's life or health, HIV, or major fetal anomaly.", rq:"Sex-selective abortion in Nepal is:", ra:"Strictly prohibited and punishable by law", re:"Abortion for sex selection, or disclosing the sex of the fetus for that purpose, is illegal in Nepal even within the permitted gestational limits."},
+    {s:"Midwifery & Gynaecological Nursing", q:"An adolescent girl of 15 years attends the clinic asking about contraception. The nurse's most appropriate response is to:", o:["Refuse, as contraception is only for married women","Provide confidential, non-judgmental counselling on available methods and safe sex","Inform her parents before giving any information","Advise her that only sterilisation is suitable"], a:1, e:"Adolescent-friendly reproductive health services provide confidential, non-judgmental counselling and services regardless of marital status, including dual protection against pregnancy and STIs/HIV.", rq:"The only contraceptive method that also protects against STIs and HIV is:", ra:"Condom (male or female)", re:"Barrier methods, especially condoms, prevent exchange of body fluids and are the only methods that protect against both pregnancy and sexually transmitted infections."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 100 * 60; /* 1 hour 40 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (50 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 100 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Gynae Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>
