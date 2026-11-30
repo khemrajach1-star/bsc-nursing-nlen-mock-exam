@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>BSc Nursing NLEN Online Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>B.Sc. Nursing — Online Mock Examination</h1>
+        <p class="sub">Model Set 1 · Model questions prepared from the official NLEN syllabus and past-year question style</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>150</b><span>Questions</span></div>
+            <div class="fact"><b>2 hrs 30 min</b><span>Duration</span></div>
+            <div class="fact"><b>150</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>150 multiple-choice questions</b>. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>2 hours 30 minutes (150 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise distribution (NLEN syllabus)</h2>
+          <table class="dist">
+            <tr><th>Subject</th><th>Questions</th></tr>
+            <tr><td>Fundamentals of Nursing &amp; Nursing Concepts</td><td>30</td></tr>
+            <tr><td>Adult &amp; Geriatric Nursing</td><td>26</td></tr>
+            <tr><td>Midwifery &amp; Gynaecological Nursing</td><td>20</td></tr>
+            <tr><td>Community Health Nursing</td><td>20</td></tr>
+            <tr><td>Child Health Nursing</td><td>14</td></tr>
+            <tr><td>Integrated Health Sciences</td><td>14</td></tr>
+            <tr><td>Management &amp; Health Economics</td><td>7</td></tr>
+            <tr><td>Behavioural Science &amp; Psychiatric Nursing</td><td>6</td></tr>
+            <tr><td>Research &amp; Biostatistics</td><td>5</td></tr>
+            <tr><td>Educational Science</td><td>4</td></tr>
+            <tr><td>Nutrition in Health &amp; Illness</td><td>4</td></tr>
+            <tr><td>Total</td><td>150</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">NLEN Mock Examination — Model Set 1
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">2:30:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 150 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Model Set 1 · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 150</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Model Set 1 ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Fundamentals of Nursing & Nursing Concepts (30) ---------- */
+    {s:"Fundamentals of Nursing", q:"Which is the first step of the nursing process?", o:["Planning","Implementation","Assessment","Evaluation"], a:2, e:"The nursing process follows ADPIE — Assessment, Diagnosis, Planning, Implementation, Evaluation. Assessment always comes first because all later steps depend on the data collected.", rq:"In which step of the nursing process are goals and expected outcomes set?", ra:"Planning", re:"Measurable goals and expected outcomes are written during the Planning phase, after the nursing diagnosis is made."},
+    {s:"Fundamentals of Nursing", q:"The most effective single measure to prevent hospital-acquired (nosocomial) infection is:", o:["Wearing gloves for every procedure","Hand hygiene","Isolating all patients","Giving prophylactic antibiotics"], a:1, e:"Hand hygiene is the single most effective and cheapest way to break the chain of infection and prevent cross-infection in hospitals.", rq:"According to WHO, the first of the 'Five Moments' for hand hygiene is:", ra:"Before touching a patient", re:"The WHO Five Moments begin with hand hygiene before patient contact to protect the patient from harmful organisms on the nurse's hands."},
+    {s:"Fundamentals of Nursing", q:"A patient with severe breathlessness (dyspnoea) should be placed in which position?", o:["Supine position","Prone position","High Fowler's position","Trendelenburg position"], a:2, e:"High Fowler's (sitting upright at 60–90°) allows maximum lung expansion and eases breathing by letting the diaphragm descend fully.", rq:"A patient in hypovolaemic shock is best placed in:", ra:"Supine position with legs elevated (modified Trendelenburg)", re:"Elevating the legs increases venous return to the heart and improves perfusion of vital organs in shock."},
+    {s:"Fundamentals of Nursing", q:"The angle of insertion for an intramuscular (IM) injection is:", o:["15 degrees","45 degrees","90 degrees","30 degrees"], a:2, e:"IM injections are given at 90° so the needle passes through skin and subcutaneous tissue directly into the muscle belly.", rq:"An intradermal (ID) injection, such as the Mantoux test, is given at an angle of:", ra:"10–15 degrees", re:"A shallow 10–15° angle with the bevel up places the drug just under the epidermis and raises a visible wheal."},
+    {s:"Fundamentals of Nursing", q:"Pulse deficit is the difference between:", o:["Systolic and diastolic pressure","Apical pulse and radial pulse","Pulse rate before and after exercise","Radial pulse of both hands"], a:1, e:"Pulse deficit = apical rate minus radial rate, counted simultaneously for one full minute. It occurs in conditions like atrial fibrillation where some beats are too weak to reach the periphery.", rq:"The normal resting pulse rate of a healthy adult is:", ra:"60–100 beats per minute", re:"A rate below 60 is bradycardia and above 100 is tachycardia in an adult at rest."},
+    {s:"Fundamentals of Nursing", q:"A partial-thickness skin loss involving the epidermis and part of the dermis, presenting as a shallow open ulcer, is which stage of pressure ulcer?", o:["Stage I","Stage II","Stage III","Stage IV"], a:1, e:"Stage II pressure ulcers show partial-thickness loss with a shallow, shiny or dry ulcer bed without slough. Stage I is intact skin with non-blanchable redness.", rq:"Which scale is used to assess a patient's risk of developing pressure ulcers?", ra:"Braden scale", re:"The Braden scale scores sensory perception, moisture, activity, mobility, nutrition and friction/shear; a lower score means higher risk."},
+    {s:"Fundamentals of Nursing", q:"While documenting in a patient's chart, the nurse makes a writing error. The correct action is to:", o:["Erase the error completely","Use correction fluid over it","Draw a single line through it, write 'error', and sign","Rewrite the whole page"], a:2, e:"A single line keeps the original entry readable (legal requirement), and the correction is signed and dated so the record remains a valid legal document.", rq:"In SOAP charting, the 'S' stands for:", ra:"Subjective data", re:"SOAP = Subjective (what the patient says), Objective (what is observed/measured), Assessment and Plan."},
+    {s:"Fundamentals of Nursing", q:"The maximum flow rate of oxygen delivered through a nasal cannula is:", o:["2 L/min","6 L/min","10 L/min","15 L/min"], a:1, e:"A nasal cannula delivers 1–6 L/min (about 24–44% FiO2). Flows above 6 L/min dry the nasal mucosa and do not significantly raise FiO2.", rq:"Which oxygen device delivers the highest concentration of oxygen?", ra:"Non-rebreather mask", re:"A non-rebreather mask with a reservoir bag delivers about 90–100% oxygen at 10–15 L/min."},
+    {s:"Fundamentals of Nursing", q:"Which site is considered the most accurate for measuring core body temperature?", o:["Axilla","Oral cavity","Rectum","Groin"], a:2, e:"Rectal temperature closely reflects core body temperature because the rectum is well supplied with blood and insulated from the environment.", rq:"The normal oral body temperature of an adult is approximately:", ra:"37°C (98.6°F)", re:"Normal body temperature ranges around 36.5–37.5°C; fever is generally a temperature above 38°C."},
+    {s:"Fundamentals of Nursing", q:"Surgical asepsis (sterile technique) must be strictly maintained during:", o:["Bed making","Serving meals","Urinary catheterisation","Measuring blood pressure"], a:2, e:"Urinary catheterisation introduces instruments into a normally sterile body cavity (the bladder), so full sterile technique is required to prevent catheter-associated UTI.", rq:"Medical asepsis mainly refers to:", ra:"Clean technique — reducing the number and spread of microorganisms", re:"Medical asepsis (hand hygiene, cleaning, disinfection) reduces microbial load, while surgical asepsis aims to eliminate microorganisms completely from an area."},
+    {s:"Fundamentals of Nursing", q:"The 'R' in the RACE protocol for a hospital fire stands for:", o:["Run","Rescue","Report","Rest"], a:1, e:"RACE = Rescue those in danger, Activate the alarm, Confine the fire, Extinguish/Evacuate. Rescuing patients in immediate danger is the first priority.", rq:"In using a fire extinguisher, PASS stands for Pull, Aim, Squeeze and:", ra:"Sweep", re:"PASS = Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep from side to side."},
+    {s:"Fundamentals of Nursing", q:"Korotkoff's sounds are heard while measuring:", o:["Respiratory rate","Blood pressure","Pulse","Temperature"], a:1, e:"Korotkoff sounds are produced by turbulent blood flow in the brachial artery as the BP cuff is deflated; the first sound is the systolic and the disappearance of sound is the diastolic pressure.", rq:"The difference between systolic and diastolic pressure is called:", ra:"Pulse pressure", re:"Pulse pressure is normally about 40 mmHg (e.g. 120/80 gives a pulse pressure of 40)."},
+    {s:"Fundamentals of Nursing", q:"A nurse caring for a patient with an infectious disease that spreads through the air over long distances (e.g. pulmonary tuberculosis) should use:", o:["Standard precautions only","Droplet precautions","Airborne precautions with an N95 respirator","Contact precautions only"], a:2, e:"Airborne precautions — a negative-pressure room and a fit-tested N95 respirator — are required for diseases carried on tiny droplet nuclei such as TB, measles and chickenpox.", rq:"Droplet precautions are required for a patient with:", ra:"Influenza (or meningococcal meningitis)", re:"Droplet infections spread by large droplets within about 1 metre, so a surgical mask and eye protection are used."},
+    {s:"Fundamentals of Nursing", q:"The best position for giving an enema to an adult patient is:", o:["Right lateral position","Left lateral (Sims') position","Supine position","Fowler's position"], a:1, e:"The left lateral Sims' position follows the natural curve of the sigmoid colon and rectum, allowing the enema solution to flow in easily by gravity.", rq:"The knee-chest position is mainly used for examining the:", ra:"Rectum and prostate (proctoscopy/sigmoidoscopy)", re:"The knee-chest position gives good access and visualisation of the rectal and perineal area."},
+    {s:"Fundamentals of Nursing", q:"Which of the following is an example of a subjective data?", o:["Blood pressure 130/80 mmHg","Patient says, 'I have severe headache'","Temperature 38.5°C","Skin is pale and clammy"], a:1, e:"Subjective data are the patient's own feelings and statements, which cannot be measured by the nurse. Vital signs and observed signs are objective data.", rq:"Objective data in nursing assessment are obtained mainly by:", ra:"Observation, examination and measurement", re:"Objective data are observable and measurable — inspection, palpation, vital signs and laboratory results."},
+    {s:"Fundamentals of Nursing", q:"Before administering any medication, the nurse checks the 'five rights'. Which set is correct?", o:["Right patient, drug, dose, route, time","Right patient, ward, bed, drug, dose","Right drug, dose, doctor, date, time","Right patient, drug, cost, route, time"], a:0, e:"The five rights — right patient, right drug, right dose, right route and right time — are the basic safety check before every drug administration.", rq:"Identifying the patient before giving a drug should be done by:", ra:"Checking the identification band and asking the patient to state their name", re:"Two identifiers (ID band plus verbal confirmation) prevent wrong-patient medication errors."},
+    {s:"Fundamentals of Nursing", q:"A patient is on bed rest. The most common site for pressure ulcer development in the supine position is:", o:["Elbow","Sacrum and heels","Knee","Shoulder"], a:1, e:"In the supine position body weight rests on the occiput, scapulae, sacrum and heels; the sacrum and heels are the most common pressure-ulcer sites.", rq:"How often should the position of an immobile patient be changed to prevent pressure ulcers?", ra:"Every 2 hours", re:"Two-hourly repositioning relieves pressure before tissue damage occurs, along with skin care and a pressure-relieving mattress."},
+    {s:"Fundamentals of Nursing", q:"The normal range of respiratory rate in a resting adult is:", o:["8–12 per minute","12–20 per minute","20–28 per minute","28–36 per minute"], a:1, e:"A healthy adult at rest breathes 12–20 times per minute. Rates below 12 (bradypnoea) or above 20 (tachypnoea) need evaluation.", rq:"The normal respiratory rate of a newborn baby is:", ra:"30–60 per minute", re:"Newborns breathe much faster than adults, normally 30–60 breaths per minute."},
+    {s:"Fundamentals of Nursing", q:"Which nursing action is most important before transferring a patient from bed to a wheelchair for the first time after surgery?", o:["Give a full bed bath","Check the patient's blood pressure and ask about dizziness","Remove the IV line","Serve breakfast"], a:1, e:"Post-operative patients often develop orthostatic hypotension; checking BP and dizziness, and dangling the legs first, prevents falls during the first transfer.", rq:"Dangling the legs over the side of the bed before standing helps to prevent:", ra:"Orthostatic (postural) hypotension and fainting", re:"Dangling allows the circulation to adjust gradually to the upright position."},
+    {s:"Fundamentals of Nursing", q:"In cardiopulmonary resuscitation (CPR) of an adult, the recommended compression-to-ventilation ratio for a single rescuer is:", o:["15:2","30:2","5:1","10:2"], a:1, e:"Adult CPR uses 30 compressions to 2 breaths for one or two rescuers, with compressions at 100–120 per minute and 5–6 cm depth.", rq:"The correct hand position for chest compression in an adult is:", ra:"Centre of the chest, on the lower half of the sternum", re:"Compressions over the lower half of the sternum compress the heart effectively between the sternum and spine."},
+    {s:"Fundamentals of Nursing", q:"A conscious patient with diabetes feels shaky and sweaty and the glucometer reads 55 mg/dL. The nurse's first action is to:", o:["Give insulin immediately","Give fast-acting sugar such as glucose or fruit juice","Make the patient walk","Call the family"], a:1, e:"This is hypoglycaemia. A conscious patient who can swallow should immediately receive fast-acting carbohydrate (the 15–15 rule: 15 g fast sugar, recheck after 15 minutes).", rq:"If a hypoglycaemic patient is unconscious, the nurse should give:", ra:"IV 50% dextrose (or glucagon if no IV access)", re:"Nothing is given by mouth to an unconscious patient because of aspiration risk; IV dextrose raises blood glucose rapidly."},
+    {s:"Fundamentals of Nursing", q:"Which colour-coded bag is used in Nepal's health-care waste management for infectious waste?", o:["Blue","Green","Red","Black"], a:2, e:"Under Nepal's health-care waste management guideline, red bags/containers are used for infectious waste, black for general waste and blue for non-risk recyclable items like glass and plastic.", rq:"Sharps (needles, blades) should be disposed of in:", ra:"A puncture-proof safety box / sharps container", re:"Sharps go directly into a puncture-resistant container without recapping, to prevent needle-stick injuries."},
+    {s:"Fundamentals of Nursing", q:"The Glasgow Coma Scale (GCS) assesses all of the following EXCEPT:", o:["Eye opening","Verbal response","Motor response","Pupil size"], a:3, e:"GCS has only three components — eye opening (4), verbal response (5) and motor response (6) — giving a score from 3 to 15. Pupil reaction is assessed separately.", rq:"The lowest possible GCS score is:", ra:"3", re:"Each of the three components scores a minimum of 1, so the lowest total is 3, indicating deep coma."},
+    {s:"Fundamentals of Nursing", q:"A nurse notes that a patient's urine output is 15 mL/hour. This condition is termed:", o:["Polyuria","Anuria","Oliguria","Dysuria"], a:2, e:"Oliguria is urine output below about 400–500 mL/day (roughly <0.5 mL/kg/hour). Anuria is near-total absence (<100 mL/day) and polyuria is excessive output.", rq:"The minimum acceptable urine output for an adult is:", ra:"0.5 mL/kg/hour (about 30 mL/hour)", re:"Urine output below 0.5 mL/kg/hour suggests inadequate renal perfusion and possible acute kidney injury."},
+    {s:"Fundamentals of Nursing", q:"Which of the following best describes 'empathy' in nurse–patient communication?", o:["Feeling sorry for the patient","Understanding and sharing the patient's feelings","Agreeing with everything the patient says","Giving advice to the patient"], a:1, e:"Empathy means understanding the patient's feelings and communicating that understanding, while sympathy is feeling pity, which can cloud professional judgement.", rq:"A therapeutic communication technique in which the nurse repeats the patient's main idea in her own words is:", ra:"Restating / paraphrasing", re:"Restating shows the patient they were heard and encourages them to continue talking."},
+    {s:"Fundamentals of Nursing", q:"The nurse is preparing a sterile field. Which action breaks sterility?", o:["Keeping sterile items above waist level","Reaching over the sterile field","Opening the pack away from the body","Keeping the field in view at all times"], a:1, e:"Reaching over a sterile field lets microorganisms from the nurse's arm and clothing fall onto it. Sterile items are also kept above waist level and within vision.", rq:"Once a sterile pack is opened, the border considered unsterile is:", ra:"The outer 1 inch (2.5 cm) edge of the field", re:"The 1-inch margin around a sterile field is treated as contaminated because it is in contact with the unsterile surface."},
+    {s:"Fundamentals of Nursing", q:"According to Maslow's hierarchy, which need must be met first?", o:["Self-esteem","Safety","Physiological needs","Self-actualisation"], a:2, e:"Maslow's pyramid starts with physiological needs — air, food, water, rest — which must be satisfied before safety, love, esteem and self-actualisation.", rq:"In an emergency, the nurse's first priority according to the ABC rule is:", ra:"Airway", re:"Airway, Breathing, Circulation — an obstructed airway kills fastest, so it is always assessed and secured first."},
+    {s:"Fundamentals of Nursing", q:"A blood pressure reading of 150/95 mmHg in an adult is classified as:", o:["Normal","Hypotension","Hypertension","Isolated diastolic hypotension"], a:2, e:"Blood pressure of 140/90 mmHg or above is hypertension. Normal adult BP is below 120/80 mmHg.", rq:"When measuring BP, a cuff that is too small will give a:", ra:"Falsely high reading", re:"A small cuff needs more pressure to compress the artery, overestimating BP; a too-large cuff gives a falsely low reading."},
+    {s:"Fundamentals of Nursing", q:"For an unconscious patient, oral hygiene should be performed with the patient placed in:", o:["Supine position","Side-lying position","Fowler's position","Prone position"], a:1, e:"The side-lying position lets secretions and water drain out of the mouth instead of being aspirated into the lungs of an unconscious patient.", rq:"Aspiration during oral care can be further reduced by using:", ra:"A small amount of fluid and suction apparatus ready at hand", re:"Minimal fluid, a padded tongue depressor and suction prevent fluid entering the airway."},
+    {s:"Fundamentals of Nursing", q:"Cold application (cold compress) to an injured ankle mainly helps by:", o:["Increasing blood flow to the area","Causing vasoconstriction and reducing swelling","Killing bacteria","Relaxing muscles permanently"], a:1, e:"Cold causes vasoconstriction, which reduces bleeding, swelling and pain in an acute injury during the first 24–48 hours.", rq:"Hot application should be AVOIDED in:", ra:"Acute inflammation and fresh bleeding", re:"Heat causes vasodilation and can increase bleeding and swelling in acute injury, so it is contraindicated in the first 24–48 hours."},
+
+    /* ---------- Adult & Geriatric Nursing (26) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A patient arrives with crushing central chest pain radiating to the left arm. The nurse's priority action is to:", o:["Give a full meal","Stop activity, sit the patient up, give oxygen and call for help","Start vigorous exercise","Give oral fluids in large amount"], a:1, e:"Suspected myocardial infarction: rest reduces myocardial oxygen demand, upright position eases breathing, and oxygen plus rapid medical help (ECG, aspirin, MONA protocol) limit heart-muscle damage.", rq:"The classic ECG change in acute ST-elevation myocardial infarction (STEMI) is:", ra:"ST-segment elevation", re:"ST elevation indicates full-thickness myocardial injury and needs urgent reperfusion (thrombolysis or PCI)."},
+    {s:"Adult & Geriatric Nursing", q:"Which sign is most typical of right-sided heart failure?", o:["Pink frothy sputum","Peripheral oedema and raised JVP","Orthopnoea","Crackles in the lungs"], a:1, e:"Right-sided failure causes systemic venous congestion — ankle oedema, raised jugular venous pressure, hepatomegaly and weight gain. Pink frothy sputum, orthopnoea and crackles indicate left-sided failure.", rq:"The most reliable daily indicator of fluid retention in heart failure is:", ra:"Daily body weight", re:"A gain of 1 kg roughly equals 1 litre of retained fluid, so daily weight detects fluid overload earlier than visible oedema."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with COPD is receiving oxygen. The target oxygen saturation (SpO2) should generally be kept at:", o:["100%","88–92%","75–80%","Above 98% at all times"], a:1, e:"In COPD, excessive oxygen can suppress the hypoxic drive and worsen CO2 retention, so guidelines target SpO2 88–92%.", rq:"The characteristic chest shape in long-standing COPD/emphysema is:", ra:"Barrel chest", re:"Air trapping increases the antero-posterior diameter of the chest, producing a barrel shape."},
+    {s:"Adult & Geriatric Nursing", q:"Peaked (tented) T waves on an ECG are an early sign of:", o:["Hypokalaemia","Hyperkalaemia","Hypocalcaemia","Hyponatraemia"], a:1, e:"Hyperkalaemia produces peaked T waves, widened QRS and can progress to fatal arrhythmia; it is common in renal failure and needs urgent treatment (calcium gluconate, insulin-dextrose).", rq:"A flattened T wave with a prominent U wave on ECG suggests:", ra:"Hypokalaemia", re:"Low potassium flattens the T wave and produces a U wave; it also increases the risk of digoxin toxicity."},
+    {s:"Adult & Geriatric Nursing", q:"The 'FAST' assessment for stroke includes all EXCEPT:", o:["Face drooping","Arm weakness","Speech difficulty","Temperature check"], a:3, e:"FAST = Face, Arm, Speech, Time. Temperature is not part of it. Recognising stroke quickly matters because thrombolysis must be given within about 3–4.5 hours of onset.", rq:"The most common type of stroke is:", ra:"Ischaemic stroke", re:"About 80–85% of strokes are ischaemic (blocked vessel); the rest are haemorrhagic."},
+    {s:"Adult & Geriatric Nursing", q:"Two days after abdominal surgery, the patient reports a sudden 'giving way' feeling and the wound opens with bowel visible. The nurse should:", o:["Push the bowel back inside","Cover it with a sterile saline-soaked dressing and inform the surgeon immediately","Give the patient food","Apply a tight bandage and wait"], a:1, e:"This is wound dehiscence/evisceration — a surgical emergency. The bowel is kept moist with sterile saline dressing, the patient kept nil by mouth and the surgeon informed for urgent repair.", rq:"Wound dehiscence is most likely to occur on which post-operative day?", ra:"Around the 7th–10th post-operative day", re:"Dehiscence typically occurs when sutures hold but the healing wound is still weak, about a week after surgery."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with type 2 diabetes has an HbA1c report. Good long-term glycaemic control is generally indicated by HbA1c of:", o:["Below 5%","Below 7%","Below 9%","Below 11%"], a:1, e:"HbA1c reflects average blood glucose over the previous 2–3 months; a target below 7% is generally accepted as good control for most adults with diabetes.", rq:"HbA1c measures the average blood glucose of approximately the past:", ra:"2–3 months", re:"Glucose attaches to haemoglobin for the life of the red cell, which is about 120 days, so HbA1c reflects 2–3 months of control."},
+    {s:"Adult & Geriatric Nursing", q:"A diabetic patient who took insulin but skipped lunch is sweating, trembling and confused. These are signs of:", o:["Hyperglycaemia","Hypoglycaemia","Diabetic ketoacidosis","Hyperosmolar coma"], a:1, e:"Insulin without food drives blood glucose down; sweating, tremor, hunger and confusion are classic adrenergic and neuroglycopenic signs of hypoglycaemia.", rq:"The three classic symptoms of hyperglycaemia (the 3 Ps) are:", ra:"Polyuria, polydipsia and polyphagia", re:"Excess glucose causes osmotic diuresis (polyuria), dehydration with thirst (polydipsia) and cellular starvation with hunger (polyphagia)."},
+    {s:"Adult & Geriatric Nursing", q:"For a patient with newly diagnosed pulmonary tuberculosis, the nurse should implement:", o:["Contact precautions only","Airborne precautions and a separate/negative-pressure room","No precautions needed","Droplet precautions only"], a:1, e:"TB spreads through airborne droplet nuclei, so airborne precautions, respiratory isolation and an N95 mask for staff are required, along with DOTS therapy.", rq:"Under the DOTS strategy, anti-TB drugs are given:", ra:"Under direct observation of a health worker/treatment supporter", re:"Directly observed treatment ensures adherence and prevents drug resistance (MDR-TB)."},
+    {s:"Adult & Geriatric Nursing", q:"The earliest sign of hypovolaemic shock is usually:", o:["Very low blood pressure","Tachycardia and restlessness","No urine output","Cold blue extremities"], a:1, e:"The body compensates for volume loss first by increasing heart rate; restlessness comes from reduced cerebral perfusion. Hypotension is a late sign, especially in young patients.", rq:"The most accurate early indicator of tissue perfusion in shock is:", ra:"Level of consciousness and urine output", re:"Changes in sensorium and urine output below 0.5 mL/kg/hour reflect failing perfusion before blood pressure falls."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with chronic kidney disease should be advised a diet that is:", o:["High protein and high potassium","Low protein, low potassium and low salt","High salt and high fluid","Only carbohydrates"], a:1, e:"In CKD the kidneys cannot excrete potassium, sodium and nitrogenous waste, so protein, potassium, sodium and fluid are restricted according to the stage of disease.", rq:"The most common cause of chronic kidney disease worldwide is:", ra:"Diabetes mellitus", re:"Diabetic nephropathy is the leading cause of CKD, followed by hypertension."},
+    {s:"Adult & Geriatric Nursing", q:"An elderly patient suddenly becomes confused, restless and disoriented over one day. This acute change most likely indicates:", o:["Dementia","Delirium","Depression","Normal ageing"], a:1, e:"Delirium has an acute onset with fluctuating consciousness and is usually caused by a medical problem (infection, dehydration, drugs). Dementia develops slowly over years.", rq:"The most common cause of dementia in the elderly is:", ra:"Alzheimer's disease", re:"Alzheimer's disease accounts for the majority of dementia cases and causes progressive memory loss."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with peptic ulcer disease reports sudden severe 'board-like' rigid abdominal pain. The nurse suspects:", o:["Constipation","Perforation of the ulcer","Gastritis","Food poisoning"], a:1, e:"Sudden severe pain with a rigid, board-like abdomen suggests perforation, spilling gastric contents into the peritoneum and causing peritonitis — a surgical emergency.", rq:"The most common site of peptic ulcer is:", ra:"The duodenum", re:"Duodenal ulcers are more common than gastric ulcers and typically cause pain that improves with food."},
+    {s:"Adult & Geriatric Nursing", q:"After a total thyroidectomy, the nurse should watch for which complication in the first 24 hours?", o:["Hypoglycaemia","Bleeding and airway obstruction from neck haematoma","Urinary retention only","Constipation"], a:1, e:"Post-thyroidectomy bleeding can form a neck haematoma that compresses the trachea; stridor and neck swelling are danger signs. Hypocalcaemia from parathyroid damage is the other key watch.", rq:"Chvostek's and Trousseau's signs indicate:", ra:"Hypocalcaemia", re:"Low calcium increases neuromuscular excitability; these signs may appear after accidental parathyroid removal during thyroid surgery."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with cirrhosis of the liver develops ascites. The nurse should monitor daily:", o:["Only temperature","Abdominal girth and body weight","Hair growth","Visual acuity"], a:1, e:"Daily weight and abdominal girth measurement track fluid accumulation and the response to diuretics and salt restriction in ascites.", rq:"The main dietary advice for a patient with ascites is:", ra:"Sodium (salt) restriction", re:"Restricting sodium reduces fluid retention; diuretics like spironolactone are commonly added."},
+    {s:"Adult & Geriatric Nursing", q:"The priority nursing diagnosis for a patient in acute asthma attack is:", o:["Deficient knowledge","Ineffective airway clearance / impaired gas exchange","Disturbed sleep pattern","Imbalanced nutrition"], a:1, e:"In an acute attack, bronchospasm and mucus threaten oxygenation, so airway and gas exchange take priority over teaching or nutrition.", rq:"The drug of choice to relieve acute bronchospasm in asthma is:", ra:"Salbutamol (a short-acting beta-2 agonist)", re:"Inhaled salbutamol rapidly relaxes bronchial smooth muscle and is the first-line reliever in an acute attack."},
+    {s:"Adult & Geriatric Nursing", q:"A patient on long-term corticosteroid therapy should be taught that the drug must:", o:["Be stopped suddenly when feeling better","Be tapered gradually, never stopped abruptly","Be taken only on an empty stomach","Be doubled if a dose is missed"], a:1, e:"Long-term steroids suppress the adrenal glands; sudden withdrawal can cause a life-threatening adrenal crisis, so the dose is tapered slowly.", rq:"A well-known long-term side effect of corticosteroids is:", ra:"Hyperglycaemia / osteoporosis / weight gain (Cushingoid features)", re:"Steroids raise blood sugar, thin bones and redistribute fat, so glucose and bone health are monitored."},
+    {s:"Adult & Geriatric Nursing", q:"For a patient with a fractured femur in skeletal traction, the nurse should check the traction by ensuring:", o:["Weights rest on the floor","Weights hang freely and ropes move in the pulleys","Weights are removed at night","The patient lifts the weights during exercise"], a:1, e:"Traction works only when weights hang freely with unobstructed ropes and correct body alignment; weights resting on the floor or bed destroy the pulling force.", rq:"The main purpose of traction is to:", ra:"Reduce and immobilise the fracture and relieve muscle spasm", re:"Steady traction aligns bone fragments, reduces pain from spasm and maintains the length of the limb."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with benign prostatic hyperplasia (BPH) most commonly presents with:", o:["Haematuria only","Difficulty starting urination, weak stream and nocturia","Complete absence of symptoms","Fever and chills"], a:1, e:"An enlarged prostate obstructs the urethra, causing hesitancy, weak stream, dribbling, frequency and nocturia in older men.", rq:"After TURP (transurethral resection of prostate), continuous bladder irrigation is done to:", ra:"Prevent clot formation and urinary obstruction", re:"Irrigation washes out blood and clots so the catheter does not block; pink urine is expected initially."},
+    {s:"Adult & Geriatric Nursing", q:"The most common early symptom of colorectal cancer is:", o:["Severe vomiting","Change in bowel habits and blood in stool","Jaundice","Chest pain"], a:1, e:"A persistent change in bowel habit, rectal bleeding and unexplained anaemia are the classic early presentations of colorectal cancer.", rq:"The screening test that detects hidden (occult) blood in stool is:", ra:"Faecal occult blood test (FOBT)", re:"FOBT detects microscopic bleeding that may be an early sign of colorectal cancer or polyps."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with Parkinson's disease typically shows:", o:["Intention tremor only","Resting tremor, rigidity and bradykinesia","Sudden paralysis","Loss of vision"], a:1, e:"Parkinson's classic triad is tremor at rest, muscle rigidity and bradykinesia (slow movement), with a shuffling gait, due to dopamine deficiency in the basal ganglia.", rq:"The main drug used in Parkinson's disease is:", ra:"Levodopa (combined with carbidopa)", re:"Levodopa is converted to dopamine in the brain and replaces the deficient neurotransmitter."},
+    {s:"Adult & Geriatric Nursing", q:"In an elderly patient, the most common cause of falls at home is:", o:["Too much exercise","Environmental hazards and muscle weakness (with polypharmacy)","Eating too much","Reading in dim light only"], a:1, e:"Falls in older people are multifactorial — loose rugs, poor lighting, weak muscles, poor vision and sedative/antihypertensive drugs all contribute; nurses assess and reduce these risks.", rq:"The fracture most commonly resulting from a fall in an elderly osteoporotic woman is:", ra:"Fracture of the neck of femur (hip fracture)", re:"Osteoporotic bone breaks easily at the hip, wrist (Colles) and spine during minor falls."},
+    {s:"Adult & Geriatric Nursing", q:"A post-operative patient has a nasogastric tube. Before starting tube feeding, the most important check is:", o:["Colour of the tube","Correct placement of the tube","Patient's appetite","Room temperature"], a:1, e:"Feeding into a misplaced tube (e.g. in the airway) can cause fatal aspiration; placement is confirmed by aspirating gastric contents and checking pH (and X-ray when in doubt).", rq:"During tube feeding, the patient's head should be elevated at least:", ra:"30–45 degrees", re:"Semi-upright positioning during and for 30–60 minutes after feeding reduces the risk of aspiration."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with gastro-oesophageal reflux disease (GERD) should be advised to:", o:["Lie down immediately after meals","Take small, frequent meals and avoid lying down for 2–3 hours after eating","Eat large spicy meals at night","Drink more alcohol"], a:1, e:"Small meals reduce gastric pressure, and staying upright uses gravity to keep acid in the stomach; late-night and spicy meals worsen reflux.", rq:"The drug class most commonly used to suppress gastric acid in GERD is:", ra:"Proton pump inhibitors (e.g. omeprazole, pantoprazole)", re:"PPIs block the final step of acid production in parietal cells and are more effective than H2 blockers."},
+    {s:"Adult & Geriatric Nursing", q:"The nurse is caring for a patient with a colostomy. Healthy stoma appearance is:", o:["Pale and dry","Pink/red and moist","Black and hard","Blue and swollen"], a:1, e:"A healthy stoma is pink to red and moist because of its rich blood supply; pale, dark or black colour suggests poor blood supply and must be reported.", rq:"The best time to change a colostomy appliance is:", ra:"When the bowel is least active — e.g. before breakfast", re:"Changing the appliance when output is minimal (morning before food) makes the procedure cleaner and easier."},
+    {s:"Adult & Geriatric Nursing", q:"A patient receiving blood transfusion develops fever, chills and back pain within 15 minutes. The nurse's first action is to:", o:["Slow the transfusion and give paracetamol","Stop the transfusion immediately and inform the doctor","Finish the unit quickly","Remove the IV cannula"], a:1, e:"These are signs of an acute haemolytic transfusion reaction. Stop the transfusion, keep the vein open with normal saline through new tubing, inform the doctor and return the blood bag for investigation.", rq:"Before starting a transfusion, the blood group and cross-match must be verified by:", ra:"Two nurses checking the bag label against the patient's identification", re:"Independent double-checking of patient identity, blood group and unit number prevents fatal ABO-incompatible transfusion."},
+
+    /* ---------- Midwifery & Gynaecological Nursing (20) ---------- */
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common cause of post-partum haemorrhage (PPH) is:", o:["Retained placenta","Uterine atony","Vaginal tear","Coagulation disorder"], a:1, e:"Failure of the uterus to contract after delivery (atony) accounts for about 70–80% of PPH. First management is uterine massage and oxytocin (remember the 4 Ts: Tone, Trauma, Tissue, Thrombin).", rq:"The first-line drug used to treat and prevent PPH is:", ra:"Oxytocin", re:"Oxytocin contracts the uterus firmly; active management of the third stage of labour with oxytocin greatly reduces PPH."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The drug of choice for treating and preventing convulsions in eclampsia is:", o:["Diazepam","Phenytoin","Magnesium sulphate","Calcium gluconate"], a:2, e:"Magnesium sulphate is the drug of choice for eclamptic fits; it depresses the CNS and relaxes smooth muscle. Its toxicity is monitored by respiratory rate, urine output and knee-jerk reflex.", rq:"The antidote for magnesium sulphate toxicity is:", ra:"Calcium gluconate", re:"Calcium gluconate (10 mL of 10% IV) reverses magnesium toxicity, which shows as respiratory depression and absent reflexes."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman at 32 weeks reports painless, bright-red vaginal bleeding. The most likely diagnosis is:", o:["Abruptio placentae","Placenta praevia","Threatened abortion","Ruptured uterus"], a:1, e:"Painless bright-red bleeding in late pregnancy is the hallmark of placenta praevia (placenta covering/near the cervix). Vaginal examination must NOT be done until praevia is excluded by ultrasound.", rq:"In abruptio placentae, the bleeding is characteristically:", ra:"Painful, with dark blood and a tense, tender uterus", re:"Abruption is premature separation of a normally placed placenta, causing painful bleeding and a hard 'woody' uterus."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The normal fetal heart rate (FHR) range is:", o:["80–100 bpm","110–160 bpm","160–200 bpm","60–90 bpm"], a:1, e:"Normal baseline FHR is 110–160 beats per minute. Below 110 is fetal bradycardia and above 160 is fetal tachycardia — both need evaluation.", rq:"Late decelerations of the fetal heart indicate:", ra:"Uteroplacental insufficiency", re:"Late decelerations begin after the contraction peak and suggest the placenta cannot supply enough oxygen to the fetus."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The APGAR score of a newborn is assessed at:", o:["1 and 5 minutes after birth","Only at birth","10 and 20 minutes after birth","1 hour after birth"], a:0, e:"APGAR (Appearance, Pulse, Grimace, Activity, Respiration) is scored at 1 and 5 minutes; a score of 7–10 is normal and reassuring.", rq:"An APGAR score of 0–3 indicates that the newborn:", ra:"Is severely depressed and needs immediate resuscitation", re:"Scores 4–6 indicate moderate depression needing support; 0–3 needs full resuscitation."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The average duration of the first stage of labour in a primigravida is about:", o:["2 hours","6 hours","12 hours","24 hours"], a:2, e:"The first stage (onset of true labour pains to full cervical dilatation) averages about 12 hours in a primigravida and about 6–8 hours in a multigravida.", rq:"Full dilatation of the cervix is:", ra:"10 cm", re:"The second stage of labour begins when the cervix is fully dilated (10 cm) and ends with the birth of the baby."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A partograph is used during labour mainly to:", o:["Record the baby's weight","Monitor the progress of labour and detect prolonged labour early","Prescribe drugs","Record antenatal visits"], a:1, e:"The partograph plots cervical dilatation, descent of the head and maternal/fetal condition against alert and action lines, so prolonged or obstructed labour is recognised and acted on in time.", rq:"On the partograph, crossing of which line indicates the need for action/referral?", ra:"The action line", re:"The alert line warns of slow progress; if the curve crosses the action line (4 hours to the right of the alert line), intervention or referral is needed."},
+    {s:"Midwifery & Gynaecological Nursing", q:"After normal delivery, the fundus of the uterus descends by approximately:", o:["2 cm per day","1 cm (one finger-breadth) per day","5 cm per day","It does not descend"], a:1, e:"Involution shrinks the uterus by about 1 cm per day; by about 10 days it is no longer palpable abdominally and by 6 weeks it returns to near pre-pregnant size.", rq:"Lochia rubra (red discharge) normally lasts for:", ra:"The first 3–4 days after delivery", re:"Lochia rubra (red) is followed by lochia serosa (pink-brown, up to ~10 days) and lochia alba (white, up to ~6 weeks)."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most reliable sign that ovulation has occurred is:", o:["Breast tenderness","A rise in basal body temperature","Increased appetite","Weight gain"], a:1, e:"Progesterone released after ovulation raises the basal body temperature by about 0.3–0.5°C, so a sustained rise confirms ovulation has taken place.", rq:"Ovulation normally occurs about how many days before the next menstruation?", ra:"14 days", re:"The luteal phase is fairly constant at 14 days, so ovulation occurs roughly 14 days before the next period."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A woman with an IUCD (Copper-T) should be taught to report immediately if she develops:", o:["Mild cramps on the first day","Severe lower abdominal pain, fever and foul discharge","Slight weight gain","Increased appetite"], a:1, e:"Pain, fever and foul-smelling discharge suggest pelvic inflammatory disease, a complication of IUCD use that needs prompt treatment. (Remember PAINS warning signs: Period late, Abdominal pain, Infection signs, Not feeling well, String missing.)", rq:"The Copper-T 380A is effective for how many years?", ra:"10–12 years", re:"The Cu-T 380A provides long-acting reversible contraception for about 10–12 years."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The commonest site of ectopic pregnancy is:", o:["Ovary","Fallopian tube (ampulla)","Cervix","Abdominal cavity"], a:1, e:"Over 95% of ectopic pregnancies implant in the fallopian tube, most often in the ampulla. Rupture causes internal bleeding and shock — a gynaecological emergency.", rq:"The classic triad of ectopic pregnancy is:", ra:"Amenorrhoea, abdominal pain and vaginal bleeding", re:"Missed period with pain and slight bleeding in early pregnancy should always raise suspicion of ectopic pregnancy."},
+    {s:"Midwifery & Gynaecological Nursing", q:"During pregnancy, the expected weight gain for a woman with a normal BMI is approximately:", o:["2–4 kg","5–7 kg","11–16 kg","20–25 kg"], a:2, e:"Recommended total gain is about 11.5–16 kg for a normal-BMI woman; too little gain risks a low-birth-weight baby and too much increases complications.", rq:"Iron and folic acid supplementation in pregnancy mainly prevents:", ra:"Anaemia and neural tube defects", re:"Folic acid (especially periconceptionally) prevents neural tube defects like spina bifida, and iron prevents maternal anaemia."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The hormone responsible for milk ejection ('let-down') reflex during breastfeeding is:", o:["Prolactin","Oxytocin","Oestrogen","Progesterone"], a:1, e:"Oxytocin contracts the myoepithelial cells of the breast and ejects milk; prolactin is responsible for milk production.", rq:"Colostrum is rich in which protective substance?", ra:"Immunoglobulin A (antibodies)", re:"Colostrum, the first yellowish milk, is rich in IgA and protects the newborn against infections."},
+    {s:"Midwifery & Gynaecological Nursing", q:"A pregnant woman's LMP was 10 January. Using Naegele's rule, her expected date of delivery (EDD) is:", o:["17 October","3 October","17 November","10 October"], a:0, e:"Naegele's rule: add 9 months and 7 days to the LMP (or add 7 days and subtract 3 months). 10 January + 7 days = 17, and +9 months = 17 October.", rq:"Naegele's rule assumes a menstrual cycle of:", ra:"28 days", re:"The rule is based on a regular 28-day cycle with ovulation on day 14."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common cause of maternal death in Nepal among the following is:", o:["Eclampsia","Post-partum haemorrhage","Sepsis","Obstructed labour"], a:1, e:"Haemorrhage — mainly post-partum haemorrhage — is the leading direct cause of maternal death in Nepal and worldwide, which is why skilled birth attendance and active management of the third stage are emphasised.", rq:"Skilled birth attendants and oxytocin at birth mainly help to prevent deaths from:", ra:"Post-partum haemorrhage", re:"Active management of the third stage of labour (AMTSL) reduces PPH by more than half."},
+    {s:"Midwifery & Gynaecological Nursing", q:"In pre-eclampsia, the two diagnostic features are:", o:["Fever and headache","Hypertension and proteinuria after 20 weeks of pregnancy","Oedema and weight loss","Anaemia and jaundice"], a:1, e:"Pre-eclampsia is BP ≥140/90 mmHg with proteinuria (≥300 mg/24 h) appearing after 20 weeks of gestation in a previously normotensive woman.", rq:"A danger (warning) sign of severe pre-eclampsia is:", ra:"Severe headache, blurred vision or epigastric pain", re:"These symptoms indicate worsening disease and risk of eclampsia, needing urgent hospital care."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The presenting part in a normal vertex presentation is:", o:["Brow","Occiput","Chin","Shoulder"], a:1, e:"In a well-flexed vertex presentation the occiput is the denominator/presenting part; the commonest position is left occiput anterior (LOA).", rq:"In breech presentation, the denominator is the:", ra:"Sacrum", re:"The denominator is the fixed bony point used to describe position — occiput in vertex, sacrum in breech, mentum (chin) in face."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Immediately after birth, the FIRST action for a normal newborn is to:", o:["Weigh the baby","Dry the baby, keep warm and clear the airway if needed","Give a bath","Cut the cord after 1 hour"], a:1, e:"Essential newborn care begins with drying and warming (skin-to-skin on the mother's chest) to prevent hypothermia, while assessing breathing; routine bathing is delayed at least 24 hours.", rq:"Delayed cord clamping is recommended at about:", ra:"1–3 minutes after birth", re:"Waiting 1–3 minutes improves the baby's iron stores and blood volume without increasing risk."},
+    {s:"Midwifery & Gynaecological Nursing", q:"Kangaroo Mother Care (KMC) is mainly used for:", o:["Full-term heavy babies","Low-birth-weight and preterm babies","Babies with congenital heart disease only","Babies of diabetic mothers"], a:1, e:"KMC — continuous skin-to-skin contact with exclusive breastfeeding — keeps preterm/low-birth-weight babies warm, supports feeding and reduces infection and mortality.", rq:"A baby is classified as low birth weight if the birth weight is below:", ra:"2500 grams", re:"Birth weight below 2500 g is low birth weight regardless of gestational age."},
+    {s:"Midwifery & Gynaecological Nursing", q:"The most common gynaecological cause of infertility in women is:", o:["Uterine fibroid","Tubal blockage (often after pelvic infection)","Cervical polyp","Ovarian cyst"], a:1, e:"Tubal factor — blockage or damage of the fallopian tubes, commonly following pelvic inflammatory disease or genital TB — is the leading female cause of infertility.", rq:"The test used to check tubal patency is:", ra:"Hysterosalpingography (HSG)", re:"HSG injects dye through the cervix and uses X-ray to show the uterine cavity and whether the tubes are open."},
+
+    /* ---------- Community Health Nursing (20) ---------- */
+    {s:"Community Health Nursing", q:"In the cold chain, most vaccines at the health-post level must be stored at a temperature of:", o:["−20°C","2°C to 8°C","10°C to 15°C","Room temperature"], a:1, e:"The cold chain maintains vaccines between +2°C and +8°C from manufacturer to beneficiary; freezing damages vaccines like DPT, TT and hepatitis B, while heat damages OPV and measles.", rq:"The device used to monitor whether a vaccine vial has been exposed to too much heat is the:", ra:"Vaccine Vial Monitor (VVM)", re:"The VVM colour changes with cumulative heat exposure; if the inner square matches or is darker than the outer circle, the vial must be discarded."},
+    {s:"Community Health Nursing", q:"According to IMNCI, 'fast breathing' for a child aged 2 months up to 12 months is a respiratory rate of:", o:["30 or more per minute","40 or more per minute","50 or more per minute","60 or more per minute"], a:2, e:"IMNCI cut-offs for fast breathing: ≥60/min below 2 months, ≥50/min at 2–12 months, and ≥40/min at 12 months–5 years.", rq:"A young infant below 2 months has fast breathing when the rate is:", ra:"60 or more per minute", re:"Young infants breathe faster, so their fast-breathing cut-off is higher than that of older children."},
+    {s:"Community Health Nursing", q:"Immunisation is an example of which level of prevention?", o:["Primary prevention","Secondary prevention","Tertiary prevention","Primordial prevention only"], a:0, e:"Primary prevention acts before disease occurs — health promotion and specific protection such as immunisation. Screening is secondary; rehabilitation is tertiary.", rq:"Screening for disease (e.g. Pap smear) is an example of:", ra:"Secondary prevention", re:"Secondary prevention detects and treats disease early, before complications develop."},
+    {s:"Community Health Nursing", q:"Prevalence of a disease refers to:", o:["Only new cases in a period","All existing cases (old + new) at a point or period of time","Deaths from the disease","Cases admitted to hospital"], a:1, e:"Prevalence counts all existing cases in a population at a given time, while incidence counts only new cases occurring during a period.", rq:"Incidence is best measured by which type of study?", ra:"Cohort (longitudinal) study", re:"A cohort follows people over time, so the number of new cases arising can be measured directly."},
+    {s:"Community Health Nursing", q:"A disease that is constantly present in a community at a low, expected level is called:", o:["Epidemic","Endemic","Pandemic","Sporadic"], a:1, e:"Endemic means the usual, constant presence of a disease in an area. An epidemic is occurrence clearly above the expected level; a pandemic spreads across countries/continents.", rq:"An epidemic affecting many countries across the world is called a:", ra:"Pandemic", re:"COVID-19 is a recent example of a pandemic."},
+    {s:"Community Health Nursing", q:"Herd immunity means:", o:["Immunity from animal products","Protection of unvaccinated people because most of the population is immune","Immunity only in children","Immunity after natural infection only"], a:1, e:"When a high proportion of the community is immune, transmission is interrupted and even unvaccinated people are indirectly protected — this is herd immunity.", rq:"Herd immunity is most important for protecting people who:", ra:"Cannot be vaccinated (e.g. newborns, immunocompromised patients)", re:"These vulnerable groups depend on high vaccination coverage in the surrounding population."},
+    {s:"Community Health Nursing", q:"Under Nepal's National Immunisation Programme, the first dose of Measles-Rubella (MR) vaccine is given at the age of:", o:["At birth","6 weeks","9 months","15 months"], a:2, e:"In Nepal's schedule, MR first dose is given at 9 months and the second dose at 15 months. BCG and OPV-0 are given at birth; pentavalent at 6, 10 and 14 weeks.", rq:"BCG vaccine is given at:", ra:"Birth (as early as possible)", re:"BCG protects against severe forms of tuberculosis such as TB meningitis and miliary TB in children."},
+    {s:"Community Health Nursing", q:"In Nepal, Vitamin A supplementation is given to children of which age group?", o:["0–6 months","6 months to 5 years","5–10 years","Only pregnant women"], a:1, e:"Nepal's national Vitamin A programme gives high-dose vitamin A every 6 months to children aged 6 months–5 years, largely distributed by FCHVs.", rq:"The dose of vitamin A for a child above 12 months is:", ra:"200,000 IU", re:"Children 6–12 months receive 100,000 IU and those above 12 months receive 200,000 IU."},
+    {s:"Community Health Nursing", q:"For a child with 'some dehydration' (IMNCI Plan B), ORS is given in the first 4 hours approximately:", o:["25 mL/kg","50 mL/kg","75 mL/kg","150 mL/kg"], a:2, e:"Plan B uses about 75 mL/kg of ORS over 4 hours, then the child is reassessed. Severe dehydration (Plan C) needs rapid IV fluids (e.g. Ringer's lactate).", rq:"Along with ORS, diarrhoea management in children includes zinc for:", ra:"10–14 days", re:"Zinc supplementation shortens the diarrhoea episode and reduces the chance of further episodes in the following months."},
+    {s:"Community Health Nursing", q:"The residual chlorine level in safely chlorinated drinking water should be about:", o:["0.2–0.5 mg/L","2–5 mg/L","10 mg/L","0.02 mg/L"], a:0, e:"A free residual chlorine of 0.2–0.5 mg/L after 30 minutes of contact time indicates adequate disinfection with continuing protection.", rq:"The most common method of purifying water at household level in Nepal includes SODIS, which uses:", ra:"Sunlight (solar disinfection in PET bottles)", re:"SODIS exposes clear water in transparent bottles to strong sunlight for about 6 hours to inactivate pathogens."},
+    {s:"Community Health Nursing", q:"Female Community Health Volunteers (FCHVs) in Nepal are mainly responsible for:", o:["Performing surgeries","Health promotion, family planning motivation and community-level maternal-child health services","Running district hospitals","Laboratory diagnosis"], a:1, e:"FCHVs are the backbone of community health in Nepal — they promote immunisation, family planning, safe motherhood, vitamin A distribution and health education at ward level.", rq:"The FCHV programme in Nepal was started in:", ra:"1988 AD (2045 BS)", re:"The programme began in 1988 and now covers every ward of the country with around 50,000 volunteers."},
+    {s:"Community Health Nursing", q:"The 'epidemiological triad' of disease causation consists of:", o:["Doctor, nurse and patient","Agent, host and environment","Water, air and soil","Bacteria, virus and fungus"], a:1, e:"Disease results from the interaction of the agent (e.g. organism/toxin), the host (susceptibility) and the environment (conditions favouring contact).", rq:"Breaking the chain of infection at its weakest link is the basis of:", ra:"Infection prevention and control measures", re:"Removing the agent, protecting the host or blocking transmission (e.g. hand hygiene) interrupts the chain of infection."},
+    {s:"Community Health Nursing", q:"A home visit by a community health nurse is best planned by:", o:["Visiting only when there is a problem","Prioritising families at risk and preparing a home-visit bag and objectives","Visiting rich families first","Going without any record"], a:1, e:"Home visiting is purposeful: at-risk families (pregnant women, newborns, malnourished children) are prioritised, and the nurse carries a home-visit bag with records and supplies.", rq:"The main purpose of the home-visit (nursing) bag is to:", ra:"Carry sterile and clean supplies so aseptic technique can be maintained in the home", re:"Bag technique prevents cross-contamination between homes and keeps equipment organised for procedures."},
+    {s:"Community Health Nursing", q:"Which of the following is a water-borne disease?", o:["Malaria","Cholera","Dengue","Tuberculosis"], a:1, e:"Cholera spreads through contaminated water and food. Malaria and dengue are vector-borne (mosquito), and TB is airborne.", rq:"The causative organism of cholera is:", ra:"Vibrio cholerae", re:"Vibrio cholerae toxin causes profuse 'rice-water' diarrhoea leading to rapid dehydration."},
+    {s:"Community Health Nursing", q:"Dengue fever is transmitted by the bite of:", o:["Anopheles mosquito","Aedes aegypti mosquito","Sandfly","Housefly"], a:1, e:"Dengue (and chikungunya, Zika) is transmitted by Aedes aegypti, a day-biting mosquito that breeds in clean stored water.", rq:"Malaria is transmitted by which mosquito?", ra:"Female Anopheles mosquito", re:"Only female Anopheles mosquitoes transmit Plasmodium parasites to humans."},
+    {s:"Community Health Nursing", q:"The safest permanent method of excreta (human waste) disposal in a rural community is:", o:["Open defecation","A sanitary (water-seal/pit) latrine","Throwing into the river","Burning in the open"], a:1, e:"A sanitary latrine safely separates excreta from flies, water and hands, breaking the faeco-oral transmission route of many diseases.", rq:"Open Defecation Free (ODF) status means:", ra:"Every household in the area has and uses a toilet, with no open defecation", re:"Nepal was declared ODF in 2019 after a nationwide sanitation campaign."},
+    {s:"Community Health Nursing", q:"According to WHO, health is a state of complete physical, mental and social well-being and not merely:", o:["Absence of disease or infirmity","Absence of pain","Absence of fever","Absence of disability"], a:0, e:"WHO's 1948 definition emphasises complete physical, mental and social well-being, not merely the absence of disease or infirmity.", rq:"Primary health care is based on the declaration of:", ra:"Alma-Ata (1978)", re:"The Alma-Ata Declaration defined primary health care and the goal of 'Health for All'."},
+    {s:"Community Health Nursing", q:"Crude birth rate is calculated per:", o:["100 population","1,000 population","10,000 population","100,000 population"], a:1, e:"Crude birth rate = (number of live births in a year ÷ mid-year population) × 1,000.", rq:"Infant mortality rate is expressed per:", ra:"1,000 live births", re:"IMR counts deaths of infants under 1 year of age per 1,000 live births in the same year."},
+    {s:"Community Health Nursing", q:"The most important single intervention to prevent diarrhoeal diseases in a community is:", o:["Giving antibiotics to everyone","Safe water, sanitation and handwashing with soap","Closing schools","Distributing vitamins"], a:1, e:"Most diarrhoeal diseases are faeco-oral; safe drinking water, sanitary excreta disposal and handwashing at critical times cut transmission far more than treatment alone.", rq:"Handwashing with soap is most critical:", ra:"After defecation and before preparing/eating food", re:"These two moments block the main faeco-oral routes — after toilet use and before food handling."},
+    {s:"Community Health Nursing", q:"In school health services, the school health nurse's screening mainly detects:", o:["Only dental problems","Vision, hearing, nutritional and other health problems early","Only injuries","Nothing important"], a:1, e:"School health screening checks growth, vision, hearing, teeth, skin and general health so problems are referred and treated early in childhood.", rq:"The commonest nutritional problem detected in school children in Nepal is:", ra:"Under-nutrition (stunting/underweight) and anaemia", re:"Chronic under-nutrition causes stunting, which affects learning as well as growth."},
+
+    /* ---------- Child Health Nursing (14) ---------- */
+    {s:"Child Health Nursing", q:"A normal child is able to sit without support at about the age of:", o:["3 months","6 months","12 months","18 months"], a:1, e:"Most infants sit without support by about 6 months (range 5–8 months). Social smile appears at ~2 months and head control at ~3–4 months.", rq:"A child normally starts walking alone at about:", ra:"12–15 months", re:"Independent walking is expected by 12–15 months; not walking by 18 months needs evaluation."},
+    {s:"Child Health Nursing", q:"The presence of oedema (swelling of both feet) in a malnourished child is the hallmark of:", o:["Marasmus","Kwashiorkor","Rickets","Scurvy"], a:1, e:"Kwashiorkor is characterised by bilateral pitting oedema, hair changes (reddish, easily pluckable), skin lesions and apathy, mainly from protein deficiency. Marasmus shows severe wasting without oedema.", rq:"A 'moon face' and flaky-paint dermatosis are seen in:", ra:"Kwashiorkor", re:"These features, with oedema and hair changes, distinguish kwashiorkor from the 'matchstick' limbs of marasmus."},
+    {s:"Child Health Nursing", q:"In neonatal resuscitation, the FIRST step for a baby who is not breathing after birth is to:", o:["Give chest compressions","Dry, warm, position the airway and stimulate","Give adrenaline","Start oxygen by mask immediately for 5 minutes"], a:1, e:"The initial steps of newborn resuscitation are: dry and warm, position the head, clear the airway if needed and stimulate breathing — most babies respond to these before ventilation is needed.", rq:"If the newborn's heart rate remains below 60/min despite effective ventilation, the next step is:", ra:"Start chest compressions", re:"Compressions are started at a 3:1 ratio with ventilation when the heart rate stays below 60/min."},
+    {s:"Child Health Nursing", q:"A skin pinch that goes back very slowly (2 seconds or more) in a child with diarrhoea indicates:", o:["No dehydration","Some dehydration","Severe dehydration","Overhydration"], a:2, e:"Very slow skin recoil, together with sunken eyes, lethargy and inability to drink, indicates severe dehydration needing urgent IV fluids (Plan C).", rq:"A child who is restless/irritable, has sunken eyes and drinks eagerly has:", ra:"Some dehydration", re:"These signs fit 'some dehydration', treated with ORS Plan B (75 mL/kg over 4 hours)."},
+    {s:"Child Health Nursing", q:"The first milk teeth (deciduous teeth) usually erupt at about:", o:["3 months","6 months","12 months","2 years"], a:1, e:"The lower central incisors usually erupt around 6 months; a full set of 20 deciduous teeth is complete by about 2.5–3 years.", rq:"The total number of deciduous (milk) teeth is:", ra:"20", re:"There are 20 milk teeth compared with 32 permanent teeth."},
+    {s:"Child Health Nursing", q:"A 2-year-old child normally can:", o:["Ride a bicycle","Build a tower of 6–7 blocks and speak short sentences","Read simple words","Tie shoelaces"], a:1, e:"By 2 years a toddler runs, builds a tower of about 6 blocks, uses 2–3 word sentences and shows parallel play. Tricycle riding comes at ~3 years and tying laces at ~5 years.", rq:"At what age does a child usually speak the first meaningful word (e.g. 'mama')?", ra:"Around 12 months", re:"Babbling starts at ~6 months and the first true words appear around the first birthday."},
+    {s:"Child Health Nursing", q:"Exclusive breastfeeding is recommended for the first:", o:["3 months","6 months","9 months","12 months"], a:1, e:"WHO and Nepal's guidelines recommend exclusive breastfeeding (no water or other food) for the first 6 months, then continued breastfeeding with complementary foods up to 2 years and beyond.", rq:"Complementary (weaning) foods should be started at:", ra:"6 completed months", re:"Starting at 6 months meets the growing baby's iron and energy needs while breastfeeding continues."},
+    {s:"Child Health Nursing", q:"The most common cause of acute diarrhoea in children under 5 years worldwide is:", o:["Cholera","Rotavirus","Salmonella","Giardia"], a:1, e:"Rotavirus is the leading cause of severe diarrhoea in young children; Nepal has included the rotavirus vaccine in the national immunisation schedule.", rq:"The rotavirus vaccine is given by which route?", ra:"Oral route", re:"Rotavirus vaccine drops are given orally along with the pentavalent/OPV visits in early infancy."},
+    {s:"Child Health Nursing", q:"A child with a barking cough, hoarse voice and inspiratory stridor most likely has:", o:["Asthma","Acute laryngotracheitis (croup)","Pneumonia","Foreign body in the ear"], a:1, e:"Croup (viral laryngotracheitis) causes subglottic swelling with a characteristic barking/brassy cough and stridor, usually in children 6 months–6 years, worse at night.", rq:"Wheeze heard mainly on expiration in a young child suggests:", ra:"Lower airway obstruction such as asthma or bronchiolitis", re:"Expiratory wheeze indicates narrowing of the small lower airways, while stridor comes from upper airway obstruction."},
+    {s:"Child Health Nursing", q:"The normal birth weight of a full-term Nepali newborn is approximately:", o:["1.5–2 kg","2.5–4 kg","4.5–5 kg","5–6 kg"], a:1, e:"A normal full-term newborn weighs about 2.5–4 kg (average ~3 kg) and normally loses up to 10% of birth weight in the first few days, regaining it by about 10–14 days.", rq:"A newborn normally regains its birth weight by:", ra:"10–14 days of life", re:"Physiological weight loss of up to 10% occurs in the first week and is regained by about two weeks."},
+    {s:"Child Health Nursing", q:"Physiological jaundice of the newborn usually appears:", o:["Within the first 24 hours","On the 2nd–3rd day of life","After 1 month","Only in preterm babies"], a:1, e:"Physiological jaundice appears after 24 hours (usually day 2–3) due to immature liver conjugation and normally clears within 1–2 weeks. Jaundice within 24 hours is pathological and needs urgent evaluation.", rq:"The main treatment for significant neonatal jaundice is:", ra:"Phototherapy", re:"Blue light converts bilirubin into a water-soluble form the baby can excrete; exchange transfusion is used in severe cases."},
+    {s:"Child Health Nursing", q:"According to Erikson, the developmental task of infancy (0–1 year) is:", o:["Autonomy vs shame","Trust vs mistrust","Initiative vs guilt","Industry vs inferiority"], a:1, e:"Consistent, loving care in the first year builds basic trust. Toddlerhood is autonomy vs shame/doubt; preschool is initiative vs guilt; school age is industry vs inferiority.", rq:"The developmental task of the toddler (1–3 years) is:", ra:"Autonomy vs shame and doubt", re:"Toddlers assert independence ('me do it'); over-restriction can produce shame and doubt."},
+    {s:"Child Health Nursing", q:"A child presents with high fever, drooling, and a 'thumbprint sign' on neck X-ray. The likely diagnosis is:", o:["Croup","Acute epiglottitis","Bronchiolitis","Tonsillitis"], a:1, e:"Acute epiglottitis (usually Haemophilus influenzae b) causes a swollen epiglottis ('thumbprint'), drooling and tripod sitting — an airway emergency; the throat should not be examined directly.", rq:"The 'steeple sign' on neck X-ray is seen in:", ra:"Croup (laryngotracheitis)", re:"Subglottic narrowing in croup looks like a church steeple on X-ray, unlike the thumbprint of epiglottitis."},
+    {s:"Child Health Nursing", q:"The dose of paracetamol for a child is calculated as:", o:["5 mg/kg per dose","10–15 mg/kg per dose","25 mg/kg per dose","Same as adult dose"], a:1, e:"Paediatric drug doses are weight-based; paracetamol is given at 10–15 mg/kg per dose every 4–6 hours, not exceeding the daily maximum.", rq:"Why are drug doses in children calculated by weight?", ra:"Children's body composition and drug metabolism differ from adults, so doses are scaled per kg body weight", re:"Weight-based dosing prevents under-treatment and toxicity in children of different sizes."},
+
+    /* ---------- Integrated Health Sciences (14) ---------- */
+    {s:"Integrated Health Sciences", q:"The normal pH range of arterial blood is:", o:["6.8–7.0","7.35–7.45","7.5–7.8","6.35–6.45"], a:1, e:"Blood pH is tightly regulated between 7.35 and 7.45; below 7.35 is acidosis and above 7.45 is alkalosis.", rq:"The organ that regulates blood pH fastest through CO2 removal is the:", ra:"Lungs", re:"Changing the breathing rate alters CO2 (carbonic acid) within minutes, while the kidneys act more slowly."},
+    {s:"Integrated Health Sciences", q:"The respiratory centre of the brain is located in the:", o:["Cerebrum","Cerebellum","Medulla oblongata","Hypothalamus"], a:2, e:"The medulla oblongata contains the respiratory and cardiovascular centres that control breathing rate and depth automatically.", rq:"Insulin is secreted by which cells of the pancreas?", ra:"Beta cells of the islets of Langerhans", re:"Beta cells secrete insulin; alpha cells secrete glucagon and delta cells secrete somatostatin."},
+    {s:"Integrated Health Sciences", q:"Before giving digoxin, the nurse must check the apical pulse for one full minute and withhold the drug if the pulse is below:", o:["100/min","80/min","60/min","50/min"], a:2, e:"Digoxin slows the heart and can cause dangerous bradycardia; it is withheld and reported if the adult apical pulse is below 60/min.", rq:"An early sign of digoxin toxicity is:", ra:"Nausea, vomiting and visual disturbances (yellow vision)", re:"Anorexia, nausea and seeing yellow-green halos are early toxicity signs; low potassium increases the risk."},
+    {s:"Integrated Health Sciences", q:"Nitroglycerin (NTG) for angina pain is given by the sublingual route mainly because it:", o:["Tastes better","Avoids first-pass metabolism in the liver and acts quickly","Is cheaper","Causes less headache"], a:1, e:"Sublingual NTG is absorbed directly into the systemic circulation through the oral mucosa, bypassing hepatic first-pass metabolism and relieving pain within 1–3 minutes.", rq:"First-pass metabolism occurs mainly in the:", ra:"Liver", re:"Orally swallowed drugs pass through the portal vein to the liver, where a portion is metabolised before reaching the circulation."},
+    {s:"Integrated Health Sciences", q:"Which of the following organisms is Gram-positive?", o:["Escherichia coli","Staphylococcus aureus","Salmonella typhi","Vibrio cholerae"], a:1, e:"Staphylococcus aureus retains crystal violet and appears purple — it is Gram-positive. E. coli, Salmonella and Vibrio are Gram-negative (pink).", rq:"Mycobacterium tuberculosis is identified by which special stain?", ra:"Ziehl-Neelsen (acid-fast) stain", re:"The waxy mycolic-acid cell wall makes TB bacilli acid-fast, retaining carbol fuchsin despite acid-alcohol."},
+    {s:"Integrated Health Sciences", q:"The most abundant white blood cell in normal human blood is the:", o:["Lymphocyte","Neutrophil","Monocyte","Eosinophil"], a:1, e:"Neutrophils make up about 50–70% of circulating WBCs and are the first line of defence against bacterial infection.", rq:"The normal total WBC count in an adult is approximately:", ra:"4,000–11,000 per cubic mm", re:"Counts above this suggest infection/inflammation (leukocytosis); low counts (leukopenia) increase infection risk."},
+    {s:"Integrated Health Sciences", q:"The chamber of the heart that receives oxygenated blood from the lungs is the:", o:["Right atrium","Right ventricle","Left atrium","Left ventricle"], a:2, e:"The four pulmonary veins bring oxygenated blood from the lungs into the left atrium; it then passes to the left ventricle, which pumps it to the body.", rq:"The largest artery of the body is the:", ra:"Aorta", re:"The aorta arises from the left ventricle and distributes oxygenated blood to the whole body."},
+    {s:"Integrated Health Sciences", q:"A drug given by the intravenous route has a bioavailability of:", o:["50%","75%","100%","25%"], a:2, e:"IV drugs enter the circulation directly and completely, so bioavailability is by definition 100%; oral drugs lose part of the dose to absorption barriers and first-pass metabolism.", rq:"The study of how the body absorbs, distributes, metabolises and excretes a drug is called:", ra:"Pharmacokinetics", re:"Pharmacodynamics, by contrast, is what the drug does to the body (its action and effects)."},
+    {s:"Integrated Health Sciences", q:"Which blood group is called the 'universal donor' for red cell transfusion?", o:["AB positive","O negative","A positive","B negative"], a:1, e:"O-negative red cells carry neither A/B antigens nor the Rh(D) antigen, so they can be given in an emergency to patients of any group.", rq:"The 'universal recipient' blood group is:", ra:"AB positive", re:"AB-positive patients have no anti-A/anti-B antibodies and are Rh positive, so they can receive red cells of any group."},
+    {s:"Integrated Health Sciences", q:"The normal glomerular filtration rate (GFR) in a healthy young adult is about:", o:["50 mL/min","85 mL/min","125 mL/min","200 mL/min"], a:2, e:"Normal GFR is around 125 mL/min/1.73 m²; a persistently low GFR defines and stages chronic kidney disease.", rq:"The functional unit of the kidney is the:", ra:"Nephron", re:"Each kidney contains about one million nephrons, where filtration, reabsorption and secretion occur."},
+    {s:"Integrated Health Sciences", q:"Which vitamin is essential for the synthesis of clotting factors in the liver?", o:["Vitamin A","Vitamin C","Vitamin K","Vitamin E"], a:2, e:"Vitamin K is required to activate clotting factors II, VII, IX and X; newborns receive vitamin K at birth to prevent haemorrhagic disease.", rq:"Warfarin acts as an anticoagulant by:", ra:"Antagonising vitamin K", re:"Warfarin blocks vitamin-K-dependent clotting factor synthesis in the liver, and its effect is monitored by INR/PT."},
+    {s:"Integrated Health Sciences", q:"The causative organism of typhoid (enteric) fever is:", o:["Shigella dysenteriae","Salmonella typhi","Entamoeba histolytica","Rotavirus"], a:1, e:"Typhoid fever is caused by Salmonella typhi, transmitted through contaminated food and water, and diagnosed by blood culture (first week) or the Widal test.", rq:"The Widal test is used in the diagnosis of:", ra:"Typhoid fever", re:"Widal detects agglutinating antibodies against Salmonella O and H antigens."},
+    {s:"Integrated Health Sciences", q:"Adrenaline (epinephrine) is the first-line drug in anaphylactic shock, given by which route?", o:["Oral","Intramuscular into the thigh (vastus lateralis)","Subcutaneous in the abdomen","Topical"], a:1, e:"IM adrenaline into the mid-outer thigh (0.5 mg of 1 mg/mL in adults) is the immediate, life-saving treatment for anaphylaxis; antihistamines and steroids are only supportive.", rq:"The earliest sign of anaphylaxis after an injection is often:", ra:"Skin flushing, itching and urticaria with a feeling of impending doom", re:"Rapid skin and airway involvement after a drug or sting should trigger immediate adrenaline and airway management."},
+    {s:"Integrated Health Sciences", q:"The normal serum potassium level is:", o:["135–145 mEq/L","3.5–5.0 mEq/L","8.5–10.5 mg/dL","0.5–1.5 mg/dL"], a:1, e:"Serum potassium is normally 3.5–5.0 mEq/L (135–145 mEq/L is sodium; 8.5–10.5 mg/dL is calcium). Both hypo- and hyperkalaemia affect the heart.", rq:"The most abundant cation inside the cell (intracellular) is:", ra:"Potassium (K+)", re:"Potassium is mainly intracellular, while sodium is the main extracellular cation."},
+
+    /* ---------- Management & Health Economics (7) ---------- */
+    {s:"Management & Health Economics", q:"In an emergency situation such as a mass-casualty disaster, the most appropriate leadership style for the nurse manager is:", o:["Democratic","Laissez-faire","Autocratic (directive)","Participative"], a:2, e:"In a crisis, quick decisions and clear commands save lives, so an autocratic/directive style is appropriate temporarily, even though democratic styles suit routine situations better.", rq:"A laissez-faire leadership style means the leader:", ra:"Gives the group almost complete freedom with minimal direction", re:"Laissez-faire works only with highly skilled, self-motivated staff and can cause confusion if used with inexperienced teams."},
+    {s:"Management & Health Economics", q:"The FIRST step of the management/planning process is:", o:["Budgeting","Situational analysis (assessing the current situation)","Evaluation","Recruitment"], a:1, e:"Planning starts with analysing the present situation (needs, resources, problems), then objectives are set, strategies chosen, and implementation and evaluation follow.", rq:"SWOT analysis is used to assess:", ra:"Strengths, Weaknesses, Opportunities and Threats", re:"SWOT examines internal strengths/weaknesses and external opportunities/threats before planning."},
+    {s:"Management & Health Economics", q:"'Span of control' in management refers to:", o:["The total budget of a unit","The number of subordinates one supervisor can effectively manage","The length of a duty shift","The size of the hospital building"], a:1, e:"Span of control (span of management) is the number of staff reporting directly to one supervisor; too wide a span reduces supervision quality.", rq:"Unity of command means each subordinate should:", ra:"Receive orders from one superior only", re:"A single boss prevents conflicting instructions and confusion about accountability."},
+    {s:"Management & Health Economics", q:"Supervision in nursing management is best described as:", o:["Punishing staff for mistakes","Guiding and supporting staff to improve the quality of work","Only checking attendance","Doing the staff's work for them"], a:1, e:"Supportive supervision focuses on guidance, feedback and problem-solving to improve performance and quality of care — not fault-finding alone.", rq:"The main purpose of performance appraisal is to:", ra:"Evaluate and improve an employee's job performance and development", re:"Appraisal identifies strengths and training needs and provides a basis for promotion and feedback."},
+    {s:"Management & Health Economics", q:"In health economics, 'cost-effectiveness' means:", o:["Choosing the cheapest option always","Achieving the best health outcome for the resources spent","Spending the maximum budget","Free services for all"], a:1, e:"Cost-effectiveness compares the cost of interventions with the health outcomes they produce, helping managers use limited resources where they give the greatest benefit.", rq:"The largest share of Nepal's health services is delivered through the:", ra:"Public (government) health system network of health posts, PHCCs and hospitals", re:"Nepal's public network — from community level to tertiary hospitals — provides the backbone of health care delivery."},
+    {s:"Management & Health Economics", q:"A ward in-charge prepares a duty roster. This is an example of which management function?", o:["Planning","Organising / staffing","Controlling","Directing only"], a:1, e:"Assigning staff to duties is part of organising and staffing — arranging human resources so that planned work is carried out.", rq:"The four classic functions of management are:", ra:"Planning, Organising, Directing (leading) and Controlling", re:"Managers cycle through these functions continuously to achieve organisational goals."},
+    {s:"Management & Health Economics", q:"An incident report (e.g. a patient fall) is completed mainly to:", o:["Blame the nurse on duty","Document facts for quality improvement and risk management","Hide the event from management","Reduce the nurse's salary"], a:1, e:"Incident reports record objective facts so patterns can be analysed, systems improved and legal documentation maintained; they are not primarily punitive.", rq:"Quality assurance in a hospital mainly aims to:", ra:"Maintain and continuously improve the standard of patient care", re:"QA uses standards, audits and feedback to ensure care meets accepted quality levels."},
+
+    /* ---------- Behavioural Science & Psychiatric Nursing (6) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The most common type of hallucination experienced by patients with schizophrenia is:", o:["Visual","Auditory (hearing voices)","Olfactory","Gustatory"], a:1, e:"Auditory hallucinations — hearing voices commenting or commanding — are the commonest hallucinations in schizophrenia. Visual hallucinations suggest an organic cause more often.", rq:"A fixed, false belief not shared by others of the same culture is called a:", ra:"Delusion", re:"Delusions (e.g. persecution, grandeur) are a key positive symptom of psychosis; hallucinations are false perceptions, not beliefs."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient with mania typically presents with:", o:["Low mood and silence","Elevated mood, increased energy, talkativeness and reduced need for sleep","Fear of open spaces","Memory loss"], a:1, e:"Mania is characterised by euphoric or irritable mood, hyperactivity, pressured speech, flight of ideas, grandiosity and decreased sleep.", rq:"The drug of choice for long-term mood stabilisation in bipolar disorder is:", ra:"Lithium carbonate", re:"Lithium prevents relapse of mania and depression; its narrow therapeutic range requires serum-level monitoring (0.6–1.2 mEq/L)."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"While talking with a hallucinating patient, the nurse's best response is to:", o:["Agree that the voices are real","Acknowledge the patient's feeling but state that you do not hear the voices","Ignore the patient completely","Whisper so the voices cannot hear"], a:1, e:"The nurse presents reality calmly — 'I don't hear the voices, but I understand they are real and frightening for you' — without arguing or reinforcing the hallucination.", rq:"A patient who is actively suicidal should be nursed with:", ra:"Constant close observation and removal of harmful objects", re:"Safety is the priority: one-to-one observation, environmental checks and a therapeutic relationship reduce immediate risk."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"According to Freud, the part of the personality that works on the 'reality principle' is the:", o:["Id","Ego","Superego","Unconscious"], a:1, e:"The ego mediates between the id's impulses (pleasure principle) and the superego's moral rules, using reality-based thinking and defence mechanisms.", rq:"The defence mechanism in which unacceptable feelings are attributed to others is:", ra:"Projection", re:"Projection shifts blame — e.g. a person who dislikes a colleague insists the colleague dislikes them."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient with obsessive-compulsive disorder (OCD) performs repeated hand-washing rituals. The nurse should:", o:["Stop the ritual suddenly","Allow time for the ritual while gradually helping the patient reduce it","Punish the patient","Join the ritual"], a:1, e:"Rituals reduce the patient's anxiety; allowing reasonable time and setting gradual limits with therapy/medication (SSRIs) works better than abrupt interruption, which spikes anxiety.", rq:"Obsessions are best defined as:", ra:"Recurrent, intrusive and unwanted thoughts", re:"Obsessions are intrusive thoughts; compulsions are the repetitive acts done to relieve the anxiety they cause."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The most common mental health problem worldwide, characterised by persistent low mood, loss of interest and fatigue, is:", o:["Schizophrenia","Depression","Phobia","Dementia"], a:1, e:"Depression is the commonest mental disorder, with depressed mood, anhedonia, sleep/appetite changes and poor concentration lasting at least 2 weeks.", rq:"The neurotransmitters most associated with depression are:", ra:"Serotonin and noradrenaline (norepinephrine)", re:"Reduced monoamine activity underlies the monoamine hypothesis of depression, targeted by antidepressants like SSRIs."},
+
+    /* ---------- Research & Biostatistics (5) ---------- */
+    {s:"Research & Biostatistics", q:"Which research design is considered the 'gold standard' for testing the effectiveness of a new treatment?", o:["Case report","Cross-sectional survey","Randomised controlled trial (RCT)","Case-control study"], a:2, e:"Randomisation in an RCT balances known and unknown confounders between groups, giving the strongest evidence of cause and effect for interventions.", rq:"A case-control study is most suitable for studying:", ra:"Rare diseases", re:"Case-control studies start with cases and look back for exposures, making them efficient for rare diseases."},
+    {s:"Research & Biostatistics", q:"For highly skewed data (e.g. hospital stay with a few very long stays), the best measure of central tendency is the:", o:["Mean","Median","Mode","Range"], a:1, e:"The median (middle value) is not pulled by extreme values, so it represents skewed data better than the mean.", rq:"The measure most affected by extreme (outlier) values is the:", ra:"Mean", re:"Every value enters the mean's calculation, so a single very large value can shift it greatly."},
+    {s:"Research & Biostatistics", q:"A p-value of less than 0.05 in a research study generally means the result is:", o:["Clinically important","Statistically significant","Always true","Free of bias"], a:1, e:"p < 0.05 means the probability that the observed result occurred by chance alone is less than 5%, so the null hypothesis is rejected — it says nothing directly about clinical importance.", rq:"The null hypothesis states that:", ra:"There is no difference or no relationship between the variables studied", re:"Research tests whether evidence is strong enough to reject this 'no effect' statement."},
+    {s:"Research & Biostatistics", q:"When every member of a population has an equal and independent chance of being selected, the sampling method is:", o:["Convenience sampling","Purposive sampling","Simple random sampling","Snowball sampling"], a:2, e:"Simple random sampling (lottery or random-number table) gives every population member an equal chance, reducing selection bias.", rq:"Selecting every 10th patient from a clinic list is an example of:", ra:"Systematic sampling", re:"Systematic sampling selects every kth element after a random start."},
+    {s:"Research & Biostatistics", q:"Standard deviation is a measure of:", o:["Central tendency","Dispersion (spread) of data around the mean","Association between variables","Frequency"], a:1, e:"Standard deviation tells how widely values are spread around the mean; a small SD means values cluster closely.", rq:"The difference between the maximum and minimum values in a dataset is the:", ra:"Range", re:"Range is the simplest measure of dispersion but uses only the two extreme values."},
+
+    /* ---------- Educational Science (4) ---------- */
+    {s:"Educational Science", q:"A nurse assesses a diabetic patient's ability to self-inject insulin by return demonstration. This evaluates which domain of learning?", o:["Cognitive domain","Affective domain","Psychomotor domain","Social domain"], a:2, e:"The psychomotor domain covers physical skills learned through practice; a return demonstration is the correct way to evaluate skill performance.", rq:"The cognitive domain of learning is mainly concerned with:", ra:"Knowledge and intellectual abilities", re:"Bloom's cognitive levels run from remembering and understanding up to analysing, evaluating and creating."},
+    {s:"Educational Science", q:"The most effective teaching method for teaching a skill such as hand-washing or wound dressing to a group is:", o:["Lecture only","Demonstration with return demonstration","Reading a textbook","Group discussion only"], a:1, e:"Demonstration shows the correct steps, and return demonstration lets learners practise with feedback — the best combination for skill learning.", rq:"The main advantage of the lecture method is that it:", ra:"Can deliver information to a large group in a short time", re:"Lectures are efficient for large groups but are largely one-way and less effective for skills or attitudes."},
+    {s:"Educational Science", q:"Health education planning should begin with:", o:["Preparing posters","Assessing the learning needs of the target group","Booking a hall","Printing handouts"], a:1, e:"Effective health education starts with a needs assessment of the audience — their knowledge, beliefs and felt needs — so content and methods fit the learners.", rq:"The final step in a teaching plan is:", ra:"Evaluation of learning outcomes", re:"Evaluation checks whether the objectives were achieved and guides revision of future sessions."},
+    {s:"Educational Science", q:"Which principle of adult learning is most important when teaching a group of mothers?", o:["Adults learn only by memorisation","Adults learn best when the content is relevant to their immediate needs and experience","Adults must be taught like children","Adults cannot learn new skills"], a:1, e:"Andragogy holds that adults are self-directed and learn best when teaching is practical, experience-based and immediately useful — e.g. childcare skills for mothers.", rq:"Feedback during teaching should be given:", ra:"Immediately and constructively", re:"Prompt, specific and positive feedback corrects errors and motivates the learner."},
+
+    /* ---------- Nutrition in Health & Illness (4) ---------- */
+    {s:"Nutrition in Health & Illness", q:"Scurvy is caused by the deficiency of:", o:["Vitamin A","Vitamin B1","Vitamin C","Vitamin D"], a:2, e:"Vitamin C (ascorbic acid) deficiency causes scurvy — bleeding spongy gums, poor wound healing and joint pain. Citrus fruits and amla are rich sources.", rq:"Beriberi is caused by the deficiency of:", ra:"Vitamin B1 (thiamine)", re:"Thiamine deficiency causes beriberi (nerve and heart involvement) and Wernicke-Korsakoff syndrome in alcoholics."},
+    {s:"Nutrition in Health & Illness", q:"The earliest clinical sign of vitamin A deficiency is:", o:["Bitot's spots","Night blindness","Corneal ulcer","Blindness"], a:1, e:"Night blindness (inability to see in dim light) is the earliest functional sign of vitamin A deficiency, followed by conjunctival xerosis and Bitot's spots.", rq:"Rickets in children is caused by the deficiency of:", ra:"Vitamin D", re:"Vitamin D deficiency impairs calcium absorption and bone mineralisation, causing bow legs and delayed growth in children."},
+    {s:"Nutrition in Health & Illness", q:"Which food is the richest source of iron among the following?", o:["Milk","Green leafy vegetables and meat (liver)","White rice","Banana"], a:1, e:"Liver, meat and green leafy vegetables provide the most dietary iron; haem iron from animal foods is absorbed best, and vitamin C improves absorption of plant iron.", rq:"Iron is best absorbed when taken together with:", ra:"Vitamin C (e.g. citrus fruit or lemon)", re:"Vitamin C reduces ferric iron to the absorbable ferrous form, while tea and coffee inhibit absorption."},
+    {s:"Nutrition in Health & Illness", q:"One gram of protein yields approximately how much energy?", o:["4 kcal","7 kcal","9 kcal","2 kcal"], a:0, e:"Protein and carbohydrate each yield about 4 kcal/g, fat yields 9 kcal/g and alcohol about 7 kcal/g.", rq:"The nutrient that yields the maximum energy per gram is:", ra:"Fat (9 kcal/g)", re:"Fat is the most concentrated energy source, which is why high-fat diets quickly add excess calories."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 150 * 60; /* 2 hours 30 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (75 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 150 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName,
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>
