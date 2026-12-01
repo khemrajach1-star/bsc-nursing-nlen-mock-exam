@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Fundamentals of Nursing — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Fundamentals of Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Fundamentals of Nursing · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Fundamentals of Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Nursing Process, Theories, Ethics & Documentation</td><td>25</td></tr>
+            <tr><td>Infection Control & Asepsis</td><td>25</td></tr>
+            <tr><td>Vital Signs & Health Assessment</td><td>25</td></tr>
+            <tr><td>Hygiene, Comfort, Mobility & Pressure Care</td><td>25</td></tr>
+            <tr><td>Medication Administration & Calculations</td><td>25</td></tr>
+            <tr><td>Oxygenation, Nutrition & Elimination Care</td><td>25</td></tr>
+            <tr><td>Perioperative, Wound Care, Pain & Sleep</td><td>25</td></tr>
+            <tr><td>Admission, Communication, End-of-Life & Special Procedures</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Fundamentals of Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Fundamentals of Nursing Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Fundamentals of Nursing Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Nursing Process, Theories, Ethics & Documentation (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"What is the correct sequential order of the steps of the nursing process?", o:["Assessment, Diagnosis, Planning, Implementation, Evaluation","Assessment, Planning, Diagnosis, Implementation, Evaluation","Diagnosis, Assessment, Planning, Evaluation, Implementation","Planning, Assessment, Diagnosis, Implementation, Evaluation"], a:0, e:"The nursing process follows ADPIE: Assessment, Diagnosis, Planning, Implementation and Evaluation, in that order.", rq:"Which step of the nursing process involves determining whether the goals of care have been met?", ra:"Evaluation", re:"Evaluation compares the patient's responses with the expected outcomes to judge goal achievement."},
+    {s:"Fundamentals of Nursing", q:"Which of the following is a characteristic of the nursing process?", o:["It is linear and is completed once during admission","It is patient-centred, systematic, dynamic and outcome-oriented","It focuses only on the medical diagnosis of the patient","It can be used only by staff nurses in hospital settings"], a:1, e:"The nursing process is a systematic, dynamic, patient-centred and outcome-oriented problem-solving method used in all settings.", rq:"The nursing process is described as dynamic mainly because it is:", ra:"Continuously changing and responsive to the patient's changing condition", re:"Nurses reassess and modify the plan as the patient's status and needs change."},
+    {s:"Fundamentals of Nursing", q:"In the PES format of a nursing diagnosis, the letter 'S' stands for:", o:["Symptoms only","Subjective data","Signs and symptoms","Severity of the problem"], a:2, e:"PES means Problem (diagnostic label), Etiology (related factors) and Signs and symptoms (defining characteristics).", rq:"In the statement 'Impaired skin integrity related to immobility as evidenced by a 2 cm pressure injury', the etiology is:", ra:"Immobility", re:"The phrase after 'related to' states the cause or contributing factor of the problem."},
+    {s:"Fundamentals of Nursing", q:"Which is a correctly written three-part nursing diagnosis statement?", o:["Acute pain because of surgery","Patient has pain due to incision","Needs pain relief as evidenced by crying","Acute pain related to surgical incision as evidenced by patient reporting pain 8 out of 10 and guarding the abdomen"], a:3, e:"A three-part statement includes the problem, the etiology after 'related to', and defining characteristics after 'as evidenced by'.", rq:"A risk nursing diagnosis is written in how many parts?", ra:"Two parts: the problem and the risk factors", re:"A risk diagnosis has no signs and symptoms because the problem has not yet occurred."},
+    {s:"Fundamentals of Nursing", q:"According to NANDA-I, a 'risk nursing diagnosis' differs from an 'actual nursing diagnosis' because a risk diagnosis:", o:["Describes a human response that is already present","Is supported by defining characteristics","Describes vulnerability to develop an undesirable response","Must always be treated before an actual diagnosis"], a:2, e:"A risk diagnosis describes a patient's vulnerability for developing a problem and is supported by risk factors, not by signs and symptoms.", rq:"'Risk for falls related to muscle weakness' is an example of which type of diagnosis?", ra:"Risk nursing diagnosis", re:"The word 'Risk for' with risk factors and no defining characteristics indicates a risk diagnosis."},
+    {s:"Fundamentals of Nursing", q:"A nurse is caring for four patients. According to Maslow's hierarchy of needs, which need should be addressed FIRST?", o:["The need for adequate oxygenation in a patient with dyspnoea","The need for self-esteem in a patient awaiting surgery","The need for social interaction in a lonely elderly patient","The need for spiritual support in an anxious patient"], a:0, e:"Physiological needs such as oxygen, food and fluids form the base of Maslow's hierarchy and take priority over higher-level needs.", rq:"In Maslow's hierarchy, safety and security needs occupy which level?", ra:"The second level, immediately above physiological needs", re:"After basic physiological needs are met, safety becomes the next priority."},
+    {s:"Fundamentals of Nursing", q:"Virginia Henderson's theory of nursing is best known for defining nursing in terms of:", o:["Manipulating the patient's environment to promote recovery","Helping the patient perform 14 basic needs until independence is regained","Promoting adaptation in four adaptive modes","Meeting self-care demands when a self-care deficit exists"], a:1, e:"Henderson listed 14 basic needs and defined nursing as assisting the individual, sick or well, to perform activities he would do unaided if he had the necessary strength, will or knowledge.", rq:"How many basic needs are included in Henderson's list?", ra:"Fourteen basic needs", re:"Henderson's 14 components range from breathing normally to worship according to one's faith."},
+    {s:"Fundamentals of Nursing", q:"Florence Nightingale's Environmental Theory emphasises which of the following as essential for patient recovery?", o:["Pure air, pure water, efficient drainage, cleanliness and light","Strict bed rest and a quiet, dark room","Early ambulation and high-protein diet alone","Isolation of every patient with an infection"], a:0, e:"Nightingale's five environmental essentials were pure air, pure water, efficient drainage, cleanliness and light, which allow nature to act upon the patient.", rq:"Florence Nightingale is regarded as the founder of which profession-related milestone?", ra:"Modern nursing, through her work in the Crimean War and her Notes on Nursing (1859)", re:"Her reforms in sanitation and nurse training laid the foundation of modern professional nursing."},
+    {s:"Fundamentals of Nursing", q:"Dorothea Orem's Self-Care Deficit Theory states that nursing is required when:", o:["The patient is admitted to a hospital","The family is unable to visit the patient","The patient has an acute illness only","The patient's self-care demand exceeds his self-care agency"], a:3, e:"In Orem's theory, a self-care deficit exists when therapeutic self-care demand is greater than the patient's self-care agency, creating the need for nursing.", rq:"A patient who needs total care after a stroke is placed by Orem under which nursing system?", ra:"Wholly compensatory nursing system", re:"In the wholly compensatory system the nurse performs all self-care for a patient unable to do it himself."},
+    {s:"Fundamentals of Nursing", q:"Sister Callista Roy's Adaptation Model views the person as:", o:["An energy field in constant interaction with the universe","A passive recipient of nursing care","A being composed of body, mind and spirit in disharmony","A biopsychosocial adaptive system responding to environmental stimuli"], a:3, e:"Roy views the person as a holistic adaptive system that responds to focal, contextual and residual stimuli through coping mechanisms.", rq:"Which are the four adaptive modes in Roy's Adaptation Model?", ra:"Physiological-physical, self-concept, role function and interdependence modes", re:"Adaptation is observed through responses in these four modes."},
+    {s:"Fundamentals of Nursing", q:"A nurse who speaks up to protect a patient's right to refuse a procedure is performing which professional role?", o:["Caregiver role","Manager role","Advocate role","Researcher role"], a:2, e:"As an advocate, the nurse protects the patient's rights, represents the patient's needs and helps the patient make informed decisions.", rq:"Informing a patient about a new procedure in simple language before treatment fulfils which nursing role?", ra:"Teacher / educator role", re:"Nurses educate patients and families to promote health and informed self-care."},
+    {s:"Fundamentals of Nursing", q:"Which of the following is an essential professional quality expected of a nurse?", o:["Making all decisions for the patient without consultation","Emotional stability, honesty, empathy and accountability","Avoiding documentation to save time for patient care","Sharing patient information with colleagues out of curiosity"], a:1, e:"A professional nurse demonstrates empathy, honesty, emotional stability, accountability and competence in practice.", rq:"Accepting responsibility for one's own nursing actions and their outcomes is known as:", ra:"Accountability", re:"Accountability means being answerable for one's judgements, actions and omissions."},
+    {s:"Fundamentals of Nursing", q:"The primary purpose of a code of ethics for nurses is to:", o:["Replace all laws governing nursing practice","Protect nurses from all disciplinary action","Fix the salary and working hours of nurses","Provide a guide for professional conduct and ethical decision-making"], a:3, e:"A code of ethics, such as the ICN Code of Ethics, states the values and duties that guide nurses' conduct toward patients, colleagues, the profession and society.", rq:"Under the ICN Code of Ethics, the nurse's primary professional responsibility is to:", ra:"People requiring nursing care", re:"The ICN code states nurses have four fundamental responsibilities: promote health, prevent illness, restore health and alleviate suffering, with primary responsibility to people needing care."},
+    {s:"Fundamentals of Nursing", q:"For an informed consent to be legally valid, it must be:", o:["Obtained only verbally in the presence of any staff member","Given voluntarily by a competent patient after adequate information is provided","Signed by the nurse in charge on behalf of the patient","Obtained after the procedure has been completed"], a:1, e:"Valid consent requires a competent patient who is informed about the nature, risks, benefits and alternatives of a procedure and who agrees voluntarily without coercion.", rq:"Who is primarily responsible for obtaining informed consent for a surgical operation?", ra:"The doctor / surgeon performing the procedure", re:"The practitioner who will perform the procedure must explain it and obtain consent; the nurse usually witnesses the signature."},
+    {s:"Fundamentals of Nursing", q:"Which set correctly lists the four elements that must be proved for negligence?", o:["Duty, breach of duty, causation and harm","Intent, motive, opportunity and harm","Consent, duty, documentation and harm","Assault, battery, harm and causation"], a:0, e:"Negligence is proved by showing a duty of care existed, the duty was breached, the breach caused the injury, and actual harm resulted.", rq:"Failure to raise the side rails for a confused patient who then falls is an example of:", ra:"Negligence", re:"It is a breach of the expected standard of care that directly causes harm, without intent."},
+    {s:"Fundamentals of Nursing", q:"Malpractice differs from ordinary negligence in that malpractice:", o:["Never causes harm to the patient","Is negligence committed by a professional in the course of professional practice","Does not require proof of duty of care","Can be committed only by doctors"], a:1, e:"Malpractice is professional negligence: the failure of a professional such as a nurse or doctor to meet the standard of care expected in that profession.", rq:"Giving a wrong dose of medicine that injures a patient may lead to a charge of:", ra:"Malpractice (professional negligence)", re:"Medication errors by a professional that breach standards and cause harm constitute malpractice."},
+    {s:"Fundamentals of Nursing", q:"A nurse discusses a patient's HIV status loudly in a hospital corridor where others can hear. This action violates the patient's right to:", o:["Informed consent","Receive emergency care","Refuse treatment","Confidentiality and privacy"], a:3, e:"All information about a patient is confidential and may be shared only with authorised members of the health team for care purposes.", rq:"Patient information may be disclosed without the patient's consent in which situation?", ra:"When required by law, such as reporting a notifiable communicable disease", re:"Legal requirements and protection of public health are recognised exceptions to confidentiality."},
+    {s:"Fundamentals of Nursing", q:"A competent adult patient refuses a prescribed blood transfusion after being fully informed. The nurse's most appropriate action is to:", o:["Persuade the family to force the patient to accept it","Administer the transfusion when the patient is asleep","Respect the refusal, inform the doctor and document the decision","Discharge the patient immediately from the hospital"], a:2, e:"A competent adult has the right to refuse treatment; the nurse should respect autonomy, notify the physician and document the informed refusal.", rq:"The ethical principle that supports a patient's right to make his own health decisions is:", ra:"Autonomy", re:"Autonomy means respecting the individual's right to self-determination in health care decisions."},
+    {s:"Fundamentals of Nursing", q:"Which of the following is a correct principle of documentation?", o:["Chart care in advance so the record is ready on time","Use vague terms such as 'normal' and 'good' for all observations","Record facts accurately, promptly and objectively, with date, time and signature","Erase any error neatly so the record looks clean"], a:2, e:"Documentation must be factual, accurate, complete, current, organised and signed; errors are corrected by a single line-through with initials, never erased.", rq:"If a nurse makes a wrong entry in a chart, the correct action is to:", ra:"Draw a single line through the error, write 'error', and initial and date it, then make the correct entry", re:"The original entry must remain legible because the chart is a legal document."},
+    {s:"Fundamentals of Nursing", q:"In SOAP charting, the 'S' component consists of:", o:["Subjective data - what the patient says he feels","The nurse's own observations and measurements","The medical diagnosis of the patient","The planned interventions for the shift"], a:0, e:"SOAP stands for Subjective data, Objective data, Assessment and Plan; subjective data are the patient's own statements, such as 'I feel nauseated'.", rq:"In a SOAP note, laboratory results and vital signs are recorded under which component?", ra:"Objective data (O)", re:"Measurable, observable findings are objective data, distinct from the patient's verbal reports."},
+    {s:"Fundamentals of Nursing", q:"PIE charting is a documentation method in which the nurse records the:", o:["Problem, Intervention and Evaluation","Patient's history, Investigation and Examination","Plan, Implementation and Education only","Problem, Information and Expected outcome"], a:0, e:"PIE charting organises notes around nursing diagnoses as Problems, the Interventions carried out, and the Evaluation of the patient's response.", rq:"PIE charting originated as a modification of which documentation system?", ra:"The problem-oriented medical record (POMR) system", re:"PIE was developed from the problem-oriented approach, integrating the care plan into the progress notes."},
+    {s:"Fundamentals of Nursing", q:"A major disadvantage of narrative charting is that it:", o:["Cannot be used as a legal document","Requires no organisation of information at all","Is time-consuming and may contain irrelevant, repetitive information","Does not allow recording of the patient's progress"], a:2, e:"Narrative charting is a free-style chronological account; it is flexible but time-consuming and can bury important data in lengthy, repetitive text.", rq:"Narrative charting records patient care in which order?", ra:"Chronological (time) order", re:"Events are written as a story in the sequence in which they occur during the shift."},
+    {s:"Fundamentals of Nursing", q:"Which statement correctly distinguishes records from reports?", o:["Records are oral communications while reports are always written","There is no difference between a record and a report","Reports are legal documents but records are not","Records are written documents kept permanently, while reports are accounts of an event or period that may be oral or written"], a:3, e:"Records are permanent written documents of care and events; reports are summaries or accounts, such as a shift handover report, given orally or in writing for a specific purpose or period.", rq:"The nurse's handing-over communication at the end of a shift is an example of a:", ra:"Report (shift / change-of-shift report)", re:"Handover conveys current patient information to the next shift and is a report, not a permanent record by itself."},
+    {s:"Fundamentals of Nursing", q:"The main purpose of an incident report is to:", o:["Punish the nurse responsible for the incident","Serve as part of the patient's permanent medical record","Document the facts of an unusual event so that causes can be analysed and recurrence prevented","Inform the patient's family about staff errors"], a:2, e:"An incident (occurrence) report is a confidential quality-improvement tool that records facts of events such as falls or medication errors; it is not filed in the patient's chart and its existence is not charted.", rq:"When completing an incident report, the nurse should include:", ra:"Only objective facts of what happened, without opinions or blame", re:"Factual, non-judgemental reporting supports analysis and risk management."},
+    {s:"Fundamentals of Nursing", q:"A Kardex is best described as:", o:["A legal record of all medicines administered to a patient","A concise, readily accessible summary card system of each patient's current care plan and basic information","A report sent daily to the hospital administration","A consent form kept at the nursing station"], a:1, e:"The Kardex is a quick-reference filing system summarising each patient's diagnosis, treatments, medications, diet, activity and nursing care measures, updated as orders change.", rq:"Which information is typically found on a patient's Kardex?", ra:"Current orders such as diet, activity level, treatments and scheduled care", re:"The Kardex condenses the active care plan so any nurse can see a patient's needs at a glance."},
+    /* ---------- Infection Control & Asepsis (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"Which is the correct sequence of the chain of infection?", o:["Infectious agent, reservoir, portal of exit, mode of transmission, portal of entry, susceptible host","Reservoir, portal of entry, infectious agent, portal of exit, transmission, susceptible host","Susceptible host, infectious agent, transmission, reservoir, portal of exit, portal of entry","Infectious agent, susceptible host, reservoir, transmission, portal of entry, portal of exit"], a:0, e:"The chain runs: infectious agent, reservoir, portal of exit, mode of transmission, portal of entry, and susceptible host. Breaking any one link prevents infection.", rq:"What is the most effective general way to break the chain of infection?", ra:"Hand hygiene", re:"Hand hygiene interrupts transmission, the link most easily broken in routine care."},
+    {s:"Fundamentals of Nursing", q:"A patient develops a urinary tract infection 72 hours after admission for a fracture. This is best classified as:", o:["Community-acquired infection","Healthcare-associated (nosocomial) infection","Endogenous infection only","Iatrogenic injury without infection"], a:1, e:"An infection neither present nor incubating on admission and appearing 48 hours or more after admission is a healthcare-associated or nosocomial infection.", rq:"After how many hours of admission is an infection usually considered nosocomial?", ra:"48 hours or more after admission", re:"The 48-hour cut-off helps separate hospital-acquired from community-acquired infection."},
+    {s:"Fundamentals of Nursing", q:"Infection caused by a diagnostic or therapeutic procedure, such as infection after catheterisation, is termed:", o:["Exogenous infection","Cross infection","Iatrogenic infection","Latent infection"], a:2, e:"Iatrogenic infection results from a diagnostic or therapeutic procedure carried out on the patient, for example catheter-associated urinary infection.", rq:"What is cross infection?", ra:"Infection transmitted from one patient to another in hospital", re:"Cross infection spreads between patients, often via the hands of health workers."},
+    {s:"Fundamentals of Nursing", q:"According to the WHO Five Moments, hand hygiene immediately BEFORE a clean or aseptic procedure is which moment?", o:["Moment 1","Moment 3","Moment 4","Moment 2"], a:3, e:"Moment 2 is before a clean/aseptic procedure; Moment 1 is before patient contact, 3 after body fluid exposure risk, 4 after patient contact and 5 after contact with surroundings.", rq:"Moment 3 of the WHO Five Moments refers to hand hygiene at what time?", ra:"After body fluid exposure risk", re:"Moment 3 protects the health worker after a task with exposure risk."},
+    {s:"Fundamentals of Nursing", q:"What is the recommended duration of handwashing with soap and water using the WHO technique?", o:["10-15 seconds","20-30 seconds","40-60 seconds","2-3 minutes"], a:2, e:"The full WHO handwash procedure with soap and water takes 40-60 seconds, covering all hand surfaces.", rq:"How long should an alcohol-based hand rub be applied?", ra:"20-30 seconds", re:"Alcohol rub is quicker than handwashing but must cover all surfaces until dry."},
+    {s:"Fundamentals of Nursing", q:"An alcohol-based hand rub should be rubbed over all hand surfaces for:", o:["20-30 seconds","5-10 seconds","40-60 seconds","90 seconds"], a:0, e:"WHO recommends 20-30 seconds for alcohol-based hand rubbing, continuing until the hands are dry.", rq:"When hands are visibly soiled, which method should be used instead of alcohol rub?", ra:"Washing with soap and water", re:"Alcohol is inactivated by visible dirt and organic matter, so soap and water are required."},
+    {s:"Fundamentals of Nursing", q:"Which situation requires washing with soap and water rather than using alcohol-based hand rub?", o:["Before touching a patient","After removing gloves when hands look clean","Before entering the ward","When hands are visibly soiled with blood"], a:3, e:"Visibly soiled hands, and hands after caring for patients with spore-forming organisms such as Clostridioides difficile, must be washed with soap and water.", rq:"Why is alcohol ineffective against Clostridioides difficile?", ra:"It does not kill its spores", re:"Soap, water and friction mechanically remove spores that alcohol cannot destroy."},
+    {s:"Fundamentals of Nursing", q:"Medical asepsis (clean technique) mainly aims to:", o:["Eliminate all micro-organisms including spores from an area","Reduce the number and transfer of micro-organisms","Sterilise all instruments before use","Keep a completely sterile field at all times"], a:1, e:"Medical asepsis reduces the number and spread of micro-organisms; surgical asepsis eliminates them, including spores, from an area or object.", rq:"Hand hygiene and wearing clean gloves are examples of which type of asepsis?", ra:"Medical asepsis", re:"They limit microbial transfer but do not create a sterile field."},
+    {s:"Fundamentals of Nursing", q:"Which principle applies to a sterile field in surgical asepsis?", o:["A sterile object held above waist level becomes unsterile","The outer 2.5 cm (1 inch) edge of the field is considered contaminated","Talking over the field is acceptable if a mask is not worn","Wet sterile drapes remain sterile"], a:1, e:"The outer 2.5 cm (1 inch) border of a sterile field is regarded as contaminated, and sterile items must stay within the inner field, above waist level and dry.", rq:"A sterile object becomes unsterile when it touches what?", ra:"Any unsterile object or surface", re:"Contact with anything unsterile contaminates the sterile item immediately."},
+    {s:"Fundamentals of Nursing", q:"The standard autoclaving condition for sterilising wrapped instruments is:", o:["100°C at 5 lbs pressure for 10 minutes","134°C at 5 lbs pressure for 60 minutes","160°C at 15 lbs pressure for 15 minutes","121°C at 15 lbs pressure for 15-20 minutes"], a:3, e:"Steam under pressure in an autoclave at 121°C, 15 lbs pressure for 15-20 minutes kills micro-organisms including spores.", rq:"Which method is the most reliable for sterilising surgical instruments?", ra:"Autoclaving (steam under pressure)", re:"Moist heat under pressure penetrates well and reliably destroys spores."},
+    {s:"Fundamentals of Nursing", q:"Dry heat sterilisation in a hot air oven is typically done at:", o:["160°C for 2 hours","121°C for 15 minutes","100°C for 30 minutes","80°C for 4 hours"], a:0, e:"Dry heat sterilises at 160°C for 2 hours (or 170°C for 1 hour) and suits glassware, powders and oils that steam cannot penetrate.", rq:"Which items are best sterilised by dry heat rather than autoclaving?", ra:"Glassware, powders and oils", re:"Dry heat penetrates poorly but does not corrode or wet items like steam does."},
+    {s:"Fundamentals of Nursing", q:"Which agent is commonly used for chemical sterilisation (cold sterilisation) of heat-sensitive endoscopes?", o:["70% alcohol","0.5% sodium hypochlorite","2% glutaraldehyde","Savlon solution"], a:2, e:"2% glutaraldehyde, with prolonged immersion (about 10 hours for sterilisation), is used for heat-sensitive items such as endoscopes; shorter contact gives high-level disinfection.", rq:"Why are endoscopes not autoclaved?", ra:"They are damaged by heat", re:"Heat-sensitive instruments need chemical sterilisation or high-level disinfection."},
+    {s:"Fundamentals of Nursing", q:"According to the Spaulding classification, items that enter sterile tissue or the vascular system (critical items) require:", o:["Low-level disinfection","Cleaning with detergent only","Intermediate-level disinfection","Sterilisation"], a:3, e:"Critical items such as surgical instruments and catheters carry the highest risk and must be sterile; semi-critical items need at least high-level disinfection.", rq:"Mucous-membrane contact items such as endoscopes belong to which Spaulding category?", ra:"Semi-critical items", re:"Semi-critical items require a minimum of high-level disinfection."},
+    {s:"Fundamentals of Nursing", q:"A blood spill on the floor should be disinfected with:", o:["Plain water","70% alcohol spray only","0.5% sodium hypochlorite solution","Dry dusting with a cloth"], a:2, e:"Blood spills are covered with 0.5% sodium hypochlorite (freshly prepared) for adequate contact time, then cleaned up wearing gloves, because hypochlorite kills blood-borne viruses.", rq:"What concentration of sodium hypochlorite is used for general surface disinfection?", ra:"0.1% sodium hypochlorite", re:"A weaker 0.1% solution suffices for routine surfaces; 0.5% is used for blood spills."},
+    {s:"Fundamentals of Nursing", q:"Standard precautions should be applied:", o:["Only to patients with confirmed HIV or hepatitis","To the care of all patients regardless of diagnosis","Only in isolation wards","Only during surgical procedures"], a:1, e:"Standard precautions apply to blood, body fluids, secretions, non-intact skin and mucous membranes in the care of every patient, whatever their infection status.", rq:"Hand hygiene, PPE, safe injection practice and respiratory etiquette are components of what?", ra:"Standard precautions", re:"These form the basic level of infection control for all patient care."},
+    {s:"Fundamentals of Nursing", q:"Which group of diseases requires airborne precautions?", o:["Pulmonary tuberculosis, measles and chickenpox","Influenza, pertussis and meningococcal meningitis","MRSA, VRE and scabies","Cholera, typhoid and hepatitis A"], a:0, e:"Pulmonary TB, measles and chickenpox spread by small droplet nuclei that remain suspended in air, needing airborne precautions with an N95 respirator and negative-pressure room.", rq:"Which mask is required when caring for a patient with pulmonary tuberculosis?", ra:"N95 respirator", re:"An N95 filters the tiny airborne nuclei that a surgical mask cannot."},
+    {s:"Fundamentals of Nursing", q:"Droplet precautions are indicated for a patient with:", o:["Influenza","Pulmonary tuberculosis","Measles","Chickenpox"], a:0, e:"Influenza spreads in large droplets travelling about 1 metre, so a surgical mask and droplet precautions are used; TB, measles and chickenpox need airborne precautions.", rq:"Droplet particles are larger than what size?", ra:"5 micrometres", re:"Droplets larger than 5 micrometres fall quickly and travel only a short distance."},
+    {s:"Fundamentals of Nursing", q:"Contact precautions, including gloves and gown on room entry, are most important for a patient with:", o:["Pulmonary tuberculosis","Measles","MRSA wound infection","Meningococcal meningitis"], a:2, e:"MRSA spreads mainly by direct and indirect contact with the patient and contaminated surfaces, so contact precautions with gloves and gown are required.", rq:"Which organism requires contact precautions and handwashing because alcohol rub is ineffective?", ra:"Clostridioides difficile", re:"Its spores survive alcohol and are removed by soap-and-water washing."},
+    {s:"Fundamentals of Nursing", q:"What is the correct order for putting on (donning) PPE?", o:["Gloves, gown, mask, goggles","Mask, gloves, gown, goggles","Goggles, gloves, mask, gown","Gown, mask or respirator, goggles, gloves"], a:3, e:"Donning order is gown first, then mask or respirator, then goggles or face shield, and gloves last over the gown cuffs.", rq:"Which item of PPE is put on last when donning?", ra:"Gloves", re:"Gloves go on last so they cover the gown cuffs and stay clean for patient contact."},
+    {s:"Fundamentals of Nursing", q:"What is the correct order for removing (doffing) PPE after patient care?", o:["Mask, gown, gloves, goggles","Gloves, goggles or face shield, gown, mask or respirator","Gown, mask, goggles, gloves","Gloves, mask, gown, goggles"], a:1, e:"Remove the most contaminated items first: gloves, then goggles or face shield, then gown, and the mask or respirator last after leaving the room.", rq:"Which PPE item is removed first during doffing and why?", ra:"Gloves, because they are the most contaminated", re:"Removing gloves first prevents spreading contamination to other PPE and skin."},
+    {s:"Fundamentals of Nursing", q:"Protective (reverse) isolation is mainly used for:", o:["A patient with open pulmonary TB","A severely immunocompromised patient, such as one with neutropenia","A patient with cholera","A patient with a MRSA wound"], a:1, e:"Protective isolation shields a highly susceptible patient, such as a neutropenic or burns patient, from micro-organisms carried by staff, visitors and the environment.", rq:"What is the main purpose of source isolation?", ra:"To prevent spread of infection from the patient to others", re:"Source isolation contains the infected patient, unlike protective isolation which protects the patient."},
+    {s:"Fundamentals of Nursing", q:"As per Nepal health care waste management standards, infectious waste such as blood-soiled dressings, used gloves and IV sets is segregated at source into which colour bin?", o:["Red bin","Green bin","Blue bin","Black bin"], a:0, e:"In Nepal, red is for risk waste requiring special attention, including infectious waste; green is biodegradable, blue non-biodegradable/recyclable, yellow chemical and black radioactive waste.", rq:"In Nepal, biodegradable general waste such as food and vegetable peels goes into which colour bin?", ra:"Green bin", re:"Green bins are for non-risk biodegradable waste in the Nepal colour code."},
+    {s:"Fundamentals of Nursing", q:"Used needles and other sharps should be disposed of immediately into:", o:["A red bag after recapping the needle","A blue bin with general recyclable waste","A puncture-proof sharps container at the point of use, without recapping","A yellow chemical waste bin"], a:2, e:"Sharps go directly into a puncture-proof, leak-proof sharps container at the point of use and needles must never be recapped, bent or broken.", rq:"Sharps containers should be replaced when they are how full?", ra:"Three-quarters (about 75%) full", re:"Replacing at three-quarters full prevents overfilling injuries."},
+    {s:"Fundamentals of Nursing", q:"Immediately after a needle-stick injury, the nurse should first:", o:["Apply a tourniquet above the wound","Squeeze the wound hard and apply bleach","Wait until the end of the shift to inform anyone","Wash the site immediately with soap and running water and report the injury"], a:3, e:"First aid is immediate washing with soap and running water (do not scrub or apply bleach), followed by prompt reporting, risk assessment and post-exposure prophylaxis evaluation.", rq:"HIV post-exposure prophylaxis should ideally be started within what time?", ra:"Within 72 hours, as early as possible (preferably within 2 hours)", re:"PEP is most effective when started early and is not recommended after 72 hours."},
+    {s:"Fundamentals of Nursing", q:"Which measure is part of the care bundle to prevent catheter-associated urinary tract infection (CAUTI)?", o:["Changing the urinary catheter routinely every day","Keeping the drainage bag above bladder level","Using a closed drainage system and removing the catheter as soon as it is no longer needed","Irrigating the catheter daily with antiseptic"], a:2, e:"CAUTI bundles stress inserting the catheter only when indicated, aseptic technique, a closed drainage system, the bag below bladder level, and prompt removal.", rq:"The single most important step to prevent CAUTI is what?", ra:"Avoiding unnecessary catheterisation and removing the catheter early", re:"Each extra catheter day raises infection risk, so daily review of need is essential."},
+    /* ---------- Vital Signs & Health Assessment (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"A patient's temperature is 38 degrees Celsius. What is this temperature in degrees Fahrenheit?", o:["100.4 degrees Fahrenheit","98.6 degrees Fahrenheit","102.2 degrees Fahrenheit","104.0 degrees Fahrenheit"], a:0, e:"Fahrenheit = (Celsius x 9/5) + 32, so (38 x 1.8) + 32 = 100.4 degrees Fahrenheit. Normal body temperature is 36.5-37.5 degrees Celsius (97.7-99.5 degrees Fahrenheit).", rq:"What is 37 degrees Celsius in degrees Fahrenheit?", ra:"98.6 degrees Fahrenheit", re:"(37 x 1.8) + 32 = 98.6, the standard normal body temperature value."},
+    {s:"Fundamentals of Nursing", q:"Which temperature measurement site best reflects core body temperature?", o:["Axillary site","Skin surface site","Rectal site","Forehead site"], a:2, e:"Rectal temperature reflects core temperature closely, while axillary and skin readings measure shell temperature and are lower and less accurate. Core sites include rectal, tympanic, pulmonary artery and oesophageal sites.", rq:"How much higher is rectal temperature than oral temperature normally?", ra:"About 0.5 degrees Celsius higher", re:"Rectal readings run about 0.5 degrees Celsius above oral, and axillary about 0.5 degrees Celsius below oral."},
+    {s:"Fundamentals of Nursing", q:"A fever that rises and falls but never returns to normal between fluctuations is called:", o:["Intermittent fever","Relapsing fever","Constant fever","Remittent fever"], a:3, e:"In remittent fever the temperature fluctuates more than 2 degrees Celsius in 24 hours but never returns to normal. In intermittent fever it does return to normal at least once daily.", rq:"In which fever pattern does temperature return to normal for a day or more before rising again?", ra:"Relapsing fever", re:"Relapsing fever has febrile episodes separated by one or more days of normal temperature."},
+    {s:"Fundamentals of Nursing", q:"Hypothermia is defined as a core body temperature below:", o:["36.5 degrees Celsius","36.0 degrees Celsius","35.0 degrees Celsius","34.0 degrees Celsius"], a:2, e:"Hypothermia is a core temperature below 35 degrees Celsius, while hyperthermia and fever occur above the normal range of 36.5-37.5 degrees Celsius. Severe hypothermia below 28 degrees Celsius is life-threatening.", rq:"What is the term for a body temperature above normal due to failure of heat regulation?", ra:"Hyperthermia", re:"In hyperthermia the hypothalamic set point is unchanged, unlike fever where the set point is raised."},
+    {s:"Fundamentals of Nursing", q:"Which pulse site is most commonly used to assess circulation during cardiopulmonary resuscitation in an adult?", o:["Carotid pulse","Radial pulse","Brachial pulse","Femoral pulse"], a:0, e:"The carotid pulse is the most accessible central pulse during CPR and best reflects central circulation. The radial pulse is the routine site for regular pulse assessment in a stable adult.", rq:"Which pulse site is used to assess circulation in an infant during CPR?", ra:"Brachial pulse", re:"The brachial pulse is easiest to palpate reliably in infants."},
+    {s:"Fundamentals of Nursing", q:"Pulse deficit is best defined as the difference between:", o:["Radial pulse rate and blood pressure","Apical pulse rate and radial pulse rate","Pulse rate before and after exercise","Systolic and diastolic pressure"], a:1, e:"Pulse deficit = apical rate minus radial rate, counted simultaneously by two nurses for one full minute. A deficit occurs in conditions such as atrial fibrillation, where some beats do not perfuse peripherally.", rq:"In which condition is a pulse deficit commonly found?", ra:"Atrial fibrillation", re:"Irregular, weak ventricular contractions in atrial fibrillation fail to produce a palpable peripheral pulse."},
+    {s:"Fundamentals of Nursing", q:"A resting adult pulse rate persistently above 100 beats per minute is termed:", o:["Bradycardia","Tachycardia","Arrhythmia","Pulse deficit"], a:1, e:"Tachycardia is a pulse rate above 100 beats/min and bradycardia is below 60 beats/min in an adult. The normal adult pulse range is 60-100 beats/min.", rq:"What is a resting adult pulse rate of 48 beats per minute called?", ra:"Bradycardia", re:"A rate below 60 beats/min is bradycardia, though it may be normal in trained athletes."},
+    {s:"Fundamentals of Nursing", q:"The apical pulse in an adult is auscultated at the:", o:["Second intercostal space, right sternal border","Fourth intercostal space, left sternal border","Seventh intercostal space, left anterior axillary line","Fifth intercostal space, left midclavicular line"], a:3, e:"The apex of the heart lies at the fifth intercostal space at the left midclavicular line, where the apical pulse (point of maximum impulse) is heard. It is counted for one full minute, especially if irregular.", rq:"For how long should an irregular apical pulse be counted?", ra:"One full minute", re:"A full minute count is required for irregular rhythms to avoid missing beats."},
+    {s:"Fundamentals of Nursing", q:"Cheyne-Stokes respiration is characterised by:", o:["Rapid, deep breathing with air hunger","Periods of apnoea alternating with irregular breathing","Gradually increasing then decreasing depth of breathing with periods of apnoea","Completely irregular rate and depth with apnoea"], a:2, e:"Cheyne-Stokes respiration shows a crescendo-decrescendo pattern of depth followed by apnoea, seen in heart failure, raised intracranial pressure and near death. It is a classic repeated NLEN topic.", rq:"Cheyne-Stokes respiration is commonly seen in which condition?", ra:"Severe heart failure (and raised intracranial pressure)", re:"Failing circulation delays the response of respiratory centres to carbon dioxide, producing the waxing-waning cycle."},
+    {s:"Fundamentals of Nursing", q:"Kussmaul breathing, seen in diabetic ketoacidosis, is best described as:", o:["Slow and shallow breathing","Deep, rapid, laboured breathing","Breathing interrupted by apnoeic periods","Noisy breathing due to upper airway obstruction"], a:1, e:"Kussmaul respiration is deep, rapid and laboured, a compensatory response blowing off carbon dioxide in metabolic acidosis such as diabetic ketoacidosis. Normal adult respiratory rate is 12-20 breaths/min.", rq:"What is the respiratory pattern of clusters of breaths followed by apnoea called?", ra:"Biot respiration", re:"Biot (ataxic) breathing has irregular clusters of breaths with apnoeic periods, often from raised intracranial pressure."},
+    {s:"Fundamentals of Nursing", q:"The first Korotkoff sound heard while measuring blood pressure indicates the:", o:["Systolic pressure","Diastolic pressure","Mean arterial pressure","Pulse pressure"], a:0, e:"Phase I Korotkoff sound, the first clear tapping sound as cuff pressure falls, marks systolic pressure. Phase V, disappearance of sound, marks diastolic pressure in adults.", rq:"Which Korotkoff phase is recorded as diastolic pressure in adults?", ra:"Phase V, disappearance of sounds", re:"When sounds disappear, blood flows freely without turbulence, indicating diastolic pressure."},
+    {s:"Fundamentals of Nursing", q:"Using a blood pressure cuff that is too small for the patient's arm will give a:", o:["Falsely low reading","Falsely high reading","Reading with no error","Wider pulse pressure only"], a:1, e:"A too-narrow or too-small cuff gives a falsely high reading, while a too-large cuff gives a falsely low reading. The cuff bladder should encircle about 80% of the arm and be about 40% of arm circumference in width.", rq:"What bladder width is recommended relative to arm circumference?", ra:"About 40% of the arm circumference", re:"Correct cuff sizing prevents systematic measurement errors in blood pressure."},
+    {s:"Fundamentals of Nursing", q:"Orthostatic hypotension is diagnosed when, within 3 minutes of standing, there is a fall of at least:", o:["10 mmHg systolic or 5 mmHg diastolic","20 mmHg systolic or 10 mmHg diastolic","30 mmHg systolic or 15 mmHg diastolic","5 mmHg systolic or 5 mmHg diastolic"], a:1, e:"Orthostatic (postural) hypotension is a drop of 20 mmHg or more in systolic or 10 mmHg or more in diastolic pressure within 3 minutes of standing. Measure BP lying, then at 1 and 3 minutes after standing.", rq:"Why is orthostatic blood pressure measured in a patient complaining of dizziness on standing?", ra:"To detect postural hypotension", re:"A significant postural drop explains dizziness and indicates fall risk and possible volume depletion."},
+    {s:"Fundamentals of Nursing", q:"According to standard adult classification, hypertension is diagnosed when blood pressure on repeated measurement is at or above:", o:["120/80 mmHg","130/85 mmHg","160/100 mmHg","140/90 mmHg"], a:3, e:"Hypertension is a sustained BP of 140/90 mmHg or higher on repeated readings; normal adult BP is about 120/80 mmHg. Readings of 120-139/80-89 mmHg are considered prehypertension in the classic classification.", rq:"What is the difference between systolic and diastolic pressure called?", ra:"Pulse pressure (normally about 40 mmHg)", re:"Pulse pressure = systolic minus diastolic, e.g. 120 minus 80 = 40 mmHg."},
+    {s:"Fundamentals of Nursing", q:"Pain is assessed as the fifth vital sign. Which tool is most commonly used for a verbal adult patient?", o:["FLACC scale","Wong-Baker FACES scale","Numeric rating scale of 0 to 10","Visual inspection only"], a:2, e:"The numeric rating scale (0 = no pain, 10 = worst pain) is standard for verbal adults and is recorded with the other vital signs. FLACC and FACES scales suit children or patients who cannot self-report numerically.", rq:"Which pain scale is used for non-verbal or critically ill children based on observed behaviour?", ra:"FLACC scale", re:"FLACC scores Face, Legs, Activity, Cry and Consolability in patients unable to self-report."},
+    {s:"Fundamentals of Nursing", q:"A normal oxygen saturation (SpO2) reading on room air in a healthy adult is:", o:["85-89%","90-94%","95-100%","80-84%"], a:2, e:"Normal SpO2 is 95-100% on room air; values below 90% indicate significant hypoxaemia needing urgent action. Cold fingers, nail polish and poor perfusion can give falsely low pulse oximetry readings.", rq:"Below what SpO2 value is hypoxaemia considered severe and urgent?", ra:"Below 90%", re:"SpO2 under 90% corresponds to a marked fall in arterial oxygen and requires prompt intervention."},
+    {s:"Fundamentals of Nursing", q:"What is the correct sequence of physical examination techniques for abdominal assessment?", o:["Inspection, palpation, percussion, auscultation","Palpation, inspection, auscultation, percussion","Auscultation, inspection, palpation, percussion","Inspection, auscultation, percussion, palpation"], a:3, e:"For the abdomen the order is inspection, auscultation, percussion, then palpation, because palpation and percussion can alter bowel sounds. For most other systems the order is inspection, palpation, percussion, auscultation.", rq:"Why is auscultation done before palpation in abdominal examination?", ra:"Palpation can stimulate or alter bowel sounds", re:"Examining bowel sounds first gives an unaltered assessment of intestinal activity."},
+    {s:"Fundamentals of Nursing", q:"Percussion over normal air-filled lung tissue produces which sound?", o:["Dullness","Flatness","Resonance","Tympany"], a:2, e:"Resonance is the normal percussion note over air-filled lung tissue. Dullness occurs over solid organs like the liver, flatness over muscle or bone, and tympany over the air-filled stomach.", rq:"Which percussion sound is expected over the liver?", ra:"Dullness", re:"Solid organs such as the liver and heart produce a dull percussion note."},
+    {s:"Fundamentals of Nursing", q:"The general survey at the start of a health assessment includes observation of:", o:["Only the chief complaint","Physical appearance, body structure, mobility and behaviour","Only laboratory reports","Deep tendon reflexes only"], a:1, e:"The general survey is the overall impression of appearance, body structure, mobility and behaviour, including posture, gait, hygiene, speech and level of consciousness. It begins at first contact with the patient.", rq:"When does the general survey begin?", ra:"At the first moment of meeting the patient", re:"Observation starts on first contact and continues throughout the assessment."},
+    {s:"Fundamentals of Nursing", q:"A patient weighs 64 kg and is 1.6 m tall. What is the body mass index (BMI)?", o:["25.0 kg/m2","20.0 kg/m2","28.0 kg/m2","40.0 kg/m2"], a:0, e:"BMI = weight (kg) / height (m) squared = 64 / (1.6 x 1.6) = 64 / 2.56 = 25.0 kg/m2. This is at the lower boundary of the overweight category (25.0-29.9).", rq:"What BMI range is classified as obese?", ra:"30 kg/m2 or above", re:"BMI categories: underweight below 18.5, normal 18.5-24.9, overweight 25-29.9, obese 30 and above."},
+    {s:"Fundamentals of Nursing", q:"A BMI of 17.2 kg/m2 in an adult is interpreted as:", o:["Normal weight","Underweight","Overweight","Obese"], a:1, e:"BMI below 18.5 kg/m2 is underweight; normal is 18.5-24.9, overweight 25-29.9 and obesity 30 or above. Underweight patients need nutritional assessment and support.", rq:"What is the formula for calculating BMI?", ra:"Weight in kg divided by height in metres squared", re:"BMI = kg/m2, the standard screening index relating weight to height."},
+    {s:"Fundamentals of Nursing", q:"Which temperature site should be avoided in a patient who has recently had rectal surgery or has diarrhoea?", o:["Rectal site","Oral site","Axillary site","Tympanic site"], a:0, e:"Rectal measurement is contraindicated after rectal surgery, with diarrhoea, rectal lesions or neutropenia because of injury and infection risk. Oral measurement is avoided in unconscious patients and young children.", rq:"Why is oral temperature avoided in an unconscious patient?", ra:"Risk of biting the thermometer and aspiration or injury", re:"An unconscious patient cannot hold or protect against a broken oral thermometer, so another site is used."},
+    {s:"Fundamentals of Nursing", q:"When a pulse is irregular in rhythm, the nurse should:", o:["Count it for 15 seconds and multiply by 4","Count it for 30 seconds and multiply by 2","Count the apical pulse for one full minute","Not record the pulse at all"], a:2, e:"An irregular pulse must be counted apically for one full minute to obtain an accurate rate and detect any pulse deficit. Short counts multiplied up magnify errors when the rhythm is irregular.", rq:"What additional check is done when an irregular pulse is found?", ra:"Assess for pulse deficit (apical minus radial rate)", re:"Comparing simultaneous apical and radial counts reveals beats that fail to perfuse peripherally."},
+    {s:"Fundamentals of Nursing", q:"Biot respiration is best described as:", o:["Regular deep and rapid breathing","Gradual waxing and waning of breathing depth","Slow breathing at less than 12 breaths per minute","Clusters of breaths of equal depth followed by periods of apnoea"], a:3, e:"Biot (ataxic) breathing consists of groups of quick, shallow or equal-depth breaths followed by apnoea, associated with raised intracranial pressure and brain injury. A rate below 12/min is bradypnoea and above 20/min is tachypnoea in adults.", rq:"How does Biot respiration differ from Cheyne-Stokes respiration?", ra:"Biot breathing lacks the gradual crescendo-decrescendo pattern of Cheyne-Stokes", re:"Cheyne-Stokes depth rises and falls smoothly, whereas Biot breaths are uniform within each cluster."},
+    {s:"Fundamentals of Nursing", q:"Which action helps prevent a falsely high blood pressure reading?", o:["Measuring with the arm unsupported below heart level","Using a cuff that is too narrow","Asking the patient to rest 5 minutes and supporting the arm at heart level","Measuring immediately after the patient climbs stairs"], a:2, e:"The patient should rest about 5 minutes, sit with back supported, feet flat, and the arm supported at heart level with a correctly sized cuff. An unsupported arm, talking, recent exertion or a full bladder can falsely raise readings.", rq:"What effect does measuring with the arm below heart level have?", ra:"It gives a falsely high reading", re:"Hydrostatic pressure adds to the reading when the arm is below heart level and lowers it when above."},
+    /* ---------- Hygiene, Comfort, Mobility & Pressure Care (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"What is the recommended water temperature for a complete bed bath in an adult patient?", o:["37 to 39 degree Celsius","43 to 46 degree Celsius","49 to 52 degree Celsius","30 to 35 degree Celsius"], a:1, e:"Water at 43 to 46 degree Celsius (110 to 115 degree Fahrenheit) is comfortably warm, prevents chilling and does not scald the skin.", rq:"In which order should a bed bath be given?", ra:"From cleanest to dirtiest area, face first and perineum last", re:"Clean-to-dirty sequence prevents transferring microorganisms to cleaner areas."},
+    {s:"Fundamentals of Nursing", q:"While giving oral care to an unconscious patient, the nurse should position the patient in which position?", o:["High Fowler's position","Supine position with head flat","Side-lying position with head turned to one side","Trendelenburg position"], a:2, e:"Side-lying with the head turned to the side allows secretions and rinse water to drain out of the mouth and prevents aspiration; suction should be kept ready.", rq:"How frequently should oral care be given to an unconscious patient?", ra:"At least every 2 to 4 hours", re:"Frequent oral care prevents drying, infection and aspiration of colonised secretions."},
+    {s:"Fundamentals of Nursing", q:"While giving perineal care to a female patient, the nurse should cleanse the area in which direction?", o:["From front to back, using a fresh swab for each stroke","From back to front","In a circular motion from centre outward","In any direction using the same swab repeatedly"], a:0, e:"Cleaning from front to back, urethra to anus, prevents faecal organisms entering the urethra and vagina and causing urinary tract infection.", rq:"What is the direction of perineal cleaning in a male patient?", ra:"From the urethral meatus outward in a circular motion, then down the shaft", re:"Cleaning away from the meatus prevents introducing organisms into the urethra."},
+    {s:"Fundamentals of Nursing", q:"While cleaning the eyes of a patient, the nurse should wipe each eye in which direction?", o:["From outer canthus to inner canthus","In circles from upper lid to lower lid","In any direction with the same cloth corner for both eyes","From inner canthus to outer canthus, using a separate cloth corner for each eye"], a:3, e:"Wiping from inner to outer canthus prevents drainage entering the nasolacrimal duct, and a separate corner of the cloth for each eye prevents cross-infection.", rq:"Which solution is normally used for routine eye care?", ra:"Sterile normal saline or clean water", re:"Normal saline is isotonic and non-irritating to the conjunctiva."},
+    {s:"Fundamentals of Nursing", q:"During hair care the nurse finds head lice (pediculosis) on a patient. What is the correct action?", o:["Shave the patient's head immediately without consent","Wash the hair with ordinary shampoo only and do nothing else","Ignore it, as lice do not spread in hospital","Use the prescribed pediculicide and a fine-toothed comb, and treat bedding and clothing"], a:3, e:"Pediculosis is treated with a prescribed pediculicide and fine combing to remove nits, along with decontamination of linen and clothing to prevent spread to others.", rq:"Which safety rule applies to routine ear care?", ra:"Clean only the outer ear and never insert objects deep into the ear canal", re:"Deep insertion can impact cerumen or perforate the tympanic membrane."},
+    {s:"Fundamentals of Nursing", q:"A trochanter roll placed along the hip and thigh of a bedridden patient is used to prevent which complication?", o:["Foot drop","External rotation of the hip","Flexion contracture of the knee","Internal rotation of the shoulder"], a:1, e:"A trochanter roll keeps the femur in neutral alignment and prevents external rotation of the hip in a supine patient.", rq:"Which comfort device is used to prevent foot drop?", ra:"Footboard or foot boot", re:"A footboard keeps the foot in dorsiflexion and prevents plantar flexion contracture."},
+    {s:"Fundamentals of Nursing", q:"A patient with dyspnoea due to heart failure is most comfortable in which position?", o:["Prone position","Trendelenburg position","Fowler's position","Flat supine position"], a:2, e:"Fowler's position, head end elevated 45 to 60 degrees, allows maximum lung expansion and reduces venous return, relieving breathlessness.", rq:"What is the angle of head elevation in Fowler's position?", ra:"45 to 60 degrees", re:"Fowler's is higher than semi-Fowler's, which is 30 to 45 degrees."},
+    {s:"Fundamentals of Nursing", q:"Keeping a tube-fed patient in semi-Fowler's position with head elevation of at least 30 degrees mainly prevents which complication?", o:["Aspiration of feed into the lungs","Pressure ulcer over the sacrum","Constipation","Urinary retention"], a:0, e:"Head elevation of 30 to 45 degrees during and after feeding uses gravity to keep feed in the stomach and prevents reflux and aspiration.", rq:"For how long should the head remain elevated after a tube feed ends?", ra:"At least 30 to 60 minutes", re:"Continued elevation prevents reflux and aspiration after feeding is complete."},
+    {s:"Fundamentals of Nursing", q:"Prone position is most appropriate for which patient?", o:["A patient immediately after abdominal surgery","A patient for perineal examination","A patient receiving an enema","A patient with secretions draining from the mouth after oral surgery"], a:3, e:"In prone position the face is turned to one side so secretions and blood drain out of the mouth rather than being aspirated, and the position also relieves pressure on the sacrum.", rq:"Which pressure points are at risk in prone position?", ra:"Ears, cheeks, toes, knees and genitalia", re:"Weight-bearing areas in prone differ from supine and need padding and inspection."},
+    {s:"Fundamentals of Nursing", q:"Sims position is the preferred position for which procedure?", o:["Vaginal examination","Administration of an enema and rectal examination","Lumbar puncture in an adult","Examination of the abdomen"], a:1, e:"Sims, a left lateral semi-prone position, exposes the rectum and follows the natural curve of the sigmoid colon, making enema administration and rectal examination easier.", rq:"In Sims position, which leg is flexed more?", ra:"The upper (right) leg", re:"Greater flexion of the upper leg stabilises the position and exposes the perineal area."},
+    {s:"Fundamentals of Nursing", q:"Lithotomy position is used primarily for which purpose?", o:["Relief of breathlessness","Prevention of postural hypotension","Examination and procedures of the perineum, vagina and rectum","Administration of an enema"], a:2, e:"In lithotomy the patient lies supine with hips and knees flexed and feet supported in stirrups, giving full access to the perineal and vaginal area for examination, delivery and surgery.", rq:"What care is needed after a prolonged lithotomy position?", ra:"Lower both legs slowly and simultaneously and watch for hypotension", re:"Slow simultaneous leg lowering prevents sudden pooling of blood and nerve or muscle injury."},
+    {s:"Fundamentals of Nursing", q:"Trendelenburg position, in which the head is lower than the feet, is classically used for which condition?", o:["Raised intracranial pressure","Hypotension and shock","Dyspnoea","Head injury"], a:1, e:"Trendelenburg tilts the whole body head-down so gravity shifts blood toward the central circulation; it is traditionally used in hypotension and shock and during some pelvic procedures.", rq:"What does reverse Trendelenburg position mean?", ra:"The whole bed is tilted with the head higher than the feet", re:"Reverse Trendelenburg aids venous drainage from the head and is used after some head, neck and abdominal procedures."},
+    {s:"Fundamentals of Nursing", q:"How does dorsal recumbent position differ from the plain supine position?", o:["The patient lies on the abdomen","The head is lower than the feet","One leg is crossed over the other","The knees are flexed with the feet flat on the bed"], a:3, e:"In dorsal recumbent the patient lies on the back as in supine, but the knees are flexed and feet placed flat, relaxing the abdominal muscles for examination, catheterisation and perineal care.", rq:"In supine position, which bony areas bear the most pressure?", ra:"Occiput, scapulae, sacrum and heels", re:"These supine pressure points must be padded and inspected regularly."},
+    {s:"Fundamentals of Nursing", q:"Which principle of body mechanics is correct when lifting a heavy object?", o:["Bend at the waist and keep the legs straight","Twist the trunk while lifting","Use the strong leg muscles, keep a wide base of support and hold the load close to the body","Hold the load as far from the body as possible"], a:2, e:"A wide base of support, bending the knees to use the leg muscles and keeping the load close to the centre of gravity prevents back injury; twisting and bending at the waist must be avoided.", rq:"What is the first step before manually lifting or transferring a patient?", ra:"Assess the patient's weight and ability and arrange help or a mechanical aid if needed", re:"Assessment and using assistive devices when needed is the basis of safe patient handling."},
+    {s:"Fundamentals of Nursing", q:"Passive range of motion exercises are best described as exercises in which:", o:["The nurse moves the patient's joints through their full range without patient effort","The patient moves the joint alone against resistance","The patient contracts the muscle without moving the joint","The patient uses weights to strengthen the joint"], a:0, e:"In passive ROM the nurse moves each joint through its full range for a patient who cannot move it, preventing contractures, stiffness and venous stasis.", rq:"What are active range of motion exercises?", ra:"Exercises in which the patient moves the joints independently", re:"Active ROM maintains muscle strength and joint mobility in patients who are able to move."},
+    {s:"Fundamentals of Nursing", q:"On the Braden scale, a total score of 9 indicates which level of pressure ulcer risk?", o:["No risk","Mild risk","Moderate risk","Very high risk"], a:3, e:"The Braden scale scores sensory perception, moisture, activity, mobility, nutrition and friction/shear; lower scores mean higher risk, 9 or below is very high risk and 19 to 23 is no risk.", rq:"How many subscales does the Braden scale have?", ra:"Six subscales", re:"Five subscales score 1 to 4 and friction/shear scores 1 to 3, giving a total range of 6 to 23."},
+    {s:"Fundamentals of Nursing", q:"A pressure ulcer with intact skin and non-blanchable redness over the sacrum is classified as which stage?", o:["Stage II","Stage I","Stage III","Unstageable"], a:1, e:"Stage I is intact skin with non-blanchable erythema over a bony prominence, the earliest visible sign of pressure damage.", rq:"What does blanchable redness over a pressure area indicate?", ra:"Reactive hyperaemia, which is normal and reversible", re:"Blanching shows capillary refill is intact, unlike the non-blanchable redness of Stage I damage."},
+    {s:"Fundamentals of Nursing", q:"A pressure ulcer with full-thickness skin loss in which subcutaneous fat is visible, but bone, tendon and muscle are not exposed, is classified as:", o:["Stage I","Stage II","Stage III","Stage IV"], a:2, e:"Stage III is full-thickness tissue loss extending into subcutaneous fat, but not through fascia, so bone, tendon and muscle remain covered.", rq:"How does a Stage II pressure ulcer present?", ra:"Partial-thickness loss, as a shallow open ulcer or intact or ruptured serum-filled blister", re:"Stage II involves only epidermis and dermis and has no slough or fat visible."},
+    {s:"Fundamentals of Nursing", q:"A pressure ulcer in which muscle and supporting structures such as tendon or bone are visible or directly palpable is classified as:", o:["Stage IV","Stage III","Stage II","Stage I"], a:0, e:"Stage IV is full-thickness tissue loss with exposed or palpable bone, tendon or muscle, often with slough, eschar, undermining and tunnelling.", rq:"What is undermining in a pressure ulcer?", ra:"Tissue destruction extending under the skin edges, creating a pocket", re:"Undermining and tunnelling are common in Stage III and IV ulcers and must be measured and documented."},
+    {s:"Fundamentals of Nursing", q:"A pressure ulcer whose base is completely covered by slough and eschar so that its true depth cannot be determined is classified as:", o:["Stage II","Stage III","Unstageable","Stage I"], a:2, e:"An unstageable ulcer has full-thickness loss but the wound bed is obscured by slough or eschar, so it can only be staged after debridement reveals the base.", rq:"What must happen before an unstageable ulcer can be staged?", ra:"Removal of the slough and eschar covering the wound base", re:"Staging requires visualisation of the wound base and the deepest tissue involved."},
+    {s:"Fundamentals of Nursing", q:"Which measure is the cornerstone of pressure ulcer prevention in an immobile bedridden patient?", o:["Massaging reddened bony prominences vigorously","Repositioning the patient at least every 2 hours with skin inspection","Applying a heat lamp to the sacrum daily","Keeping the head of the bed above 45 degrees at all times"], a:1, e:"Repositioning every 2 hours, with a written turning schedule, skin inspection, pressure-redistributing mattress and good nutrition, is the cornerstone of prevention; reddened areas should not be massaged.", rq:"Which sites are most at risk for pressure ulcers in a supine patient?", ra:"Sacrum and heels", re:"The sacrum is the commonest ulcer site overall, followed by the heels."},
+    {s:"Fundamentals of Nursing", q:"Which safety rule must be followed when a patient is in physical restraints?", o:["Tie the restraint securely to the side rail of the bed","Apply the restraint tightly so no fingers fit underneath","Restrain the patient in prone position for better control","Tie to the bed frame, ensure two fingers fit underneath, and release and check circulation at least every 2 hours"], a:3, e:"Restraints are tied to the bed frame, never the side rail, must allow two fingers underneath, and circulation, skin and range of motion are checked frequently with release at least every 2 hours.", rq:"What must be done before applying restraints?", ra:"Try least restrictive alternatives and obtain a physician order", re:"Restraints are a last resort, used for the shortest possible time when alternatives fail."},
+    {s:"Fundamentals of Nursing", q:"Which nursing action is most effective in preventing falls in a hospitalised elderly patient?", o:["Keeping the call bell within reach, the bed in low position, and assisting the patient with ambulation","Keeping the bed in the highest position for easy observation","Restraining all elderly patients at night","Dimming all lights in the room at night"], a:0, e:"A low bed position, call bell and needed items within reach, non-skid footwear, good lighting and supervised ambulation are core evidence-based fall prevention measures.", rq:"Which standardised tool is commonly used to assess fall risk?", ra:"Morse Fall Scale", re:"The Morse Fall Scale scores history of falls, secondary diagnosis, ambulatory aid, IV line, gait and mental status."},
+    {s:"Fundamentals of Nursing", q:"In case of a fire in the ward, the nurse should follow the RACE sequence. What does RACE stand for?", o:["Run, Alarm, Call, Escape","Rescue, Alarm, Confine, Extinguish or Evacuate","Remove, Assess, Call, Exit","Rescue, Alert, Close, Examine"], a:1, e:"RACE means Rescue patients in immediate danger, activate the Alarm, Confine the fire by closing doors and windows, and Extinguish if small or Evacuate.", rq:"What does PASS stand for in using a fire extinguisher?", ra:"Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side", re:"PASS describes the correct technique for discharging a fire extinguisher."},
+    {s:"Fundamentals of Nursing", q:"Before administering any medication or procedure, the nurse should identify the patient using which method?", o:["By the bed number only","By recognising the patient's face","By at least two identifiers, such as full name and hospital number, checked against the wristband","By asking other patients in the ward"], a:2, e:"Patient safety goals require at least two identifiers, never the bed or room number, verified against the identification band and the order before any intervention.", rq:"What is the first International Patient Safety Goal?", ra:"Identify patients correctly", re:"Correct patient identification is the first of the six International Patient Safety Goals."},
+    /* ---------- Medication Administration & Calculations (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"Before giving any medication, the nurse confirms the patient identity using two identifiers. This action fulfils which right of medication administration?", o:["Right dose","Right patient","Right route","Right documentation"], a:1, e:"The right patient is verified with two identifiers, such as name and date of birth or hospital number, checked against the prescription and the identity band.", rq:"What should the nurse do if a patient refuses a prescribed medication?", ra:"Respect the right to refuse, do not force it, inform the prescriber and document the refusal", re:"A competent patient has the right to refuse treatment, and the refusal must be recorded and reported."},
+    {s:"Fundamentals of Nursing", q:"Oral medication is contraindicated in which patient?", o:["A patient with mild nausea yesterday","A patient who dislikes the taste of tablets","An unconscious patient with an absent gag reflex","A patient who needs water to swallow tablets"], a:2, e:"Oral drugs are unsafe in unconscious patients or those with impaired swallowing or gag reflex because of the high risk of aspiration; vomiting, ileus and nil-by-mouth status are other contraindications.", rq:"Which route is preferred for a drug when the patient is vomiting and an oral drug cannot be retained?", ra:"Rectal or parenteral route, as prescribed", re:"Bypassing the upper gastrointestinal tract avoids loss of the dose through vomiting."},
+    {s:"Fundamentals of Nursing", q:"Which instruction is correct when applying a new transdermal patch?", o:["Remove the old patch, clean the skin and apply the new patch to a different hairless site","Apply the new patch directly over the old one for a double effect","Cut the patch in half to adjust the dose","Apply the patch over broken or inflamed skin for faster absorption"], a:0, e:"Old patches must be removed and sites rotated on clean, dry, hairless intact skin to prevent overdose from drug remaining in the old patch and to avoid skin irritation.", rq:"Why should a transdermal patch never be cut?", ra:"Cutting damages the drug reservoir or matrix and causes uncontrolled, rapid drug release", re:"The patch is designed to release a controlled dose over a set period."},
+    {s:"Fundamentals of Nursing", q:"Which sequence is correct for using a metered dose inhaler (MDI)?", o:["Inhale first, then press the canister while breathing out","Press the canister, breathe in slowly, hold the breath for about 10 seconds, then breathe out","Breathe in rapidly and shallowly, then press the canister twice","Press the canister and immediately breathe out forcefully"], a:1, e:"Correct MDI technique is to shake the inhaler, breathe out, seal the lips, press the canister once while inhaling slowly and deeply, then hold the breath for about 10 seconds so the drug deposits in the airways.", rq:"What is the purpose of a spacer device with an MDI?", ra:"It holds the aerosol so more drug reaches the lungs and less deposits in the mouth and throat", re:"Spacers especially help children and patients with poor inhaler coordination."},
+    {s:"Fundamentals of Nursing", q:"For an intramuscular injection into the deltoid muscle, the nurse inserts the needle at 90 degrees at a site located:", o:["At the midpoint of the shoulder joint","In the upper outer quadrant of the buttock","2-3 finger breadths below the acromion process on the lateral upper arm","Just above the elbow on the inner arm"], a:2, e:"The deltoid site is the dense muscle 2-3 finger breadths (about 5 cm) below the acromion process; the needle is inserted at 90 degrees and the volume is usually limited to 1-2 mL.", rq:"Which nerve is at risk if a deltoid injection is given too low on the arm?", ra:"The radial nerve (and the axillary nerve if too high)", re:"Correct landmarking keeps the injection in the muscle belly away from major nerves and vessels."},
+    {s:"Fundamentals of Nursing", q:"The vastus lateralis is the preferred intramuscular site for infants because it is:", o:["The muscle used for all adult injections","Free of any blood vessels","Located in the anterior forearm","A large, well-developed muscle in the middle third of the lateral thigh, away from major nerves"], a:3, e:"In infants the vastus lateralis is the largest muscle mass, located in the middle third of the lateral thigh, and is safely away from the sciatic nerve and major vessels.", rq:"Which intramuscular site should be avoided in children under 3 years and in emaciated patients?", ra:"The dorsogluteal site", re:"The gluteal muscle is poorly developed in young children and the sciatic nerve is at risk there."},
+    {s:"Fundamentals of Nursing", q:"The ventrogluteal site is considered the safest site for intramuscular injection in adults because:", o:["It lies away from major nerves and blood vessels and has a consistent muscle thickness","It can receive unlimited volume of drug","No landmarking is needed for this site","It is the only site that does not require aspiration or checking"], a:0, e:"The ventrogluteal site, located by placing the palm on the greater trochanter with fingers forming a V toward the anterior superior iliac spine and iliac crest, overlies the gluteus medius away from the sciatic nerve and major vessels.", rq:"Which muscle is injected at the ventrogluteal site?", ra:"Gluteus medius (and minimus)", re:"These abductor muscles are thick and well developed even in many debilitated patients."},
+    {s:"Fundamentals of Nursing", q:"When giving subcutaneous insulin, the nurse should:", o:["Insert the needle at 10-15 degrees into the dermis","Massage the site vigorously after injection","Pinch up a skin fold and insert the needle at 45-90 degrees into the subcutaneous tissue","Always inject into the same spot daily to build tolerance"], a:2, e:"Subcutaneous injections go into the fat layer below the skin at 45-90 degrees depending on needle length and tissue thickness; sites such as the abdomen are rotated to prevent lipodystrophy, and the site is not massaged.", rq:"Why are insulin injection sites rotated systematically?", ra:"To prevent lipodystrophy and erratic insulin absorption", re:"Repeated injection in one spot causes fat hypertrophy or atrophy that changes absorption."},
+    {s:"Fundamentals of Nursing", q:"An intradermal injection is correctly given when the nurse:", o:["Inserts the needle at 90 degrees deep into muscle","Pinches a large fold of skin and injects at 45 degrees","Injects 2 mL of drug under the skin of the abdomen","Inserts the needle at 10-15 degrees, bevel up, just under the epidermis, raising a small wheal"], a:3, e:"Intradermal injections use a small volume (about 0.1 mL) inserted at 10-15 degrees with the bevel up into the dermis, producing a visible wheal or bleb, as in allergy and Mantoux testing.", rq:"Which site is most commonly used for intradermal testing?", ra:"The inner (ventral) surface of the forearm", re:"The area is lightly pigmented and hairless, so reactions are easy to read."},
+    {s:"Fundamentals of Nursing", q:"When reading a Mantoux (tuberculin) test at 48-72 hours, the nurse should measure:", o:["The diameter of redness (erythema) only","The diameter of the raised, hardened induration across the forearm","The size of the original wheal","Any blistering around the injection point only"], a:1, e:"The Mantoux result is read 48-72 hours after injection by palpating and measuring the transverse diameter of induration in millimetres; erythema without induration is not counted.", rq:"A Mantoux induration of 10 mm or more is generally considered positive in which group?", ra:"People from high-prevalence countries and other at-risk groups, as per national guidelines", re:"Cut-off values vary (5, 10 or 15 mm) according to the person's risk category."},
+    {s:"Fundamentals of Nursing", q:"The Z-track technique is used for an intramuscular injection of iron dextran mainly to:", o:["Increase the speed of drug absorption","Allow a larger volume to be given in the deltoid","Prevent the drug leaking back along the needle track and staining or irritating the skin and subcutaneous tissue","Avoid the need to change the needle after drawing up"], a:2, e:"In Z-track, the skin and subcutaneous tissue are pulled about 2.5 cm laterally before insertion and released after withdrawal, sealing the drug in the muscle; the site is not massaged afterwards.", rq:"Which other drug is commonly given by the Z-track method?", ra:"Other irritating or skin-staining intramuscular preparations, such as some antipsychotic depot injections as directed", re:"Sealing the track protects superficial tissues from irritant drugs."},
+    {s:"Fundamentals of Nursing", q:"Amoxicillin syrup contains 250 mg in 5 mL. The prescribed dose is 375 mg. How many mL should the nurse give?", o:["5 mL","7.5 mL","10 mL","3.5 mL"], a:1, e:"Volume required = (dose prescribed / dose in stock) x stock volume = (375 / 250) x 5 mL = 1.5 x 5 = 7.5 mL.", rq:"Using the same syrup, what volume gives a 125 mg dose?", ra:"2.5 mL", re:"(125 / 250) x 5 mL = 0.5 x 5 = 2.5 mL."},
+    {s:"Fundamentals of Nursing", q:"Paracetamol 1 g is prescribed orally. The ward stock is 500 mg tablets. How many tablets should be given?", o:["Half a tablet","1 tablet","2 tablets","4 tablets"], a:2, e:"First convert to the same unit: 1 g = 1000 mg. Tablets required = 1000 mg / 500 mg per tablet = 2 tablets.", rq:"A patient is prescribed 750 mg using 250 mg tablets. How many tablets are needed?", ra:"3 tablets", re:"750 / 250 = 3 tablets."},
+    {s:"Fundamentals of Nursing", q:"A patient is to receive 1000 mL of IV fluid over 8 hours using a giving set with a drop factor of 15 drops/mL. The drip rate is:", o:["21 drops/min","42 drops/min","15 drops/min","31 drops/min"], a:3, e:"Drip rate = (volume in mL x drop factor) / time in minutes = (1000 x 15) / (8 x 60) = 15000 / 480 = 31.25, rounded to 31 drops/min.", rq:"What is the standard drop factor of a microdrip (paediatric) giving set?", ra:"60 drops/mL", re:"With a microdrip set, drops per minute numerically equal mL per hour."},
+    {s:"Fundamentals of Nursing", q:"Ibuprofen is prescribed at 10 mg/kg for a child weighing 15 kg. What is the correct single dose?", o:["150 mg","100 mg","50 mg","300 mg"], a:0, e:"Dose = dose per kg x body weight = 10 mg/kg x 15 kg = 150 mg for this single dose.", rq:"A drug is prescribed at 5 mg/kg for a 20 kg child. What dose is given?", ra:"100 mg", re:"5 mg/kg x 20 kg = 100 mg."},
+    {s:"Fundamentals of Nursing", q:"Using an infusion pump, 750 mL of fluid is to be infused over 6 hours. At what rate (mL/hour) should the pump be set?", o:["100 mL/hour","150 mL/hour","125 mL/hour","75 mL/hour"], a:2, e:"Infusion rate = total volume / total time = 750 mL / 6 hours = 125 mL/hour.", rq:"How long will 500 mL take to infuse at 100 mL/hour?", ra:"5 hours", re:"Time = volume / rate = 500 / 100 = 5 hours."},
+    {s:"Fundamentals of Nursing", q:"An 18-gauge IV cannula can be recognised by its colour, which is:", o:["Yellow","Pink","Blue","Green"], a:3, e:"Cannula colour coding is standard: 18G is green (large bore, used for rapid fluid and blood transfusion), 20G is pink, 22G is blue and 24G is yellow.", rq:"Which cannula gauge is most suitable for a neonate or small child?", ra:"24 gauge (yellow)", re:"Smaller patients need the smallest gauge that still allows the required therapy."},
+    {s:"Fundamentals of Nursing", q:"A patient on IV therapy has swelling at the site, the skin feels cool and pale, and the infusion has slowed. These are signs of:", o:["Phlebitis","Infiltration of a non-vesicant fluid into surrounding tissue","Extravasation of a vesicant drug","Fluid overload"], a:1, e:"Infiltration is the leakage of non-vesicant IV fluid into surrounding tissue, causing cool, pale swelling and a slowed flow; the infusion is stopped, the cannula removed, the limb elevated and warm or cold compresses applied as indicated.", rq:"What is the first nursing action when infiltration is suspected?", ra:"Stop the infusion and remove the cannula, then elevate the limb", re:"Stopping the infusion prevents more fluid entering the tissues."},
+    {s:"Fundamentals of Nursing", q:"Which set of findings best indicates phlebitis at an IV site?", o:["Redness, warmth, pain and a palpable cord-like vein along the vein path","Cool, pale swelling with no pain","Blistering and tissue sloughing at the site","Pitting oedema of the whole limb with a fast drip rate"], a:0, e:"Phlebitis is inflammation of the vein, shown by pain, erythema, warmth and swelling along the vein, sometimes with a palpable venous cord and fever; the cannula should be removed and resited, with warm compresses applied.", rq:"What is a common mechanical cause of phlebitis?", ra:"Movement or friction of the cannula within the vein, or a cannula too large for the vein", re:"Chemical and bacterial irritation of the vein wall are the other main causes."},
+    {s:"Fundamentals of Nursing", q:"A vesicant chemotherapy drug is infusing and the patient reports burning pain with swelling and no blood return. Suspecting extravasation, the nurse's FIRST action is to:", o:["Remove the cannula quickly and apply pressure","Speed up the infusion to flush the drug through","Stop the infusion, leave the cannula in place and aspirate as much drug as possible, then notify the doctor","Apply a hot pack and continue the infusion slowly"], a:2, e:"In extravasation of a vesicant, stop the infusion immediately but keep the cannula in place to aspirate residual drug and possibly give an antidote, elevate the limb and inform the doctor; management follows local protocol.", rq:"What is the difference between infiltration and extravasation?", ra:"Extravasation is leakage of a vesicant (tissue-damaging) drug; infiltration is leakage of a non-vesicant fluid", re:"Vesicant leakage can cause blistering and tissue necrosis, so it is more serious."},
+    {s:"Fundamentals of Nursing", q:"Which practice best prevents medication errors at the point of administration?", o:["Giving medicines prepared and labelled by another nurse to save time","Preparing medicines for all patients together in one tray","Relying on the colour and shape of tablets to identify them","Checking the drug label three times: when taking it out, when preparing it and before giving it"], a:3, e:"The three checks of the label against the prescription, together with the rights of administration, allergy checking and using two patient identifiers, are core error-prevention steps; nurses should only give medicines they have prepared themselves.", rq:"What should a nurse do immediately after discovering she has made a medication error?", ra:"Assess and monitor the patient, inform the doctor and nurse in charge, and complete an incident report honestly", re:"Patient safety and monitoring come first; reporting supports learning and prevention."},
+    {s:"Fundamentals of Nursing", q:"Which rule applies to controlled drugs such as morphine on a ward?", o:["One nurse may sign for the drug alone if she is senior","The drug is kept in a locked cupboard, counted and signed for by two registered nurses in the controlled drug register","Used ampoules can be discarded without any witness","Controlled drugs are stored with routine ward stock for easy access"], a:1, e:"Controlled drugs are stored in a locked (often double-locked) cupboard, the stock is checked and the administration recorded in a controlled drug register by two registered nurses, and wastage is witnessed.", rq:"What must be recorded for each controlled drug administration?", ra:"Date, time, patient name, dose, route, and signatures of the administering and checking nurses", re:"A complete register entry provides the legal audit trail for the drug."},
+    {s:"Fundamentals of Nursing", q:"On a prescription chart, the abbreviation HS means the drug should be given:", o:["At bedtime","Every hour","Before meals","Only once"], a:0, e:"HS (hora somni) means at bedtime. Other common abbreviations are OD once daily, BD twice daily, TDS three times daily and SOS when required (in an emergency or as needed).", rq:"What does TDS on a prescription mean?", ra:"Three times a day", re:"TDS comes from the Latin ter die sumendum, to be taken three times a day."},
+    {s:"Fundamentals of Nursing", q:"When instilling prescribed eye drops, the nurse should:", o:["Drop the medicine directly onto the cornea","Touch the dropper tip to the eye to ensure correct placement","Pull down the lower eyelid and place the drop into the lower conjunctival sac without touching the eye","Ask the patient to look down while the drop is instilled"], a:2, e:"Eye drops are placed into the lower conjunctival sac after gently pulling down the lower lid while the patient looks up; the dropper must not touch the eye, and gentle pressure on the inner canthus (punctal occlusion) reduces systemic absorption.", rq:"Why is punctal occlusion advised after instilling some eye drops?", ra:"It prevents the drug draining through the nasolacrimal duct and being absorbed systemically", re:"This is especially important for drugs such as beta-blocker eye drops."},
+    {s:"Fundamentals of Nursing", q:"To instil ear drops correctly in an adult, the nurse should:", o:["Pull the pinna upward and backward to straighten the ear canal","Pull the pinna downward and backward","Insert the dropper deep into the ear canal","Ask the patient to sit upright and tilt the head toward the treated ear afterwards"], a:0, e:"In adults the pinna is pulled upward and backward (in children under 3 years, downward and backward) to straighten the canal; drops are instilled along the canal wall and the patient keeps the head tilted for a few minutes.", rq:"Why should ear drops be warmed to near body temperature before instillation?", ra:"Cold drops can cause vertigo, nausea and pain by stimulating the vestibular apparatus", re:"Holding the bottle in the hand for a few minutes warms the solution safely."},
+    /* ---------- Oxygenation, Nutrition & Elimination Care (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"What is the usual flow rate range for oxygen delivery by nasal cannula in an adult?", o:["0.5-1 L/min","6-10 L/min","10-15 L/min","1-6 L/min"], a:3, e:"A nasal cannula delivers oxygen at 1-6 L/min, giving roughly 24-44% FiO2; flows above 6 L/min do not raise FiO2 much and dry the nasal mucosa.", rq:"What approximate FiO2 does a nasal cannula deliver at 4 L/min?", ra:"About 36%", re:"Each litre above room air adds about 4% FiO2, so 4 L/min gives 21% + 16% = about 36%."},
+    {s:"Fundamentals of Nursing", q:"Which oxygen delivery device provides the most accurate and constant concentration of oxygen regardless of the patient's breathing pattern?", o:["Nasal cannula","Simple face mask","Venturi mask","Non-rebreather mask"], a:2, e:"The Venturi mask uses fixed entrainment ports to deliver a precise FiO2 (24-50%), making it ideal for COPD patients needing controlled oxygen.", rq:"Why is a Venturi mask preferred for a patient with COPD?", ra:"It delivers a fixed, controlled low concentration of oxygen", re:"Precise FiO2 avoids suppressing the hypoxic drive and worsening CO2 retention in COPD."},
+    {s:"Fundamentals of Nursing", q:"A non-rebreather mask is chosen when a patient needs the highest possible oxygen concentration without intubation. What FiO2 can it deliver?", o:["About 60-95%","About 35-50%","About 40-60%","Exactly 100% in all patients"], a:0, e:"With a reservoir bag and one-way valves at 10-15 L/min, a non-rebreather delivers about 60-95% oxygen, the highest of the non-invasive devices.", rq:"Before applying a non-rebreather mask, what must the nurse ensure about the reservoir bag?", ra:"It should be inflated/primed with oxygen before placing the mask on the patient", re:"An inflated reservoir ensures the patient inhales oxygen-rich gas from the first breath and the bag should not collapse fully on inspiration."},
+    {s:"Fundamentals of Nursing", q:"What is the minimum oxygen flow rate recommended for a simple face mask, and why?", o:["1 L/min, to conserve oxygen","3 L/min, to humidify the gas","5 L/min, to flush exhaled CO2 from the mask","10 L/min, to keep the mask sealed"], a:2, e:"A simple mask needs at least 5 L/min (range 5-8 L/min, 40-60% FiO2) so exhaled carbon dioxide is flushed out and not rebreathed.", rq:"What FiO2 range does a simple face mask deliver at 5-8 L/min?", ra:"About 40-60%", re:"The simple mask traps a small reservoir of oxygen in the mask itself, giving a moderate, variable concentration."},
+    {s:"Fundamentals of Nursing", q:"Prolonged inhalation of high concentrations of oxygen can cause oxygen toxicity. Which early feature should the nurse watch for?", o:["Substernal chest pain and dry cough","Bradycardia and hypotension","Peripheral cyanosis","Pupillary dilatation"], a:0, e:"Oxygen toxicity from prolonged FiO2 above about 50% first causes tracheobronchitis with substernal pain, dry cough and dyspnoea, and can progress to absorption atelectasis and lung damage.", rq:"Why is sterile water humidification added to low-flow oxygen therapy?", ra:"To prevent drying of the respiratory mucosa", re:"Dry oxygen irritates and dries airways, thickening secretions; humidification keeps mucosa moist, though it is most useful at higher flows or prolonged use."},
+    {s:"Fundamentals of Nursing", q:"What suction pressure is recommended for suctioning an adult patient's airway?", o:["20-40 mmHg","40-60 mmHg","150-200 mmHg","80-120 mmHg"], a:3, e:"Wall suction of 80-120 mmHg is recommended for adults; higher pressures traumatise mucosa and cause hypoxia and atelectasis, while lower pressures remove secretions poorly.", rq:"What suction pressure is usually used for infants and children?", ra:"About 60-100 mmHg (lower than adults)", re:"Children need gentler suction, commonly 60-100 mmHg, and neonates about 40-60 mmHg, to avoid mucosal injury."},
+    {s:"Fundamentals of Nursing", q:"During tracheal suctioning, for how long should suction be applied during a single pass?", o:["Up to 5 seconds only","Not more than 10-15 seconds","About 30 seconds","Until all secretions are cleared, regardless of time"], a:1, e:"Suction is applied intermittently while withdrawing and rotating the catheter for no more than 10-15 seconds per pass, because suctioning also removes oxygen and can cause hypoxia and arrhythmia.", rq:"When is suction actually applied during a suction pass?", ra:"While withdrawing the catheter, not during insertion", re:"Applying suction on insertion damages mucosa and wastes oxygen; suction on withdrawal with rotation clears secretions effectively."},
+    {s:"Fundamentals of Nursing", q:"Which technique is correct for tracheobronchial suctioning through an endotracheal or tracheostomy tube?", o:["Clean technique with tap water rinsing","The same catheter may be reused all shift if rinsed","Suction the mouth first with the same catheter, then the trachea","Sterile technique with a sterile catheter and sterile gloves for each pass"], a:3, e:"Tracheal suctioning is a sterile procedure: a new sterile catheter, sterile gloves and sterile saline are used to prevent introducing infection into the lower airway.", rq:"In what order should suctioning be done if both oral and tracheal suction are needed?", ra:"Tracheal (sterile) suction first, then oral suction", re:"The sterile tracheal site is suctioned before the contaminated oral cavity to avoid carrying oral organisms into the lungs."},
+    {s:"Fundamentals of Nursing", q:"When is the best time to perform postural drainage for a patient with chronic bronchitis?", o:["Immediately after meals","Before meals and at bedtime","During meals to aid expectoration","Only when the patient is febrile"], a:1, e:"Postural drainage is done before meals (e.g. before breakfast) and at bedtime, using gravity-assisted positions for each lung segment, to avoid nausea and aspiration of food.", rq:"For draining the lower lobes, how is the patient positioned?", ra:"Head-down (Trendelenburg) position, prone or side-lying as ordered", re:"Lower lobe segments sit above the bronchi when the foot of the bed is raised, so gravity drains secretions toward the central airways."},
+    {s:"Fundamentals of Nursing", q:"During chest physiotherapy, how are percussion and vibration correctly performed?", o:["Percussion with flat palms; vibration during inhalation","Percussion with cupped hands rhythmically; vibration applied during exhalation","Percussion directly over the spine and kidneys","Both are done as hard as the patient can tolerate"], a:1, e:"Percussion uses cupped hands striking the chest wall rhythmically over the affected segment to loosen secretions; vibration (shaking) is applied as the patient exhales to move secretions toward larger airways.", rq:"Over which areas must chest percussion be avoided?", ra:"Over the spine, sternum, kidneys, breasts and fractured ribs", re:"Percussion over bony or sensitive structures causes pain and injury without helping secretion clearance."},
+    {s:"Fundamentals of Nursing", q:"After nebulisation with a corticosteroid inhaler solution, what nursing instruction is most important?", o:["Rinse the mouth with water after treatment","Lie flat for 30 minutes","Take a hot drink immediately","Hold the breath for 30 seconds after each breath"], a:0, e:"Rinsing the mouth after steroid nebulisation/inhalation removes drug deposited in the oropharynx and prevents oral candidiasis and hoarseness.", rq:"How should a patient breathe during nebulisation therapy?", ra:"Slow, deep breaths through the mouthpiece, occasionally holding the breath briefly", re:"Slow deep breathing with a short breath-hold deposits the aerosol in the lower airways instead of it being exhaled."},
+    {s:"Fundamentals of Nursing", q:"How is incentive spirometry correctly used by a post-operative patient?", o:["Blow forcefully into the mouthpiece as fast as possible","Exhale slowly into the device 10 times a day","Inhale slowly and deeply through the mouthpiece, hold 3-5 seconds, then exhale","Use it only once before discharge"], a:2, e:"The patient seals the lips on the mouthpiece, inhales slowly and deeply to raise the piston, holds the breath 3-5 seconds, then exhales; about 10 breaths every hour while awake prevents atelectasis.", rq:"Why is incentive spirometry ordered after abdominal surgery?", ra:"To expand the lungs and prevent post-operative atelectasis and pneumonia", re:"Deep sustained inspiration re-inflates collapsed alveoli that result from shallow breathing due to pain and anaesthesia."},
+    {s:"Fundamentals of Nursing", q:"Before inserting a nasogastric tube, how is the correct insertion length estimated in an adult?", o:["From the lips to the umbilicus","Measure forehead to sternum","A standard 30 cm for all adults","Measure nose to earlobe to xiphoid process (NEX)"], a:3, e:"The NEX measurement — tip of nose, to earlobe, to xiphoid process — estimates the distance to the stomach and is marked on the tube before insertion.", rq:"During NG tube insertion, what position and action help the tube pass into the oesophagus?", ra:"High Fowler position with the neck flexed (chin to chest) while swallowing sips of water", re:"Flexing the neck closes off the trachea and opens the oesophagus, directing the tube into the stomach rather than the airway."},
+    {s:"Fundamentals of Nursing", q:"After NG tube insertion, aspirate is obtained. Which pH confirms gastric placement?", o:["pH 7.0-8.0","pH 6.5-7.5","pH 5.5 or below","pH above 8.0"], a:2, e:"Gastric aspirate is acidic, so a pH of 5.5 or less on pH paper supports stomach placement; respiratory secretions are usually pH 6 or above and intestinal fluid is more alkaline.", rq:"Why is the old practice of injecting air and auscultating (whoosh test) no longer relied on?", ra:"It is unreliable and cannot distinguish gastric from respiratory placement", re:"Air sounds transmit similarly from the lungs or oesophagus, so pH testing (and X-ray as gold standard) is used instead."},
+    {s:"Fundamentals of Nursing", q:"To reduce the risk of aspiration during and after tube feeding, the nurse should keep the patient:", o:["In a semi-Fowler position at 30-45 degrees, and upright for 30-60 minutes after feeding","Flat in bed during the feed","In the left lateral position","Sitting at 90 degrees only during insertion of the tube"], a:0, e:"Elevating the head of the bed 30-45 degrees during feeding and keeping the patient upright for 30-60 minutes afterwards uses gravity to keep feed in the stomach and prevent reflux and aspiration.", rq:"What should the nurse check before each intermittent tube feed?", ra:"Tube placement and gastric residual volume, as per policy", re:"Confirming placement and assessing residual detects tube displacement and delayed gastric emptying before more feed is given."},
+    {s:"Fundamentals of Nursing", q:"Which care is correct for a patient with a gastrostomy tube?", o:["Rotate and gently move the tube as prescribed, keep the insertion site clean and dry, and check for leakage or skin excoriation","Remove the tube daily for cleaning","Keep the site covered with a tight occlusive dressing at all times","Flush only once a week to avoid infection"], a:0, e:"Gastrostomy care includes daily site cleaning, observing for leakage, infection and skin breakdown from gastric contents, securing the tube, and flushing with water before and after feeds and medicines to keep it patent.", rq:"Why is a gastrostomy preferred over an NG tube for long-term feeding?", ra:"It is more comfortable, more secure and less irritating for feeding beyond about 4 weeks", re:"Long-term NG tubes cause nasal and oesophageal irritation and sinusitis, while a gastrostomy gives stable direct gastric access."},
+    {s:"Fundamentals of Nursing", q:"A patient with chronic renal failure is most likely to be prescribed which therapeutic diet?", o:["High protein, high potassium diet","Low protein, low sodium and low potassium diet","Full liquid diet","High residue diet"], a:1, e:"In chronic renal failure, protein is restricted to reduce nitrogenous waste, and sodium and potassium are limited because the failing kidneys cannot excrete them, preventing fluid overload and hyperkalaemia.", rq:"What diet is usually ordered for a patient with hypertension?", ra:"A low-salt (sodium-restricted), DASH-type diet", re:"Reducing sodium lowers fluid retention and blood pressure, and a fruit, vegetable and low-fat pattern further helps control it."},
+    {s:"Fundamentals of Nursing", q:"Which is an appropriate indication for urinary catheterisation?", o:["Routine convenience for nursing staff","Incontinence alone, as first-line management","Obtaining any routine urine specimen in an ambulant patient","Urinary retention with bladder distension"], a:3, e:"Catheterisation is indicated for acute urinary retention, accurate output monitoring in critical illness, perioperative use and healing of sacral wounds in incontinent patients — not for staff convenience, because of infection risk.", rq:"With what is the retention balloon of a Foley catheter inflated?", ra:"The prescribed amount of sterile water (usually 10 mL)", re:"Sterile water fills the balloon to anchor the catheter; air floats and saline can crystallise and block the balloon channel."},
+    {s:"Fundamentals of Nursing", q:"Which catheter care practice best prevents catheter-associated urinary tract infection (CAUTI)?", o:["Disconnect the drainage system daily to drain it","Keep the drainage bag above bladder level during transfer","Maintain a closed drainage system with the bag below bladder level and perform daily perineal care","Irrigate the catheter routinely with antiseptic solution"], a:2, e:"A closed system, dependent drainage with the bag below the bladder, hand hygiene and daily meatal/perineal cleaning with soap and water are the core CAUTI-prevention measures; the catheter is removed as soon as no longer needed.", rq:"How often should an indwelling catheter and its drainage bag be changed?", ra:"Only when clinically indicated (obstruction, infection or leakage), not at fixed routine intervals", re:"Routine scheduled changes do not reduce infection and unnecessary handling breaks the closed system."},
+    {s:"Fundamentals of Nursing", q:"What is considered the minimum acceptable urine output in an adult, indicating adequate renal perfusion?", o:["0.1 mL/kg/hr","1.5 mL/kg/hr","5 mL/kg/hr","0.5 mL/kg/hr (about 30 mL/hr in an average adult)"], a:3, e:"Normal urine output is about 1-2 mL/kg/hr, and output below 0.5 mL/kg/hr (roughly less than 30 mL/hr in an adult) signals oliguria and inadequate renal perfusion needing prompt reporting.", rq:"How is oliguria defined in an adult?", ra:"Urine output less than 400 mL in 24 hours", re:"Oliguria is under 400-500 mL/day, while anuria is under 100 mL/day, both suggesting renal failure or severe hypovolaemia."},
+    {s:"Fundamentals of Nursing", q:"For administering a cleansing enema, in which position is the patient placed?", o:["Right lateral position","Supine position","Left lateral (Sims) position with the right knee flexed","Prone position"], a:2, e:"The left lateral Sims position follows the anatomy of the sigmoid colon and descending colon, allowing the solution to flow by gravity into the bowel while the flexed right knee exposes the anus.", rq:"How high above the anus should the enema container be held for an adult?", ra:"About 30-45 cm (12-18 inches)", re:"This height gives a safe flow rate; holding it higher increases pressure, causing cramping and possible bowel injury."},
+    {s:"Fundamentals of Nursing", q:"What is the correct nursing action when inserting a flatus tube?", o:["Insert it about 3-4 inches (7-10 cm) into the rectum and leave it in place no longer than about 20 minutes at a time","Insert it 8-10 inches and leave it in place for 2 hours","Insert it dry, without lubricant","Tape it firmly in place for the whole shift"], a:0, e:"A lubricated flatus tube is inserted about 3-4 inches into the rectum and left for up to about 20 minutes to relieve gaseous distension; longer periods risk rectal mucosal damage, and it can be reinserted after intervals if needed.", rq:"What simple measures relieve flatulence before using a flatus tube?", ra:"Ambulation, position change and avoiding gas-forming foods", re:"Movement stimulates peristalsis and the passage of flatus naturally, so invasive measures are used only if these fail."},
+    {s:"Fundamentals of Nursing", q:"During digital removal of a faecal impaction, the nurse must stop and report immediately if the patient develops:", o:["Mild abdominal cramps","Slow pulse and dizziness suggesting vagal stimulation","Passage of hard stool","Increased bowel sounds"], a:1, e:"Rectal manipulation can stimulate the vagus nerve, causing bradycardia, hypotension and fainting, so the procedure is stopped if the pulse slows or the patient feels dizzy or nauseated.", rq:"What are the signs of faecal impaction?", ra:"No stool for several days with liquid overflow (spurious diarrhoea), abdominal distension and a hard mass felt on rectal examination", re:"Liquid stool seeps around the impacted mass, so watery leakage with constipation is a classic misleading sign."},
+    {s:"Fundamentals of Nursing", q:"On assessing a colostomy on the second post-operative day, which finding is normal?", o:["A pale, dry stoma","A dusky purple stoma","A completely retracted stoma","A beefy red, moist stoma slightly oedematous"], a:3, e:"A healthy stoma is beefy red and moist (like oral mucosa) and mild oedema is normal in the first few days; pale, dusky or purple colour suggests compromised blood supply and must be reported.", rq:"When should a colostomy pouch be emptied?", ra:"When it is one-third to one-half full", re:"Emptying at one-third to one-half full prevents the weight of effluent from loosening the seal and leaking onto the skin."},
+    {s:"Fundamentals of Nursing", q:"In intake and output charting, which of the following is recorded as OUTPUT?", o:["Intravenous fluids","Oral fluids taken","Vomitus and liquid stool","Ice chips taken orally"], a:2, e:"Output includes urine, vomitus, liquid stool, wound drainage, suction drainage and blood loss; IV fluids and oral fluids (including melted ice chips, counted as about half their volume) are intake.", rq:"Why is strict intake-output charting ordered for a patient with heart failure?", ra:"To detect fluid retention early through positive balance and daily weight trends", re:"A consistently positive balance precedes visible oedema and breathlessness, allowing timely adjustment of diuretics and fluids."},
+    /* ---------- Perioperative, Wound Care, Pain & Sleep (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"During the pre-operative checklist, a nurse finds that the informed consent form for a planned abdominal operation is not signed. What should the nurse do first?", o:["Witness the patient's signature without informing the surgeon","Inform the surgeon and withhold transfer to theatre until valid consent is obtained","Ask a relative to sign the form on the patient's behalf","Proceed, because consent can be signed in the recovery room"], a:1, e:"Consent must be obtained by the operating team and verified before surgery; an unsigned form must be reported to the surgeon and the transfer paused. The checklist also confirms identity, operation site, allergies, fasting status and baseline observations.", rq:"Who is primarily responsible for explaining the risks and benefits of surgery when obtaining informed consent?", ra:"The operating surgeon", re:"The surgeon performing the procedure must explain its nature, risks, benefits and alternatives, while the nurse verifies and witnesses the signature."},
+    {s:"Fundamentals of Nursing", q:"What is the minimum recommended fasting period after a light meal for an adult before elective surgery under general anaesthesia?", o:["2 hours","4 hours","6 hours","No fasting is needed if the meal was small"], a:2, e:"A light meal requires at least 6 hours of fasting before general anaesthesia to reduce the risk of regurgitation and pulmonary aspiration. Clear fluids are usually allowed up to 2 hours before surgery unless otherwise instructed.", rq:"How long before general anaesthesia may clear fluids usually be taken?", ra:"Up to 2 hours before", re:"Clear fluids empty from the stomach faster than solid food, so a shorter fasting interval is accepted."},
+    {s:"Fundamentals of Nursing", q:"Which method of pre-operative hair removal at the operation site is preferred to reduce surgical site infection?", o:["Electric clippers used shortly before surgery","A razor used the night before surgery","A razor used one week before surgery","Depilatory cream applied in the operating theatre"], a:0, e:"Electric clippers used just before surgery cause fewer skin micro-abrasions than a razor, so the risk of surgical site infection is lower. Hair should be removed only if it interferes with the operation.", rq:"Why does razor shaving the night before surgery increase infection risk?", ra:"It causes micro-abrasions that bacteria colonise", re:"Tiny cuts made hours before surgery allow skin bacteria to multiply in the damaged skin before incision."},
+    {s:"Fundamentals of Nursing", q:"Which task belongs to the circulating nurse rather than the scrub nurse during an operation?", o:["Passing instruments to the surgeon","Holding retractors at the sterile field","Maintaining the instrument and swab count at the sterile field","Coordinating supplies, positioning and documentation outside the sterile field"], a:3, e:"The circulating nurse remains unscrubbed and works outside the sterile field, obtaining supplies, positioning the patient, documenting care and coordinating the team. The scrub nurse works within the sterile field, handles instruments and shares responsibility for counts.", rq:"Who hands sterile instruments and swabs directly to the surgeon?", ra:"The scrub nurse", re:"The scrub nurse is gowned and gloved and works within the sterile field throughout the operation."},
+    {s:"Fundamentals of Nursing", q:"In which position should an unconscious patient be nursed immediately after general anaesthesia until the airway reflexes return?", o:["Supine with the head flat and legs elevated","Lateral recovery position with the airway supported","High Fowler position at 90 degrees","Prone position with the head turned down"], a:1, e:"The lateral recovery position keeps the airway clear, allows secretions or vomit to drain from the mouth and prevents the tongue falling back. The patient is turned supine only when awake and protecting the airway.", rq:"What is the first priority of care in the post-anaesthetic recovery room?", ra:"Maintaining a clear airway and adequate breathing", re:"Airway obstruction is the most immediate life-threatening problem after general anaesthesia."},
+    {s:"Fundamentals of Nursing", q:"How frequently should routine post-operative observations normally be recorded during the first hour after major surgery?", o:["Every 15 minutes","Every hour only","Every 4 hours","Once per nursing shift"], a:0, e:"Standard post-operative observation is every 15 minutes for the first hour, then every 30 minutes if stable, gradually spacing to hourly and then 4-hourly. Frequency is increased at once if the patient's condition deteriorates.", rq:"Which post-operative observations are recorded most frequently in recovery?", ra:"Respiration, oxygen saturation, pulse, blood pressure, temperature and level of consciousness", re:"These observations detect airway problems, haemorrhage and shock at the earliest stage."},
+    {s:"Fundamentals of Nursing", q:"Which finding is an early sign of internal haemorrhage after abdominal surgery?", o:["Falling pulse rate with rising blood pressure","Slow, deep breathing and warm dry skin","Rising pulse rate with restlessness and falling blood pressure","Increasing urine output and pink skin"], a:2, e:"Early internal bleeding causes compensatory tachycardia, restlessness, pallor and a gradually falling blood pressure, often before much external loss is seen. It must be reported immediately while the patient is kept flat, warm and nil by mouth.", rq:"What is the nurse's immediate action when post-operative haemorrhage is suspected?", ra:"Report urgently, keep the patient flat and warm, give oxygen as prescribed and monitor vital signs closely", re:"Early escalation and supportive care prevent progression to irreversible shock while surgical control is arranged."},
+    {s:"Fundamentals of Nursing", q:"Which set of signs most clearly indicates hypovolaemic shock in a post-operative patient?", o:["Slow pulse, high blood pressure and flushed skin","Bounding pulse, warm skin and increased urine output","Bradycardia, hypertension and drowsiness","Rapid thready pulse, cold clammy skin, low blood pressure and reduced urine output"], a:3, e:"Hypovolaemic shock presents with a rapid weak pulse, hypotension, pale cold clammy skin, rapid breathing, restlessness and oliguria as circulation fails. It requires urgent medical review, oxygen and intravenous fluid resuscitation as prescribed.", rq:"What urine output in an adult suggests inadequate renal perfusion in shock?", ra:"Less than 0.5 mL per kg per hour", re:"Falling urine output below this level signals that the kidneys are under-perfused and shock is worsening."},
+    {s:"Fundamentals of Nursing", q:"On the fifth post-operative day a wound becomes increasingly painful, red and warm, with purulent discharge and the patient develops fever. What is the most likely problem?", o:["Normal wound healing","Wound infection","Wound healing by primary intention","A simple haematoma resolving normally"], a:1, e:"Increasing pain, erythema, warmth, swelling, purulent discharge and fever appearing several days after surgery are classic signs of surgical wound infection. The wound should be assessed, a swab taken as ordered, and the findings reported and documented.", rq:"When does a surgical wound infection most commonly become apparent?", ra:"About 4 to 6 days after surgery", re:"Bacterial multiplication and the inflammatory response usually take several days to produce obvious clinical signs."},
+    {s:"Fundamentals of Nursing", q:"A clean surgical incision whose edges are closed with sutures heals with minimal scarring. This is healing by:", o:["Primary intention","Secondary intention","Tertiary intention","Delayed granulation"], a:0, e:"In primary intention the wound edges are approximated and there is little tissue loss, so healing is rapid with minimal scar formation. Clean sutured surgical incisions are the typical example.", rq:"What type of wound usually heals by primary intention?", ra:"A clean surgical incision with approximated edges", re:"Such wounds have minimal tissue loss and low bacterial contamination, allowing direct closure."},
+    {s:"Fundamentals of Nursing", q:"A contaminated wound is left open for several days and is surgically closed later once infection is controlled. This is called:", o:["Primary intention","Secondary intention","Tertiary intention, or delayed primary closure","Healing by granulation only"], a:2, e:"Tertiary intention, or delayed primary closure, is used when a wound is initially left open to drain and control contamination and is closed surgically a few days later. Secondary intention wounds are never surgically closed and heal by granulation from the base.", rq:"How does a wound healing by secondary intention close?", ra:"By granulation, contraction and epithelialisation from the base upward", re:"Because the edges are not approximated, new tissue must fill the defect, leaving a wider scar and taking longer."},
+    {s:"Fundamentals of Nursing", q:"During which phase of wound healing do fibroblasts produce collagen and new capillaries form granulation tissue?", o:["Haemostasis phase","Inflammatory phase","Maturation phase","Proliferative phase"], a:3, e:"The proliferative phase, roughly day 3 to day 21, features angiogenesis, granulation tissue formation and collagen deposition by fibroblasts. Maturation and remodelling of collagen follow and may continue for many months.", rq:"Which vitamin is essential for collagen synthesis in wound healing?", ra:"Vitamin C", re:"Vitamin C is required for the hydroxylation steps that produce strong, stable collagen."},
+    {s:"Fundamentals of Nursing", q:"When assessing a wound, which measurement approach gives the most useful record for monitoring healing?", o:["Estimating the size by eye at each dressing change","Measuring length, width and depth at the deepest point and recording tissue type and exudate","Measuring only the length of the wound","Recording only whether the dressing was changed"], a:1, e:"Objective measurement of length, width and depth, together with tissue type, exudate amount, wound edges and surrounding skin, allows healing or deterioration to be tracked accurately. Serial records are more reliable than visual estimates.", rq:"What does beefy red tissue at a wound base usually indicate?", ra:"Healthy granulation tissue", re:"Granulation tissue is well vascularised new tissue, a sign that the wound is progressing through the proliferative phase."},
+    {s:"Fundamentals of Nursing", q:"Which dressing is most appropriate for a heavily exuding wound with a deep cavity?", o:["Transparent film dressing","Dry gauze alone","Alginate dressing","Hydrocolloid wafer only"], a:2, e:"Alginate dressings, made from seaweed fibres, absorb large amounts of exudate, form a moist gel and can be packed lightly into cavities. Transparent films suit superficial wounds with minimal exudate.", rq:"For which wound is a hydrocolloid dressing most suitable?", ra:"A low to moderately exuding superficial wound such as a shallow pressure ulcer", re:"Hydrocolloids maintain a moist environment and support autolytic debridement but cannot manage heavy exudate."},
+    {s:"Fundamentals of Nursing", q:"What is the correct technique when cleaning a surgical wound during a dressing change?", o:["Clean from the wound centre outward, using a fresh swab for each stroke","Clean from the surrounding skin inward toward the incision","Use one swab repeatedly until the wound looks clean","Scrub the incision firmly with dry gauze"], a:0, e:"Aseptic technique requires cleaning from the least contaminated area to the most contaminated, that is from the incision outward, with a single stroke per swab. This prevents dragging bacteria from surrounding skin into the wound.", rq:"Why is an aseptic non-touch technique used for surgical wound dressing?", ra:"To prevent introducing microorganisms into a vulnerable wound", re:"Keeping sterile surfaces and the wound free from contamination reduces the risk of surgical site infection."},
+    {s:"Fundamentals of Nursing", q:"A patient has a Jackson-Pratt closed wound drain. How is suction maintained in this drain?", o:["By connecting it to wall suction at high pressure","By leaving the bulb fully expanded and open","By gravity drainage into an open bottle","By compressing the bulb and closing the cap to restore negative pressure"], a:3, e:"A Jackson-Pratt drain works by closed negative-pressure suction: the bulb is squeezed empty of air and capped so it slowly re-expands and draws fluid from the wound. Drainage volume, colour and consistency are measured and recorded each shift.", rq:"Why must a closed drain reservoir be emptied before it becomes completely full?", ra:"A full reservoir loses negative pressure and stops draining effectively", re:"Suction depends on the bulb's capacity to re-expand, which is lost once it is full of fluid."},
+    {s:"Fundamentals of Nursing", q:"Which statement describes a correct general principle of bandaging?", o:["Start at the widest part of the limb and work downward","Apply the bandage from distal to proximal with even pressure, supporting the part in its natural position","Bandage tightly until the patient reports numbness","Cover the fingers and toes so they cannot be seen"], a:1, e:"Bandages are applied from distal to proximal to encourage venous return, with even pressure, the part supported in a functional position, and fingers or toes left exposed to check circulation. A spiral bandage with even overlap suits parts of uniform thickness such as the forearm.", rq:"What should the nurse check after applying a limb bandage?", ra:"Distal circulation: colour, warmth, movement, sensation and capillary refill", re:"A bandage that is too tight can obstruct circulation, shown by pale, cold, swollen or numb digits."},
+    {s:"Fundamentals of Nursing", q:"Which pairing of bandage type and use is correct?", o:["Recurrent bandage for the ankle joint","Spica bandage for an amputation stump","Figure-of-eight bandage for a joint such as the ankle or elbow","Spiral bandage for the scalp and head"], a:2, e:"A figure-of-eight bandage crosses over a joint such as the ankle, elbow or wrist, supporting it while allowing some movement. A spica is a figure-of-eight variant with larger loops used for the hip, shoulder or thumb, and a recurrent bandage is folded back and forth over a stump or the head.", rq:"Which bandage is used to cover an amputation stump?", ra:"Recurrent bandage", re:"Recurrent turns pass back and forth over the end of the stump and are anchored by circular turns, covering it securely."},
+    {s:"Fundamentals of Nursing", q:"When applying a splint to a suspected forearm fracture, what is the correct nursing action?", o:["Immobilise the joints above and below the fracture and check distal circulation","Straighten the limb forcefully before splinting","Apply the splint tightly without any padding","Remove any protruding bone dressing before splinting"], a:0, e:"A splint should immobilise the fracture and the joints above and below it, be padded over bony prominences, and distal circulation, movement and sensation must be checked before and after application. The limb should never be forcibly straightened.", rq:"Why are the joints above and below a fracture immobilised in a splint?", ra:"To prevent movement at the fracture site", re:"Muscles crossing those joints can move the bone ends, causing pain, bleeding and further tissue damage."},
+    {s:"Fundamentals of Nursing", q:"For how long should a hot application normally be applied at one time, and in which situation must it be avoided?", o:["5 minutes; avoided in diabetes","60 minutes; avoided in muscle spasm","10 minutes; avoided in chronic joint pain","20 to 30 minutes; avoided over active bleeding or in an unconscious patient who cannot report burns"], a:3, e:"Hot applications are generally limited to about 20 to 30 minutes to prevent tissue damage and rebound vasoconstriction, and heat increases bleeding so it is contraindicated over haemorrhage. Extra caution is needed with unconscious, elderly or insensate patients because they cannot report excessive heat.", rq:"What physiological effect makes heat useful for muscle spasm?", ra:"Vasodilation and muscle relaxation", re:"Increased local blood flow relaxes muscle, relieves spasm pain and promotes healing in chronic conditions."},
+    {s:"Fundamentals of Nursing", q:"A patient presents within hours of an acute ankle sprain. Why is a cold application the treatment of choice?", o:["Cold causes vasodilation and increases swelling","Cold causes vasoconstriction, reducing swelling, bleeding and pain","Cold destroys bacteria in the injured tissue","Cold increases metabolism in the injured area"], a:1, e:"Cold applied for about 15 to 20 minutes at a time during the first 24 to 48 hours after acute injury causes vasoconstriction, limiting oedema and internal bleeding and numbing pain. A barrier must protect the skin from direct ice contact.", rq:"After the first 48 hours of an acute soft tissue injury, which application is usually more helpful?", ra:"Heat application", re:"Once bleeding and acute swelling have settled, heat promotes circulation and resolution of the injury."},
+    {s:"Fundamentals of Nursing", q:"A patient describes burning, shooting pain with tingling in the foot after nerve injury. This type of pain is classified as:", o:["Visceral pain","Somatic nociceptive pain","Neuropathic pain","Referred pain"], a:2, e:"Neuropathic pain arises from damage or disease of the somatosensory nervous system and is typically described as burning, shooting, stabbing or tingling. Nociceptive pain, from tissue injury, is more often aching, throbbing or sharp and localised.", rq:"Which drug class is commonly used as an adjuvant for neuropathic pain?", ra:"Anticonvulsants such as gabapentin, or tricyclic antidepressants", re:"These agents reduce abnormal nerve firing and are more effective for neuropathic pain than simple analgesics alone."},
+    {s:"Fundamentals of Nursing", q:"Which pain assessment scale is most appropriate for a 4-year-old child who cannot use numbers reliably?", o:["Wong-Baker FACES pain rating scale","Visual analogue scale marked in millimetres","Numerical rating scale from 0 to 10","McGill Pain Questionnaire"], a:0, e:"The Wong-Baker FACES scale lets young children point to the face that matches their pain, needing no numerical understanding. Numerical and visual analogue scales suit older children and adults who can think abstractly.", rq:"What does a score of 0 mean on the numerical rating scale for pain?", ra:"No pain at all", re:"On the 0 to 10 numerical scale, 0 is no pain and 10 is the worst pain imaginable."},
+    {s:"Fundamentals of Nursing", q:"According to the WHO analgesic ladder, which drugs are used at Step 1 for mild pain?", o:["Strong opioids such as morphine","Non-opioid analgesics such as paracetamol, with or without an NSAID","Weak opioids such as codeine as first choice","Sedatives and muscle relaxants"], a:1, e:"WHO Step 1 treats mild pain with non-opioid analgesics, principally paracetamol and NSAIDs, with adjuvants if needed. Weak opioids are Step 2 and strong opioids Step 3, used as pain severity increases.", rq:"Name one non-pharmacological measure that can help relieve post-operative pain.", ra:"Relaxation and deep-breathing exercises, positioning, or distraction", re:"Non-drug measures reduce anxiety and muscle tension and work alongside analgesics to lower perceived pain."},
+    {s:"Fundamentals of Nursing", q:"Which description correctly matches a stage of sleep?", o:["NREM stage 1 is the deepest stage of sleep","Dreaming occurs mainly in NREM stage 3","REM sleep is the stage of rapid eye movements, vivid dreaming and muscle atonia","Most sleep in adults is spent in REM sleep"], a:3, e:"REM sleep is characterised by rapid eye movements, vivid dreaming, irregular pulse and respiration, and loss of muscle tone, and it makes up about 20 to 25 percent of adult sleep. Deep slow-wave sleep occurs in NREM stage 3.", rq:"Which sleep hygiene measure best promotes normal sleep?", ra:"Keeping a regular sleep and wake time and avoiding caffeine and screens before bed", re:"A consistent routine and reduced stimulants and light exposure help the body maintain its normal sleep-wake cycle."},
+    /* ---------- Admission, Communication, End-of-Life & Special Procedures (25) ---------- */
+    {s:"Fundamentals of Nursing", q:"A patient admitted for treatment of pneumonia insists on leaving the hospital against medical advice (LAMA). What is the most appropriate nursing action?", o:["Physically prevent the patient from leaving the ward","Ask the patient to sign the LAMA form after explaining the risks of leaving, and document the event","Refuse to return the patient's personal belongings until he agrees to stay","Sedate the patient so that treatment can be completed"], a:1, e:"A competent adult has the right to refuse treatment and leave. The nurse explains the risks, informs the doctor, obtains the signature on the LAMA/discharge against advice form, offers to arrange formal discharge, and documents everything.", rq:"What must be documented when a patient leaves against medical advice?", ra:"The explanation of risks given, the patient's refusal, signatures on the LAMA form, time of leaving and the patient's condition", re:"Complete documentation protects the patient record and the institution legally."},
+    {s:"Fundamentals of Nursing", q:"A patient in a district hospital needs cardiac surgery available only at a higher centre, and the doctor sends him there with a written note for continued care. This is an example of:", o:["Transfer within the same hospital","Discharge on request","Referral to another health facility","Absconding from the ward"], a:2, e:"Referral is sending a patient to another facility or specialist for services beyond the present facility's capacity, with a referral note. Transfer usually means shifting within the same institution, such as ward to ICU.", rq:"What is an intra-hospital transfer?", ra:"Shifting a patient from one unit to another within the same hospital, e.g. ward to ICU", re:"Referral is inter-facility, while transfer is usually intra-facility."},
+    {s:"Fundamentals of Nursing", q:"Which response by the nurse best demonstrates therapeutic communication with an anxious newly admitted patient?", o:["Do not worry, everything will be all right","Why are you so upset about a small operation?","You seem worried. Tell me more about what is concerning you","I will give you a sleeping tablet so you stop thinking about it"], a:0, e:"An open-ended question combined with acknowledging the feeling invites the patient to express concerns and promotes active listening. False reassurance, asking 'why' questions and offering a tablet block communication.", rq:"What is active listening?", ra:"Fully attending to the patient verbally and non-verbally, with eye contact, nodding and clarifying what is said", re:"Active listening shows acceptance and helps the patient express feelings freely."},
+    {s:"Fundamentals of Nursing", q:"A patient awaiting biopsy results says, 'I am afraid it may be cancer.' Which nurse response is a block to communication?", o:["You are frightened about the result","Tell me what worries you most","I am here; we can talk about it","Do not worry, I am sure the report will be normal"], a:3, e:"Giving false reassurance dismisses the patient's fear and stops further expression of feelings. Reflecting feelings and inviting the patient to talk are therapeutic techniques.", rq:"What is the therapeutic technique of reflection?", ra:"Repeating or paraphrasing the patient's feeling or statement so the patient feels heard and can elaborate", re:"Reflection encourages expression without giving advice or false reassurance."},
+    {s:"Fundamentals of Nursing", q:"According to Peplau's theory, in which phase of the nurse-patient relationship does the nurse introduce herself, explain her role and establish trust?", o:["Working phase","Orientation phase","Resolution phase","Termination phase"], a:1, e:"The orientation phase is the introductory phase in which nurse and patient meet, roles are clarified, trust is built and problems are identified. The working phase follows, in which the patient uses the nurse's help.", rq:"What mainly happens in the working phase of Peplau's relationship?", ra:"The patient actively participates, uses the nurse's assistance and works through the identified problems", re:"Peplau's phases are orientation, working (identification and exploitation in older terms) and resolution/termination."},
+    {s:"Fundamentals of Nursing", q:"A nurse teaches a diabetic patient to administer his own insulin injection by demonstration and return demonstration. Which domain of learning is mainly involved?", o:["Cognitive domain","Affective domain","Psychomotor domain","Social domain"], a:2, e:"The psychomotor domain involves learning physical skills through demonstration, practice and return demonstration. The cognitive domain covers knowledge and the affective domain covers attitudes and values.", rq:"Giving information about the signs of hypoglycaemia belongs to which domain of learning?", ra:"The cognitive domain", re:"Cognitive learning is about acquiring and understanding knowledge."},
+    {s:"Fundamentals of Nursing", q:"After teaching a mother how to prepare ORS, the nurse asks her to explain and demonstrate the steps in her own words to confirm understanding. This method is called:", o:["Teach-back method","Lecture method","Role play","Brainstorming"], a:0, e:"Teach-back checks understanding by asking the learner to repeat the information or demonstrate the skill in her own words, allowing the nurse to correct gaps immediately. It is especially useful for low health literacy.", rq:"Before starting patient teaching, what should the nurse assess first regarding readiness to learn?", ra:"Whether pain, anxiety or discomfort is controlled and the patient is physically and emotionally ready", re:"Unrelieved pain and anxiety greatly reduce readiness and ability to learn."},
+    {s:"Fundamentals of Nursing", q:"A patient speaks only a language the nurse does not understand and a treatment decision must be explained. What is the best nursing action?", o:["Ask a young child of the family to interpret","Use gestures only and proceed with treatment","Write the explanation in the nurse's own language","Use a trained medical interpreter and simple, culturally appropriate communication"], a:3, e:"A trained interpreter ensures accurate, confidential communication and respects cultural needs. Using children or family members risks errors and breaches confidentiality, and gestures alone are unsafe for consent.", rq:"How can a nurse provide spiritual care to a seriously ill patient?", ra:"Assess spiritual needs, listen without imposing own beliefs, and facilitate access to the patient's own religious support or rituals", re:"Spiritual care respects the patient's own faith practices rather than the nurse's beliefs."},
+    {s:"Fundamentals of Nursing", q:"Which finding is a sign that death is approaching in a terminally ill patient?", o:["Increased appetite and restlessness to get out of bed","Cheyne-Stokes respirations with periods of apnoea, and cold, mottled extremities","Strong bounding pulse and raised blood pressure","Frequent requests to sit up and talk"], a:1, e:"Signs of approaching death include Cheyne-Stokes breathing, weak thready pulse, falling blood pressure, cold mottled skin, reduced urine output and decreased level of consciousness.", rq:"What is Cheyne-Stokes respiration?", ra:"Breathing that gradually deepens and speeds up, then slows with periods of apnoea", re:"It results from failing respiratory and circulatory regulation near death."},
+    {s:"Fundamentals of Nursing", q:"A terminally ill patient says, 'If I recover, I promise to change my life completely.' According to Kübler-Ross, this patient is in which stage of dying?", o:["Bargaining","Denial","Anger","Depression"], a:0, e:"Bargaining is the third Kübler-Ross stage, in which the patient tries to negotiate, often with God, for more time in exchange for changed behaviour. The stages are denial, anger, bargaining, depression and acceptance.", rq:"What is the first stage in Kübler-Ross's stages of grief?", ra:"Denial", re:"Denial acts as a temporary shock absorber after bad news."},
+    {s:"Fundamentals of Nursing", q:"Immediately after a patient dies, which action is part of correct postmortem care?", o:["Remove all tubes and lines in every case before informing anyone","Place the body in a dorsal position with the head slightly elevated, close the eyes and mouth, and insert dentures","Start postmortem care only after 24 hours","Remove the patient's identification band at once"], a:2, e:"The body is placed supine with the head slightly elevated to prevent facial discolouration, eyes and mouth are closed, dentures are inserted to maintain facial form, the body is cleaned, dressed, labelled and identification retained. Lines are removed as per policy and medico-legal requirements.", rq:"Why is the head slightly elevated during postmortem care?", ra:"To prevent blood pooling and discolouration of the face", re:"Correct positioning preserves the body's appearance for family viewing."},
+    {s:"Fundamentals of Nursing", q:"Which statement about organ donation is correct?", o:["Organs can be taken from any unconscious patient without consent","A heart-beating donor must be declared brain dead by a single junior doctor","Only the corneas can ever be donated after death","Organs such as kidneys, liver and heart are retrieved from a brain-dead donor after legal certification of brain death and consent"], a:3, e:"Solid organ donation is possible from a certified brain-dead, heart-beating donor after formal brain-death declaration by an authorised medical board and consent of the next of kin. Corneas and tissues can be retrieved after cardiac death.", rq:"Within what time should corneas ideally be retrieved after death?", ra:"Within about 6 hours of death", re:"Early retrieval preserves corneal viability for transplantation."},
+    {s:"Fundamentals of Nursing", q:"A victim has severe bleeding from a leg wound. What is the first aid measure of first choice?", o:["Apply firm direct pressure on the wound with a clean cloth or dressing","Apply a tourniquet above the wound in every case first","Wash the wound under running water for 10 minutes","Remove any embedded object from the wound immediately"], a:0, e:"Direct pressure on the bleeding point is the first and most effective measure, combined with elevation and pressure dressing if needed. A tourniquet is reserved for life-threatening bleeding not controlled by pressure, and embedded objects are left in place.", rq:"When is a tourniquet indicated in first aid?", ra:"For severe limb bleeding that cannot be controlled by direct pressure", re:"Improper or routine tourniquet use can damage tissue and nerves."},
+    {s:"Fundamentals of Nursing", q:"A person has a suspected fracture of the forearm. Correct first aid immobilisation is to:", o:["Straighten the limb forcefully before splinting","Splint the limb in the position found, immobilising the joints above and below the fracture","Ask the victim to keep moving the hand to check circulation","Apply a hot compress over the fracture site"], a:1, e:"The limb is supported and splinted in the position found, including the joints above and below the fracture, without attempting realignment. Movement, forceful straightening and heat worsen injury and bleeding.", rq:"What does RICE stand for in the first aid of a sprain?", ra:"Rest, Ice, Compression and Elevation", re:"RICE reduces pain, swelling and further tissue damage in soft tissue injury."},
+    {s:"Fundamentals of Nursing", q:"A child has just sustained a thermal burn on the hand. What is the correct immediate first aid?", o:["Apply ice directly on the burn for 30 minutes","Apply toothpaste or oil over the burnt area","Cool the burn under clean running water for about 20 minutes and cover with a sterile non-stick dressing","Break any blisters that have formed"], a:2, e:"Cooling with running water for about 20 minutes limits tissue damage and pain; the area is then covered with a clean non-stick dressing. Ice, home remedies and breaking blisters increase injury and infection risk.", rq:"Why should ice not be applied directly to a burn?", ra:"It causes vasoconstriction and can deepen tissue damage", re:"Cool running water, not ice, is the recommended cooling method."},
+    {s:"Fundamentals of Nursing", q:"A conscious pregnant woman is choking and cannot speak or cough effectively. What is the recommended first aid?", o:["Give her water to wash the object down","Perform blind finger sweeps in the mouth","Give abdominal thrusts as in a non-pregnant adult","Give chest thrusts instead of abdominal thrusts"], a:3, e:"In pregnancy (and in marked obesity), chest thrusts are used instead of abdominal thrusts (Heimlich manoeuvre) to avoid injury to the uterus and abdominal organs. Blind finger sweeps and giving fluids are unsafe.", rq:"Where are abdominal thrusts applied in the Heimlich manoeuvre?", ra:"In the midline above the umbilicus and well below the xiphoid process", re:"Correct placement expels air forcefully while avoiding injury to the xiphoid and organs."},
+    {s:"Fundamentals of Nursing", q:"A patient in hypovolaemic shock has no head, chest or leg injury contraindicating it. The recommended first aid position is:", o:["Sitting upright in a chair","Lying supine with the legs elevated about 30 cm","Prone position","High Fowler's position"], a:1, e:"Lying the patient flat with legs raised promotes venous return to the heart and vital organs in hypovolaemic shock, while keeping the patient warm and at rest. Sitting up or high Fowler's reduces cerebral and coronary perfusion.", rq:"In shock, why is the patient kept warm with a blanket?", ra:"To prevent heat loss and hypothermia, which worsen shock", re:"Hypothermia impairs clotting and cardiac function in a shocked patient."},
+    {s:"Fundamentals of Nursing", q:"For an ankle sprain sustained an hour ago, which first aid combination is correct?", o:["Rest the joint, apply ice, apply compression bandage and elevate the limb","Massage the joint vigorously and apply heat","Encourage walking to prevent stiffness","Apply ice continuously for 24 hours without a break"], a:0, e:"RICE — Rest, Ice (applied intermittently with a barrier), Compression and Elevation — reduces swelling and pain in the first 24-48 hours after a sprain. Heat and vigorous activity in the acute phase increase swelling.", rq:"For how long is ice usually applied at a time in RICE?", ra:"About 15-20 minutes at a time, with a cloth barrier over the skin", re:"Intermittent application prevents cold injury to the skin."},
+    {s:"Fundamentals of Nursing", q:"During ward handover, a nurse reports using SBAR. In SBAR, the letter 'R' stands for:", o:["Report","Respiration","Recommendation","Record"], a:2, e:"SBAR is Situation, Background, Assessment and Recommendation. It gives a structured, concise handover: what is happening, the background, the nurse's assessment, and what action is recommended or requested.", rq:"What does the 'A' in SBAR stand for?", ra:"Assessment — the nurse's assessment of the patient's problem", re:"SBAR improves clarity and safety in communication between health workers."},
+    {s:"Fundamentals of Nursing", q:"A patient is prepared for lumbar puncture. Which position and aftercare are correct?", o:["Prone position; encourage immediate ambulation afterwards","Supine with legs straight; no observation needed afterwards","Sitting on a stool leaning backwards; give a heavy meal afterwards","Lateral position with knees drawn up and head flexed (foetal position); afterwards lie flat and watch for headache"], a:3, e:"Lumbar puncture is done in the lateral foetal position (or sitting leaning forward) to open the intervertebral spaces, usually at L3-L4/L4-L5. Aftercare includes lying flat for several hours, fluids and observation for post-puncture headache and leakage.", rq:"At which vertebral level is lumbar puncture usually performed in adults?", ra:"Between L3-L4 or L4-L5", re:"This level is below the end of the spinal cord, avoiding cord injury."},
+    {s:"Fundamentals of Nursing", q:"For thoracentesis, the patient is best positioned:", o:["Sitting up, leaning forward over a pillow on a bedside table, arms supported","Lying flat in the supine position","In the prone position","In Trendelenburg position"], a:0, e:"Sitting upright leaning forward over a support spreads the intercostal spaces and allows dependent fluid to collect at the base, making thoracentesis safer and easier. The needle is inserted into the pleural space to remove fluid or air.", rq:"After thoracentesis, which complication should the nurse mainly observe for?", ra:"Pneumothorax — watch for dyspnoea, chest pain and reduced breath sounds", re:"Accidental lung puncture during the procedure can cause pneumothorax."},
+    {s:"Fundamentals of Nursing", q:"Before abdominal paracentesis for ascites, the nurse should ensure that the patient:", o:["Has a full bladder to support the abdomen","Has emptied the bladder (voided) before the procedure","Has eaten a full meal","Lies in the prone position"], a:1, e:"The patient must void before paracentesis to empty the bladder and prevent accidental bladder puncture; the patient usually sits upright or in high Fowler's position, and abdominal girth, weight and vital signs are recorded before and after.", rq:"Why are abdominal girth and weight measured before and after paracentesis?", ra:"To assess the amount of ascitic fluid and evaluate the effect of its removal", re:"These measurements provide objective evidence of fluid loss."},
+    {s:"Fundamentals of Nursing", q:"In an adult, the most common and preferred site for bone marrow aspiration is the:", o:["Sternum in all age groups","Distal radius","Posterior superior iliac crest","Patella"], a:2, e:"The posterior superior iliac crest is the preferred site in adults because it contains abundant marrow and lies away from vital organs. The sternum is used only in adults by skilled operators, and the tibia is used in infants and young children.", rq:"In infants, which site is commonly used for bone marrow aspiration?", ra:"The proximal tibia (anteromedial surface)", re:"In young children the iliac crest is small, so the tibia is preferred."},
+    {s:"Fundamentals of Nursing", q:"In a standard 12-lead ECG, the chest (precordial) leads are labelled:", o:["I, II and III","aVR, aVL and aVF","V1 to V6, with V1 placed in the 4th intercostal space at the right sternal border","C1 to C6, placed anywhere on the chest"], a:3, e:"The six precordial leads are V1-V6; V1 is placed in the 4th intercostal space at the right sternal border and V2 at the same level on the left, with V4 in the 5th intercostal space at the midclavicular line. Leads I, II, III and aVR/aVL/aVF are limb leads.", rq:"Where is the V4 chest lead placed?", ra:"In the 5th intercostal space at the left midclavicular line", re:"Correct, standardised placement is essential for a comparable ECG tracing."},
+    {s:"Fundamentals of Nursing", q:"A blood culture is ordered for a febrile patient who is about to start antibiotics. When should the specimen ideally be collected?", o:["Immediately after the first dose of antibiotic","Before starting the antibiotic, using strict aseptic technique","Only after the fever has settled","At any time, collected from the existing IV cannula without skin preparation"], a:1, e:"Blood cultures should be drawn before the first antibiotic dose, with strict skin antisepsis, so that organisms are not suppressed and contamination is minimised. Collecting after antibiotics reduces culture yield.", rq:"How is a midstream urine specimen collected?", ra:"After cleaning the perineum, discard the first part of the stream and collect the middle portion in a sterile container", re:"Discarding the initial stream flushes out urethral contaminants."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Fundamentals Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

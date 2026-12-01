@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Educational Science — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Educational Science — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Educational Science · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Educational Science. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Education Concepts & Bloom's Taxonomy</td><td>25</td></tr>
+            <tr><td>Learning Theories</td><td>25</td></tr>
+            <tr><td>Teaching Methods</td><td>25</td></tr>
+            <tr><td>Teaching Aids / AV Aids</td><td>25</td></tr>
+            <tr><td>Curriculum & Lesson Planning</td><td>25</td></tr>
+            <tr><td>Evaluation</td><td>25</td></tr>
+            <tr><td>Test Construction</td><td>25</td></tr>
+            <tr><td>Guidance, Counselling & Education Administration</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Educational Science — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Educational Science Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Educational Science Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Education Concepts & Bloom's Taxonomy (25) ---------- */
+    {s:"Educational Science", q:"The word 'education' is derived from the Latin word 'educere', which means:", o:["To lead out or draw out","To teach a lesson","To examine and certify","To discipline a child"], a:0, e:"Educere means to lead out or draw out, implying education brings out the innate potential of the learner rather than merely pouring in information.", rq:"From which Latin word is 'pedagogy' derived and what does it mean?", ra:"Paedagogos — a leader of children", re:"Pedagogy is the science and art of teaching children, from the Greek pais (child) and agogos (leader)."},
+    {s:"Educational Science", q:"Which definition of education is attributed to Mahatma Gandhi?", o:["Education is the transmission of cultural heritage","Education is the all-round drawing out of the best in child and man — body, mind and spirit","Education is preparation for complete living","Education is the creation of a sound mind in a sound body"], a:1, e:"Gandhi defined education as an all-round drawing out of the best in the child and man — body, mind and spirit — emphasizing holistic development.", rq:"Who defined education as 'the creation of a sound mind in a sound body'?", ra:"Aristotle", re:"Aristotle's definition stresses harmonious development of mental and physical faculties."},
+    {s:"Educational Science", q:"Education is best described as a:", o:["One-time process ending with graduation","Product only, measured by certificates","Lifelong process of growth and development","Process limited to formal schooling"], a:2, e:"Education is a lifelong, continuous process that begins at birth and continues throughout life, occurring in formal, non-formal and informal settings.", rq:"What type of education is received incidentally from family, peers and media?", ra:"Informal education", re:"Informal education is unstructured, incidental learning from everyday life experiences and social interaction."},
+    {s:"Educational Science", q:"According to John Dewey, education is:", o:["Preparation for a future life only","Reconstruction or reorganization of experience","Memorization of accumulated knowledge","Training for a specific vocation only"], a:1, e:"Dewey defined education as the reconstruction or reorganization of experience which adds meaning and increases the ability to direct subsequent experience.", rq:"John Dewey is associated with which philosophy of education?", ra:"Pragmatism", re:"Dewey was the leading exponent of pragmatism, emphasizing learning by doing and experience."},
+    {s:"Educational Science", q:"The philosophy of idealism in education emphasizes:", o:["Learning through direct contact with nature","Truth determined by practical consequences","Mind, ideas and spiritual values as ultimate reality","Education only through sense experience"], a:2, e:"Idealism, advocated by Plato, holds that ideas and the mind are the ultimate reality and stresses intellectual, moral and spiritual values and the teacher as a role model.", rq:"Who is regarded as the father of idealism in philosophy?", ra:"Plato", re:"Plato founded idealism, teaching that the world of ideas is the true reality."},
+    {s:"Educational Science", q:"Naturalism in education, propounded by Rousseau, advocates:", o:["Strict discipline and rote learning","Teacher-centred instruction","Bookish knowledge as the core of curriculum","Education according to the nature of the child, with freedom and learning from nature"], a:3, e:"Rousseau's naturalism holds that the child should learn from nature and natural consequences, with the teacher as observer and guide rather than taskmaster.", rq:"Which book by Rousseau presents his naturalistic ideas on education?", ra:"Emile", re:"In 'Emile', Rousseau described stages of development and education in harmony with nature."},
+    {s:"Educational Science", q:"Pragmatism in education emphasizes:", o:["Learning by doing and solving real-life problems","Passive listening to lectures","Fixed, unchanging eternal truths","Negative education away from society"], a:0, e:"Pragmatism judges truth by its practical consequences and promotes learning by doing, problem-solving, project work and experience-based curricula.", rq:"Which teaching method is most closely based on pragmatic philosophy?", ra:"Project method", re:"Kilpatrick's project method applies pragmatism through purposeful, whole-hearted activity in a social setting."},
+    {s:"Educational Science", q:"Which philosopher is most closely associated with naturalism in education?", o:["Plato","John Dewey","Jean-Jacques Rousseau","Herbert Spencer"], a:2, e:"Rousseau is the chief exponent of naturalism, advocating negative education, freedom for the child and learning directly from nature.", rq:"The concept of 'negative education' was given by whom?", ra:"Rousseau", re:"Rousseau's negative education means no direct moral or bookish teaching in early childhood; the child learns from nature."},
+    {s:"Educational Science", q:"The individual aim of education stresses:", o:["Development of the individual according to his abilities and interests","Subordination of the individual to society","Uniform curriculum for all learners","Development of the state above the person"], a:0, e:"The individual aim seeks the fullest development of each person's innate abilities, interests and personality, as supported by Rousseau and Pestalozzi.", rq:"Which aim of education emphasizes making the learner a useful and cooperative member of society?", ra:"Social aim of education", re:"The social aim develops social efficiency, cooperation and responsible citizenship."},
+    {s:"Educational Science", q:"The vocational aim of education primarily prepares the learner for:", o:["Earning a livelihood and economic independence","Spiritual enlightenment","Cultural preservation only","Physical development only"], a:0, e:"The vocational aim equips learners with knowledge and skills to earn a living and become self-reliant, an important aim in a developing country like Nepal.", rq:"Education that aims at all-round development of personality is known as which aim?", ra:"Harmonious development aim", re:"Harmonious development integrates physical, intellectual, emotional, social and spiritual growth."},
+    {s:"Educational Science", q:"In nursing education, the ultimate aim of education is to:", o:["Help students pass the licensing examination only","Complete the prescribed syllabus on time","Increase the number of nursing institutions","Produce nurses who provide safe, competent and compassionate patient care"], a:3, e:"While examinations matter, the ultimate aim of nursing education is a competent practitioner who delivers safe, ethical and compassionate care to individuals and communities.", rq:"What is the immediate aim of a single lesson or teaching session called?", ra:"Instructional (specific) objective", re:"Specific objectives state the expected learner behaviour by the end of a particular teaching session."},
+    {s:"Educational Science", q:"Bloom's taxonomy classifies educational objectives into how many domains?", o:["Two","Three","Four","Five"], a:1, e:"Bloom's taxonomy has three domains: cognitive (knowledge), affective (attitudes and values) and psychomotor (skills).", rq:"Who developed the affective domain taxonomy along with Bloom?", ra:"Krathwohl", re:"Krathwohl, Bloom and Masia (1964) classified the affective domain from receiving to characterization."},
+    {s:"Educational Science", q:"In the revised Bloom's taxonomy, the highest level of the cognitive domain is:", o:["Evaluation","Analysis","Creating","Applying"], a:2, e:"In Anderson and Krathwohl's revised taxonomy (2001), Creating is the highest level, above Evaluating, and involves generating, planning and producing new work.", rq:"In the original Bloom's taxonomy (1956), what was the highest cognitive level?", ra:"Evaluation", re:"The original taxonomy ended with Evaluation; the revision renamed levels as verbs and placed Creating at the top."},
+    {s:"Educational Science", q:"A student is asked to list the signs of dehydration. This objective belongs to which cognitive level?", o:["Knowledge (Remembering)","Application","Analysis","Synthesis"], a:0, e:"Recalling or listing previously learned facts is the Knowledge/Remembering level, the lowest and foundational level of the cognitive domain.", rq:"A student uses the nursing process to plan care for a new patient. Which cognitive level is this?", ra:"Application", re:"Application means using learned knowledge and principles in a new, concrete situation."},
+    {s:"Educational Science", q:"Which cognitive level requires the learner to break information into parts and identify relationships among them?", o:["Comprehension","Application","Evaluation","Analysis"], a:3, e:"Analysis involves differentiating, organizing and attributing — breaking material into components and understanding how they relate, e.g., differentiating causes of anaemia.", rq:"Judging the adequacy of a care plan against set criteria belongs to which cognitive level?", ra:"Evaluation", re:"Evaluation is making judgements based on criteria and standards through checking and critiquing."},
+    {s:"Educational Science", q:"Writing an objective beginning 'the student will demonstrate empathy while communicating with an anxious patient' targets mainly the:", o:["Cognitive domain","Sensory domain","Psychomotor domain","Affective domain"], a:3, e:"Empathy, attitudes, values and feelings belong to the affective domain, which deals with the learner's emotional responses and value system.", rq:"Performing hand hygiene using the correct steps belongs to which domain?", ra:"Psychomotor domain", re:"Psychomotor domain covers physical skills requiring neuromuscular coordination and practice."},
+    {s:"Educational Science", q:"The correct sequence of levels in the affective domain (Krathwohl) from lowest to highest is:", o:["Receiving, Responding, Valuing, Organization, Characterization","Responding, Receiving, Valuing, Organization, Characterization","Valuing, Receiving, Responding, Characterization, Organization","Receiving, Valuing, Responding, Organization, Characterization"], a:0, e:"The affective domain progresses from Receiving (awareness), Responding, Valuing, and Organization, to Characterization by a value system — the highest level.", rq:"At which affective level does a student voluntarily participate and show interest in an activity?", ra:"Responding", re:"Responding goes beyond mere awareness to active participation and willingness to respond."},
+    {s:"Educational Science", q:"Simpson's psychomotor domain begins with which level?", o:["Mechanism","Perception","Set","Guided response"], a:1, e:"Simpson's psychomotor taxonomy starts with Perception — using sensory cues to guide motor activity — followed by Set, Guided response, Mechanism, Complex overt response, Adaptation and Origination.", rq:"Imitating a demonstrated procedure under the instructor's guidance is which psychomotor level?", ra:"Guided response", re:"Guided response is the early trial-and-error stage of learning a skill through imitation and practice."},
+    {s:"Educational Science", q:"A nursing student performs an intramuscular injection smoothly and independently without conscious effort. This represents which psychomotor level?", o:["Perception","Guided response","Mechanism (habitual response)","Origination"], a:2, e:"At the Mechanism level the learned response has become habitual; the student performs the skill with confidence and proficiency, though not yet at the complex overt response level of fully automatic expertise.", rq:"Creating a new technique to transfer an obese patient safely is which psychomotor level?", ra:"Origination", re:"Origination, the highest level, involves creating new movement patterns to fit a particular situation."},
+    {s:"Educational Science", q:"Learning is best defined as:", o:["A temporary change in behaviour due to fatigue","Memorization of facts for an examination","Any change in behaviour due to maturation alone","A relatively permanent change in behaviour resulting from experience or practice"], a:3, e:"Learning is a relatively permanent modification of behaviour brought about by experience, practice or training, excluding changes from maturation, fatigue or drugs.", rq:"Change in behaviour due to growth and ageing, not experience, is called what?", ra:"Maturation", re:"Maturation is genetically programmed development that occurs independent of practice or experience."},
+    {s:"Educational Science", q:"Which of the following is NOT a characteristic of learning?", o:["Learning is a lifelong process","Learning is purposeful and goal-directed","Learning brings a relatively permanent change in behaviour","Learning occurs only inside a classroom"], a:3, e:"Learning takes place everywhere — in classrooms, clinical areas, homes and communities — and is lifelong, purposeful, active and relatively permanent.", rq:"Learning that occurs without a formal teacher, through observation of others, is known as?", ra:"Observational (social) learning", re:"Bandura's social learning theory explains learning through observation and imitation of models."},
+    {s:"Educational Science", q:"Which factor most directly affects a student's readiness to learn in a clinical teaching session?", o:["The colour of the classroom walls","Physical and mental state, including fatigue, pain and anxiety","The number of students in other groups","The teacher's academic degree alone"], a:1, e:"Readiness depends on the learner's physical condition, motivation, emotional state and prior experience; fatigue, pain and anxiety markedly reduce learning.", rq:"According to the law of readiness (Thorndike), learning is most effective when the learner is:", ra:"Mentally prepared and motivated to act", re:"Thorndike's law of readiness states learning occurs best when the learner is ready and is satisfying when achieved."},
+    {s:"Educational Science", q:"Thorndike's law of effect states that learning is strengthened when it is followed by:", o:["Punishment","Repetition alone","A satisfying consequence or reward","Forgetting"], a:2, e:"The law of effect holds that responses followed by satisfaction tend to be repeated and stamped in, while those followed by discomfort are weakened.", rq:"Which law of learning emphasizes that skills decay if not practised regularly?", ra:"Law of exercise (use and disuse)", re:"Thorndike's law of exercise states that connections strengthen with use and weaken with disuse."},
+    {s:"Educational Science", q:"Which of the following is a learner-related factor affecting learning?", o:["Availability of audio-visual aids","Intelligence, motivation and previous experience of the learner","Ventilation of the classroom","Teacher's mastery of the subject"], a:1, e:"Learner-related factors include intelligence, aptitude, motivation, interest, health, age and previous experience; aids, environment and teacher factors are external.", rq:"A teacher-related factor that most improves learning is:", ra:"Mastery of subject matter with effective communication", re:"Teacher competence, preparation, communication skill and enthusiasm strongly influence student achievement."},
+    {s:"Educational Science", q:"Insightful learning, in which the solution to a problem appears suddenly after perceiving the whole situation, was demonstrated by:", o:["Pavlov with dogs","Skinner with rats","Kohler with chimpanzees","Thorndike with cats"], a:2, e:"Wolfgang Kohler's experiments with the chimpanzee Sultan demonstrated insight learning — a sudden perception of relationships leading to solution, central to Gestalt psychology.", rq:"Classical conditioning of a dog salivating to a bell was demonstrated by whom?", ra:"Ivan Pavlov", re:"Pavlov showed learning by association between a conditioned stimulus and a reflex response."},
+    /* ---------- Learning Theories (25) ---------- */
+    {s:"Educational Science", q:"In Pavlov's classical conditioning experiment, the salivation of the dog to the sound of the bell alone is an example of:", o:["Conditioned response","Unconditioned response","Unconditioned stimulus","Conditioned stimulus"], a:0, e:"After repeated pairing with food, the bell alone elicits salivation, and a learned response to a previously neutral stimulus is a conditioned response.", rq:"What is the bell called after conditioning in Pavlov's experiment?", ra:"Conditioned stimulus", re:"The bell was originally neutral but acquired stimulus properties through pairing with food."},
+    {s:"Educational Science", q:"Skinner's operant conditioning differs from classical conditioning mainly because in operant conditioning the learner:", o:["Responds passively to a stimulus presented before the response","Learns by voluntary behaviour followed by its consequences","Learns only through observation of a model","Learns by sudden insight into a problem"], a:1, e:"In operant conditioning, voluntary behaviour is strengthened or weakened by reinforcement or punishment that follows it, unlike the reflexive responding in classical conditioning.", rq:"The apparatus used by Skinner to study operant conditioning is known as:", ra:"Skinner box", re:"Rats pressed a lever in the Skinner box to obtain food as a reinforcer."},
+    {s:"Educational Science", q:"According to Thorndike's law of effect, learning is strengthened when the response is followed by:", o:["Repetition without feedback","A state of physical readiness","A satisfying and pleasant consequence","Maturation of the learner"], a:2, e:"The law of effect states that responses followed by satisfaction tend to be repeated, while those followed by discomfort tend to be avoided.", rq:"Thorndike's law stating that learning depends on the learner's preparedness is:", ra:"Law of readiness", re:"When a learner is ready to act, acting is satisfying and not acting is annoying."},
+    {s:"Educational Science", q:"A nursing tutor repeats a demonstration and makes students practise the procedure again and again until it becomes a habit. This is based on Thorndike's:", o:["Law of effect","Law of readiness","Law of similarity","Law of exercise"], a:3, e:"The law of exercise states that connections are strengthened with practice and weakened when practice is discontinued.", rq:"Repeated practice without any knowledge of results mainly follows which law?", ra:"Law of exercise", re:"Use and disuse of connections is the core of the law of exercise."},
+    {s:"Educational Science", q:"Removing an unpleasant stimulus to increase a desired behaviour is called:", o:["Positive punishment","Negative reinforcement","Positive reinforcement","Extinction"], a:1, e:"Negative reinforcement strengthens behaviour by removing an aversive stimulus, for example relieving pain after taking medicine encourages medicine-taking.", rq:"Presenting an unpleasant stimulus to decrease a behaviour is called:", ra:"Positive punishment", re:"Punishment decreases behaviour, whereas reinforcement always increases it."},
+    {s:"Educational Science", q:"A student receives a fixed salary at the end of every month regardless of daily output. The reinforcement schedule used here is:", o:["Fixed ratio schedule","Variable ratio schedule","Fixed interval schedule","Variable interval schedule"], a:2, e:"In a fixed interval schedule, reinforcement is given after a fixed period of time has passed, not after a fixed number of responses.", rq:"Reinforcement given after an unpredictable number of responses follows which schedule?", ra:"Variable ratio schedule", re:"Variable ratio schedules, as in gambling, produce high and steady response rates."},
+    {s:"Educational Science", q:"Which reinforcement schedule produces the highest and most persistent rate of responding, as seen in gambling?", o:["Variable ratio schedule","Fixed interval schedule","Continuous schedule","Fixed ratio schedule"], a:0, e:"Variable ratio schedules reinforce after an unpredictable number of responses, producing high, steady responding that is very resistant to extinction.", rq:"Reinforcement after every single correct response is called:", ra:"Continuous reinforcement", re:"Continuous reinforcement is best for establishing a new behaviour initially."},
+    {s:"Educational Science", q:"Teaching a child to write her name by first rewarding holding the pencil, then scribbling, then forming letters is an example of:", o:["Extinction","Generalization","Discrimination","Shaping"], a:3, e:"Shaping is reinforcing successive approximations of the desired behaviour until the target behaviour is achieved.", rq:"The process of gradually extinguishing a learned response by withholding reinforcement is:", ra:"Extinction", re:"When reinforcement stops, the conditioned or operant response gradually disappears."},
+    {s:"Educational Science", q:"Kohler's insight learning was demonstrated by experiments on the chimpanzee Sultan, in which learning occurred through:", o:["Trial and error alone","Sudden perception of relationships in the whole situation","Imitation of other chimpanzees","Classical conditioning"], a:1, e:"Sultan suddenly solved problems, such as joining sticks to reach bananas, showing a sudden reorganization of perception called insight.", rq:"Insight learning is a contribution of which school of psychology?", ra:"Gestalt psychology", re:"Kohler and other Gestalt psychologists emphasized perception of the whole."},
+    {s:"Educational Science", q:"According to the information processing model, the first stage where sensory input is held very briefly is:", o:["Long-term memory","Working memory","Sensory memory","Procedural memory"], a:2, e:"Sensory memory holds incoming visual and auditory information for only a fraction of a second to a few seconds before attention transfers selected items to short-term memory.", rq:"Information attended to in sensory memory passes next into:", ra:"Short-term memory", re:"Attention is the gate between sensory and short-term memory stores."},
+    {s:"Educational Science", q:"Miller described the capacity of short-term memory as approximately:", o:["7 plus or minus 2 items","3 plus or minus 1 items","Unlimited items","15 plus or minus 3 items"], a:0, e:"Short-term memory can hold about 7 plus or minus 2 chunks of information for roughly 15 to 30 seconds without rehearsal.", rq:"Grouping individual items into larger meaningful units to increase memory capacity is called:", ra:"Chunking", re:"Chunking expands effective short-term memory by reducing the number of units."},
+    {s:"Educational Science", q:"In Maslow's hierarchy of needs, which need must be met first before a nursing student can focus fully on learning?", o:["Self-actualization needs","Esteem needs","Safety needs","Physiological needs"], a:3, e:"Physiological needs such as food, water, rest and health form the base of Maslow's pyramid and take priority over higher needs.", rq:"Belongingness and love needs occupy which level in Maslow's hierarchy?", ra:"Third level", re:"After physiological and safety needs, social belonging is the third level."},
+    {s:"Educational Science", q:"A learner who has achieved self-actualization according to Maslow is best described as one who:", o:["Is mainly concerned with job security","Has realized her full potential and seeks personal growth","Depends on praise from others for motivation","Has satisfied only the basic survival needs"], a:1, e:"Self-actualization, the highest level of Maslow's hierarchy, is the realization of one's full potential and desire for growth.", rq:"The highest level of Maslow's hierarchy of needs is:", ra:"Self-actualization", re:"It is reached only after all lower deficiency needs are reasonably met."},
+    {s:"Educational Science", q:"Carl Rogers emphasized which condition by the teacher as essential for effective student-centred learning?", o:["Strict discipline and control","Frequent examinations and ranking","Unconditional positive regard and empathy","Use of rewards and punishment"], a:2, e:"Rogers held that learning flourishes in a facilitative climate of genuineness, empathy and unconditional positive regard, with the teacher as facilitator.", rq:"In Rogers' approach, the role of the teacher is best described as:", ra:"Facilitator of learning", re:"The learner, not the teacher, is at the centre of Rogers' humanistic education."},
+    {s:"Educational Science", q:"Bandura's Bobo doll experiment demonstrated that children learn aggressive behaviour mainly through:", o:["Observation and imitation of a model","Classical conditioning","Direct reinforcement only","Insight into the problem"], a:0, e:"Children who watched an adult model behave aggressively toward the Bobo doll imitated that aggression, showing learning can occur without direct reinforcement.", rq:"Learning that occurs by watching others without direct practice is called:", ra:"Observational learning", re:"It is the central concept of Bandura's social learning theory."},
+    {s:"Educational Science", q:"Which of the following is NOT one of the four processes required for observational learning according to Bandura?", o:["Attention","Retention","Motor reproduction","Extinction"], a:3, e:"Bandura's four processes are attention, retention, motor reproduction and motivation; extinction belongs to conditioning theories, not observational learning.", rq:"The process of remembering the observed behaviour in Bandura's theory is:", ra:"Retention", re:"The observer must retain a mental representation to reproduce the behaviour later."},
+    {s:"Educational Science", q:"The strongest source of self-efficacy according to Bandura is:", o:["Verbal persuasion by teachers","Mastery experiences from past successful performance","Observing similar others succeed","A calm physiological state"], a:1, e:"Successful past performance, or mastery experience, is the most powerful source of a person's belief in her own capability.", rq:"A person's belief in her ability to perform a specific task successfully is called:", ra:"Self-efficacy", re:"High self-efficacy increases effort, persistence and choice of challenging tasks."},
+    {s:"Educational Science", q:"Knowles' andragogy is based on the assumption that adult learners are primarily:", o:["Dependent on the teacher for all decisions","Motivated only by external rewards","Self-directed and bring rich experience to learning","Unable to set their own learning goals"], a:2, e:"Andragogy assumes adults are self-directing, have experience as a learning resource, and learn best when content is relevant to their life roles.", rq:"The art and science of teaching children is termed:", ra:"Pedagogy", re:"Andragogy, by contrast, is the art and science of helping adults learn."},
+    {s:"Educational Science", q:"Which Knowles principle states that adults learn best when the topic has immediate relevance and application to their job or personal life?", o:["Orientation to learning is life-centred","Readiness to learn is uniform for all ages","Experience should be ignored in teaching adults","Motivation of adults is mainly external"], a:0, e:"Adults are life-centred in their orientation to learning and prefer problem-centred learning they can apply immediately.", rq:"According to Knowles, the richest resource for adult learning is:", ra:"The learners' own experience", re:"Adult experience should be used actively through discussion and group methods."},
+    {s:"Educational Science", q:"A staff nurse learns a new dressing technique quickly because she already mastered a similar aseptic technique earlier. This is an example of:", o:["Negative transfer","Zero transfer","Lateral transfer only","Positive transfer"], a:3, e:"Positive transfer occurs when previous learning facilitates the learning or performance of a new, related task.", rq:"When previous learning hinders new learning, it is called:", ra:"Negative transfer", re:"Confusing old drug dosages with new ones is a common negative transfer in nursing."},
+    {s:"Educational Science", q:"Driving a new car is difficult for a nurse used to her old car because the gear positions differ. This difficulty is due to:", o:["Positive transfer","Negative transfer","Vertical transfer","Zero transfer"], a:1, e:"Earlier learning interferes with new learning when stimuli are similar but responses differ, producing negative transfer.", rq:"Transfer from a lower level skill to a higher level skill in the same subject is:", ra:"Vertical transfer", re:"Gagne described vertical transfer as building complex skills on simpler ones."},
+    {s:"Educational Science", q:"Which teaching action best promotes positive transfer of learning in nursing students?", o:["Teaching theory and practice in complete isolation","Using varied examples and highlighting similarities between classroom and clinical situations","Discouraging questions during clinical posting","Testing only by recall of definitions"], a:2, e:"Transfer is promoted when learners see meaningful similarities between learning and application settings and practise in varied, realistic contexts.", rq:"The theory of transfer based on identical elements was proposed by:", ra:"Thorndike", re:"Transfer occurs to the extent that two situations share identical elements."},
+    {s:"Educational Science", q:"A student studies hard because she genuinely enjoys understanding how the human body works. Her motivation is:", o:["Intrinsic motivation","Extrinsic motivation","Achievement motivation imposed by parents","Negative reinforcement"], a:0, e:"Intrinsic motivation comes from within the learner, from interest and satisfaction in the activity itself, rather than from external rewards.", rq:"Studying mainly to obtain a scholarship or prize is an example of:", ra:"Extrinsic motivation", re:"The reward lies outside the learning activity itself."},
+    {s:"Educational Science", q:"Which of the following strategies is most effective for sustaining motivation in low-performing nursing students?", o:["Comparing them publicly with high achievers","Setting only very difficult goals","Punishing every failure promptly","Setting achievable goals and giving timely, specific feedback on progress"], a:3, e:"Attainable goals with prompt, specific feedback build competence and self-efficacy, sustaining motivation better than punishment or unfavourable comparison.", rq:"Motivation that arises from external rewards or fear of punishment is:", ra:"Extrinsic motivation", re:"It controls behaviour from outside rather than from inner interest."},
+    {s:"Educational Science", q:"Punishment differs from negative reinforcement because punishment:", o:["Always increases the behaviour it follows","Decreases the likelihood of the behaviour recurring","Removes an unpleasant stimulus after good behaviour","Is the same as extinction in all cases"], a:1, e:"Punishment, whether presenting an aversive stimulus or removing a pleasant one, decreases behaviour, while negative reinforcement increases behaviour by removing something unpleasant.", rq:"Strengthening a behaviour by presenting a pleasant stimulus is:", ra:"Positive reinforcement", re:"Positive reinforcement adds a rewarding stimulus following the desired behaviour."},
+    /* ---------- Teaching Methods (25) ---------- */
+    {s:"Educational Science", q:"Which teaching method is most suitable for presenting new factual information to a large class of 80 nursing students in a limited time?", o:["Lecture method","Role play","Bedside clinic","Group discussion"], a:0, e:"The lecture method can cover a large amount of content for a large group in a short time, though it is largely one-way communication.", rq:"What is a major disadvantage of the lecture method?", ra:"Learners remain passive", re:"In a lecture the teacher does most of the talking, so active participation and feedback are limited."},
+    {s:"Educational Science", q:"In the demonstration method, the step in which learners perform the procedure themselves under supervision is called:", o:["Initial demonstration","Teacher demonstration","Return demonstration","Guided discussion"], a:2, e:"Return demonstration allows learners to practise the skill themselves so the teacher can observe, correct errors and judge competence.", rq:"Which domain is best developed by demonstration method?", ra:"Psychomotor domain", re:"Demonstration teaches practical skills that require observation, imitation and hands-on practice."},
+    {s:"Educational Science", q:"What is the ideal size of a group for an effective group discussion?", o:["2 to 3 members","20 to 30 members","40 to 50 members","6 to 12 members"], a:3, e:"A group of about 6 to 12 members is small enough for everyone to participate yet large enough to provide varied views.", rq:"Who guides and keeps a group discussion on track?", ra:"The group leader or moderator", re:"The leader introduces the topic, encourages quiet members and prevents the discussion from drifting."},
+    {s:"Educational Science", q:"A seminar is best described as a teaching method in which:", o:["One teacher lectures to the whole class without questions","A learner presents a paper on an assigned topic followed by group discussion under a teacher's guidance","Several experts deliver prepared speeches on different aspects of one topic","Students act out a real-life situation spontaneously"], a:1, e:"In a seminar, one or a few learners prepare and present a topic in depth, and the whole group then discusses it under the teacher's supervision.", rq:"What is the main role of the teacher in a seminar?", ra:"Guide and resource person", re:"The teacher helps in selecting topics, guiding preparation and summarising the discussion rather than lecturing."},
+    {s:"Educational Science", q:"A symposium consists of:", o:["A series of speeches by experts on different aspects of the same topic","An informal chat among students","A single lecture by one teacher","Experts answering questions from a panel moderator only"], a:0, e:"In a symposium, two or more experts present prepared speeches on different aspects of one topic before an audience, usually with little discussion among the speakers.", rq:"Who introduces the speakers and summarises a symposium?", ra:"The chairperson", re:"The chairperson opens the session, introduces each speaker and links and summarises the speeches at the end."},
+    {s:"Educational Science", q:"How many experts usually take part in a panel discussion?", o:["2 experts only","4 to 8 experts","15 to 20 experts","Only 1 expert"], a:1, e:"A panel usually consists of 4 to 8 experts who discuss a topic informally before an audience, guided by a moderator.", rq:"What is the role of the moderator in a panel discussion?", ra:"To introduce the topic and coordinate the discussion", re:"The moderator keeps the discussion focused, gives each panel member a chance to speak and summarises the views."},
+    {s:"Educational Science", q:"Role play is most useful for achieving objectives in which learning domain?", o:["Cognitive domain only","Psychomotor domain only","Affective domain","No specific domain"], a:2, e:"Role play helps learners develop attitudes, empathy, communication skills and sensitivity to patients' feelings, which belong to the affective domain.", rq:"What is a key feature of role play compared with a drama or play?", ra:"It is spontaneous and unrehearsed", re:"In role play learners act out a situation on the spot without a written script or rehearsal."},
+    {s:"Educational Science", q:"In the case method of teaching, learners primarily learn by:", o:["Memorising a textbook chapter","Analysing a real or simulated patient situation and deciding on action","Watching a procedure silently","Listening to a series of expert speeches"], a:1, e:"The case method presents a real or realistic situation for analysis, so learners apply theory, identify problems and make decisions.", rq:"What is the first step in a case study approach to patient care?", ra:"Collecting and analysing information about the patient", re:"Sound decisions in a case study depend on complete assessment data gathered before planning action."},
+    {s:"Educational Science", q:"The main purpose of the assignment method is to:", o:["Keep students busy after class","Replace classroom teaching completely","Develop self-study habits and independent learning","Test students for final grading only"], a:2, e:"Assignments direct learners to study, collect information and complete tasks independently, developing self-reliance and study habits under the teacher's guidance.", rq:"What should a good assignment be based on?", ra:"Clear instructions and the learners' level and previous knowledge", re:"An assignment succeeds when learners understand exactly what to do and the task matches their ability."},
+    {s:"Educational Science", q:"The project method, based on the philosophy of learning by doing, was introduced by:", o:["John Dewey only","B.F. Skinner","Sigmund Freud","William Kilpatrick"], a:3, e:"William Kilpatrick developed the project method from John Dewey's pragmatism, in which learners carry out a wholehearted purposeful activity in a real-life setting.", rq:"What is the first step of the project method?", ra:"Creating or providing a situation", re:"The teacher first provides a real-life situation from which learners identify and choose a purposeful problem."},
+    {s:"Educational Science", q:"In problem-based learning (PBL), the role of the teacher is mainly that of a:", o:["Facilitator or tutor who guides self-directed learning","Lecturer who delivers all the content","Examiner who only grades answers","Observer who never intervenes"], a:0, e:"In PBL, small groups work on a real problem, identify their own learning needs and study independently, while the tutor facilitates rather than lectures.", rq:"In PBL, what is presented to students first, before any formal teaching?", ra:"An ill-structured real-life problem", re:"The problem comes first in PBL and triggers learners to find out what they need to learn to solve it."},
+    {s:"Educational Science", q:"Bedside clinic as a clinical teaching method is conducted:", o:["In the lecture hall using charts only","During a community home visit only","In the library through self-study","At the patient's bedside, discussing and examining the patient with a small group of students"], a:3, e:"A bedside clinic is held at the patient's bedside for a small group, focusing on history taking, examination, observation and discussion of the patient's problems.", rq:"What is an important precaution during bedside teaching?", ra:"Protect the patient's privacy and avoid discussing distressing matters in front of the patient", re:"Bedside teaching must respect the patient's dignity, comfort and confidentiality at all times."},
+    {s:"Educational Science", q:"The main purpose of nursing rounds is to:", o:["Punish students for incomplete care plans","Give a lecture on nursing theory","Observe and discuss patients' conditions and care with the nursing team at the bedside","Complete ward administrative paperwork"], a:2, e:"Nursing rounds involve visiting patients with students and staff to observe their condition, review care given and plan further care.", rq:"Who usually leads ward nursing rounds for students?", ra:"The nurse teacher or ward sister in charge", re:"An experienced nurse leader guides observation, asks questions and links bedside findings with theory during rounds."},
+    {s:"Educational Science", q:"A nursing care conference is best defined as:", o:["A group discussion focused on solving the care problems of a specific patient","A social gathering of ward staff","A lecture delivered by the head nurse","A written record of a nurse-patient conversation"], a:0, e:"In a nursing care conference, the nursing team meets to discuss one patient's needs and problems and to plan and evaluate care together.", rq:"What is a key advantage of the nursing care conference?", ra:"It develops group planning and problem-solving in patient care", re:"Team members pool their observations and ideas, producing a more complete and coordinated care plan."},
+    {s:"Educational Science", q:"Process recording in clinical teaching refers to:", o:["Recording vital signs on a chart","A video recording of a surgical procedure","A list of ward procedures performed by a student","A verbatim written record of a nurse-patient interaction, analysed later with the teacher"], a:3, e:"Process recording is a word-for-word account of a nurse-patient conversation, including feelings and non-verbal cues, used to analyse communication and the nurse's responses.", rq:"Which skill is mainly improved through process recording?", ra:"Therapeutic communication and self-awareness", re:"Reviewing exact words used helps the student recognise blocks, improve responses and understand her own feelings."},
+    {s:"Educational Science", q:"In a clinical presentation by a nursing student, the student is expected to:", o:["Present a patient's history, assessment, care plan and rationale to the group for discussion","Only read the doctor's notes aloud","Demonstrate a procedure without any explanation","Present a research paper to a national conference"], a:0, e:"A clinical presentation requires the student to organise and present complete patient information and nursing care, developing confidence, organisation and critical thinking.", rq:"What does a clinical presentation mainly help the teacher to evaluate?", ra:"The student's knowledge, understanding and ability to apply theory to a real patient", re:"Presenting and defending a care plan shows how well the student connects classroom learning with clinical practice."},
+    {s:"Educational Science", q:"A teacher wants students to master the skill of intramuscular injection. Which method is most appropriate?", o:["Lecture method","Symposium","Demonstration followed by return demonstration","Panel discussion"], a:2, e:"Psychomotor skills are learned best by observing a correct demonstration and then practising through return demonstration with feedback.", rq:"Before a return demonstration, what should the teacher ensure?", ra:"Learners have observed the demonstration and know the steps and principles", re:"Understanding the sequence and reasons behind each step makes practice safer and more accurate."},
+    {s:"Educational Science", q:"Which factor is most important when selecting a teaching method for a lesson?", o:["The teacher's personal preference alone","The learning objectives to be achieved","The method used in the previous class","The newest method available"], a:1, e:"Teaching methods are chosen primarily according to the objectives: knowledge objectives suit lectures, skill objectives need demonstration and attitude objectives need methods like role play.", rq:"For teaching a small group of 8 students to develop decision-making, which method is most suitable?", ra:"Group discussion or case method", re:"Small interactive methods let every learner analyse, argue and practise making decisions."},
+    {s:"Educational Science", q:"Which statement about the lecture method is correct?", o:["It is the best method for teaching practical skills","It provides maximum student participation","It is economical and can cover much content, but feedback from learners is limited","It can only be used for small groups"], a:2, e:"The lecture is economical for large groups and covers content quickly, but its one-way nature limits feedback, participation and adjustment to individual learners.", rq:"How can a lecture be made more effective?", ra:"By combining it with aids, examples, questioning and summaries", re:"Visual aids, interaction and periodic summaries hold attention and check understanding during a lecture."},
+    {s:"Educational Science", q:"An effective demonstration by a teacher should be:", o:["Performed quickly so students cannot ask questions","Visible and audible to all learners, with each step explained","Done without any equipment preparation","Repeated only once and never explained"], a:1, e:"Learners must be able to see and hear clearly while the teacher explains each step, its principle and the precautions, using checked and ready equipment.", rq:"What is the ideal group size for a demonstration so all can observe closely?", ra:"A small group, usually about 10 to 15 learners", re:"In a large crowd many learners cannot see fine steps, so demonstrations work best with small groups."},
+    {s:"Educational Science", q:"Which of the following is a limitation of group discussion as a teaching method?", o:["It never develops communication skills","It cannot be used in nursing education","A few dominant members may monopolise it and the group may go off the topic","It always covers the syllabus fastest"], a:2, e:"Without good leadership, group discussion can be dominated by a few members, drift from the topic and consume much time.", rq:"How can the teacher prevent one member from dominating a discussion?", ra:"By setting ground rules and deliberately inviting quieter members to contribute", re:"Active moderation distributes participation and keeps the discussion balanced and focused."},
+    {s:"Educational Science", q:"What is the main difference between a symposium and a panel discussion?", o:["There is no difference between them","A symposium involves students and a panel involves teachers only","A panel is held for large classes and a symposium only for small groups","In a symposium experts give prepared speeches with little interaction, while panel members discuss informally among themselves"], a:3, e:"Symposium speakers deliver formal prepared speeches on aspects of a topic, whereas panel experts hold a spontaneous discussion among themselves before the audience.", rq:"Which method allows the audience to participate most after the experts finish?", ra:"Panel discussion, through questions in the open forum", re:"After panel discussion the audience usually joins in with questions and comments, unlike the largely one-way symposium."},
+    {s:"Educational Science", q:"A student is given a real patient's history and asked to identify problems, set priorities and plan care. This is an example of:", o:["Role play","Case study method","Lecture method","Project method"], a:1, e:"Studying one real patient in depth, from assessment to evaluation of care, is the case study method widely used in clinical nursing education.", rq:"What is the main benefit of the case study method for nursing students?", ra:"It bridges the gap between theory and clinical practice", re:"Applying classroom knowledge to one real patient makes learning concrete, integrated and meaningful."},
+    {s:"Educational Science", q:"Which is the most important advantage of role play in teaching nursing students about breaking bad news to a patient?", o:["It saves the teacher's preparation time","It tests memorised facts quickly","It covers a large syllabus in one session","It lets students practise communication and experience the patient's feelings in a safe setting"], a:3, e:"Role play provides safe rehearsal of difficult conversations, builds empathy and lets learners receive feedback without harming a real patient.", rq:"What should immediately follow a role play session?", ra:"Debriefing and group discussion of the experience", re:"Debriefing helps learners analyse feelings, identify strengths and correct mistakes, completing the learning."},
+    {s:"Educational Science", q:"For a topic like 'nursing care of a patient with myocardial infarction' to be covered from medical, nursing, dietary and rehabilitation aspects by different experts in one session, the best method is:", o:["Symposium","Buzz session","Assignment method","Bedside clinic"], a:0, e:"A symposium suits a broad topic divided into aspects, with each expert presenting a prepared speech on one aspect in a single session.", rq:"Who delivers the concluding summary in a symposium?", ra:"The chairperson", re:"The chairperson integrates the different speeches, highlights agreements and concludes the session for the audience."},
+    /* ---------- Teaching Aids / AV Aids (25) ---------- */
+    {s:"Educational Science", q:"What are audio-visual (AV) aids in teaching?", o:["Instructional devices that help the teacher make learning experiences more concrete, effective and meaningful through the senses","Devices used only for entertainment of students during free periods","Expensive electronic equipment that replaces the teacher completely","Printed textbooks prescribed for a course of study"], a:0, e:"AV aids are instructional materials or devices through which teaching messages are conveyed via hearing, sight or both, making learning more concrete and lasting. They supplement, and do not replace, the teacher.", rq:"What is the main purpose of using AV aids in health teaching?", ra:"To make learning concrete, interesting and more retainable", re:"Aids appeal to multiple senses, which clarifies concepts and improves retention."},
+    {s:"Educational Science", q:"Which of the following is an audio aid?", o:["Chart","Radio","Model","Poster"], a:1, e:"Audio aids appeal only to the sense of hearing, and the radio, tape recorder and gramophone are classic examples. Charts, models and posters are visual aids.", rq:"Which is an example of an audio aid used in nursing education?", ra:"Tape recorder (audio recording)", re:"It conveys the teaching message only through hearing."},
+    {s:"Educational Science", q:"Which of the following is an audio-visual aid?", o:["Flash card","Chalkboard","Sound film","Flannel board"], a:2, e:"A sound film appeals simultaneously to hearing and sight, so it is an audio-visual aid. Flash cards, chalkboards and flannel boards appeal to sight only.", rq:"Television is classified as which type of aid?", ra:"Audio-visual aid", re:"Television combines moving pictures with sound, engaging both senses."},
+    {s:"Educational Science", q:"Which of the following is a projected visual aid?", o:["Chart","Poster","Bulletin board","Slide projector presentation"], a:3, e:"Projected aids require a projector and a screen, such as slides, filmstrips, OHP transparencies and LCD projections. Charts, posters and bulletin boards are non-projected aids.", rq:"The overhead projector belongs to which category of aids?", ra:"Projected visual aid", re:"It projects an enlarged image of a transparency onto a screen."},
+    {s:"Educational Science", q:"In Edgar Dale's Cone of Experience, the base of the cone is occupied by:", o:["Direct, purposeful experiences","Verbal symbols","Motion pictures","Demonstrations"], a:0, e:"Dale placed direct, purposeful experience at the broad base of the cone because learning by direct doing is the most concrete. Verbal symbols, the most abstract, sit at the apex.", rq:"What is placed at the base of Dale's Cone of Experience?", ra:"Direct purposeful experience", re:"It is the richest and most concrete form of learning, involving all the senses."},
+    {s:"Educational Science", q:"In Dale's Cone of Experience, the apex (tip) of the cone represents:", o:["Direct purposeful experience","Verbal symbols","Dramatized experience","Contrived experience"], a:1, e:"Verbal symbols - words, formulas and terms - are at the apex because they are the most abstract form of experience. The cone is arranged from concrete at the base to abstract at the apex.", rq:"Which experience in Dale's cone is the most abstract?", ra:"Verbal symbols", re:"Spoken or written words alone give the learner no direct sensory experience."},
+    {s:"Educational Science", q:"Dale's Cone of Experience is arranged in the order of:", o:["Simple to complex experiences","Cheap to costly teaching aids","Concrete to abstract experiences","Individual to group experiences"], a:2, e:"The cone moves upward from concrete, direct experiences at the base to increasingly abstract experiences at the apex. It classifies learning experiences, not the cost or difficulty of aids.", rq:"As we move up Dale's cone, experiences become more:", ra:"Abstract", re:"Each higher band is further removed from direct, real-life experience."},
+    {s:"Educational Science", q:"According to the widely used retention concept linked with Dale's cone, learners generally retain the most when they:", o:["Read a topic","Hear a lecture","See a demonstration","Say and do the activity themselves"], a:3, e:"Retention rises with active involvement: learners retain least from reading and hearing and most - often quoted as about 90 percent - from saying and doing. Exact percentages vary by source, but the principle that doing beats passive listening is the examinable point.", rq:"A student retains learning best through which method?", ra:"Learning by doing (practice)", re:"Active participation involving more senses produces the most durable learning."},
+    {s:"Educational Science", q:"Which is an advantage of the chalkboard as a teaching aid?", o:["It is inexpensive, easily available and matter can be developed step by step in front of the class","It requires no skill or preparation from the teacher","It can be used effectively in a very large dark hall","It displays coloured moving pictures for the class"], a:0, e:"The chalkboard is the most widely used visual aid because it is cheap, available everywhere and lets the teacher build up points, diagrams and summaries gradually. It does require legible writing and preparation.", rq:"Why is the chalkboard called the teacher's best friend?", ra:"It is cheap, always available and flexible for step-by-step teaching", re:"It needs no electricity or special equipment and suits almost every topic."},
+    {s:"Educational Science", q:"While using a chalkboard, the correct practice for a teacher is to:", o:["Write in small letters so that more matter fits on the board","Write legibly in large letters and stand to one side so the class can see","Keep talking continuously while facing the board throughout","Fill the whole board before beginning the explanation"], a:1, e:"Chalkboard writing should be large, legible, neat and in straight lines, using coloured chalk for emphasis, and the teacher should stand aside and face the class often. Small writing, overcrowding and talking to the board are common faults.", rq:"What colour of chalk is most visible on a blackboard?", ra:"White and yellow chalk", re:"They give the best contrast against the dark board surface."},
+    {s:"Educational Science", q:"Charts are mainly used in teaching to:", o:["Replace the demonstration of a procedure","Entertain students at the end of a class","Present information systematically and show relationships between facts","Test the memory of students after a lecture"], a:2, e:"Charts present facts, processes or relationships in a clear, systematic visual form, such as flow charts, tree charts and time charts. They support explanation; they do not replace demonstration or testing.", rq:"A flow chart is best used to show what?", ra:"The sequence of steps in a process", re:"Arrows in a flow chart display the order in which events or steps occur."},
+    {s:"Educational Science", q:"Flash cards are most suitable for:", o:["Teaching a large lecture hall of 200 students","Displaying a complete detailed lesson at one time","Showing permanent information on the classroom wall","Presenting a series of brief points or pictures in sequence to a small group"], a:3, e:"Flash cards are a series of cards, usually about 10 x 12 inches or larger, flashed one by one in sequence, making them ideal for small-group teaching, revision and drills. Their small size makes them unsuitable for very large groups.", rq:"What is the usual recommended size of a flash card?", ra:"About 10 x 12 inches (25 x 30 cm)", re:"This size is clearly visible to a small group while remaining easy to handle."},
+    {s:"Educational Science", q:"An effective educational poster should:", o:["Convey a single idea at a glance with bold lettering and a simple, attractive picture","Contain detailed paragraphs explaining the whole topic","Include many ideas so that all aspects are covered","Use small letters so it looks neat and professional"], a:0, e:"A poster is meant to catch attention and communicate one message quickly, so it needs a single idea, a striking picture, bold caption and few words. Detailed text defeats its purpose.", rq:"What is the essential characteristic of a good poster?", ra:"It conveys one idea at a glance", re:"Posters motivate and remind rather than teach a topic in detail."},
+    {s:"Educational Science", q:"Models are preferred as teaching aids when the real object is:", o:["Easily available in the classroom","Too large, too small, too costly or too dangerous to bring to class","Made only of paper and cardboard","Being shown to postgraduate students only"], a:1, e:"A model is a three-dimensional representation of a real object, used when the real thing cannot be used because of size, cost, danger or complexity - for example a model of the human heart or pelvis. It can be handled and viewed from all sides.", rq:"A working model differs from a solid model in that it:", ra:"Shows the actual functioning or mechanism of the object", re:"Working models demonstrate movement or process, not just external form."},
+    {s:"Educational Science", q:"A specimen in teaching means:", o:["A miniature copy made of plastic or clay","A chart showing the parts of an organ","A representative sample or part of a real object or substance","A photograph enlarged for classroom display"], a:2, e:"A specimen is an actual sample of the real thing, such as a preserved foetus, a bone, a blood sample or a plant, kept for study. A made copy is a model, not a specimen.", rq:"Preserved organs kept in the anatomy museum are examples of:", ra:"Specimens", re:"They are real samples of the object being studied."},
+    {s:"Educational Science", q:"The main advantage of a flannel board is that:", o:["It projects enlarged images on a screen","It produces sound along with pictures","It needs electricity for every presentation","Cut-out pieces stick to it and can be easily moved, added or rearranged during the lesson"], a:3, e:"Flannel board pieces backed with flannel, felt or sandpaper adhere to the flannel-covered board without pins, so the teacher can build up a story or process step by step and rearrange pieces freely. It is a non-projected visual aid needing no electricity.", rq:"Flannel board is also known as:", ra:"Khaddar board / felt board", re:"It is traditionally covered with khaddar or flannel cloth to which pieces stick."},
+    {s:"Educational Science", q:"A special advantage of the overhead projector (OHP) is that the teacher can:", o:["Face the class and maintain eye contact while writing on the transparency","Teach only in a completely darkened room","Avoid preparing any material before the class","Show three-dimensional objects to the class"], a:0, e:"With an OHP the teacher faces the learners, writes or points on the transparency, and works in a normally lit room, maintaining eye contact and class control. Transparencies can be prepared in advance and reused.", rq:"The sheet used on an overhead projector is called a:", ra:"Transparency (acetate sheet)", re:"Matter is written or printed on this transparent sheet for projection."},
+    {s:"Educational Science", q:"Motion films and videos are the most appropriate aid for teaching:", o:["The spelling of medical terms","A procedure or process involving movement and sequence of actions","The list of books in the library","A notice about examination dates"], a:1, e:"Films combine sight, sound and movement, so they best demonstrate procedures, skills and processes unfolding over time, and can slow down or speed up action. Static information is better served by simpler aids.", rq:"Which aid best demonstrates a skill such as catheterization step by step?", ra:"Video / motion film (or live demonstration)", re:"Movement and sequence can only be shown properly by a moving image or real demonstration."},
+    {s:"Educational Science", q:"Which is a correct principle for preparing PowerPoint (LCD) slides?", o:["Fill each slide with full sentences from the textbook","Use very small fonts to include maximum content","Use limited key points per slide, large readable font and good colour contrast","Read out every slide word for word to the class"], a:2, e:"Good slides carry only key points - commonly about 6 lines or fewer - in a large font with strong contrast, supported by visuals, while the teacher explains. Crowded, small-font slides that are read aloud are a common misuse.", rq:"In PowerPoint teaching, slides should mainly contain:", ra:"Key points, not the full text of the lesson", re:"Slides support the teacher's explanation instead of replacing it."},
+    {s:"Educational Science", q:"Which is a limitation of LCD/PowerPoint teaching?", o:["Slides cannot be edited once prepared","It cannot be used for nursing topics","Images cannot be shown on it","It depends on electricity and equipment, and overuse can make teaching passive and monotonous"], a:3, e:"LCD projection needs power, a projector and a suitable room, and slide-heavy teaching can reduce interaction and note-making if overused. Slides are easily edited and can show images on any topic.", rq:"What should a teacher do if the LCD projector fails during class?", ra:"Continue with an alternative aid such as the chalkboard", re:"A prepared teacher keeps a backup plan so the lesson is not lost."},
+    {s:"Educational Science", q:"A major advantage of computer-assisted learning (CAL/CAI) is that it:", o:["Allows self-paced learning with immediate feedback to each learner","Requires all students to learn at exactly the same speed","Removes the need for any teacher guidance","Is cheaper than using a chalkboard"], a:0, e:"Computer-assisted instruction lets each learner proceed at his or her own pace, branch according to responses and get instant feedback and self-testing. It supplements the teacher and usually costs more than simple aids.", rq:"CAI stands for:", ra:"Computer-Assisted Instruction", re:"It is teaching delivered or supported through computer programmes."},
+    {s:"Educational Science", q:"In computer-assisted instruction, the mode in which the computer presents information and asks questions in a planned sequence is called:", o:["Drill and practice only","Tutorial mode","Gaming mode","Simulation mode"], a:1, e:"In tutorial mode the computer acts like a tutor, presenting new content in small steps with questions, feedback and branching. Drill and practice only rehearses already-taught content, while simulation imitates real situations.", rq:"Which CAI mode is best for practising already learned content?", ra:"Drill and practice mode", re:"It gives repeated exercises with feedback until mastery is achieved."},
+    {s:"Educational Science", q:"The FIRST principle in selecting an AV aid for a lesson is that the aid should:", o:["Be the most modern and costly one available","Be attractive in colour and design","Be selected according to the teaching objectives and the level of the learners","Be the one the teacher personally likes most"], a:2, e:"Selection starts from the lesson objectives, the content and the age, level and experience of the learners; suitability, accuracy, availability and cost are then considered. Costliness or personal liking alone is not a criterion.", rq:"Before selecting an AV aid, the teacher should first consider:", ra:"The objectives of the lesson and the learners' level", re:"An aid is only useful if it serves the intended learning outcome."},
+    {s:"Educational Science", q:"Which is a correct principle for the effective USE of AV aids?", o:["Display the aid throughout the day whether related or not","Introduce a new aid in class without ever testing it","Use as many different aids as possible in one period","Preview the aid, check the equipment beforehand and display it only at the right moment of the lesson"], a:3, e:"Effective use requires selecting, preparing and previewing the aid, testing equipment, arranging seating and lighting, displaying the aid at the proper time and following up with questions. Unpreviewed aids and overuse reduce effectiveness.", rq:"Why should a teacher preview an AV aid before the class?", ra:"To check its accuracy, suitability and working condition", re:"Previewing prevents errors, surprises and loss of teaching time."},
+    {s:"Educational Science", q:"Which statement about AV aids is TRUE?", o:["AV aids are a supplement to teaching and not a substitute for the teacher","The more costly the aid, the better the learning","One aid can serve every topic and every class equally well","AV aids guarantee learning even without student participation"], a:0, e:"AV aids support and enrich teaching but cannot replace a prepared teacher, and no single aid suits all objectives, topics or groups. Learning still depends on suitability of the aid and active learner involvement.", rq:"What is a general limitation of AV aids?", ra:"They can be costly, time-consuming to prepare and may fail without power or equipment", re:"Their value depends on proper selection, preparation and handling by the teacher."},
+    /* ---------- Curriculum & Lesson Planning (25) ---------- */
+    {s:"Educational Science", q:"Which definition best describes curriculum?", o:["All the learning experiences planned and guided by the school to attain educational goals","Only the list of subjects printed in a textbook","Only the timetable and examination schedule of an institution","The physical infrastructure and library of a nursing college"], a:0, e:"Curriculum is the totality of planned learning experiences, not merely subjects, textbooks or timetables.", rq:"What is the literal meaning of the Latin word currere from which curriculum is derived?", ra:"To run or to run a course", re:"Curriculum originally meant a race course that the learner runs to reach a goal."},
+    {s:"Educational Science", q:"In a subject-centred curriculum, the main focus is on:", o:["The interests and needs of the learner","The content and subject matter to be covered","Community health problems only","Free play and self-directed activity"], a:1, e:"Subject-centred curriculum organises learning around subjects and content coverage, with the teacher as the main authority.", rq:"What is a major disadvantage of subject-centred curriculum?", ra:"It neglects learners interests, needs and individual differences", re:"Content is prioritised over the learner, so motivation and relevance may suffer."},
+    {s:"Educational Science", q:"A learner-centred curriculum is mainly characterised by:", o:["Rigid syllabus completed regardless of learners","Teacher lecture as the only method","Active participation of learners based on their needs, interests and abilities","Emphasis only on memorisation for examinations"], a:2, e:"Learner-centred curriculum places the learner at the centre, adapting content and methods to needs, interests and abilities.", rq:"Which curriculum type is also called child-centred curriculum?", ra:"Learner-centred curriculum", re:"Both terms emphasise the learner rather than the subject as the organising focus."},
+    {s:"Educational Science", q:"Learning by doing through purposeful activities and real-life experiences is the basis of which curriculum?", o:["Subject-centred curriculum","Core curriculum","Hidden curriculum","Activity or experience-centred curriculum"], a:3, e:"Activity/experience curriculum, advocated by Dewey, is built on learning through purposeful activity and direct experience.", rq:"Who is the chief proponent of the experience curriculum?", ra:"John Dewey", re:"Dewey emphasised learning by doing and education as experience."},
+    {s:"Educational Science", q:"Core curriculum refers to:", o:["Essential common learning experiences required for all learners","Optional subjects chosen by a few students","Unplanned lessons learned from peers","Only clinical skills taught in the hospital"], a:0, e:"Core curriculum provides the essential, common subjects and experiences that every learner must undertake.", rq:"Give an example of a core subject in BSc Nursing.", ra:"Fundamentals of Nursing or Anatomy and Physiology", re:"Core subjects are compulsory foundational subjects for all nursing students."},
+    {s:"Educational Science", q:"Hidden curriculum means:", o:["A curriculum officially published by the council","Unplanned and unintended lessons, values and attitudes learned in school","A secret syllabus kept by the principal","Curriculum taught only through textbooks"], a:1, e:"Hidden curriculum is the unintended learning of values, norms and attitudes from school culture, teacher behaviour and peer interaction.", rq:"Which is an example of hidden curriculum?", ra:"Learning punctuality and respect from teachers role modelling", re:"Such values are learned informally, not from the written syllabus."},
+    {s:"Educational Science", q:"According to Tyler's model, the first step in curriculum development is:", o:["Selecting learning experiences","Organising learning experiences","Determining educational purposes or objectives","Evaluating achievement of objectives"], a:2, e:"Tyler's rationale begins with defining educational purposes, then selecting and organising experiences, and finally evaluation.", rq:"How many basic questions does Tyler's curriculum model address?", ra:"Four", re:"Tyler posed four questions on purposes, experiences, organisation and evaluation."},
+    {s:"Educational Science", q:"Which is the correct sequence of curriculum development phases?", o:["Evaluation, planning, implementation, design","Implementation, evaluation, planning, design","Design, evaluation, implementation, planning","Planning and assessment of needs, design, implementation, evaluation"], a:3, e:"Curriculum development proceeds from needs assessment and planning, through design and implementation, to evaluation and revision.", rq:"Why is needs assessment done first in curriculum development?", ra:"To identify gaps between present and desired learner and community outcomes", re:"Planning without needs data leads to an irrelevant curriculum."},
+    {s:"Educational Science", q:"Which factor most directly influences nursing curriculum in Nepal?", o:["Health needs and disease pattern of the community","Personal preference of a single teacher","Colour of the college building","Number of festivals in a year"], a:0, e:"Community health needs, disease patterns, health policy and council requirements are major factors shaping nursing curriculum.", rq:"Name two factors influencing curriculum development.", ra:"Social and health needs, and educational philosophy or policy", re:"Curriculum reflects society, learners, knowledge advances and policy."},
+    {s:"Educational Science", q:"Curriculum evaluation is best defined as:", o:["Punishing teachers for poor student results","Judging the merit and effectiveness of the curriculum in achieving its objectives","Counting the number of textbooks in the library","Preparing the annual budget of the institution"], a:1, e:"Curriculum evaluation systematically judges whether objectives are achieved and whether the curriculum should be retained, revised or replaced.", rq:"What is formative evaluation of a curriculum?", ra:"Evaluation done during implementation to improve it", re:"Formative evaluation provides feedback for ongoing improvement, unlike summative evaluation at the end."},
+    {s:"Educational Science", q:"A lesson plan is:", o:["A list of questions for the final examination","A record of student attendance","A detailed written plan of what and how a teacher will teach in a single class period","An annual calendar of holidays"], a:2, e:"A lesson plan is a teacher's detailed, advance written outline for one class session, including objectives, content, methods and evaluation.", rq:"Who prepares a lesson plan?", ra:"The teacher before conducting the class", re:"Advance preparation by the teacher makes teaching systematic and confident."},
+    {s:"Educational Science", q:"Which is NOT an essential component of a lesson plan?", o:["Instructional objectives","Teaching-learning activities and methods","Evaluation and assignment","Student's family income details"], a:3, e:"A lesson plan includes objectives, content, methods, AV aids, activities and evaluation; family income is irrelevant.", rq:"What is usually written first in a lesson plan?", ra:"General and specific instructional objectives", re:"Objectives guide selection of content, methods and evaluation."},
+    {s:"Educational Science", q:"The main advantage of preparing a lesson plan is that it:", o:["Makes teaching systematic, organised and goal-directed","Eliminates the need for teacher knowledge","Guarantees all students score full marks","Replaces the need for a curriculum"], a:0, e:"Lesson planning makes teaching orderly, confident and objective-based, and helps in proper use of time and resources.", rq:"What happens if a teacher teaches without a lesson plan?", ra:"Teaching may become haphazard, incomplete and time-wasting", re:"Without a plan there is no clear sequence or check on objective achievement."},
+    {s:"Educational Science", q:"In the ABCD format of writing objectives, 'B' stands for:", o:["Books to be used","Behaviour - the observable action the learner will perform","Board work by the teacher","Budget for the lesson"], a:1, e:"In ABCD, A is Audience, B is Behaviour, C is Condition and D is Degree.", rq:"Which verb is suitable for the Behaviour component?", ra:"An observable action verb such as demonstrate, list or explain", re:"Behaviour must be observable and measurable, so vague verbs like know or understand are avoided."},
+    {s:"Educational Science", q:"Write the objective: 'After the class, BSc Nursing students will be able to list five signs of dehydration without error.' Here 'without error' represents which ABCD component?", o:["Audience","Behaviour","Degree","Condition"], a:2, e:"Degree states the acceptable level or standard of performance, such as accuracy, speed or number correct.", rq:"In that same objective, who is the Audience?", ra:"BSc Nursing students", re:"Audience specifies who the learners are."},
+    {s:"Educational Science", q:"A SMART objective should be:", o:["Vague, general and timeless","Based only on teacher activity","Long and covering a whole course","Specific, Measurable, Achievable, Relevant and Time-bound"], a:3, e:"SMART objectives are Specific, Measurable, Achievable, Relevant and Time-bound.", rq:"Which SMART element is missing in 'Students will understand nutrition'?", ra:"Measurable and time-bound elements", re:"Understand is not measurable and no time frame is given."},
+    {s:"Educational Science", q:"According to Mager's approach, a well-written instructional objective must contain:", o:["Performance, condition and criterion of acceptable performance","Only the topic name and page number","Teacher qualifications and salary","History of the institution"], a:0, e:"Mager stated objectives should specify the performance, the conditions under which it occurs, and the criterion or standard.", rq:"Mager's approach is similar to which objective format?", ra:"ABCD format", re:"Both require learner, observable behaviour, condition and standard."},
+    {s:"Educational Science", q:"Objectives related to knowledge, comprehension and application belong to which domain?", o:["Affective domain","Cognitive domain","Psychomotor domain","Social domain"], a:1, e:"The cognitive domain, classified by Bloom, deals with intellectual abilities from knowledge to evaluation.", rq:"What is the lowest level of the cognitive domain in Bloom's original taxonomy?", ra:"Knowledge or Remembering", re:"It involves recall of facts, terms and basic concepts."},
+    {s:"Educational Science", q:"An objective 'The student will develop a positive attitude towards immunisation' belongs to which domain?", o:["Cognitive domain","Psychomotor domain","Affective domain","Administrative domain"], a:2, e:"The affective domain deals with attitudes, values, interests and appreciation, classified by Krathwohl.", rq:"What is the highest level of the affective domain?", ra:"Characterisation by a value system", re:"At this level the value fully guides the person's behaviour."},
+    {s:"Educational Science", q:"Demonstrating correct handwashing technique and performing wound dressing are objectives of which domain?", o:["Cognitive domain only","Affective domain only","Administrative domain","Psychomotor domain"], a:3, e:"The psychomotor domain covers physical and motor skills requiring coordination and practice, essential in nursing procedures.", rq:"Who developed a common taxonomy for the psychomotor domain?", ra:"Simpson (Elizabeth Simpson)", re:"Simpson's taxonomy ranges from perception and set to origination."},
+    {s:"Educational Science", q:"Unit planning means:", o:["Planning teaching for a meaningful block of content organised around a central theme over several periods","Planning only one day's attendance","Planning the examination timetable for a year","Planning hostel accommodation for students"], a:0, e:"A unit plan organises related content into a meaningful whole taught over several class periods, with objectives, activities and evaluation.", rq:"How is a unit plan different from a lesson plan?", ra:"A unit plan covers several periods; a lesson plan covers a single period", re:"Lesson plans are derived from the broader unit plan."},
+    {s:"Educational Science", q:"Course planning in nursing education mainly involves:", o:["Deciding only the uniform of students","Outlining the total content, hours, placement and evaluation for a subject over an academic term or year","Writing a single day's lecture notes","Selecting students for admission"], a:1, e:"Course planning is the overall blueprint for a subject, including objectives, content distribution, teaching hours, clinical placement and evaluation scheme.", rq:"Course planning is done at which level?", ra:"At the beginning of the academic session for the whole course or subject", re:"It provides the framework within which unit and lesson plans are made."},
+    {s:"Educational Science", q:"Which statement about general and specific instructional objectives is correct?", o:["Specific objectives are broad and long-term","General objectives are written for a single lesson only","General objectives are broad and long-term, while specific objectives are precise, short-term and measurable for a lesson","There is no difference between them"], a:2, e:"General objectives state broad long-term intentions; specific objectives are narrow, observable and achievable within a lesson or unit.", rq:"Specific instructional objectives are also called what?", ra:"Behavioural objectives", re:"They are stated in terms of observable learner behaviour."},
+    {s:"Educational Science", q:"In the objective 'Given a manikin, the student will perform CPR correctly', the phrase 'Given a manikin' indicates the:", o:["Audience","Degree","Evaluation method","Condition"], a:3, e:"Condition describes the circumstances, materials or aids under which the learner must perform the behaviour.", rq:"Give another example of a condition in an objective.", ra:"Without using notes, or with the help of a chart", re:"Conditions specify what is given or restricted during performance."},
+    {s:"Educational Science", q:"Which action verb is NOT suitable for a measurable behavioural objective?", o:["Understand","List","Demonstrate","Calculate"], a:0, e:"Understand is vague and not directly observable; measurable objectives use action verbs like list, demonstrate and calculate.", rq:"Replace 'know the causes of anaemia' with a measurable verb.", ra:"List or state the causes of anaemia", re:"List makes the expected performance observable and assessable."},
+    /* ---------- Evaluation (25) ---------- */
+    {s:"Educational Science", q:"Evaluation in education is best defined as:", o:["A systematic process of collecting evidence and making a value judgement about the extent to which educational objectives have been achieved","Simply assigning numerical marks to an examination script","Recording the attendance of students in the classroom","Comparing the height and weight of students at admission"], a:0, e:"Evaluation goes beyond scoring: it collects evidence by various means and judges its worth against the intended learning objectives.", rq:"What is measurement in education?", ra:"Assigning numbers to attributes according to set rules", re:"Measurement quantifies, whereas evaluation adds a value judgement to that quantification."},
+    {s:"Educational Science", q:"Which of the following is a major purpose of evaluation in a nursing education programme?", o:["To punish students who obtain low marks","To provide feedback for improving teaching and learning and to judge student achievement","To increase the workload of teachers at the end of term","To rank colleges for admission advertising only"], a:1, e:"Evaluation serves improvement and judgement: it gives feedback to learners and teachers, guides curriculum revision and certifies achievement.", rq:"Evaluation helps in guidance and counselling of students by identifying what?", ra:"Their strengths, weaknesses and learning difficulties", re:"Diagnostic information from evaluation is the basis for remedial teaching and guidance."},
+    {s:"Educational Science", q:"The key difference between measurement and evaluation is that evaluation:", o:["Uses only objective-type questions","Is always done at the end of a course","Includes a value judgement about the worth of what has been measured","Does not require any test or tool"], a:2, e:"Measurement gives a quantitative description, but evaluation interprets that description and judges its desirability against objectives.", rq:"Assessment differs from evaluation mainly in that assessment is:", ra:"An ongoing process of gathering information about learning, without necessarily passing a final judgement", re:"Assessment informs learning during the process, while evaluation judges the final outcome."},
+    {s:"Educational Science", q:"A teacher measures the skill of a student nurse in giving an intramuscular injection using a checklist scored out of 20. This act of assigning a score is an example of:", o:["Evaluation","Norming","Standardisation","Measurement"], a:3, e:"Assigning numbers or scores to performance according to definite rules is measurement; judging whether that score is good enough would be evaluation.", rq:"Which term means assigning numerals to objects or events according to rules?", ra:"Measurement", re:"This is the standard textbook definition of measurement."},
+    {s:"Educational Science", q:"Assessment is best described as:", o:["The process of gathering, analysing and interpreting information about student learning to understand progress","A single final examination held by the university","A certificate issued after course completion","A punishment technique for indiscipline"], a:0, e:"Assessment is the broader, ongoing process of collecting evidence of learning from tests, observation, assignments and other sources.", rq:"Formative assessment is also commonly called:", ra:"Assessment for learning", re:"It is done during learning to improve it, not merely to grade it."},
+    {s:"Educational Science", q:"A class test given during the course, followed by feedback and remedial teaching, is an example of:", o:["Summative evaluation","Formative evaluation","Placement evaluation","Predictive evaluation"], a:1, e:"Formative evaluation is conducted during instruction to monitor progress, give feedback and improve teaching-learning before the course ends.", rq:"The main purpose of formative evaluation is to:", ra:"Improve learning and teaching while instruction is in progress", re:"Its results are used for feedback and correction, not for final certification."},
+    {s:"Educational Science", q:"The final university examination at the end of a BSc Nursing academic year, used for promotion and certification, is:", o:["Diagnostic evaluation","Formative evaluation","Summative evaluation","Placement evaluation"], a:2, e:"Summative evaluation is done at the end of a course or term to judge overall achievement and decide promotion, grading or certification.", rq:"Summative evaluation is most concerned with:", ra:"The overall effectiveness and final outcome of a programme or course", re:"It sums up achievement after instruction is complete."},
+    {s:"Educational Science", q:"A student repeatedly fails pharmacology tests. The teacher gives a special test to find the exact areas and causes of her difficulty. This is:", o:["Placement evaluation","Summative evaluation","Formative evaluation only","Diagnostic evaluation"], a:3, e:"Diagnostic evaluation identifies the specific nature and causes of persistent learning difficulties so that appropriate remedial measures can be planned.", rq:"Diagnostic evaluation is usually carried out:", ra:"When a learner shows persistent difficulty despite ordinary teaching", re:"It pinpoints the root cause of the problem rather than just noting failure."},
+    {s:"Educational Science", q:"An entrance test used to decide whether a candidate is suited to join the BSc Nursing programme and to which group or level she should be assigned is an example of:", o:["Placement evaluation","Diagnostic evaluation","Summative evaluation","Formative evaluation"], a:0, e:"Placement evaluation is done before or at entry to assess readiness and place the learner in the appropriate course, group or level.", rq:"Placement evaluation is conducted at which stage?", ra:"At the beginning, before or on entry to a course", re:"Its timing and purpose are to place the learner correctly from the start."},
+    {s:"Educational Science", q:"Validity of an evaluation tool refers to:", o:["The ease with which the tool can be administered","The extent to which the tool measures what it is intended to measure","The consistency of scores on repeated use","The cheapness of printing and scoring the tool"], a:1, e:"Validity is the most important quality of a tool: a valid test measures the attribute or achievement it claims to measure.", rq:"A test that is valid must necessarily also be:", ra:"Reliable", re:"An inconsistent test cannot consistently measure its intended attribute, so validity presupposes reliability."},
+    {s:"Educational Science", q:"An anatomy question paper that includes questions proportionately from all units taught in the syllabus mainly shows:", o:["Predictive validity","Construct validity","Content validity","Face validity only"], a:2, e:"Content validity is the degree to which a test adequately samples the subject matter and behaviours it is supposed to cover.", rq:"Content validity is usually established by:", ra:"Expert judgement of how well test items represent the syllabus", re:"Subject experts compare the items against the content and objectives to be covered."},
+    {s:"Educational Science", q:"An aptitude test score that successfully predicts how well students will later perform in clinical practice demonstrates:", o:["Content validity","Face validity","Concurrent validity only","Predictive validity"], a:3, e:"Predictive validity is shown when scores on a test forecast future performance on a relevant criterion, such as later clinical competence.", rq:"Criterion-related validity has which two main forms?", ra:"Concurrent validity and predictive validity", re:"Both relate test scores to an external criterion, either present or future performance."},
+    {s:"Educational Science", q:"Construct validity refers to how well a test:", o:["Measures the theoretical trait or construct it claims to measure, such as clinical reasoning or attitude","Looks attractive in its printed format","Can be scored by a machine","Covers every chapter of the textbook"], a:0, e:"Construct validity concerns abstract traits that cannot be observed directly; the test must behave in ways consistent with the theory of that trait.", rq:"Attitude and intelligence are examples of what in testing?", ra:"Constructs", re:"They are theoretical qualities inferred from behaviour rather than measured directly."},
+    {s:"Educational Science", q:"Face validity means that a test:", o:["Has been standardised on a large population","Appears, on superficial examination, to measure what it is supposed to measure","Always gives the same result on repetition","Predicts future job success accurately"], a:1, e:"Face validity is only the appearance of relevance to examinees and laypersons; it is the weakest form of validity but improves acceptance and motivation.", rq:"Which type of validity is based mainly on appearance rather than statistical evidence?", ra:"Face validity", re:"It is judged by looking at the test, not by analysing scores."},
+    {s:"Educational Science", q:"Reliability of a test refers to:", o:["How relevant the questions are to the syllabus","How many students pass the test","The consistency and stability of the scores obtained with the tool","How attractive the question paper looks"], a:2, e:"A reliable tool gives nearly the same results when used repeatedly under similar conditions with the same group; it is a measure of consistency.", rq:"A test can be reliable without being:", ra:"Valid", re:"A tool may consistently measure the wrong thing, so reliability alone does not guarantee validity."},
+    {s:"Educational Science", q:"The same test is given to a group today and again after two weeks, and the two sets of scores are correlated. This estimates reliability by the:", o:["Split-half method","Parallel forms method","Inter-rater method","Test-retest method"], a:3, e:"Test-retest, or stability, reliability is obtained by administering the identical test twice to the same group and correlating the scores.", rq:"Test-retest reliability is also known as a coefficient of:", ra:"Stability", re:"It shows how stable scores remain over a period of time."},
+    {s:"Educational Science", q:"In the split-half method of estimating reliability, the test is:", o:["Divided into two equivalent halves, usually odd and even items, and the half scores are correlated","Given to two different colleges on the same day","Marked by two different examiners","Shortened by deleting the difficult questions"], a:0, e:"Split-half reliability treats one administration as two parallel halves; the correlation between halves, corrected by the Spearman-Brown formula, estimates internal consistency.", rq:"The Spearman-Brown prophecy formula is used to:", ra:"Estimate the full-test reliability from the correlation between the two halves", re:"Halving a test lowers its reliability, so a correction is applied."},
+    {s:"Educational Science", q:"When two equivalent sets of questions covering the same content are prepared and both are given to the same students, the method of reliability is:", o:["Test-retest method","Parallel or equivalent forms method","Rational equivalence method","Scorer reliability method"], a:1, e:"Parallel forms reliability correlates scores on two equivalent versions of a test, avoiding the memory effects of repeating the identical test.", rq:"Kuder-Richardson formula estimates reliability from:", ra:"A single administration, based on item consistency", re:"It is a measure of internal consistency that needs no repetition of the test."},
+    {s:"Educational Science", q:"A weighing scale that always shows a student 5 kg heavier than her true weight gives consistent but wrong readings. This tool is:", o:["Valid but not reliable","Neither valid nor reliable","Reliable but not valid","Both valid and reliable"], a:2, e:"The readings are consistent, so the scale is reliable, but they do not measure the true weight, so it is not valid: reliability does not guarantee validity.", rq:"For a test to be valid, reliability is:", ra:"Necessary but not sufficient", re:"A valid test must be consistent, but consistency alone does not make it measure the right thing."},
+    {s:"Educational Science", q:"Objectivity in an evaluation tool means:", o:["The tool contains only essay-type questions","The tool is prepared by an external agency","The score is the same regardless of who marks it, free from the examiner personal bias","The tool can be used only once"], a:3, e:"An objective tool, with fixed scoring keys, yields the same score irrespective of the scorer, eliminating personal judgement and bias in marking.", rq:"Which question type generally has the highest objectivity in scoring?", ra:"Objective-type (e.g. multiple choice) questions", re:"Their predetermined answer key leaves no room for scorer variation."},
+    {s:"Educational Science", q:"Practicability or usability of a test refers to:", o:["The ease of administration, scoring and interpretation, and its economy of time, money and effort","The number of difficult items it contains","The degree to which it predicts future success","The extent to which it covers the whole syllabus"], a:0, e:"A practicable test is easy to administer and score, economical and easy to interpret, so that it can actually be used in real settings.", rq:"A very valid test that takes six hours to score each script lacks which quality?", ra:"Practicability (usability)", re:"A tool that cannot feasibly be used has limited value however sound it is in theory."},
+    {s:"Educational Science", q:"The discrimination power of a test item refers to its ability to:", o:["Be answered correctly by every student","Distinguish between high-achieving and low-achieving students","Cover many topics in a single question","Be scored without an answer key"], a:1, e:"A good item is answered correctly by most bright students and incorrectly by most weak students; such an item has a high discrimination index.", rq:"An item answered correctly by all students has a discrimination index of:", ra:"Zero", re:"If everyone succeeds, the item cannot separate good from poor performers."},
+    {s:"Educational Science", q:"Comprehensiveness of an evaluation tool means that it:", o:["Uses only one type of question throughout","Is the longest test in the institution","Covers the whole syllabus, all objectives and all domains of learning adequately","Is given at the end of every class"], a:2, e:"A comprehensive tool samples the entire content and the cognitive, affective and psychomotor objectives, rather than testing only a narrow part.", rq:"Testing only recall of facts makes an evaluation deficient in:", ra:"Comprehensiveness regarding higher objectives and other domains", re:"It neglects application, skills and attitudes that are also course objectives."},
+    {s:"Educational Science", q:"Norms in testing are best defined as:", o:["Rules for maintaining silence in the examination hall","The minimum pass marks fixed by the university","The standard of a single ideal student","The average performance of a defined reference group, used to interpret an individual score"], a:3, e:"Norms are derived from the scores of a representative group; comparing a student score with the norm shows her relative standing.", rq:"In norm-referenced evaluation, a student performance is judged against:", ra:"The performance of other students in the group", re:"In criterion-referenced evaluation it is judged against a fixed standard instead."},
+    {s:"Educational Science", q:"Continuous and Comprehensive Evaluation (CCE) and grading differ from the traditional marking system mainly because CCE:", o:["Abolishes all examinations and records","Assesses scholastic and co-scholastic areas regularly throughout the year, and grading expresses achievement in bands such as A to E instead of exact marks","Is conducted only once at the end of the degree","Awards grades purely on attendance"], a:1, e:"CCE evaluates regularly (continuous) and covers both academic and non-academic development (comprehensive); grading groups performance into bands, reducing unhealthy competition over single marks.", rq:"The main advantage of grading over marking is that it:", ra:"Reduces the error and unhealthy competition caused by small differences in raw marks", re:"Students within a mark range share a grade, so a one-mark difference does not change their standing."},
+    /* ---------- Test Construction (25) ---------- */
+    {s:"Educational Science", q:"Which is the main advantage of essay type questions over objective type questions?", o:["They test ability to organise, express and present ideas in the student's own words","They can be scored quickly and objectively by any examiner","They cover a wider portion of the syllabus in a short time","They completely eliminate examiner bias in marking"], a:0, e:"Essay questions assess higher-order abilities such as organisation, critical thinking and written expression, which objective items cannot measure well.", rq:"What is the main limitation of essay type questions?", ra:"Subjective marking, limited content coverage and low reliability", re:"Essay scores vary between examiners and only a few topics can be asked in the given time."},
+    {s:"Educational Science", q:"Which is a major limitation of objective type questions?", o:["They take a very long time to score","They mainly test recall and recognition and encourage guessing","They cannot be used for large groups of students","They require long descriptive answers from students"], a:1, e:"Objective items are easy to score and cover wide content, but they mostly test lower-level recall and allow correct answers by guessing.", rq:"What is the main advantage of objective type questions?", ra:"High reliability, objectivity in scoring and wide content coverage", re:"Each item has one predetermined correct answer, so marking does not depend on the examiner."},
+    {s:"Educational Science", q:"In an MCQ, the part of the item that presents the problem or question is called the:", o:["Distractor","Key","Stem","Option"], a:2, e:"The stem is the introductory part of an MCQ that states the problem; the alternatives that follow are the options.", rq:"What is the key in an MCQ?", ra:"The single correct or best option among the alternatives", re:"The key is the answer the examiner has predetermined as correct."},
+    {s:"Educational Science", q:"In MCQ construction, the incorrect options are called:", o:["Stems","Keys","Foils only in matching items","Distractors"], a:3, e:"Distractors are the plausible but incorrect options designed to attract students who do not know the correct answer.", rq:"What makes a distractor effective?", ra:"It is plausible and is chosen by some students who lack the knowledge", re:"A distractor chosen by nobody is non-functioning and should be revised."},
+    {s:"Educational Science", q:"Which rule should be followed while constructing a good MCQ?", o:["Options should be homogeneous in content, length and grammatical form","Options should include 'all of the above' in most items","The correct option should always be the longest one","Only one option should be grammatically consistent with the stem"], a:0, e:"Homogeneous, parallel options prevent clues from length, grammar or form that allow students to guess the key without knowledge.", rq:"Why should 'all of the above' be avoided in MCQs?", ra:"It allows guessing from partial knowledge and makes items easier", re:"A student who knows only two options are correct can select it without knowing the rest."},
+    {s:"Educational Science", q:"Why are negatively worded stems such as 'Which of the following is NOT correct' generally discouraged in MCQs?", o:["They make the item too easy for all students","They may confuse students and test reading of the negative word rather than knowledge","They cannot be scored by a computer","They require more than four options to be valid"], a:1, e:"Negative stems are discouraged because a student who knows the content may still err by overlooking NOT or EXCEPT; if unavoidable, the negative word should be underlined or capitalised.", rq:"If a negative stem must be used, how should it be written?", ra:"Emphasise the negative word by underlining, bold or capital letters", re:"Highlighting reduces errors caused simply by missing the negative word."},
+    {s:"Educational Science", q:"Which is a correct guideline for writing MCQ options?", o:["Use overlapping and mutually inclusive options","Place options in no particular order to confuse students","Arrange options in a logical or numerical order where possible and vary the position of the key","Always place the correct answer in the first position"], a:2, e:"Options should be mutually exclusive, arranged logically when possible, and the key should be randomly distributed among positions to avoid pattern guessing.", rq:"How many options are usually recommended for an MCQ at BSc level?", ra:"Four options — one key and three distractors", re:"Four options balance guessing probability against the difficulty of writing plausible distractors."},
+    {s:"Educational Science", q:"A true-false item is most criticised because:", o:["It takes too long for students to answer","It cannot be used in nursing examinations","It needs essay-type scoring","It has a 50 percent chance of being answered correctly by guessing"], a:3, e:"With only two alternatives, true-false items have the highest guessing factor, so many items are needed for reliable measurement.", rq:"How can guessing in true-false items be reduced?", ra:"Ask students to correct the false statement or give a reason", re:"Requiring correction makes a guessed answer insufficient for full marks."},
+    {s:"Educational Science", q:"In a matching type question, the two columns are usually called:", o:["Premises and responses","Stem and options","Keys and distractors","Items and foils"], a:0, e:"A matching item consists of premises in one column and responses in the other; students match each premise with its correct response.", rq:"How can guessing be reduced in matching questions?", ra:"Provide more responses than premises", re:"Extra responses prevent answering the last item correctly by simple elimination."},
+    {s:"Educational Science", q:"Which guideline is correct for constructing matching type questions?", o:["Include more than ten premises in one set","Keep one set homogeneous, on one topic, with clear directions","Mix unrelated topics in a single matching set","Provide equal numbers of premises and responses always"], a:1, e:"A matching set should be homogeneous, brief, on a single topic, with more responses than premises and clear instructions to reduce guessing.", rq:"What type of learning outcome do matching items measure best?", ra:"Recall of associations, facts, terms and definitions", re:"Matching tests recognition of relationships between two sets of related information."},
+    {s:"Educational Science", q:"Short answer questions are preferred over essay questions mainly because they:", o:["Test creativity and free expression better","Require no preparation of a scoring key","Cover more content with more objective scoring in the same time","Cannot be answered by guessing at all"], a:2, e:"Short answer items sample a wider range of content, are scored against a prepared key and are more objective and reliable than essays.", rq:"What is an example of a short answer question?", ra:"List four signs of dehydration in a child", re:"It expects a brief, specific answer rather than a long descriptive essay."},
+    {s:"Educational Science", q:"OSCE stands for:", o:["Objective System of Clinical Evaluation","Open Structured Community Examination","Objective Standard Clinical Exercise","Objective Structured Clinical Examination"], a:3, e:"OSCE is the Objective Structured Clinical Examination, in which all students rotate through the same series of timed stations performing specified clinical tasks.", rq:"Who first introduced the OSCE?", ra:"Ronald Harden and colleagues in 1975", re:"Harden introduced OSCE at the University of Dundee to make clinical assessment objective and structured."},
+    {s:"Educational Science", q:"In an OSCE, a station where a student performs hand washing or measures blood pressure while an examiner observes with a checklist is called a:", o:["Procedure or observed station","Rest station","Unobserved station","Question station"], a:0, e:"At procedure stations the examiner directly observes the performance and marks it against a structured checklist; other stations may be unobserved or rest stations.", rq:"What is a rest station in OSCE?", ra:"A station with no task, allowing time for rest or transition between stations", re:"Rest stations are built into the circuit so students can recover and examiners can complete marking."},
+    {s:"Educational Science", q:"Which is a major advantage of OSCE in nursing examinations?", o:["It requires no examiners or preparation","It assesses clinical competence objectively with the same tasks and marking for all students","It tests only theoretical knowledge","It eliminates the need for any written examination"], a:1, e:"OSCE standardises tasks, time and checklists for every candidate, making assessment of clinical skills fair, objective and reliable.", rq:"What is a limitation of OSCE?", ra:"It is costly, time-consuming and needs many examiners, stations and resources", re:"Organising an OSCE circuit demands extensive planning, trained examiners and materials."},
+    {s:"Educational Science", q:"OSPE is mainly used to assess:", o:["Only bedside clinical skills on real patients","Only attitudes of nursing students","Practical laboratory and pre-clinical skills through structured stations","Only essay writing ability"], a:2, e:"The Objective Structured Practical Examination applies the OSCE principle to laboratory and practical subjects such as anatomy, physiology and microbiology, using specimens, charts and instruments at stations.", rq:"How does OSPE differ from OSCE?", ra:"OSPE assesses practical and laboratory skills, OSCE assesses clinical skills", re:"Both are objective and structured, but they differ in the domain of skills examined."},
+    {s:"Educational Science", q:"The usual duration of each station in an OSCE is about:", o:["30 to 45 minutes","1 hour","15 to 20 minutes only","5 to 10 minutes"], a:3, e:"OSCE stations are kept short, commonly 5 to 10 minutes, so that many skills can be sampled in one examination circuit.", rq:"Why are many short stations used in OSCE instead of one long case?", ra:"To sample a wide range of skills and improve reliability", re:"Performance on a single case does not predict performance on other clinical tasks."},
+    {s:"Educational Science", q:"A checklist used in OSCE or practical examination is best described as:", o:["A list of specific steps or behaviours marked as done or not done","A scale that rates quality from excellent to poor","A free written description of an incident","A blueprint of the whole question paper"], a:0, e:"A checklist records the presence or absence of each specified step of a procedure in sequence, giving an objective record of performance.", rq:"What is the difference between a checklist and a rating scale?", ra:"A checklist records done or not done; a rating scale grades the quality or degree of performance", re:"Rating scales add judgement of how well each behaviour is performed."},
+    {s:"Educational Science", q:"A rating scale in which the rater selects a point along a continuum, for example 1 to 5, is called a:", o:["Checklist","Numerical rating scale","Anecdotal record","Graphic scale only when words are used"], a:1, e:"In a numerical rating scale each trait is rated with numbers such as 1-5; a graphic scale uses a line with descriptive points instead.", rq:"What is a graphic rating scale?", ra:"A scale where the trait is marked on a horizontal line with descriptive cues at points", re:"The rater places a mark on the continuum to indicate the degree of the trait."},
+    {s:"Educational Science", q:"Which type of rating scale presents statements and asks the rater to select the statement that best describes the student?", o:["Numerical scale","Graphic scale","Descriptive rating scale","Forced-choice scale with only numbers"], a:2, e:"A descriptive rating scale provides descriptive statements or phrases for each level, and the rater chooses the one that best fits the student's performance.", rq:"What is a common error in rating scales?", ra:"Halo effect — rating all traits alike because of a general impression", re:"Central tendency and leniency errors also reduce the accuracy of ratings."},
+    {s:"Educational Science", q:"An anecdotal record is:", o:["A rating of a student on a 5-point scale","A checklist of steps of a procedure","A blueprint for setting a question paper","A brief factual written account of a specific observed incident of a student's behaviour"], a:3, e:"An anecdotal record is a short, objective, factual description of a significant incident or behaviour, written soon after it occurs, without interpretation mixed in.", rq:"What is the main use of anecdotal records?", ra:"To build a cumulative picture of a student's behaviour, attitudes and progress over time", re:"A series of anecdotes helps in guidance, counselling and evaluating affective development."},
+    {s:"Educational Science", q:"In item analysis, the difficulty index (p value) of an item is calculated as:", o:["Number of students answering correctly divided by total number of students who attempted it","Number of students answering incorrectly divided by total students","Upper group correct minus lower group correct","Total marks divided by number of items"], a:0, e:"Difficulty index p = R/N, the proportion answering correctly; a higher p means an easier item, so the name is actually an easiness index.", rq:"What does a difficulty index of 0.90 indicate?", ra:"A very easy item — 90 percent of students answered it correctly", re:"Items with p above about 0.85 are considered too easy for discrimination."},
+    {s:"Educational Science", q:"The ideal difficulty index for a good MCQ item is generally considered to be about:", o:["0.10 to 0.20","0.40 to 0.60","0.85 to 0.95","Exactly 1.00"], a:1, e:"Items of moderate difficulty, with p around 0.40-0.60, discriminate best between high and low achievers and are preferred in a test.", rq:"What should be done with an item having a difficulty index of 0.15?", ra:"Review or revise it — it is too difficult for most students", re:"Very difficult items may be ambiguous, mis-keyed or outside the taught content."},
+    {s:"Educational Science", q:"The discrimination index of an item indicates:", o:["How difficult the item is for the whole group","How many students guessed the answer","How well the item differentiates between high-scoring and low-scoring students","How long students took to answer the item"], a:2, e:"Discrimination index compares correct responses in the upper group with the lower group; a positive high value means the item separates good from poor students.", rq:"What does a negative discrimination index mean?", ra:"More low scorers than high scorers answered the item correctly — the item is faulty", re:"Negative discrimination suggests a wrong key, ambiguity or misleading options, and the item should be discarded or revised."},
+    {s:"Educational Science", q:"A discrimination index of 0.40 and above is interpreted as:", o:["A poor item that must be discarded","A marginal item needing revision","No discrimination","A very good item with excellent discrimination"], a:3, e:"By Ebel's criteria, a discrimination index of 0.40 or above is very good, 0.30-0.39 is reasonably good, 0.20-0.29 is marginal and below 0.19 is poor.", rq:"According to Ebel, what is done with an item with discrimination index below 0.19?", ra:"It is considered poor and should be discarded or completely revised", re:"Such items do not separate high and low achievers meaningfully."},
+    {s:"Educational Science", q:"A blueprint or table of specifications for a question paper is:", o:["A two-way chart linking content areas with learning objectives and the number or weightage of questions for each","A list of questions arranged in order of difficulty","A marking scheme prepared after the examination","A record of students' marks in each subject"], a:0, e:"The table of specifications distributes questions according to content units and instructional objectives such as knowledge, comprehension and application, ensuring validity and proportional weightage.", rq:"What is the main purpose of preparing a blueprint before setting a question paper?", ra:"To ensure content validity and balanced coverage of topics and objectives", re:"A blueprint prevents over-emphasis on some topics and neglect of others."},
+    /* ---------- Guidance, Counselling & Education Administration (25) ---------- */
+    {s:"Educational Science", q:"A nursing student is confused about choosing between Community Health and Midwifery electives according to her interest and ability. Which type of guidance does she mainly need?", o:["Educational guidance","Vocational guidance","Personal guidance","Avocational guidance"], a:0, e:"Educational guidance helps students choose subjects and courses, adjust to the curriculum and overcome study-related difficulties according to their interest and ability.", rq:"What is the main purpose of educational guidance?", ra:"To help students make suitable educational choices and adjust successfully to learning", re:"It deals with course selection, study habits and academic progress."},
+    {s:"Educational Science", q:"Guidance that helps a student select a suitable occupation and prepare for entry and progress in it is called:", o:["Personal guidance","Vocational guidance","Educational guidance","Health guidance"], a:1, e:"Vocational guidance assists individuals to choose, prepare for, enter and progress in an occupation suited to their abilities, interests and available opportunities.", rq:"Career information, occupational choice and job adjustment are concerns of which guidance service?", ra:"Vocational guidance", re:"Its focus is occupation and career rather than subject choice or personal adjustment."},
+    {s:"Educational Science", q:"A student seeks help for anxiety, family conflict and difficulty adjusting emotionally to hostel life. This is an example of:", o:["Educational guidance","Vocational guidance","Personal guidance","Group guidance"], a:2, e:"Personal guidance helps individuals solve emotional, social, family and adjustment problems that affect their overall well-being and functioning.", rq:"Guidance for emotional and social adjustment problems is called what?", ra:"Personal guidance", re:"It addresses personal and psychological problems, not courses or careers."},
+    {s:"Educational Science", q:"Which statement best distinguishes guidance from counselling?", o:["Guidance is only for abnormal students, counselling is for all","Guidance is given only in groups, counselling only individually","There is no difference between guidance and counselling","Guidance is a broader service, while counselling is its intensive, face-to-face core for solving a specific problem"], a:3, e:"Guidance is a broad, preventive and developmental programme of services, whereas counselling is the specialised, in-depth, face-to-face process at its heart, focused on a particular problem.", rq:"Which is considered the heart or core of the guidance programme?", ra:"Counselling", re:"Counselling is the most intensive and personalised guidance service."},
+    {s:"Educational Science", q:"In directive counselling, the counsellor:", o:["Takes the lead, diagnoses the problem and directs the client towards a solution","Remains completely passive throughout","Lets the client make all decisions without any counsellor input","Uses only group discussion techniques"], a:0, e:"In directive counselling, associated with E.G. Williamson, the counsellor is active and central: analysing, synthesising, diagnosing, prognosing, counselling and following up.", rq:"Directive counselling is also known by which name?", ra:"Counsellor-centred counselling", re:"The counsellor, not the client, directs the process in this approach."},
+    {s:"Educational Science", q:"Non-directive counselling, in which the client leads and the counsellor mainly listens and reflects feelings, was developed by:", o:["E.G. Williamson","Carl Rogers","Sigmund Freud","B.F. Skinner"], a:1, e:"Carl Rogers developed non-directive, client-centred counselling, believing the client has the capacity to solve his own problems when provided acceptance, empathy and genuineness.", rq:"Non-directive counselling is also called what?", ra:"Client-centred counselling", re:"Rogers placed the client, not the counsellor, at the centre of the process."},
+    {s:"Educational Science", q:"Which quality of a counsellor means understanding and sharing the feelings of the client from the client's own frame of reference?", o:["Sympathy","Confidentiality","Empathy","Congruence"], a:2, e:"Empathy is accurately perceiving the client's feelings and communicating that understanding; it differs from sympathy, which is feeling pity for the client.", rq:"Accepting the client without judgement in Rogers' approach is called what?", ra:"Unconditional positive regard", re:"It is one of the three core conditions of client-centred counselling along with empathy and congruence."},
+    {s:"Educational Science", q:"Which is the correct general sequence of steps in the counselling process?", o:["Termination, diagnosis, rapport, follow-up","Follow-up, rapport, termination, exploration","Advice, testing, termination, rapport","Establishing rapport, exploring the problem, understanding and goal setting, intervention, termination and follow-up"], a:3, e:"Counselling generally proceeds from building rapport and trust, through exploring and understanding the problem, setting goals and intervening, to termination and follow-up evaluation.", rq:"What is the first step in the counselling process?", ra:"Establishing rapport with the client", re:"Trust and a comfortable relationship must exist before the client opens up about the problem."},
+    {s:"Educational Science", q:"A basic principle of effective classroom management is that the teacher should:", o:["Punish the whole class for one student's fault","Establish clear routines and rules consistently from the beginning","Ignore all minor misbehaviour permanently","Change rules frequently without explanation"], a:1, e:"Clear expectations, routines and consistent, fair enforcement established early prevent most management problems and create a secure learning environment.", rq:"Prevention of discipline problems in class mainly depends on what?", ra:"Good planning and clear, consistent classroom routines", re:"Most discipline problems arise from unclear expectations and poorly organised lessons."},
+    {s:"Educational Science", q:"The most desirable form of discipline in a nursing classroom is:", o:["Punitive discipline based on fear","Permissive discipline with no rules","Self-discipline developed through understanding and responsibility","Discipline imposed only by the principal"], a:2, e:"Constructive, self-imposed discipline is the educational goal: students regulate their own behaviour out of understanding and responsibility rather than fear of punishment.", rq:"Corporal punishment as a means of discipline is considered what?", ra:"Undesirable and unacceptable", re:"Punishment based on fear harms learning, dignity and the teacher-student relationship."},
+    {s:"Educational Science", q:"Microteaching is best defined as:", o:["A scaled-down teaching encounter in class size, time and teaching skill practised","Teaching with the help of a microphone","Teaching a very small syllabus at the end of the course","A lecture delivered by senior students only"], a:0, e:"Microteaching is a teacher-training technique in which teaching is scaled down to a small group of 5-10 pupils, a short period of about 5-10 minutes and a single teaching skill at a time.", rq:"Microteaching was first developed at which university?", ra:"Stanford University", re:"Dwight Allen and colleagues developed microteaching at Stanford in the early 1960s."},
+    {s:"Educational Science", q:"The correct sequence in the microteaching cycle is:", o:["Feedback, teach, re-plan, reteach, re-feedback","Teach, reteach, plan, feedback, stop","Plan, feedback, teach, reteach, plan","Plan the lesson, teach, get feedback, re-plan, reteach and get re-feedback"], a:3, e:"In the microteaching cycle the trainee plans a micro-lesson, teaches it, receives feedback, re-plans on that basis, reteaches to another group and receives feedback again until the skill is mastered.", rq:"The teach-reteach cycle in microteaching continues until when?", ra:"Until the trainee attains mastery of the skill", re:"Repeated practice with feedback is the mechanism of skill acquisition in microteaching."},
+    {s:"Educational Science", q:"A teacher begins a lesson by narrating a short incident from a maternity ward and asking what students already know about labour. Which microteaching skill is she using?", o:["Skill of reinforcement","Skill of set induction","Skill of blackboard writing","Skill of closure"], a:1, e:"Set induction is the skill of introducing a lesson so as to arouse interest, link with previous knowledge and focus attention on the new topic.", rq:"Set induction is performed at which stage of the lesson?", ra:"At the beginning of the lesson", re:"It sets the stage for learning before the new content is presented."},
+    {s:"Educational Science", q:"Which behaviour is a component of the skill of questioning?", o:["Asking clear, specific questions with proper distribution, pausing and prompting","Asking only yes-or-no questions rapidly","Directing all questions to the brightest student","Answering one's own question immediately every time"], a:0, e:"Effective questioning uses clear, relevant and well-graded questions, distributed among students, with pausing, prompting and redirecting to encourage thinking and participation.", rq:"Questions that help a hesitant student reach the answer through hints are called what?", ra:"Prompting questions", re:"Prompting is a component of the questioning skill used when a student cannot answer initially."},
+    {s:"Educational Science", q:"A teacher says 'Very good, exactly right' and nods appreciatively when a student correctly demonstrates handwashing steps. This is an example of:", o:["Set induction","Stimulus variation","Positive verbal reinforcement","Probing"], a:2, e:"Positive reinforcement, verbal praise or non-verbal gestures such as nodding and smiling, strengthens desired behaviour and increases the likelihood of its repetition, based on Skinner's principle.", rq:"Reinforcement given by removing an unpleasant stimulus is called what?", ra:"Negative reinforcement", re:"Both positive and negative reinforcement increase behaviour; punishment decreases it."},
+    {s:"Educational Science", q:"Which is a correct principle of the skill of using the blackboard?", o:["Writing in very small letters to fit maximum content","Standing in front of the writing while students copy","Turning fully away and talking to the board throughout","Writing legibly in straight lines, underlining key points and cleaning the board before use"], a:3, e:"Good blackboard work requires legible, adequately sized writing, logical organisation, highlighting of key points with underlining or colour, and standing aside so students can see.", rq:"Chalkboard writing should be visible clearly up to which part of the class?", ra:"The last bench of the classroom", re:"Letter size and clarity are judged by readability from the back of the room."},
+    {s:"Educational Science", q:"When a student's first answer is incomplete, the teacher asks 'Why do you think so?' and 'Can you give an example?' This demonstrates the skill of:", o:["Explaining","Probing questions","Closure","Stimulus variation"], a:1, e:"Probing is seeking further information, clarification, justification and examples from the student to deepen understanding after an initial response.", rq:"Probing questions are mainly used for what purpose?", ra:"To elicit deeper and more complete responses from students", re:"Probing goes beyond the first answer instead of accepting or rejecting it outright."},
+    {s:"Educational Science", q:"In nursing school administration, the function of planning mainly involves:", o:["Deciding objectives, policies and programmes in advance for the school","Punishing staff who make mistakes","Maintaining the admission register daily","Conducting the final examination only"], a:0, e:"Planning is the first management function: determining in advance what is to be done, including objectives, curriculum implementation, budgets, staffing needs and schedules.", rq:"Which management function comes first in sequence?", ra:"Planning", re:"Organising, staffing, directing and controlling all build on the plan."},
+    {s:"Educational Science", q:"Recruiting, selecting, placing and developing nurse educators and other staff of a nursing school is the administrative function of:", o:["Controlling","Reporting","Staffing","Budgeting"], a:2, e:"Staffing is the function of manning the organisation: recruitment, selection, placement, orientation, training and development of personnel.", rq:"In Luther Gulick's POSDCORB, the letter S stands for what?", ra:"Staffing", re:"POSDCORB stands for Planning, Organising, Staffing, Directing, Coordinating, Reporting and Budgeting."},
+    {s:"Educational Science", q:"Comparing students' actual performance and the school's actual expenditure against set standards and taking corrective action is the function of:", o:["Planning","Organising","Staffing","Controlling"], a:3, e:"Controlling measures actual performance against predetermined standards, identifies deviations and takes corrective action so that objectives are achieved as planned.", rq:"Evaluation of performance against standards belongs to which function?", ra:"Controlling", re:"Without control, plans cannot be verified or corrected in time."},
+    {s:"Educational Science", q:"The cumulative record maintained for each nursing student serves mainly to:", o:["Record daily attendance of teachers","Give a comprehensive, continuous picture of the student's progress, health and achievements","List the inventory of the demonstration room","Record fees paid by guardians only"], a:1, e:"A cumulative record is a permanent, comprehensive record of a student's academic progress, clinical performance, health, attendance and co-curricular achievements maintained throughout the course.", rq:"A brief written record of an incident or observed behaviour of a student is called what?", ra:"An anecdotal record", re:"Anecdotal records note specific incidents objectively as they occur."},
+    {s:"Educational Science", q:"Which document is an essential record-cum-report through which a nursing school communicates its yearly activities, results and needs to the affiliating and controlling bodies?", o:["Annual report of the institution","Daily attendance register","Stock register of the laboratory","Leave register of students"], a:0, e:"The annual report summarises the institution's activities, student results, staff position, finances and achievements for the year and is submitted to authorities such as the council and affiliating university.", rq:"Records in a nursing school should be preserved because they serve as what?", ra:"Legal and historical evidence of institutional functioning", re:"Properly maintained records support inspection, audit, accreditation and legal requirements."},
+    {s:"Educational Science", q:"As per nursing council norms, before starting a nursing school, the institution must ensure prescribed standards mainly relating to:", o:["Only the number of students admitted","Only the colour and design of the building","Physical facilities, teaching staff, clinical facilities and library as per norms","Only the fees charged to students"], a:2, e:"Council standards cover the total programme requirements: adequate physical facilities such as classrooms and laboratories, qualified faculty in prescribed ratio, library and affiliated clinical facilities.", rq:"Clinical experience for nursing students must be provided in what type of hospital?", ra:"An affiliated hospital meeting the council's prescribed bed and patient norms", re:"Adequate beds, patient turnover and specialty areas are required for prescribed clinical learning."},
+    {s:"Educational Science", q:"Affiliation of a nursing school to a university primarily means that:", o:["The university owns the school building","The school need not follow any syllabus","The council directly pays the teachers' salaries","The school is formally recognised to run the university's programme, follow its curriculum and present students for its examinations"], a:3, e:"Affiliation links the institution to a university so that it conducts the prescribed course under university regulations and its students appear in university examinations; recognition or approval by the Nursing Council is a separate, additional requirement.", rq:"Permission to start and continue a nursing programme in Nepal is granted by which body?", ra:"Nepal Nursing Council", re:"The NNC regulates nursing education and practice, including registration and licensure in Nepal."},
+    {s:"Educational Science", q:"In-service education for staff nurses is best described as:", o:["Education received before joining service","Planned educational activities organised by the employer to improve job performance of working staff","Education given only to nursing students","A compulsory degree programme after retirement"], a:1, e:"In-service education is planned learning experience provided by the employing agency for its working personnel to update knowledge and skills and improve quality of care; continuing education is its broader, ongoing form.", rq:"The main aim of continuing education for nurses is what?", ra:"To keep professional knowledge and skills up to date throughout the career", re:"Rapid advances in health care make lifelong learning essential for safe practice."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Education Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

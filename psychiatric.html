@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Behavioural Science & Psychiatric Nursing — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Behavioural Science & Psychiatric Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Behavioural Science & Psychiatric Nursing · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Behavioural Science & Psychiatric Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Behavioural Science: Psychology Basics</td><td>25</td></tr>
+            <tr><td>Sociology Basics</td><td>25</td></tr>
+            <tr><td>Mental Health Nursing Concepts & Legal Aspects</td><td>25</td></tr>
+            <tr><td>Schizophrenia & Psychotic Disorders</td><td>25</td></tr>
+            <tr><td>Mood Disorders, Suicide, Lithium & ECT</td><td>25</td></tr>
+            <tr><td>Anxiety, OCD, PTSD & Somatoform Disorders</td><td>25</td></tr>
+            <tr><td>Substance Use, Personality, Eating & Sleep Disorders</td><td>25</td></tr>
+            <tr><td>Child & Geriatric Psychiatry, Community Mental Health</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Behavioural Science & Psychiatric Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Behavioural Science & Psychiatric Nursing Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Behavioural Science & Psychiatric Nursing Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Behavioural Science: Psychology Basics (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the most accurate definition of psychology?", o:["The scientific study of behaviour and mental processes","The study of the structure and functions of the brain only","The treatment of mental disorders by medicines","The study of society and social relationships"], a:0, e:"Psychology is the scientific study of behaviour and mental processes such as thinking, feeling and remembering. It is broader than psychiatry or neurology alone.", rq:"What is the branch of psychology that deals with mental disorders in a hospital setting?", ra:"Clinical psychology", re:"Clinical psychologists assess and treat psychological disorders in clinical settings."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse uses psychological principles to understand a patient's health behaviour, illness reaction and adjustment to hospitalisation. This application mainly belongs to which scope of psychology in nursing?", o:["Industrial psychology","Forensic psychology","Educational psychology of school children","Health and clinical psychology applied to patient care"], a:3, e:"Psychology in nursing applies knowledge of behaviour, emotions and adjustment to patient care, communication and health education. It helps the nurse understand both patient and family reactions.", rq:"Psychology helps a nurse most directly in which activity?", ra:"Understanding and communicating effectively with patients", re:"Knowledge of behaviour improves rapport, counselling and patient compliance."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement best describes personality?", o:["A person's intelligence level measured by IQ tests","The unique and relatively stable pattern of thoughts, feelings and behaviours that characterises a person","A temporary mood that changes from hour to hour","The physical appearance and dress of a person"], a:1, e:"Personality is the consistent and distinctive pattern of thinking, feeling and behaving that makes each person unique. It is relatively stable over time, unlike a temporary mood.", rq:"Which term refers to the inborn aspect of personality present from birth?", ra:"Temperament", re:"Temperament is the biologically based style of reacting that appears early in life."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"According to Freud's structural model, the part of personality that works on the reality principle and mediates between instinctive demands and social rules is the:", o:["Id","Superego","Ego","Unconscious"], a:2, e:"The ego operates on the reality principle and balances the impulses of the id against the moral demands of the superego. It is the rational, decision-making part of personality.", rq:"At which level of consciousness does the ego mainly operate?", ra:"Conscious and preconscious levels", re:"Unlike the largely unconscious id, the ego functions mainly at conscious and preconscious levels."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A hungry infant cries demanding immediate feeding and cannot tolerate any delay. In Freudian terms this behaviour is dominated by the:", o:["Superego, following the morality principle","Ego, following the reality principle","Conscience, following social rules","Id, following the pleasure principle"], a:3, e:"The id is present from birth, is driven by instincts and seeks immediate gratification on the pleasure principle. Delay and reality are handled later by the developing ego.", rq:"Which part of Freud's model represents the conscience and moral ideals?", ra:"The superego", re:"The superego internalises parental and social values and produces guilt when they are violated."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Trait theories of personality differ from Freud's psychoanalytic theory because they:", o:["Explain personality only through unconscious childhood conflicts","Describe personality in terms of measurable, relatively stable characteristics such as extraversion and neuroticism","Divide personality into id, ego and superego","Use free association to uncover repressed memories"], a:1, e:"Trait theorists such as Allport, Cattell and Eysenck describe personality using stable traits that can be assessed and compared between people. Psychoanalysis instead emphasises unconscious conflict.", rq:"Who proposed the 16 personality factors measured by the 16PF questionnaire?", ra:"Raymond Cattell", re:"Cattell used factor analysis to identify 16 source traits of personality."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In Pavlov's classical conditioning experiment, after repeated pairing with food, the sound of the bell alone produced salivation in the dog. The bell is the:", o:["Conditioned stimulus","Unconditioned response","Unconditioned stimulus","Neutral response"], a:0, e:"A previously neutral stimulus that acquires the power to produce a response after pairing with an unconditioned stimulus is called a conditioned stimulus. Food was the unconditioned stimulus and salivation to food the unconditioned response.", rq:"What is the disappearance of a conditioned response when the conditioned stimulus is repeatedly presented without reinforcement called?", ra:"Extinction", re:"In classical conditioning, extinction occurs when the conditioned stimulus is no longer followed by the unconditioned stimulus."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A mother gives her child a chocolate every time the child completes homework, and the child starts doing homework more regularly. In Skinner's operant conditioning this is:", o:["Negative reinforcement","Punishment","Positive reinforcement","Extinction"], a:2, e:"Positive reinforcement adds a pleasant stimulus after a behaviour, increasing the likelihood that the behaviour will be repeated. Skinner demonstrated this principle in his operant chamber experiments.", rq:"Who developed the operant chamber, popularly called the Skinner box?", ra:"B. F. Skinner", re:"Skinner used the chamber to study how consequences shape voluntary behaviour in rats and pigeons."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is an example of negative reinforcement?", o:["Scolding a student for coming late so that late coming decreases","Taking a painkiller removes a headache, so the person takes it again when pain occurs","Giving a prize to a nurse for good performance","Ignoring a child's tantrum until it stops"], a:1, e:"Negative reinforcement removes an unpleasant stimulus and thereby increases the behaviour; relief of headache strengthens painkiller-taking behaviour. It is not punishment, which aims to decrease behaviour.", rq:"What is the key difference between negative reinforcement and punishment?", ra:"Negative reinforcement increases behaviour, while punishment decreases behaviour", re:"Both involve aversive stimuli, but reinforcement strengthens and punishment weakens the response."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Bandura's observational learning will most likely occur when the learner follows the sequence of:", o:["Stimulus, response, reinforcement, punishment","Perception, sensation, memory and forgetting","Orientation, exploration, fixation and regression","Attention, retention, reproduction and motivation"], a:3, e:"Bandura proposed four processes for learning by observing a model: attending to the model, retaining what was seen, reproducing the behaviour and having motivation to perform it. His Bobo doll experiment demonstrated imitation of aggression.", rq:"Bandura's famous experiment demonstrating observational learning of aggression used which object?", ra:"A Bobo doll", re:"Children who watched an adult attack a Bobo doll imitated the aggressive acts."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"According to Maslow's hierarchy of needs, which need must be met first before a postoperative patient can focus on learning self-care?", o:["Self-actualisation needs","Esteem needs","Physiological needs such as oxygen, food and pain relief","Love and belonging needs"], a:2, e:"Maslow placed physiological needs at the base of the hierarchy; they are the most basic and must be largely satisfied before higher needs become dominant. Nursing care therefore prioritises airway, pain, nutrition and rest.", rq:"Which need occupies the highest level of Maslow's hierarchy?", ra:"Self-actualisation", re:"Self-actualisation is the realisation of one's full potential and comes after physiological, safety, love and esteem needs."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nursing student studies hard because she genuinely enjoys understanding diseases and helping patients, not for marks or rewards. Her motivation is mainly:", o:["Intrinsic motivation","Extrinsic motivation","Unconscious motivation","Achievement motivation imposed by others"], a:0, e:"Intrinsic motivation comes from within, from interest and satisfaction in the activity itself. Extrinsic motivation depends on external rewards such as marks, money or praise.", rq:"Which is an example of an extrinsic motivator for a staff nurse?", ra:"Salary increment or promotion", re:"Extrinsic motivators are external incentives rather than satisfaction from the work itself."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about emotions is correct?", o:["Emotions are purely mental and produce no bodily changes","Emotions and feelings are exactly the same as reflexes","An emotion is a complex state involving subjective feeling, physiological arousal and behavioural expression","Emotions are always harmful and should be suppressed in patients"], a:2, e:"An emotion has three components: a subjective feeling, physiological changes such as increased heart rate and sweating, and an expressive behaviour. Emotions can be pleasant or unpleasant and influence health and adjustment.", rq:"Which part of the brain is most closely associated with emotional behaviour?", ra:"The limbic system", re:"Structures such as the amygdala and hypothalamus in the limbic system regulate emotion."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"An attitude has three components, commonly remembered as the ABC model. These are:", o:["Affective, behavioural and cognitive components","Attention, behaviour and cognition","Attitude, belief and culture","Arousal, balance and change"], a:0, e:"The affective component is the feeling toward an object, the behavioural component is the tendency to act, and the cognitive component is the belief or knowledge about it. All three together form an attitude.", rq:"A nurse's belief that immunisation prevents disease represents which component of attitude?", ra:"The cognitive component", re:"Beliefs and knowledge about an attitude object form its cognitive component."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A smoker who knows smoking causes cancer reduces his discomfort by telling himself that his grandfather smoked and lived to 90 years. The psychological process that best explains the change in his thinking to reduce inconsistency is:", o:["Repression","Classical conditioning","Perceptual constancy","Cognitive dissonance reduction"], a:3, e:"Festinger's cognitive dissonance theory states that inconsistency between beliefs and behaviour produces discomfort, which the person reduces by changing a belief or rationalising the behaviour. This mechanism is widely used in attitude change and health education.", rq:"Who proposed the theory of cognitive dissonance?", ra:"Leon Festinger", re:"Festinger proposed cognitive dissonance theory in 1957 to explain attitude change."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient who witnessed a traumatic road accident cannot recall any detail of the event, although there is no brain injury. The most likely defence mechanism is:", o:["Projection","Repression","Displacement","Sublimation"], a:1, e:"Repression is the unconscious exclusion of painful or threatening memories and impulses from conscious awareness. It is considered the basic defence mechanism on which others are built.", rq:"What is the difference between repression and suppression?", ra:"Repression is unconscious, while suppression is a conscious decision to postpone attention to an impulse", re:"Suppression is deliberate, whereas repressed material is kept out of awareness without conscious effort."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse who is jealous of a colleague's promotion constantly accuses that colleague of being jealous of her. This is an example of:", o:["Projection","Regression","Rationalisation","Denial"], a:0, e:"In projection, a person attributes his or her own unacceptable feelings or impulses to another person. The nurse disowns her jealousy and perceives it in her colleague instead.", rq:"A student who cheats in an exam believes that all other students also cheat. Which defence mechanism is this?", ra:"Projection", re:"He attributes his own unacceptable behaviour to others to reduce guilt."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A student who fails an examination says the paper was unfair and the teacher is biased, giving socially acceptable reasons instead of accepting poor preparation. This defence mechanism is:", o:["Denial","Sublimation","Rationalisation","Regression"], a:2, e:"Rationalisation involves inventing logical, socially acceptable explanations for behaviour or failure to protect self-esteem. The classic examples are sour grapes and sweet lemon mechanisms.", rq:"In rationalisation, the 'sour grapes' mechanism is illustrated by which statement?", ra:"A person who fails to get a job says the job was not good anyway", re:"Like the fox in the fable, the person devalues what he could not obtain."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Even after being shown his chest X-ray and laboratory reports confirming tuberculosis, a patient insists, 'There is nothing wrong with me, the reports must belong to someone else.' He is using:", o:["Displacement","Denial","Sublimation","Identification"], a:1, e:"Denial is the refusal to accept the reality of a painful or threatening situation, common in the initial reaction to serious diagnosis. It may temporarily protect the patient but can delay treatment if prolonged.", rq:"Denial is most commonly seen in patients during which stage of reaction to terminal illness described by Kubler-Ross?", ra:"The first stage, denial and isolation", re:"Kubler-Ross described denial as the first stage of grief in dying patients."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A ward nurse who is scolded by her supervisor does not answer back but goes home and shouts at her children. She is displaying:", o:["Sublimation","Regression","Compensation","Displacement"], a:3, e:"Displacement redirects an emotional impulse from a dangerous or unavailable target to a safer substitute target. Anger felt toward the supervisor is discharged on the children, who are less threatening.", rq:"Redirecting aggressive energy into competitive sports is an example of which defence mechanism?", ra:"Sublimation", re:"Sublimation channels unacceptable impulses into socially acceptable and constructive activities."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which pairing of defence mechanism and example is correct?", o:["Projection - a person admits his own fault openly","Regression - an adult studies harder after failure","Denial - a patient accepts his diagnosis calmly","Sublimation - a boxer channels his aggressive impulses into boxing"], a:3, e:"Sublimation is a mature defence in which unacceptable impulses are transformed into socially valued activities, such as aggression into sport or art. Regression, by contrast, is a return to earlier, childish behaviour under stress.", rq:"A hospitalised 8-year-old child starts bed-wetting and thumb-sucking again. Which defence mechanism is this?", ra:"Regression", re:"Under the stress of illness the child reverts to behaviour of an earlier developmental stage."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The intelligence quotient (IQ) of a child is calculated by the formula:", o:["Mental age divided by chronological age multiplied by 100","Chronological age divided by mental age multiplied by 100","Mental age plus chronological age divided by 2","Mental age multiplied by chronological age divided by 100"], a:0, e:"IQ equals mental age divided by chronological age multiplied by 100, so a child whose mental age equals chronological age has an IQ of 100. The ratio IQ was introduced with the Stanford-Binet scale.", rq:"A 10-year-old child has a mental age of 12 years. What is his IQ?", ra:"120", re:"IQ = 12/10 x 100 = 120, which is in the superior range."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Two nurses look at the same inkblot-like ward chart pattern, but one perceives a flower and the other a face, and a patient notices only the information that confirms his existing belief. These differences are best explained by:", o:["Sensation","Absolute threshold","Perception being influenced by set, needs and past experience","Adaptation of sense organs"], a:2, e:"Perception is the organisation and interpretation of sensory information, and it is influenced by the perceiver's expectations, motives, attitudes and past experience. Sensation is only the raw detection of stimuli by sense organs.", rq:"The Gestalt principle by which a seen object is separated into a prominent part and its background is called what?", ra:"Figure-ground relationship", re:"Figure-ground organisation is the basic Gestalt principle of perceptual organisation."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse remembers a patient's seven-digit phone number just long enough to dial it and then forgets it. This information was held in:", o:["Sensory memory for several minutes","Short-term memory, which holds limited information for about 20 to 30 seconds","Long-term memory, which has unlimited duration","Procedural memory for skills"], a:1, e:"Short-term or working memory holds a small amount of information, about seven plus or minus two items, for roughly 20 to 30 seconds unless rehearsed. Rehearsal can transfer information into long-term memory, which has very large capacity.", rq:"Who described the capacity of short-term memory as seven plus or minus two items?", ra:"George Miller", re:"Miller's 'magical number seven' describes the span of immediate memory."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A student wants to join the nursing course but also fears its heavy study load, so she feels attracted and repelled by the same goal at the same time. This is which type of conflict, and frustration in such situations most often results when a motive is blocked by obstacles?", o:["Approach-approach conflict","Avoidance-avoidance conflict","Double approach-avoidance conflict with no frustration","Approach-avoidance conflict"], a:3, e:"Approach-avoidance conflict involves a single goal that has both attractive and unattractive features, producing hesitation and anxiety. Frustration occurs whenever progress toward a goal is blocked, and unresolved conflicts are a common internal source of frustration.", rq:"Choosing between two equally attractive courses, such as nursing and pharmacy, is an example of which conflict?", ra:"Approach-approach conflict", re:"In approach-approach conflict the person must choose between two desirable goals."},
+    /* ---------- Sociology Basics (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Who is regarded as the father of sociology?", o:["Herbert Spencer","Auguste Comte","Emile Durkheim","Max Weber"], a:1, e:"Auguste Comte coined the term sociology and is regarded as its father, advocating the scientific study of society.", rq:"Sociology is best defined as the scientific study of what?", ra:"Human society and social behaviour", re:"Sociology systematically studies social relationships, institutions and behaviour."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is included in the scope of sociology?", o:["Study of a single individual's unconscious mind only","Study of chemical reactions in living tissue","Study of the structure of the earth","Study of social groups, institutions and social processes"], a:3, e:"The scope of sociology covers social groups, institutions, relationships and processes such as socialisation, change and control.", rq:"Which discipline studies the individual mind and behaviour rather than society as a whole?", ra:"Psychology", re:"Psychology focuses on the individual, while sociology focuses on groups and society."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a characteristic of culture?", o:["It is inherited biologically","It never changes over time","It is the same in every society","It is learned behaviour"], a:3, e:"Culture is learned through socialisation, is shared, symbolic and dynamic; it is not transmitted genetically.", rq:"Culture transmitted from one generation to another is an example of which characteristic?", ra:"Culture is cumulative and continuous", re:"Each generation adds to and passes on the cultural heritage it receives."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The term cultural lag, given by W.F. Ogburn, refers to:", o:["Material culture changing faster than non-material culture","A society having no culture of its own","Complete rejection of foreign culture","Culture remaining unchanged for centuries"], a:0, e:"Cultural lag is the gap that occurs when material culture advances faster than the non-material culture of values, norms and laws can adjust.", rq:"Mobile phones spreading faster than rules on their proper use is an example of what?", ra:"Cultural lag", re:"Technology changed quickly while norms for its use developed more slowly."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Judging another culture by the standards of one's own culture and believing one's own culture is superior is called:", o:["Cultural relativism","Cultural diffusion","Ethnocentrism","Acculturation"], a:2, e:"Ethnocentrism is the tendency to view one's own culture as superior and to judge other cultures by its standards.", rq:"Understanding a practice within its own cultural context without judging it is called what?", ra:"Cultural relativism", re:"Cultural relativism is the opposite approach to ethnocentrism."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is the best example of a primary group?", o:["A political party","A trade union","The family","A large university class"], a:2, e:"Primary groups, a concept of C.H. Cooley, are small, intimate, face-to-face groups such as the family and close friends.", rq:"Who introduced the concept of the primary group?", ra:"Charles Horton Cooley", re:"Cooley described primary groups as the nursery of human nature."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A secondary group is mainly characterised by:", o:["Formal, goal-oriented and impersonal relationships","Intimate and emotional relationships","Face-to-face contact among all members","Relationships based only on kinship"], a:0, e:"Secondary groups are large, formal and impersonal, formed for specific purposes such as a workplace, college or professional association.", rq:"A nursing professional association is an example of which type of group?", ra:"Secondary group", re:"It is formal, large and organised around a specific professional purpose."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The group with which an individual identifies and feels a sense of belonging, described as the 'we group', is the:", o:["Out-group","Reference group","In-group","Secondary group"], a:2, e:"W.G. Sumner described the in-group as the group of belonging and loyalty, in contrast to the out-group toward which a person feels competition or opposition.", rq:"The group toward which a person feels hostility or indifference is called what?", ra:"Out-group", re:"Sumner paired the concepts of in-group and out-group."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A family consisting of a husband, wife and their unmarried children is a:", o:["Joint family","Extended family","Nuclear family","Matriarchal family"], a:2, e:"A nuclear family is the smallest family unit of two generations: parents and their dependent children.", rq:"A family in which several generations live together under one roof is called what?", ra:"Joint or extended family", re:"Multiple related nuclear units sharing residence and kitchen form a joint family."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In a traditional joint family in Nepal, the property and authority are usually held by:", o:["The youngest son","An elected village leader","The married daughter","The eldest male member or karta"], a:3, e:"In a joint family, members live together, share a common kitchen and property, and authority usually rests with the eldest male, the karta.", rq:"Which family type is most common in urban nuclear households of Nepal today?", ra:"Nuclear family", re:"Urbanisation and migration are increasing nuclear families in cities."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is a primary function of the family?", o:["Procreation and rearing of children","Conducting national elections","Controlling the money supply","Providing formal university education"], a:0, e:"Essential family functions include procreation, socialisation and care of children, economic support, and satisfaction of emotional and sexual needs.", rq:"Teaching a child language, norms and values at home is which function of the family?", ra:"Socialisation function", re:"The family is the first and most important agent of socialisation."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In the family life cycle, the stage from marriage until the birth of the first child is called the:", o:["Contracting family stage","Launching stage","Beginning family stage","Expanding family stage"], a:2, e:"The family cycle begins with the beginning family (marriage to first birth), followed by expanding, contracting and completed stages.", rq:"The stage when children leave home for study or marriage is which stage?", ra:"Contracting or launching stage", re:"The family shrinks as children become independent and leave."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the first and most influential agent of socialisation in a child's life?", o:["Peer group","Mass media","School","Family"], a:3, e:"The family is the primary agent of socialisation; school, peers, religion and mass media act later as secondary agents.", rq:"Socialisation that occurs in childhood within the family is called what?", ra:"Primary socialisation", re:"It lays the foundation of personality, language and basic norms."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The process by which an individual learns the culture, norms and roles of society throughout life is called:", o:["Social stratification","Socialisation","Social control","Social mobility"], a:1, e:"Socialisation is the lifelong process through which individuals internalise norms, values, beliefs and roles and become functioning members of society.", rq:"Learning the specific norms of a new profession, such as nursing, is an example of what?", ra:"Professional or secondary socialisation", re:"Later socialisation adapts the person to specific roles and groups."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Marriage as a social institution primarily functions to:", o:["Regulate sexual relations and provide a stable unit for raising children","Replace the need for a family","Abolish kinship relationships","Prevent any form of social change"], a:0, e:"Marriage is a socially approved union that legitimises sexual relations, procreation and the stable upbringing of children.", rq:"Marriage of one man to one woman is termed what?", ra:"Monogamy", re:"Monogamy is the most widely practised and legally recognised form in Nepal."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which function is commonly performed by religion as a social institution?", o:["It provides social cohesion and a system of moral values","It manufactures goods for the market","It enforces laws through the police","It determines a person's blood group"], a:0, e:"Religion promotes social solidarity, provides meaning, moral guidance and social control, and supports members in times of crisis.", rq:"Belief in one God is known by which term?", ra:"Monotheism", re:"Monotheism contrasts with polytheism, the belief in many gods."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Education as a social institution mainly helps society by:", o:["Transmitting culture and preparing individuals for social roles","Keeping cultural knowledge confined to one family","Preventing social mobility completely","Replacing all other institutions"], a:0, e:"Education transmits knowledge, skills and values, socialises the young, and prepares them for occupational and social roles.", rq:"Education received in schools and colleges through a fixed curriculum is called what?", ra:"Formal education", re:"It is planned, structured and certified, unlike informal learning."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Social change refers to:", o:["A change occurring only in an individual's mood","Significant alteration in social structure, institutions and behaviour over time","A temporary fashion lasting one day only","Complete disappearance of a society"], a:1, e:"Social change is a significant, relatively permanent alteration in patterns of culture, social structure and behaviour over time.", rq:"Which factor is a major cause of rapid social change in modern Nepal?", ra:"Education, urbanisation and technology", re:"These factors alter occupations, family structure and values."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In the traditional caste system of Nepal, society was formally divided by the Muluki Ain of 1854 mainly on the basis of:", o:["Educational qualification","Wealth earned in business","Hereditary caste hierarchy","Political party membership"], a:2, e:"The Muluki Ain of 1854 legally codified a hereditary caste hierarchy in Nepal; caste is an ascribed, endogamous form of social stratification.", rq:"Social stratification based on birth with no mobility is characteristic of which system?", ra:"Caste system", re:"Caste status is ascribed at birth, unlike class which allows mobility."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse counselling a patient with alcohol dependence should know that alcoholism as a social problem in Nepal most often leads to:", o:["Improved family income","Higher educational achievement","Reduced road traffic accidents","Domestic violence, poverty and ill health"], a:3, e:"Alcoholism is associated with domestic violence, family breakdown, poverty, liver disease and accidents, making it a major social and health problem.", rq:"Sudden stopping of alcohol in a dependent person may precipitate which condition?", ra:"Delirium tremens", re:"It is a severe alcohol withdrawal syndrome with confusion and tremors."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Trafficking of women and children in Nepal is most closely associated with exploitation for:", o:["Formal school education","Forced labour and sexual exploitation","Government employment","Religious pilgrimage"], a:1, e:"Human trafficking involves recruitment and transfer by deception or force for exploitation, commonly forced labour and sexual exploitation, with poverty and unemployment as risk factors.", rq:"Which is a major push factor for trafficking and unsafe migration in Nepal?", ra:"Poverty and unemployment", re:"Economic hardship and lack of awareness make people vulnerable to traffickers."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Employment of children in hazardous work that deprives them of education and harms their development is a social problem known as:", o:["Child socialisation","Child labour","Juvenile recreation","Child adoption"], a:1, e:"Child labour exploits children in work that is harmful or interferes with schooling; poverty and family illiteracy are major causes in Nepal.", rq:"Physical or mental abuse of a spouse within the home is termed what?", ra:"Domestic violence", re:"Domestic violence includes physical, sexual, psychological and economic abuse at home."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"How does a community differ from a society?", o:["A community has no territory, while a society always has one","A community is a group living in a definite locality with a sense of belonging, while society is a web of social relationships","Society is always smaller than a community","There is no difference between the two"], a:1, e:"A community occupies a definite geographical area and shares a common life and belonging, whereas society is the larger abstract web of social relationships.", rq:"Which is an essential element of a community?", ra:"Definite locality and community sentiment", re:"People living together in an area with a we-feeling form a community."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Norms whose violation is considered a serious offence against the moral values of society are called:", o:["Mores","Fashions","Folkways","Customs of etiquette"], a:0, e:"Mores are strongly held moral norms; their violation brings severe disapproval, while folkways are customary ways whose violation brings only mild reaction.", rq:"Norms that are formally enacted and enforced by the state are called what?", ra:"Laws", re:"Laws are written rules backed by formal penalties."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is an agency of formal social control?", o:["Gossip","Family customs","Law and the police","Ridicule by neighbours"], a:2, e:"Formal social control is exercised through organised agencies such as law, courts, police and government; family, custom and gossip are informal agencies.", rq:"Social control exercised through praise, shame and customs is which type?", ra:"Informal social control", re:"It works through unwritten norms rather than codified rules."},
+    /* ---------- Mental Health Nursing Concepts & Legal Aspects (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"According to the WHO, mental health is best defined as:", o:["The complete absence of any mental disorder throughout life","A state of well-being in which an individual realizes his or her own abilities, can cope with the normal stresses of life, can work productively and is able to make a contribution to his or her community","Freedom from stress, anxiety and conflict at all times","The ability to adjust to the demands of family and society only"], a:1, e:"The WHO definition stresses positive well-being, coping, productive work and community contribution, not merely absence of illness.", rq:"Mental health is described by WHO as merely the absence of mental illness. True or false?", ra:"False", re:"WHO defines mental health positively as a state of well-being and functioning."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a characteristic of a mentally healthy person?", o:["Has a realistic perception of self and environment and copes effectively with stress","Is always happy and never experiences anxiety or sadness","Avoids all conflicts and suppresses every emotion","Depends on others to make all important life decisions"], a:0, e:"A mentally healthy person has realistic self-appraisal, autonomy, environmental mastery and effective stress coping while still experiencing normal emotions.", rq:"Which quality indicates good reality orientation in a mentally healthy person?", ra:"Accurate perception of self, others and surroundings", re:"Reality orientation is a core characteristic of mental health."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Mental illness is best described as:", o:["Any behaviour that differs from social customs","Weakness of character or lack of willpower","A clinically significant disturbance in cognition, emotion regulation or behaviour that reflects dysfunction and causes distress or disability","A condition that always requires lifelong hospital admission"], a:2, e:"Mental illness involves disturbed cognition, emotion or behaviour with associated distress or impaired functioning; it is not a character weakness.", rq:"Which feature most helps distinguish mental illness from normal sadness?", ra:"Persistent symptoms with significant distress or functional impairment", re:"Duration plus impairment in daily functioning indicate disorder rather than a normal reaction."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is NOT a component of the mental status examination (MSE)?", o:["Appearance and general behaviour","Speech, thought and perception","Mood, affect, cognition and insight","Routine laboratory investigations such as serum electrolytes"], a:3, e:"MSE covers appearance, behaviour, speech, mood and affect, thought, perception, cognition, judgment and insight; laboratory tests are part of physical work-up, not the MSE.", rq:"Which MSE component includes orientation, attention and memory?", ra:"Cognition", re:"Orientation, attention, concentration and memory are assessed under cognition."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In the MSE, orientation is assessed as part of:", o:["Judgment","Cognition","Insight","Affect"], a:1, e:"Orientation to time, place and person is assessed under cognition, along with attention, concentration and memory.", rq:"A patient correctly states the date, place and his own name. Which function is intact?", ra:"Orientation", re:"Orientation means awareness of time, place and person."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The difference between mood and affect in the MSE is that:", o:["Mood is observed by the nurse and affect is reported by the patient","Both mood and affect mean exactly the same thing","Mood is the patient's sustained, subjective emotional state, whereas affect is the observable expression of emotion","Affect is assessed only in psychotic patients"], a:2, e:"Mood is the pervasive emotion the patient reports feeling, while affect is the emotion the examiner observes expressed in face, voice and behaviour.", rq:"A patient says he feels hopeless but is laughing loudly. How is this recorded?", ra:"Incongruent affect with depressed mood", re:"Affect that does not match the reported mood or thought content is incongruent."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Insight in psychiatric assessment means:", o:["The patient's awareness and understanding that he or she has an illness needing treatment","The ability to solve mathematical problems quickly","Having detailed knowledge about all psychiatric drugs","Agreement with every decision made by the family"], a:0, e:"Insight is the degree to which a patient recognizes being ill, attributes symptoms to illness and accepts the need for treatment.", rq:"A patient with schizophrenia says the voices are real and he needs no medicine. What is this called?", ra:"Poor (absent) insight", re:"Failure to recognize illness and need for treatment indicates poor insight."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement by the nurse is an example of the therapeutic technique of reflection?", o:["Why did you refuse your medicine today?","Do not worry, everything will be all right.","You should listen to your family members.","You feel angry because you think nobody understands you."], a:3, e:"Reflection directs the patient's expressed feelings and ideas back to him so he can recognize and explore them.", rq:"Which technique repeats the patient's main idea in similar words?", ra:"Restating (paraphrasing)", re:"Restating lets the patient know he was heard and encourages him to continue."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The therapeutic use of silence in communication is to:", o:["Show the patient that the nurse is not interested","Allow the patient time to organize thoughts and express feelings","Punish the patient for not answering questions","End the nurse-patient interaction quickly"], a:1, e:"Planned silence gives the patient time to think, feel and speak, and conveys the nurse's willingness to wait and listen.", rq:"Which is the most important element of active listening?", ra:"Full attention with verbal and non-verbal attending behaviour", re:"Active listening combines eye contact, posture, minimal encouragers and understanding responses."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which nurse response is an example of false reassurance, a non-therapeutic communication block?", o:["Tell me more about what worries you.","Everything will be fine, do not worry about the operation.","I notice you have been quiet since morning.","You seem upset about the test result."], a:1, e:"False reassurance dismisses the patient's real concerns with empty promises and blocks further expression of feelings.", rq:"Why is false reassurance non-therapeutic?", ra:"It denies the patient's feelings and closes communication", re:"It implies the concern is not valid, so the patient stops sharing."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse says to a patient, 'If I were you, I would leave that job immediately.' This is an example of:", o:["Clarification","Exploring","Giving advice, a non-therapeutic technique","Offering self"], a:2, e:"Giving advice imposes the nurse's values and makes the patient dependent; the nurse should help the patient explore his own alternatives instead.", rq:"Which response helps a patient solve his own problem instead of receiving advice?", ra:"Exploring alternatives with the patient", re:"Exploring options supports the patient's autonomy and decision-making."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement shows the therapeutic technique of clarification?", o:["I am not sure I understand what you mean by feeling 'empty'. Could you explain it again?","You must take your medicine on time.","Why are you feeling like this?","That is a very good decision you made."], a:0, e:"Clarification asks the patient to explain an unclear or vague statement so that nurse and patient share the same meaning.", rq:"When should the nurse use clarification?", ra:"When the patient's message is vague, confusing or inconsistent", re:"Clarification ensures mutual understanding before responding further."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In Peplau's theory, the orientation phase of the nurse-patient relationship is mainly concerned with:", o:["The patient fully using all hospital resources independently","Termination and evaluation of goals","Meeting, building trust and identifying the patient's problem and needs","The nurse taking over all decisions for the patient"], a:2, e:"In the orientation phase nurse and patient meet as strangers, build trust, define roles and identify the problem to be worked on.", rq:"In which Peplau phase does the patient make full use of services and explore feelings?", ra:"Working (exploitation) phase", re:"In the working phase the patient actively uses help and works through problems."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Peplau's working phase is characterized by:", o:["The patient identifying the nurse and setting initial trust only","The patient exploring problems, using professional help and moving toward independence","Saying goodbye and summarizing achievements","The nurse performing the admission assessment"], a:1, e:"During the working phase the patient exploits available services, examines problems and behaviours, and develops new coping patterns.", rq:"What is the main task of the termination phase?", ra:"Summarizing progress and ending the relationship with mutual satisfaction", re:"Termination reviews goals achieved and prepares the patient for separation."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which activity belongs to the termination phase of the nurse-patient relationship?", o:["Introducing oneself and explaining ward routines","Administering the first dose of antipsychotic medicine","Taking the detailed psychiatric history","Reviewing progress made, planning for the future and handling separation feelings"], a:3, e:"Termination involves summarizing learning and progress, planning continued care and working through feelings about ending the relationship.", rq:"When should preparation for termination begin?", ra:"From the orientation phase itself", re:"Early awareness of the time-limited relationship prevents abrupt, difficult endings."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A voluntary admission to a psychiatric unit means:", o:["The patient is admitted on his or her own request and retains the right to request discharge","The patient can never leave the hospital again","The family alone decides the duration of treatment","The patient loses all legal rights during admission"], a:0, e:"In voluntary admission the patient seeks treatment willingly, signs consent and may request discharge, subject to clinical review for safety.", rq:"What is the key difference between voluntary and involuntary admission?", ra:"Consent of the patient", re:"Voluntary admission is with the patient's consent; involuntary is without it under legal safeguards."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Involuntary admission of a mentally ill person is legally justified mainly when the person:", o:["Refuses to follow family customs","Is poor and has no attendant","Is a danger to self or others, or is gravely disabled and unable to care for self due to mental illness","Has any diagnosis of mental illness, however mild"], a:2, e:"Involuntary admission requires serious mental illness with danger to self or others or grave disability, certified medically and protected by legal review procedures.", rq:"Which safeguard protects an involuntarily admitted patient?", ra:"Periodic review of detention by an authorized review body", re:"Review mechanisms prevent unnecessary or prolonged detention without consent."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which principle must be followed when applying physical restraints to an agitated patient?", o:["Restraints may be used as punishment for misbehaviour","Restraints are used as the first measure for any noisy patient","Restraints can be continued indefinitely without review","Restraints are used only as a last resort, for the shortest time, with a valid order, regular monitoring and documentation"], a:3, e:"Restraint is a last-resort safety measure requiring authorization, least restrictive practice, frequent observation of circulation and needs, and accurate documentation.", rq:"How often should a restrained patient be observed and reassessed?", ra:"Continuously or at frequent regular intervals as per protocol", re:"Frequent monitoring prevents injury and ensures restraint is removed as early as possible."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a fundamental right of a psychiatric patient?", o:["The right to confidentiality, informed consent and treatment in the least restrictive setting","The right to refuse all food and observation","The right to leave during an involuntary hold without any review","The right to demand any medicine of his choice"], a:0, e:"Psychiatric patients retain rights to dignity, privacy, confidentiality, information, informed consent and least restrictive care, like other patients.", rq:"What does the principle of least restrictive alternative mean?", ra:"Using the treatment setting and method that restricts freedom the least while ensuring safety", re:"Care should maximize the patient's freedom consistent with safety and recovery."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"While taking a psychiatric history, the chief complaint should be recorded:", o:["In medical terminology decided by the nurse","Only from the police report","In the patient's own words, along with its duration","After completing the physical examination only"], a:2, e:"Chief complaints are documented verbatim in the patient's (and informant's) own words with duration, which preserves the true presenting problem.", rq:"Which part of psychiatric history records previous episodes and treatments?", ra:"Past psychiatric history", re:"Past psychiatric history documents earlier illness, admissions, treatment and response."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Milieu therapy is best described as:", o:["Treatment using only electroconvulsive therapy","The scientific structuring of the ward environment so that everyday living, activities and interactions become therapeutic","Keeping patients isolated to avoid stimulation","A therapy in which only medicines are used"], a:1, e:"Milieu therapy manipulates the total treatment environment, including community meetings, activities and staff attitudes, to promote learning of healthy behaviour.", rq:"Which regular activity is a core part of milieu therapy?", ra:"Community meeting of patients and staff", re:"Community meetings promote shared responsibility, communication and social learning in the milieu."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A key role of the psychiatric nurse in the ward is that of milieu manager, which includes:", o:["Maintaining a safe, therapeutic environment and setting consistent limits","Doing only medication administration and nothing else","Avoiding all interaction with patients' families","Making legal decisions about patient detention"], a:0, e:"As milieu manager the nurse structures a safe environment, maintains limits and routines, and uses daily interactions therapeutically.", rq:"Which nursing role involves teaching the patient about illness and medicines?", ra:"Teacher (health educator) role", re:"Psychoeducation by the nurse improves insight, adherence and relapse prevention."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Stigma related to mental illness most importantly leads to:", o:["Earlier treatment and better recovery","Increased funding for mental health services","Better social acceptance of patients","Delay in seeking treatment, social rejection and discrimination"], a:3, e:"Stigma causes shame, concealment of illness, delayed help-seeking, discrimination and poor rehabilitation of mentally ill persons.", rq:"Which nursing action best reduces stigma in the community?", ra:"Mental health education and promoting contact with recovered persons", re:"Accurate information and positive contact correct myths and reduce prejudice."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Discharge planning for a psychiatric patient should:", o:["Begin only on the morning of discharge","Begin at the time of admission and include medication teaching, follow-up and warning signs of relapse","Be done only by the family without staff input","Focus only on settling the hospital bill"], a:1, e:"Effective discharge planning starts at admission and prepares patient and family with medicines, follow-up appointments, coping skills and early relapse signs.", rq:"Which instruction is essential before discharging a patient on lithium?", ra:"Take regular blood levels, maintain salt and fluid intake and report toxicity signs", re:"Lithium has a narrow therapeutic index, so monitoring and toxicity education are essential."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"During psychiatric history taking, information about birth, developmental milestones, schooling and early relationships is recorded under:", o:["Mental status examination","Personal and developmental history","Presenting chief complaints","Treatment history"], a:1, e:"Personal and developmental history covers prenatal and birth events, milestones, childhood, education, occupation and marital life in chronological order.", rq:"Why is family history important in psychiatric assessment?", ra:"Many mental disorders have hereditary and environmental family patterns", re:"Family history of illness, suicide or substance use helps diagnosis and risk assessment."},
+    /* ---------- Schizophrenia & Psychotic Disorders (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about the epidemiology of schizophrenia is correct?", o:["It affects about 10% of the general population","Its lifetime prevalence is about 1%, with onset usually in late adolescence or early adulthood","It begins most commonly after the age of 60 years","It is twice as common in women as in men"], a:1, e:"Schizophrenia affects roughly 1% of the population worldwide, affects men and women almost equally, and typically begins between 15 and 35 years of age.", rq:"At what age does schizophrenia most often begin in men?", ra:"Late adolescence to early twenties (about 18-25 years)", re:"Onset in men is slightly earlier than in women, in whom onset is often in the late twenties."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the most common subtype of schizophrenia, characterised mainly by persecutory delusions and auditory hallucinations with relatively preserved personality?", o:["Paranoid schizophrenia","Hebephrenic (disorganised) schizophrenia","Catatonic schizophrenia","Undifferentiated schizophrenia"], a:0, e:"Paranoid schizophrenia is the commonest subtype; delusions of persecution and auditory hallucinations dominate, and affect and personality remain comparatively well preserved.", rq:"Which subtype of schizophrenia is dominated by motor disturbances such as stupor and waxy flexibility?", ra:"Catatonic schizophrenia", re:"Catatonic features are abnormal motor behaviours ranging from stupor and mutism to excitement and posturing."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient firmly believes that neighbours are poisoning his food and plotting to kill him, despite clear evidence to the contrary. This fixed false belief is a:", o:["Delusion of grandeur","Delusion of reference","Phobia","Delusion of persecution"], a:3, e:"A persecutory delusion is a fixed, false belief that one is being harmed, spied on or plotted against, held despite contrary evidence.", rq:"What is a delusion of reference?", ra:"The false belief that neutral events or remarks refer specially to oneself", re:"For example, the patient believes a television newsreader is sending him personal messages."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the most common type of hallucination in schizophrenia?", o:["Visual hallucination","Olfactory hallucination","Tactile hallucination","Auditory hallucination"], a:3, e:"Auditory hallucinations, usually hearing voices commenting on or discussing the patient, are the commonest hallucinations in schizophrenia.", rq:"Hearing two or more voices discussing the patient in the third person is which type of symptom?", ra:"A Schneider first-rank symptom (third-person auditory hallucination)", re:"Voices arguing about or discussing the patient are classic first-rank symptoms of schizophrenia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient jumps from one topic to another with no logical connection between ideas, so that speech becomes incomprehensible. This thought disorder is called:", o:["Circumstantiality","Perseveration","Loosening of associations (derailment)","Echolalia"], a:2, e:"Loosening of associations is a formal thought disorder in which ideas shift between unrelated topics, making speech incoherent.", rq:"What is tangentiality in thought disorder?", ra:"Replying obliquely and never reaching the point of the question", re:"Unlike circumstantiality, where the patient eventually reaches the goal, tangential speech never gets to the point."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is a NEGATIVE symptom of schizophrenia?", o:["Delusions","Hallucinations","Flat (blunted) affect","Agitation"], a:2, e:"Negative symptoms are deficits of normal function and include flat affect, alogia, avolition, anhedonia and social withdrawal; delusions and hallucinations are positive symptoms.", rq:"What does the term alogia mean?", ra:"Poverty of speech - reduced amount and content of speech", re:"Alogia is a negative symptom in which the patient speaks very little and gives brief, empty replies."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient shows no interest in previously pleasurable activities and is unable to experience pleasure. This negative symptom is:", o:["Anhedonia","Avolition","Ambivalence","Autism"], a:0, e:"Anhedonia is the inability to experience pleasure and loss of interest in enjoyable activities; avolition is lack of motivation and drive to start and complete tasks.", rq:"A patient lacks motivation to bathe, dress or begin any goal-directed activity. Which symptom is this?", ra:"Avolition", re:"Avolition is a negative symptom of diminished drive and initiative, often mistaken for laziness."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which of the following is a Schneider first-rank symptom of schizophrenia?", o:["Delusion of persecution","Thought broadcasting","Visual hallucination","Flat affect"], a:1, e:"First-rank symptoms include thought insertion, withdrawal and broadcasting, voices arguing or commenting, made acts and impulses, and delusional perception.", rq:"A patient says others can take thoughts out of his head. Which first-rank symptom is this?", ra:"Thought withdrawal", re:"Thought withdrawal is the delusional belief that thoughts are being removed from the mind by an external force."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which factor indicates a GOOD prognosis in schizophrenia?", o:["Insidious onset with no precipitating factor","Long duration of untreated psychosis","Acute onset with an obvious precipitating stressor and good premorbid adjustment","Predominant negative symptoms"], a:2, e:"Good prognostic factors include acute onset, a clear precipitating factor, good premorbid social and work adjustment, affective symptoms and early treatment; insidious onset and predominant negative symptoms suggest poor prognosis.", rq:"Which symptom pattern carries a poorer prognosis in schizophrenia?", ra:"Predominantly negative symptoms", re:"Negative symptoms respond poorly to antipsychotics and are linked with greater long-term disability."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient is responding to auditory hallucinations and appears frightened. What is the most appropriate initial nursing action?", o:["Acknowledge the patient's fear, stay with him and state that you do not hear the voices","Tell the patient the voices are imaginary and he should ignore them","Leave the patient alone until the episode passes","Ask the patient to describe every voice in detail immediately"], a:0, e:"The nurse should accept the patient's experience and feelings without accepting the voices as real, present reality calmly, ensure safety and stay with the frightened patient.", rq:"What should the nurse do if a patient reports command hallucinations telling him to harm others?", ra:"Assess the content and risk immediately, ensure safety and inform the treating team", re:"Command hallucinations to harm self or others are a safety emergency requiring close observation and prompt reporting."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"While caring for a patient with persecutory delusions, the nurse should:", o:["Argue logically to prove the belief is false","Agree with the delusion to gain the patient's trust","Avoid arguing or endorsing the belief, express doubt gently and focus on the patient's feelings and safety","Whisper in front of the patient so he feels included"], a:2, e:"Arguing increases defensiveness and agreeing reinforces the delusion; the nurse should neither challenge nor support it, but acknowledge the underlying fear and redirect to reality-based activities.", rq:"A delusional patient refuses sealed hospital food fearing poisoning. What is a suitable nursing measure?", ra:"Offer food in sealed packets or allow him to open/serve food himself", re:"Practical measures that reduce suspicion help maintain nutrition without confronting the delusion directly."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"How do atypical (second-generation) antipsychotics such as risperidone differ from typical (first-generation) agents such as haloperidol?", o:["They block serotonin as well as dopamine receptors and cause fewer extrapyramidal side effects","They are effective only in negative symptoms","They have no side effects at all","They act only on histamine receptors"], a:0, e:"Atypicals block both dopamine D2 and serotonin 5-HT2 receptors, are effective for positive and negative symptoms, and cause fewer EPS, though they carry more metabolic side effects.", rq:"Which metabolic side effects are monitored with atypical antipsychotics?", ra:"Weight gain, raised blood glucose and dyslipidaemia", re:"Atypicals such as olanzapine and risperidone increase the risk of metabolic syndrome and diabetes."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Haloperidol belongs to which class of drugs and is most associated with which problem?", o:["Atypical antipsychotic; agranulocytosis","Antidepressant; serotonin syndrome","Typical antipsychotic; extrapyramidal side effects","Mood stabiliser; renal toxicity"], a:2, e:"Haloperidol is a potent typical antipsychotic acting mainly by dopamine D2 blockade; its high potency makes EPS common, while sedation and anticholinergic effects are less marked.", rq:"Which drug is the drug of choice concern for agranulocytosis among antipsychotics?", ra:"Clozapine", re:"Clozapine, not haloperidol, requires regular blood monitoring because of the risk of agranulocytosis."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient on clozapine develops fever and sore throat. The priority concern and action are:", o:["Neuroleptic malignant syndrome; give dantrolene","Agranulocytosis; stop clozapine and check total and differential WBC/ANC urgently","Akathisia; reassure and continue the drug","Tardive dyskinesia; do an AIMS assessment"], a:1, e:"Clozapine can cause agranulocytosis, which may present with fever, sore throat and infection; the drug must be stopped and a white cell and absolute neutrophil count done immediately, with regular blood monitoring throughout treatment.", rq:"How often is blood monitoring usually required during early clozapine therapy?", ra:"Weekly WBC/ANC monitoring for the first 18 weeks (per protocol), then less frequently", re:"Regular haematological monitoring detects falling neutrophil counts before serious infection develops."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Two days after starting haloperidol, a patient develops a twisted neck, protruding tongue and eyes rolled upward. This acute extrapyramidal reaction is:", o:["Akathisia","Parkinsonism","Acute dystonia","Tardive dyskinesia"], a:2, e:"Acute dystonia occurs within hours to days of starting a typical antipsychotic, causing sustained muscle spasms such as torticollis, oculogyric crisis and opisthotonos.", rq:"What is the immediate treatment of acute dystonia?", ra:"An anticholinergic such as benztropine (or promethazine/diphenhydramine), often by injection", re:"Anticholinergics rapidly relieve acute dystonic spasms caused by dopamine blockade."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient on antipsychotics complains of inner restlessness, cannot sit still and keeps pacing up and down. This side effect is:", o:["Akathisia","Dystonia","Bradykinesia","Anhedonia"], a:0, e:"Akathisia is a subjective feeling of inner restlessness with an inability to remain still, appearing days to weeks after starting or increasing an antipsychotic; it must not be mistaken for agitation and treated with more antipsychotic.", rq:"Which drug group is commonly used to relieve akathisia?", ra:"Beta-blockers such as propranolol (and benzodiazepines or anticholinergics)", re:"Reducing the dose and adding propranolol is a standard approach to antipsychotic-induced akathisia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Drug-induced parkinsonism from antipsychotics is characterised by:", o:["Choreiform movements of the tongue and face","Fever and autonomic instability","Sudden sustained muscle spasm","Bradykinesia, rigidity, tremor and shuffling gait"], a:3, e:"Dopamine blockade in the nigrostriatal pathway produces parkinsonian features - resting tremor, rigidity, bradykinesia and a shuffling gait - usually within weeks of treatment.", rq:"Which class of drugs is used to treat drug-induced parkinsonism?", ra:"Anticholinergics such as trihexyphenidyl (benzhexol) or benztropine", re:"Anticholinergics restore the dopamine-acetylcholine balance in the striatum and relieve parkinsonian symptoms."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Tardive dyskinesia differs from other extrapyramidal side effects because it:", o:["Appears within hours of the first dose","Consists of involuntary chewing, lip-smacking and tongue movements after long-term treatment and may be irreversible","Always resolves as soon as the drug is stopped","Is caused by too little dopamine blockade"], a:1, e:"Tardive dyskinesia develops after months to years of antipsychotic use, with involuntary oro-facial and choreoathetoid movements; it may persist after stopping the drug, so regular AIMS screening and early detection are essential.", rq:"Which scale is used to screen for tardive dyskinesia?", ra:"The AIMS (Abnormal Involuntary Movement Scale)", re:"Routine AIMS assessment helps detect abnormal involuntary movements early."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which set of features best describes neuroleptic malignant syndrome (NMS)?", o:["Mild tremor, dry mouth and constipation","Lip-smacking and tongue protrusion only","Restlessness and pacing only","High fever, lead-pipe muscle rigidity, altered consciousness and autonomic instability"], a:3, e:"NMS is a rare but life-threatening reaction to antipsychotics with hyperthermia, severe rigidity, fluctuating consciousness, sweating, tachycardia and raised creatine kinase.", rq:"Which laboratory value is typically raised in NMS?", ra:"Serum creatine kinase (CPK)", re:"Muscle rigidity and breakdown in NMS markedly raise creatine kinase levels."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient on haloperidol develops a temperature of 104 degrees F, severe rigidity and confusion. What is the nurse's FIRST priority action?", o:["Give the next dose of haloperidol early","Stop the antipsychotic, notify the physician immediately and start supportive cooling and hydration","Restrain the patient and leave him to rest","Give an extra dose of anticholinergic and continue the drug"], a:1, e:"In suspected NMS the offending antipsychotic must be stopped at once and urgent medical and supportive care started - cooling, IV fluids and monitoring; drugs such as dantrolene and bromocriptine may be prescribed.", rq:"Which two drugs are used specifically in the treatment of NMS?", ra:"Dantrolene (muscle relaxant) and bromocriptine (dopamine agonist)", re:"They reduce rigidity and restore dopaminergic activity after the antipsychotic is withdrawn."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Brief psychotic disorder is diagnosed when psychotic symptoms:", o:["Last at least 6 months","Are caused by a general medical condition","Consist only of one non-bizarre delusion for 1 month","Last at least 1 day but less than 1 month, often after a marked stressor, with full return to premorbid functioning"], a:3, e:"Brief psychotic disorder involves sudden psychotic symptoms lasting from 1 day to less than 1 month, frequently following a severe stressor, with complete recovery.", rq:"How long must symptoms last for a diagnosis of schizophrenia?", ra:"At least 6 months, including at least 1 month of active-phase symptoms", re:"Duration criteria separate brief psychotic disorder (under 1 month) from schizophreniform disorder and schizophrenia (6 months or more)."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Delusional disorder is best characterised by:", o:["Bizarre delusions with marked deterioration in all areas of functioning","Prominent mood episodes with psychosis","One or more non-bizarre delusions for at least 1 month, with otherwise fairly preserved functioning and no prominent hallucinations","Severe negative symptoms and thought disorder"], a:2, e:"In delusional disorder the delusion is plausible (non-bizarre), such as being followed or deceived, and apart from its impact the patient's functioning and behaviour remain relatively normal.", rq:"A wife is firmly convinced, without evidence, that her husband is unfaithful. Which delusional disorder type is this?", ra:"Jealous (Othello syndrome) type", re:"Delusional jealousy is a recognised subtype of delusional disorder centred on a partner's supposed infidelity."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Schizoaffective disorder is diagnosed when:", o:["Psychotic symptoms occur only during substance intoxication","A major mood episode occurs together with schizophrenia symptoms, and delusions or hallucinations persist for at least 2 weeks without mood symptoms","Only negative symptoms are present","Mood and psychotic symptoms never occur at the same time"], a:1, e:"Schizoaffective disorder combines an uninterrupted period with a major depressive or manic episode plus schizophrenia symptoms, including a period of psychosis lasting at least 2 weeks in the absence of mood symptoms.", rq:"What mainly distinguishes schizoaffective disorder from schizophrenia with depression?", ra:"Mood episodes are a major, recurring part of the total illness duration", re:"In schizoaffective disorder mood symptoms are present for the majority of the illness, not just briefly."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the most important component of family psychoeducation for the family of a patient with schizophrenia?", o:["Teaching the family that schizophrenia is caused by poor parenting","Advising the family to exclude the patient from all decisions","Telling the family to stop all medication once symptoms improve","Teaching about the illness, medication adherence, early warning signs of relapse and reducing high expressed emotion"], a:3, e:"Psychoeducation improves outcomes by helping families understand the illness, support medication adherence, recognise early relapse signs and maintain a calm, low expressed-emotion environment.", rq:"What is meant by high expressed emotion in a family?", ra:"Frequent criticism, hostility and emotional over-involvement towards the patient", re:"High expressed emotion is strongly associated with higher relapse rates in schizophrenia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is an early warning sign of relapse in a patient recovering from schizophrenia that the nurse should teach the family to report?", o:["Return of social withdrawal, disturbed sleep, irritability and stopping medication","Improved sleep and appetite","Increased participation in family activities","Better concentration at work"], a:0, e:"Early relapse signs include sleep disturbance, social withdrawal, irritability, suspiciousness, poor self-care and non-adherence to medication; prompt reporting allows early intervention and may prevent full relapse and readmission.", rq:"What is the commonest cause of relapse in schizophrenia?", ra:"Non-adherence (stopping) to antipsychotic medication", re:"Most relapses follow discontinuation of maintenance antipsychotics, so adherence support is central to relapse prevention."},
+    /* ---------- Mood Disorders, Suicide, Lithium & ECT (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a core symptom of a major depressive episode?", o:["Depressed mood and loss of interest or pleasure","Elevated and expansive mood","Increased energy and activity","Grandiose delusions"], a:0, e:"Depressed mood and anhedonia (loss of interest or pleasure) are the two core symptoms of major depression, present most of the day for at least 2 weeks.", rq:"For how long must symptoms persist for a diagnosis of major depressive disorder?", ra:"At least 2 weeks", re:"A 2-week duration of core symptoms with functional impairment distinguishes a major depressive episode from transient low mood."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which type of depression is characterised by depressed mood on most days for at least 2 years without a major depressive episode in the first 2 years?", o:["Major depressive disorder","Persistent depressive disorder (dysthymia)","Cyclothymic disorder","Seasonal affective disorder"], a:1, e:"Persistent depressive disorder, formerly dysthymia, is a chronic low-grade depression lasting at least 2 years in adults.", rq:"What is the minimum duration for cyclothymic disorder in adults?", ra:"2 years", re:"Cyclothymia requires 2 years of numerous hypomanic and depressive symptoms that do not meet full episode criteria."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a well-established risk factor for depression?", o:["High social support","Regular physical exercise","Previous depressive episode and family history of depression","Stable employment"], a:2, e:"A previous episode and a family history of mood disorder are strong risk factors, along with chronic illness, substance use, loss events and female gender.", rq:"Which neurotransmitters are most implicated in depression?", ra:"Serotonin, norepinephrine and dopamine", re:"The monoamine hypothesis links reduced monoamine activity to depressive symptoms, which antidepressants aim to correct."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The priority nursing action for a severely depressed patient who expresses hopelessness is to:", o:["Encourage the patient to join group activities immediately","Reassure the patient that everyone feels sad sometimes","Leave the patient alone to rest","Assess suicide risk and ensure a safe environment"], a:3, e:"Hopelessness is strongly associated with suicide, so assessing suicidal ideation and removing means of harm take priority over activity or reassurance.", rq:"Which statement by a depressed patient needs immediate follow-up?", ra:"A statement that life is not worth living or others would be better off without them", re:"Passive or active suicidal statements require immediate risk assessment and safety measures."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which cluster of features is most characteristic of a manic episode?", o:["Elevated mood, increased energy, pressured speech and decreased need for sleep","Low mood, fatigue and hypersomnia","Social withdrawal and flat affect","Fearfulness and avoidance"], a:0, e:"Mania presents with abnormally elevated or irritable mood, increased goal-directed activity, talkativeness, racing thoughts, distractibility and reduced need for sleep for at least 1 week.", rq:"How does hypomania differ from mania?", ra:"Hypomania is less severe, lasts at least 4 days and does not cause marked functional impairment or psychosis", re:"Mania causes marked impairment and may need hospitalisation, whereas hypomania does not."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A manic patient is pacing continuously, talking loudly and cannot sit to eat. The best nursing management of hyperactivity is to:", o:["Restrain the patient for the whole day","Provide a calm, low-stimulation environment and short, structured activities with frequent rest periods","Encourage competitive group games","Ignore the behaviour completely"], a:1, e:"Reducing stimulation, setting firm limits, channelling energy into simple physical activities and avoiding competition help control hyperactivity in mania.", rq:"What communication approach is best with a manic patient?", ra:"Short, simple, calm statements with firm and consistent limits", re:"Long explanations increase stimulation and argument, while calm consistency provides safety and structure."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"For a hyperactive manic patient who will not sit for meals, the most appropriate nutritional intervention is:", o:["Withhold food until the patient sits down","Serve only one large meal daily","Provide high-calorie finger foods and fluids that can be eaten while moving","Give sedatives before every meal routinely"], a:2, e:"Manic patients burn excess calories and may become dehydrated and malnourished, so portable high-calorie, high-protein finger foods and frequent fluids are preferred.", rq:"Which physical problem must the nurse monitor most closely in acute mania?", ra:"Exhaustion, dehydration and malnutrition", re:"Continuous hyperactivity without sleep or adequate intake can lead to physical collapse."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is the strongest single risk factor for completed suicide?", o:["Young age","Living in a rural area","Physical exercise","Previous suicide attempt"], a:3, e:"A previous suicide attempt is the strongest predictor of future completed suicide, along with mental illness, substance use, hopelessness and access to lethal means.", rq:"Which mental disorder carries a high risk of suicide?", ra:"Major depression (mood disorders)", re:"Mood disorders account for the majority of suicides, especially when combined with hopelessness and substance use."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which behaviour is a warning sign that a patient may be preparing for suicide?", o:["Giving away prized possessions and putting affairs in order","Asking for help with daily activities","Joining a social group","Making future holiday plans"], a:0, e:"Giving away valued belongings, sudden calm after depression, writing a will, and acquiring means such as pills or a weapon are warning signs of impending suicide.", rq:"What does sudden improvement in a severely depressed patient sometimes indicate?", ra:"The patient may have decided to act on suicidal plans and now has the energy to do so", re:"A sudden lift in mood can reflect resolution of ambivalence after deciding on suicide, so vigilance must continue."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"When assessing suicide risk, the nurse should:", o:["Avoid mentioning suicide so as not to give the patient ideas","Ask directly whether the patient has thoughts of harming themselves and whether they have a specific plan and means","Only ask the family about risk","Wait until the patient raises the topic"], a:1, e:"Direct, non-judgemental questioning about ideation, plan, means, intent and past attempts does not increase risk and is essential for accurate assessment.", rq:"Which finding indicates the highest immediate suicide risk?", ra:"A specific lethal plan with available means and strong intent", re:"Specificity of plan, lethality and access to means, combined with intent, indicate imminent risk."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient on a psychiatric ward is at high suicide risk. The most appropriate nursing intervention is:", o:["Place the patient in a private room away from staff","Allow unrestricted leave from the ward","Provide constant close observation and remove potentially harmful objects from the environment","Document the risk and review next week"], a:2, e:"High-risk patients need continuous or very frequent observation, a safe environment free of belts, cords, sharp objects and excess medication, and regular reassessment.", rq:"What is a no-suicide (safety) agreement used for?", ra:"As an adjunct in which the patient agrees to seek help before acting, never as a substitute for observation and assessment", re:"A safety plan supports coping but does not by itself prevent suicide or replace supervision."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about suicide is a myth?", o:["Most suicidal people are ambivalent about dying","Talking about suicide should be taken seriously","Suicide can be prevented with timely help","People who talk about suicide do not actually attempt it"], a:3, e:"It is a myth that people who talk about suicide will not act; most people who die by suicide have communicated intent or warning signs beforehand.", rq:"Is it true that asking about suicide plants the idea in a person's mind?", ra:"No, asking directly does not increase suicide risk", re:"Evidence shows direct enquiry helps identification and intervention and does not induce suicidal ideas."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a common side effect of selective serotonin reuptake inhibitors (SSRIs) such as fluoxetine?", o:["Nausea, headache and sexual dysfunction","Severe cardiotoxicity in overdose","Hypertensive crisis after eating cheese","Marked weight gain and diabetes in all patients"], a:0, e:"SSRIs commonly cause gastrointestinal upset, headache, insomnia or sedation and sexual dysfunction, but are relatively safe in overdose compared with TCAs.", rq:"What is serotonin syndrome?", ra:"A potentially fatal reaction from excess serotonin causing confusion, hyperthermia, tremor, clonus and autonomic instability", re:"It can occur when SSRIs are combined with MAOIs or other serotonergic drugs, so adequate washout periods are required."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient who overdoses on a tricyclic antidepressant (TCA) such as amitriptyline is at greatest risk of:", o:["Mild drowsiness only","Cardiac arrhythmias, seizures and death from cardiotoxicity","Hypothyroidism","Extrapyramidal symptoms"], a:1, e:"TCA overdose is highly dangerous because sodium-channel blockade causes cardiac conduction defects and arrhythmias, along with anticholinergic effects, seizures and coma.", rq:"What are common anticholinergic side effects of TCAs at therapeutic doses?", ra:"Dry mouth, constipation, urinary retention, blurred vision and postural hypotension", re:"TCAs block muscarinic and alpha-adrenergic receptors, producing these effects, so they are used cautiously in the elderly and in cardiac disease."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient taking a monoamine oxidase inhibitor (MAOI) eats aged cheese and develops a severe throbbing headache, stiff neck and very high blood pressure. This is most likely:", o:["Serotonin syndrome","Neuroleptic malignant syndrome","Tyramine (hypertensive) crisis","Lithium toxicity"], a:2, e:"Tyramine in aged cheese, fermented foods and some wines cannot be broken down during MAOI therapy, causing massive catecholamine release and a hypertensive crisis that can lead to stroke.", rq:"Which foods must a patient on an MAOI avoid?", ra:"Aged cheese, cured or fermented meats, fermented foods, yeast extracts and some alcoholic drinks", re:"These foods are rich in tyramine and can precipitate a hypertensive crisis."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The therapeutic serum lithium level for maintenance treatment of bipolar disorder is:", o:["0.1 to 0.3 mEq/L","1.5 to 2.0 mEq/L","2.5 to 3.0 mEq/L","0.6 to 1.2 mEq/L"], a:3, e:"The usual therapeutic range is 0.6 to 1.2 mEq/L (higher, around 0.8 to 1.2, in acute mania), and levels above 1.5 mEq/L are associated with toxicity.", rq:"When should a lithium blood sample be drawn?", ra:"About 12 hours after the last dose (trough level)", re:"A standardised 12-hour post-dose sample allows accurate comparison with the therapeutic range."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which set of signs suggests early lithium toxicity?", o:["Nausea, vomiting, diarrhoea, coarse tremor, muscle weakness and drowsiness","Fine hand tremor only, which is always normal","Increased energy and euphoria","Dry mouth and constipation alone"], a:0, e:"Early toxicity presents with gastrointestinal symptoms, coarse tremor, weakness, drowsiness and slurred speech; severe toxicity causes confusion, seizures, coma and renal failure.", rq:"What should the nurse do first if lithium toxicity is suspected?", ra:"Withhold lithium, notify the doctor and arrange an urgent serum lithium level and hydration assessment", re:"Continuing lithium worsens toxicity, and treatment centres on stopping the drug, hydration and monitoring."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Before and during lithium therapy, which monitoring is essential?", o:["Only blood glucose","Serum lithium, renal function and thyroid function","Only liver function tests","Bone density every month"], a:1, e:"Lithium is excreted by the kidneys and can cause hypothyroidism and renal impairment, so baseline and regular lithium levels, urea and creatinine, and thyroid function tests are required.", rq:"Why is pregnancy a concern with lithium?", ra:"Lithium is teratogenic, especially in the first trimester, and is associated with cardiac malformations such as Ebstein anomaly", re:"Risks and benefits must be carefully reviewed and specialist advice sought in pregnancy."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient on lithium develops gastroenteritis with vomiting, diarrhoea and poor fluid and salt intake. The nurse should recognise that this patient is at risk of:", o:["Subtherapeutic lithium levels","Immediate manic relapse only","Lithium toxicity due to dehydration and sodium loss","Serotonin syndrome"], a:2, e:"Lithium handling follows sodium: dehydration and low salt intake increase lithium reabsorption in the kidney, raising serum levels and causing toxicity, so patients must maintain normal salt and adequate fluid intake and seek help when ill.", rq:"Which common drug group can raise lithium levels?", ra:"Thiazide diuretics and NSAIDs", re:"These drugs reduce lithium clearance and can precipitate toxicity, so interacting medicines must be checked."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a well-recognised indication for electroconvulsive therapy (ECT)?", o:["Mild anxiety disorder","Simple phobia","Personality disorder alone","Severe depression with psychotic features, high suicide risk or failure to respond to antidepressants"], a:3, e:"ECT is highly effective for severe, psychotic, treatment-resistant or life-threatening depression, and also for severe mania and catatonia when rapid response is needed.", rq:"Why may ECT be preferred in a severely depressed pregnant patient?", ra:"It avoids prolonged fetal exposure to multiple psychotropic drugs and acts rapidly", re:"ECT is considered relatively safe in pregnancy when performed with appropriate precautions."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which nursing actions are correct before ECT?", o:["Obtain informed consent, keep the patient nil by mouth for 6 to 8 hours, remove dentures and jewellery, and ensure the bladder is emptied","Give a heavy breakfast and leave dentures in place","Withhold all prescribed medicines without informing the doctor","Allow the patient to go alone without identification checks"], a:0, e:"Pre-ECT care includes informed consent, fasting to prevent aspiration during anaesthesia, removing dentures, glasses and jewellery, emptying the bladder, and checking identity and pre-medication.", rq:"Which drugs are given during modern ECT?", ra:"A short-acting general anaesthetic and a muscle relaxant such as succinylcholine", re:"Anaesthesia and muscle relaxation modify the seizure and prevent injury and full motor convulsions."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Immediately after ECT, the priority nursing care is to:", o:["Give oral fluids straight away","Place the patient on their side, maintain a clear airway, monitor vital signs and reorient the patient, who may be confused","Leave the patient unattended until fully awake","Encourage the patient to walk to the ward alone"], a:1, e:"Post-ECT patients are kept in the recovery position with airway and vital-sign monitoring until awake; confusion and disorientation on waking are common and need calm reorientation and supervision.", rq:"How long does post-ECT confusion usually last?", ra:"Usually minutes to a few hours", re:"Transient confusion clears as the anaesthetic wears off, but the patient should be supervised until fully oriented."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which condition is a major caution or relative contraindication for ECT and the most common side effect patients should be warned about?", o:["Diabetes mellitus; permanent total amnesia","Asthma; hair loss","Raised intracranial pressure from a space-occupying lesion; transient memory loss for recent events","Arthritis; weight gain"], a:2, e:"Raised intracranial pressure is a major concern because ECT transiently increases cerebral blood flow and pressure; the commonest side effects are headache, muscle aches and transient loss of memory for events around the treatment, which usually recover.", rq:"Is ECT absolutely contraindicated in any condition?", ra:"There are almost no absolute contraindications, but raised intracranial pressure and recent stroke or myocardial infarction need specialist risk assessment", re:"Decisions balance the life-threatening nature of the illness against medical risks."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient becomes depressed every winter with hypersomnia, increased appetite and weight gain, improving in spring. This pattern suggests:", o:["Cyclothymic disorder","Persistent depressive disorder","Bipolar I disorder","Seasonal affective disorder"], a:3, e:"Seasonal affective disorder is a recurrent depressive pattern linked to seasons, typically winter depression with atypical features such as hypersomnia and increased appetite, treated with light therapy and antidepressants.", rq:"What is first-line non-drug treatment for winter seasonal affective disorder?", ra:"Bright light therapy", re:"Morning bright light helps reset circadian rhythms disturbed by reduced winter daylight."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which feature best distinguishes normal grief from major depression after bereavement?", o:["In grief, self-esteem is usually preserved and feelings of worthlessness and suicidal intent are uncommon, whereas in depression worthlessness and persistent anhedonia predominate","Crying and sadness after the loss","Grief never lasts more than one week","Depression never follows a bereavement"], a:0, e:"Grief occurs in waves linked to reminders of the loss, with preserved self-esteem and capacity for warmth, while depression shows pervasive low mood, anhedonia, worthlessness and possibly suicidal ideas requiring treatment.", rq:"Can grief progress to major depression?", ra:"Yes, bereavement can precipitate a major depressive episode that needs treatment", re:"Persistent severe symptoms, marked functional impairment or suicidal ideas after loss indicate depression rather than uncomplicated grief."},
+    /* ---------- Anxiety, OCD, PTSD & Somatoform Disorders (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"According to Peplau, a patient with mild anxiety is most likely to show:", o:["Inability to concentrate and a sense of impending doom","An expanded perceptual field, alertness and increased learning ability","Disorganised behaviour and loss of contact with reality","Severe chest pain and a feeling of dying"], a:1, e:"In mild anxiety the perceptual field widens, the person is alert and can learn and solve problems effectively, so mild anxiety can motivate learning. Problem-solving becomes impossible only at the panic level.", rq:"At which level of anxiety is a person unable to learn or solve problems at all?", ra:"Panic level anxiety", re:"At panic level the perceptual field is so distorted that learning and rational thought are impossible."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A student waiting for viva results is restless, taps her feet, has difficulty concentrating and says her mind keeps going back to the exam. Peplau would classify this anxiety as:", o:["Mild anxiety","Panic anxiety","Severe anxiety","Moderate anxiety"], a:3, e:"Moderate anxiety narrows the perceptual field: the person sees, hears and grasps less, shows restlessness and poor concentration, but can still be redirected and learn with guidance. Severe anxiety reduces the field much further.", rq:"What happens to the perceptual field in severe anxiety?", ra:"It is greatly reduced, so the person focuses only on scattered details", re:"In severe anxiety attention is fragmented and relief behaviours do not work."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which finding is characteristic of severe anxiety?", o:["The person focuses on one detail or a few scattered details and cannot connect events","The person learns new information quickly and easily","Perceptual field is broad and awareness is increased","The person can follow directions and solve problems independently"], a:0, e:"In severe anxiety the perceptual field is markedly reduced, learning is severely impaired, and the person shows somatic complaints, trembling and a sense of dread despite relief behaviours. Teaching should be postponed until anxiety falls.", rq:"Why should health teaching be deferred in a severely anxious patient?", ra:"Because impaired perception and concentration prevent effective learning", re:"Teaching is effective at mild to moderate anxiety, not at severe or panic levels."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient suddenly becomes terrified, trembles, feels unreal, cannot speak clearly and tries to run away without reason. This is most consistent with:", o:["Mild anxiety","Moderate anxiety","Panic level anxiety","Generalised anxiety disorder"], a:2, e:"Panic is the highest level in Peplau's model, with distorted perception, loss of rational thought, disorganised or hyperactive behaviour and possible danger to self or others. The nurse's priority is safety and staying with the patient.", rq:"What is the nurse's first priority during panic level anxiety?", ra:"Ensure safety and stay with the patient", re:"A panicking patient cannot process instructions and may act impulsively."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Generalised anxiety disorder (GAD) is best characterised by:", o:["Fear restricted to one specific object such as spiders","Brief sudden episodes of intense fear peaking within minutes","Excessive, difficult-to-control worry about many events for at least 6 months, with restlessness, fatigue and muscle tension","Recurrent intrusive thoughts relieved by repetitive rituals"], a:2, e:"GAD involves persistent free-floating worry most days for 6 months or more, plus symptoms such as restlessness, easy fatigue, poor concentration, irritability, muscle tension and disturbed sleep. It is not limited to one trigger.", rq:"For how long must excessive worry persist to diagnose generalised anxiety disorder?", ra:"At least 6 months", re:"The worry must occur more days than not and be difficult to control."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"During a panic attack, which nursing action takes priority?", o:["Stay with the patient, ensure safety and use short, simple, calm statements","Leave the patient alone in a quiet room to calm down","Explore the patient's childhood experiences","Ask the patient to describe in detail what triggered the attack"], a:0, e:"During a panic attack the patient cannot process long explanations; the nurse should stay with her, maintain a calm manner, use brief simple directions, reduce stimuli and ensure safety until the attack subsides. Detailed exploration is done later, when anxiety is lower.", rq:"Why are long explanations avoided during a panic attack?", ra:"Because the narrowed and distorted perceptual field prevents processing them", re:"At panic level the patient can only take in short, simple communication."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Panic disorder is diagnosed when panic attacks are:", o:["Limited to exposure to a feared object","Accompanied by compulsions and rituals","Present only during examinations","Recurrent and unexpected, followed by persistent worry about further attacks or maladaptive behaviour change"], a:3, e:"In panic disorder attacks are recurrent and unexpected (uncued), and for at least one month the person worries about more attacks or changes behaviour to avoid them, as in avoiding travel. Cued attacks occurring only with a phobic stimulus suggest a phobia instead.", rq:"What maladaptive behaviour commonly develops in panic disorder?", ra:"Avoidance of places or activities where escape may be difficult", re:"Such avoidance can progress to agoraphobia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A woman has an intense, irrational fear of injections, avoids all medical care and faints at the sight of a needle. This is an example of:", o:["Social anxiety disorder","Specific phobia","Agoraphobia","Obsessive compulsive disorder"], a:1, e:"A specific phobia is a marked, persistent and excessive fear of a clearly defined object or situation, such as animals, heights, flying or blood-injection-injury, leading to avoidance. Blood-injection-injury phobia uniquely may cause a vasovagal faint.", rq:"Which type of specific phobia is associated with a vasovagal fainting response?", ra:"Blood-injection-injury phobia", re:"Unlike other phobias, it can cause a fall in heart rate and blood pressure."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Social anxiety disorder (social phobia) is primarily a fear of:", o:["Open public places","Leaving home alone","Contamination by germs","Being scrutinised, judged or embarrassed in social or performance situations"], a:3, e:"In social anxiety disorder the central fear is negative evaluation by others in social interactions or performances, such as speaking, eating or meeting people in public, leading to avoidance. It is more than ordinary shyness because it impairs daily functioning.", rq:"What is the core fear in social anxiety disorder?", ra:"Fear of embarrassment and negative evaluation by others", re:"Anticipatory anxiety and avoidance of social situations are typical features."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Agoraphobia is best defined as fear and avoidance of:", o:["Enclosed lifts only","Situations such as crowds, public transport or open spaces where escape might be difficult or help unavailable during panic-like symptoms","Animals and insects","Speaking to authority figures"], a:1, e:"Agoraphobia involves marked fear of two or more situations — public transport, open spaces, enclosed places, crowds or being outside home alone — because escape might be difficult if panic symptoms occur. Severe cases may become housebound.", rq:"What may happen in severe untreated agoraphobia?", ra:"The person may become completely housebound", re:"Progressive avoidance shrinks the person's safe area to the home."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Systematic desensitisation for a phobia works by:", o:["Suddenly exposing the patient to the most feared stimulus for a prolonged period","Punishing avoidance behaviour with electric shocks","Teaching relaxation, building a hierarchy of feared situations, then exposing the patient gradually from least to most feared while relaxed","Interpreting the unconscious meaning of the feared object"], a:2, e:"Systematic desensitisation, based on reciprocal inhibition, pairs relaxation with graded exposure along an anxiety hierarchy from the least to the most feared item; a person cannot be relaxed and anxious at the same time. Sudden prolonged exposure to the most feared stimulus describes flooding, not desensitisation.", rq:"Flooding differs from systematic desensitisation in that flooding uses:", ra:"Immediate, prolonged exposure to the most feared stimulus", re:"Flooding has no graded hierarchy and no gradual build-up."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In obsessive compulsive disorder, obsessions are best described as:", o:["Recurrent, intrusive and unwanted thoughts, images or urges that cause marked anxiety","Repetitive behaviours the patient enjoys performing","False fixed beliefs that are not shared by others","Repetitive actions performed to neutralise anxiety"], a:0, e:"Obsessions are persistent, intrusive thoughts, images or impulses (for example of contamination or harm) that the patient recognises as irrational and tries to resist, causing marked anxiety. Repetitive actions performed in response are compulsions, not obsessions.", rq:"What are compulsions in OCD?", ra:"Repetitive behaviours or mental acts performed to reduce obsessional anxiety", re:"Examples include repeated hand washing, checking and counting."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient with OCD washes his hands 40 times a day until they are raw. The most appropriate initial nursing response is to:", o:["Allow the ritual within set limits, provide soap and skin care, and not interrupt it suddenly","Abruptly stop him from washing and restrain his hands","Punish him by withholding meals when he washes","Tell him his behaviour is disgusting and irrational"], a:0, e:"Compulsions reduce anxiety, so abruptly stopping a ritual raises anxiety to panic level; initially the nurse accepts and allows the ritual within time limits, protects the skin and meets needs, then gradually limits it as treatment progresses. Confrontation and punishment are never therapeutic.", rq:"Why should a compulsive ritual not be stopped suddenly?", ra:"Because blocking it causes a sharp rise in anxiety, possibly to panic level", re:"Gradual limit-setting is used as the patient learns other anxiety-reducing methods."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"First-line treatment for obsessive compulsive disorder combines:", o:["Antipsychotics alone","Electroconvulsive therapy","SSRIs with exposure and response prevention (ERP)","Benzodiazepines with psychoanalysis"], a:2, e:"SSRIs (often at higher doses than for depression) are the first-line drugs for OCD, and exposure and response prevention — exposing the patient to the obsession trigger while preventing the compulsive response — is the psychological treatment of choice. Clomipramine is an effective older alternative.", rq:"Which tricyclic antidepressant is notably effective in OCD?", ra:"Clomipramine", re:"Its strong serotonin reuptake inhibition gives it anti-obsessional action."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which cluster of symptoms is most characteristic of post-traumatic stress disorder (PTSD)?", o:["Grandiosity, decreased need for sleep and pressured speech","Re-experiencing the trauma, avoidance of reminders, negative mood and hyperarousal such as exaggerated startle","Obsessions, compulsions and insight","Hallucinations, delusions and thought disorder"], a:1, e:"PTSD follows exposure to a traumatic event and shows four clusters: intrusion (flashbacks, nightmares), persistent avoidance, negative changes in cognition and mood, and hyperarousal (hypervigilance, exaggerated startle, poor sleep). Symptoms last more than one month.", rq:"What are flashbacks in PTSD?", ra:"Dissociative episodes in which the trauma feels as if it is happening again", re:"Flashbacks are a form of intrusive re-experiencing of the event."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A survivor of a major earthquake in Nepal has nightmares, avoids the damaged area, startles at rumbling sounds and remains distressed 3 months later. The most appropriate nursing care is to:", o:["Encourage her to recount the trauma in full detail immediately and repeatedly","Discourage any expression of feelings about the event","Advise her that her symptoms mean she has schizophrenia","Provide psychological first aid principles: safety, calm listening, practical support, and refer for trauma-focused therapy if symptoms persist"], a:3, e:"Symptoms persisting beyond one month after trauma suggest PTSD; care emphasises safety, non-intrusive supportive listening, meeting basic needs, normalising reactions, social reconnection and referral for trauma-focused CBT or EMDR when needed. Forced detailed debriefing is not recommended.", rq:"Is single-session compulsory psychological debriefing recommended after a disaster?", ra:"No, routine forced debriefing is not recommended", re:"Psychological first aid is preferred because forced reliving may worsen symptoms."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Acute stress reaction differs from PTSD mainly in that acute stress reaction:", o:["Lasts for more than one year by definition","Occurs within hours to days of the trauma and usually resolves within days to a few weeks","Never follows a traumatic event","Is characterised by obsessions and compulsions"], a:1, e:"Acute stress reaction is a transient response beginning within minutes to hours of an exceptional stressor, with anxiety, disorientation, anger or withdrawal, subsiding within hours to days (acute stress disorder may last up to one month). PTSD is diagnosed when symptoms persist beyond one month.", rq:"After what duration do post-trauma symptoms qualify as PTSD rather than an acute reaction?", ra:"When they persist for more than one month", re:"Duration is the key distinguishing criterion between the two conditions."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Somatisation (somatic symptom disorder) is best described as:", o:["Multiple physical complaints without adequate organic explanation, causing distress and repeated medical consultations","Deliberately producing symptoms to obtain money or compensation","Paralysis of a limb after a psychological conflict","A delusional belief that one has a serious disease despite reassurance"], a:0, e:"In somatic symptom disorder the patient presents with multiple, recurrent physical symptoms and excessive thoughts, anxiety and health-related behaviours about them, without sufficient medical explanation, and doctor-shops for investigations. The symptoms are not deliberately produced, which distinguishes it from factitious disorder and malingering.", rq:"How does malingering differ from somatic symptom disorder?", ra:"In malingering symptoms are intentionally produced for external gain", re:"Somatic symptom patients genuinely experience and believe their symptoms."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A young woman suddenly develops paralysis of her right arm after a family conflict. Examination shows no neurological lesion and she appears unusually unconcerned. This is most likely:", o:["Hypochondriasis","Generalised anxiety disorder","Dissociative fugue","Conversion disorder (functional neurological symptom disorder)"], a:3, e:"Conversion disorder presents with motor or sensory symptoms (paralysis, blindness, seizures) incompatible with neurological disease, often after psychological stress, sometimes with la belle indifférence — apparent lack of concern. Organic causes must always be excluded first.", rq:"What is la belle indifférence?", ra:"A striking lack of concern about apparently serious symptoms, seen in conversion disorder", re:"The calm attitude contrasts with the severity of the reported deficit."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Illness anxiety disorder (hypochondriasis) is characterised by:", o:["Loss of memory for personal identity after trauma","Multiple severe physical symptoms requiring surgery","Preoccupation with having a serious illness despite normal investigations and reassurance, with misinterpretation of normal body sensations","Repeated hand washing to prevent contamination"], a:2, e:"In illness anxiety disorder the person misinterprets normal sensations (a heartbeat, a minor ache) as signs of serious disease and remains preoccupied despite medical evaluation and reassurance, repeatedly checking the body or seeking tests. Nursing care avoids repeated reassurance and focuses on anxiety and coping.", rq:"Why is repeated reassurance not helpful in illness anxiety disorder?", ra:"It gives only brief relief and reinforces reassurance-seeking behaviour", re:"Care instead uses regular scheduled appointments and anxiety management."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is an example of a dissociative disorder?", o:["Repetitive checking behaviour","Fear of social situations","Dissociative amnesia — inability to recall important personal information, usually trauma-related, too extensive for ordinary forgetting","Persistent low mood for two weeks"], a:2, e:"Dissociative disorders involve disruption of memory, identity, consciousness or perception as a defence against trauma; they include dissociative amnesia, dissociative fugue, depersonalisation-derealisation disorder and dissociative identity disorder. They are not psychoses, as reality testing is usually intact.", rq:"What is dissociative fugue?", ra:"Sudden unexpected travel away from home with amnesia for personal identity", re:"Fugue is now regarded as a subtype of dissociative amnesia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about benzodiazepines such as diazepam and lorazepam is correct?", o:["They are free of dependence risk and can be used indefinitely","They act by blocking serotonin reuptake","They take 4-6 weeks to produce any anxiolytic effect","They relieve anxiety quickly but can cause dependence, tolerance, sedation and withdrawal symptoms, so use should be short-term and tapered"], a:3, e:"Benzodiazepines enhance GABA action and act within minutes to hours, but long-term use leads to tolerance and physical dependence, with withdrawal anxiety, tremor or seizures on abrupt stopping; they also cause drowsiness and must be used cautiously with alcohol and in the elderly. They are therefore prescribed short-term and withdrawn gradually.", rq:"What is the specific antidote for benzodiazepine overdose?", ra:"Flumazenil", re:"Flumazenil is a benzodiazepine receptor antagonist used in overdose."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Buspirone differs from benzodiazepines in that buspirone:", o:["Is non-sedating, has low dependence potential, but takes 1-3 weeks to relieve anxiety","Acts immediately within a few minutes of the first dose","Causes marked sedation and has high dependence potential","Is used mainly as an emergency drug for panic attacks"], a:0, e:"Buspirone, a serotonin 5-HT1A partial agonist, is useful for generalised anxiety: it does not cause significant sedation, dependence or withdrawal, but its delayed onset of 1-3 weeks makes it unsuitable for acute panic or as-needed use. Benzodiazepines remain the choice when a rapid effect is essential.", rq:"Why is buspirone unsuitable for an acute panic attack?", ra:"Because its anxiolytic effect takes 1-3 weeks to develop", re:"Acute panic needs a fast-acting agent or non-drug calming measures."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A nurse teaching relaxation to an anxious patient should include which technique?", o:["Rapid shallow breathing through the mouth","Progressive muscle relaxation — tensing then releasing each muscle group in sequence, combined with slow deep breathing","Holding the breath for as long as possible","Avoiding practice until anxiety completely disappears"], a:1, e:"Progressive muscle relaxation, slow diaphragmatic breathing, guided imagery and meditation reduce sympathetic arousal and are core non-pharmacological anxiety interventions that patients can practise daily. Slow deep breathing counters the hyperventilation of anxiety; rapid shallow breathing worsens it.", rq:"What breathing pattern should be taught for anxiety-related hyperventilation?", ra:"Slow diaphragmatic (abdominal) breathing", re:"Slow exhalation activates the parasympathetic system and restores CO2 balance."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient who is anxious about her poor examination result says, I failed only because the questions were unfair and the teacher dislikes me. The defence mechanism shown is:", o:["Rationalisation","Projection","Regression","Denial"], a:0, e:"Rationalisation is giving socially acceptable, logical-sounding reasons to justify behaviour or feelings and avoid anxiety, here blaming the paper and teacher instead of facing inadequate preparation. Projection would attribute her own feelings to others, and denial would refuse to accept the result at all.", rq:"A patient who refuses to accept that his biopsy shows cancer is using which defence mechanism?", ra:"Denial", re:"Denial is the unconscious refusal to acknowledge a painful reality."},
+    /* ---------- Substance Use, Personality, Eating & Sleep Disorders (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which feature is most characteristic of alcohol dependence rather than simple harmful use?", o:["Occasional drinking at social gatherings","Strong craving, loss of control and continued use despite harm","Drinking only on weekends without problems","Preference for beer over spirits"], a:1, e:"Dependence includes craving, impaired control, tolerance, withdrawal, neglect of other activities and continued use despite clear harm.", rq:"What is tolerance in substance dependence?", ra:"Needing increasing amounts to get the same effect", re:"Tolerance develops from neuroadaptation to repeated substance use."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In the CAGE screening questionnaire for alcohol problems, what does the letter G stand for?", o:["Drinking in the morning as an Eye-opener","Feeling Annoyed by criticism of drinking","Feeling Guilty about drinking","Trying to Cut down on drinking"], a:2, e:"CAGE stands for Cut down, Annoyed by criticism, Guilty feelings and Eye-opener morning drinking; two or more yes answers suggest a problem.", rq:"How many positive CAGE answers suggest clinically significant alcohol use?", ra:"Two or more", re:"A score of 2 or more has good sensitivity for alcohol dependence."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A heavy drinker stops alcohol abruptly. When do early withdrawal symptoms such as tremor, anxiety, sweating and insomnia usually begin?", o:["Within 6 to 24 hours of the last drink","After 2 weeks of abstinence","Only after 1 month of abstinence","Immediately within 5 minutes of stopping"], a:0, e:"Early alcohol withdrawal begins 6 to 24 hours after cessation, with tremor, anxiety, tachycardia, sweating, nausea and insomnia.", rq:"When do withdrawal seizures usually occur in alcohol withdrawal?", ra:"Within 24 to 48 hours after stopping", re:"Generalised tonic-clonic withdrawal seizures typically occur in the first 2 days."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"What is the main purpose of the CIWA-Ar scale in a patient with alcohol withdrawal?", o:["To diagnose liver cirrhosis","To screen for depression","To decide the dose of disulfiram","To assess withdrawal severity and guide benzodiazepine dosing"], a:3, e:"CIWA-Ar scores 10 items such as tremor, sweating, agitation and orientation; higher scores indicate more severe withdrawal needing more medication.", rq:"A CIWA-Ar score above what value generally indicates severe withdrawal?", ra:"Above 15 to 20", re:"Scores under 8 are mild, 8 to 15 moderate, and above 15 severe."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Delirium tremens in alcohol withdrawal most commonly develops at what time after the last drink?", o:["Within 2 to 4 hours","48 to 72 hours","After 3 to 4 weeks","Only during active drinking"], a:1, e:"Delirium tremens typically appears 48 to 72 hours after stopping alcohol, later than early withdrawal and withdrawal seizures.", rq:"What is the approximate mortality of untreated delirium tremens?", ra:"Up to 15 to 20 percent", re:"Untreated delirium tremens can be fatal from hyperthermia, arrhythmia and collapse."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient in delirium tremens is confused, hallucinating, severely agitated, febrile and tachycardic. What is the priority nursing and medical action?", o:["Leave the patient alone in a dark quiet room","Give oral disulfiram immediately","Ensure safety, give prescribed benzodiazepine, monitor vitals and maintain fluids and electrolytes","Encourage the patient to walk around the ward"], a:2, e:"Priority care is safety, sedation with benzodiazepines, close vital sign monitoring, IV fluids, electrolyte correction and treatment in a monitored setting.", rq:"Which vitamin must be given urgently in severe alcohol withdrawal?", ra:"Thiamine (vitamin B1)", re:"Thiamine prevents Wernicke encephalopathy in malnourished alcohol-dependent patients."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which drug class is the mainstay of treatment for alcohol withdrawal?", o:["Benzodiazepines","Antipsychotics as the sole treatment","Opioid analgesics","Stimulants"], a:0, e:"Benzodiazepines such as chlordiazepoxide, diazepam or lorazepam reduce withdrawal symptoms and prevent seizures and delirium tremens; lorazepam is preferred in liver disease.", rq:"Why is lorazepam often preferred in elderly patients with liver impairment?", ra:"It has no active metabolites and is safer in liver disease", re:"Lorazepam is metabolised by glucuronidation, which is relatively preserved in liver failure."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"The classic triad of Wernicke encephalopathy consists of confusion, ataxia and which other sign?", o:["Pinpoint pupils","Severe diarrhoea","Skin rash and fever","Ophthalmoplegia (eye movement abnormalities, nystagmus)"], a:3, e:"Wernicke encephalopathy from thiamine deficiency presents with confusion, gait ataxia and ophthalmoplegia, though the full triad is not always present.", rq:"Deficiency of which vitamin causes Wernicke encephalopathy?", ra:"Thiamine (vitamin B1)", re:"Chronic alcohol use causes poor intake and absorption of thiamine."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Why must thiamine be given before intravenous glucose to a malnourished alcohol-dependent patient?", o:["Glucose increases blood pressure dangerously","Giving glucose first can precipitate or worsen Wernicke encephalopathy","Thiamine makes glucose taste better","Glucose blocks thiamine absorption from the gut permanently"], a:1, e:"Glucose metabolism consumes thiamine, so a glucose load before thiamine can precipitate acute Wernicke encephalopathy in a deficient patient.", rq:"What is Korsakoff syndrome?", ra:"A chronic amnesic syndrome with confabulation after thiamine deficiency", re:"Korsakoff syndrome causes severe anterograde amnesia, often following untreated Wernicke encephalopathy."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient taking disulfiram drinks alcohol and develops flushing, throbbing headache, nausea, vomiting, sweating and hypotension. This is best explained by accumulation of which substance?", o:["Dopamine","Acetaldehyde","Methadone","Carbon dioxide only"], a:2, e:"Disulfiram blocks aldehyde dehydrogenase, so acetaldehyde accumulates after drinking and produces the unpleasant disulfiram-ethanol reaction.", rq:"For how long after stopping disulfiram can a reaction with alcohol still occur?", ra:"Up to about 14 days", re:"Enzyme recovery takes up to 2 weeks, so alcohol must be avoided during this period."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which combination is the classic triad of opioid intoxication?", o:["Dilated pupils, diarrhoea and lacrimation","Fever, rigidity and tremor","Hypertension, tachycardia and agitation","Pinpoint pupils, respiratory depression and decreased level of consciousness"], a:3, e:"Opioid intoxication presents with miosis, respiratory depression and coma; respiratory depression is the life-threatening feature.", rq:"What is the most dangerous effect of opioid overdose?", ra:"Respiratory depression leading to death", re:"Opioids suppress the brainstem respiratory centre in a dose-dependent manner."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which set of signs is typical of opioid withdrawal rather than intoxication?", o:["Pinpoint pupils and constipation","Dilated pupils, piloerection, lacrimation, rhinorrhoea and diarrhoea","Respiratory depression and coma","Euphoria and sedation"], a:1, e:"Opioid withdrawal causes dilated pupils, gooseflesh, tearing, runny nose, yawning, muscle aches, vomiting and diarrhoea; it is distressing but rarely life-threatening in adults.", rq:"When do heroin withdrawal symptoms usually peak?", ra:"At about 36 to 72 hours", re:"Short-acting opioid withdrawal begins within 6 to 12 hours and peaks at 1 to 3 days."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient is found unconscious with pinpoint pupils and slow breathing after a heroin overdose. Which drug should be given immediately?", o:["Methadone","Flumazenil","Naloxone","Disulfiram"], a:2, e:"Naloxone is a pure opioid antagonist that rapidly reverses respiratory depression in opioid overdose and may need repeated doses or infusion.", rq:"Why may naloxone need to be repeated after initial reversal?", ra:"Its duration is shorter than that of many opioids", re:"Naloxone lasts about 30 to 90 minutes, so re-sedation can occur with long-acting opioids."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about methadone maintenance treatment for opioid dependence is correct?", o:["It is a long-acting oral opioid that reduces craving and withdrawal in a supervised programme","It is an opioid antagonist that blocks all opioid effects","It is given only once and cures dependence permanently","It has no risk of dependence or overdose"], a:0, e:"Methadone is a long-acting full opioid agonist given daily under supervision to stabilise patients, reduce illicit use and retain them in treatment.", rq:"What is buprenorphine used for in opioid dependence?", ra:"Opioid substitution treatment as a partial agonist", re:"Buprenorphine has a ceiling effect on respiratory depression, making it safer in overdose."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which finding is most typical of cannabis intoxication?", o:["Pinpoint pupils and respiratory arrest","Severe hyperthermia and rigidity","Muscle wasting and lanugo hair","Red conjunctivae, increased appetite, euphoria and impaired short-term memory"], a:3, e:"Cannabis intoxication causes conjunctival injection, increased appetite, dry mouth, euphoria, impaired memory and coordination, and sometimes anxiety or paranoia.", rq:"Heavy adolescent cannabis use is associated with increased risk of which disorder?", ra:"Psychosis and schizophrenia in vulnerable individuals", re:"Early heavy use is linked to earlier onset of psychotic disorders in those at risk."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A smoker who stops nicotine abruptly is most likely to experience which withdrawal features?", o:["Irritability, craving, restlessness, poor concentration and increased appetite","Seizures and delirium in most cases","Pinpoint pupils and coma","Severe diarrhoea and dehydration"], a:1, e:"Nicotine withdrawal causes irritability, anxiety, craving, restlessness, low mood, poor concentration and increased appetite, peaking in the first week.", rq:"Name one form of nicotine replacement therapy.", ra:"Nicotine patch, gum or lozenge", re:"Nicotine replacement reduces withdrawal and roughly increases quit success."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Antisocial and borderline personality disorders belong to which personality disorder cluster?", o:["Cluster A, the odd and eccentric group","Cluster C, the anxious and fearful group","Cluster B, the dramatic, emotional and erratic group","They are not classified in any cluster"], a:2, e:"Cluster B includes antisocial, borderline, histrionic and narcissistic disorders; Cluster A is odd-eccentric and Cluster C is anxious-fearful.", rq:"Schizoid and paranoid personality disorders belong to which cluster?", ra:"Cluster A", re:"Cluster A disorders are characterised by odd, eccentric behaviour and social detachment."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which behaviour pattern is most characteristic of antisocial personality disorder?", o:["Persistent disregard for the rights of others, deceitfulness and lack of remorse","Excessive need to be cared for by others","Intense fear of abandonment with clinging behaviour","Perfectionism and rigid orderliness"], a:0, e:"Antisocial personality disorder involves a pervasive pattern since age 15 of violating others rights, lying, impulsivity, aggression and lack of remorse, in a person over 18.", rq:"What must be present before age 15 to support a diagnosis of antisocial personality disorder?", ra:"Conduct disorder", re:"Antisocial personality disorder requires evidence of conduct disorder with onset before 15 years."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A patient with borderline personality disorder praises one nurse and devalues another, creating conflict in the team. What is this defence mechanism called, and what is the best nursing response?", o:["Denial; ignore the behaviour completely","Projection; confront the patient aggressively","Regression; treat the patient like a child","Splitting; maintain consistent limits and communicate as one team"], a:3, e:"Splitting, seeing people as all good or all bad, is typical in borderline personality disorder; consistent limit setting and unified team communication reduce manipulation and conflict.", rq:"Which psychotherapy was developed specifically for borderline personality disorder?", ra:"Dialectical behaviour therapy (DBT)", re:"DBT teaches emotion regulation, distress tolerance and interpersonal skills and reduces self-harm."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which finding is most characteristic of anorexia nervosa?", o:["Recurrent binge eating with normal weight and no body image concern","Significantly low body weight, intense fear of gaining weight and amenorrhoea","Eating only at night with weight gain","Vomiting after meals with enlarged parotid glands and normal weight"], a:1, e:"Anorexia nervosa presents with restriction leading to significantly low weight, intense fear of fatness, body image distortion, amenorrhoea, bradycardia, hypotension and lanugo hair.", rq:"What is a dangerous cardiac finding in severe anorexia nervosa?", ra:"Bradycardia with hypotension and risk of arrhythmia", re:"Starvation causes cardiac muscle loss, bradycardia and electrolyte-related arrhythmia risk."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A severely malnourished patient with anorexia nervosa starts feeding. The nurse must monitor closely for refeeding syndrome, whose hallmark electrolyte abnormality is which one?", o:["High serum phosphate","Low serum calcium only","Low serum phosphate (hypophosphataemia)","High serum potassium in all cases"], a:2, e:"Refeeding syndrome is marked by falling phosphate, potassium and magnesium after feeding restarts, which can cause cardiac failure; feeding must start low and increase slowly with monitoring.", rq:"How should feeding be started in a patient at high risk of refeeding syndrome?", ra:"Start low, go slow, with electrolyte monitoring and replacement", re:"Gradual calorie introduction with thiamine and electrolyte correction reduces refeeding complications."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which set of findings is most typical of bulimia nervosa?", o:["Binge eating with self-induced vomiting, dental erosion, parotid swelling and hypokalaemia, usually at normal weight","Severe weight loss with lanugo and amenorrhoea in all cases","Eating non-food substances such as clay","Complete refusal of all food and fluids"], a:0, e:"Bulimia nervosa involves recurrent binge eating with compensatory vomiting or laxative use, usually at normal weight, causing dental erosion, Russell sign on knuckles and low potassium.", rq:"What is Russell sign in bulimia nervosa?", ra:"Calluses or scars on the knuckles from inducing vomiting", re:"Repeated contact of the knuckles with the teeth during self-induced vomiting causes Russell sign."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which advice is correct sleep hygiene for a patient with insomnia?", o:["Take long daytime naps to catch up on sleep","Drink coffee or tea late in the evening","Use the bed for studying, eating and watching television","Keep a regular sleep and wake time, avoid caffeine and screens before bed, and use the bed only for sleep"], a:3, e:"Good sleep hygiene includes fixed sleep-wake times, avoiding caffeine, alcohol and screens before bed, daytime exercise and reserving the bed for sleep.", rq:"Which class of hypnotic drug should generally be used only short term for insomnia?", ra:"Benzodiazepines and related Z-drugs", re:"Long-term hypnotic use causes tolerance, dependence and rebound insomnia."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A young adult has irresistible daytime sleep attacks, sudden loss of muscle tone when laughing, and vivid dream-like experiences on falling asleep. The most likely diagnosis is which disorder?", o:["Insomnia disorder","Sleep apnoea only","Restless legs syndrome","Narcolepsy"], a:3, e:"Narcolepsy causes excessive daytime sleepiness with sleep attacks, cataplexy triggered by emotion, sleep paralysis and hypnagogic hallucinations.", rq:"What is cataplexy?", ra:"Sudden brief loss of muscle tone triggered by strong emotion, with consciousness preserved", re:"Cataplexy is the most specific symptom of narcolepsy type 1."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which feature best distinguishes gambling disorder from ordinary social gambling?", o:["Gambling only once a year with friends","Continued gambling despite losses, chasing losses, lying about gambling and jeopardising work or relationships","Winning money on the first attempt","Gambling only with very small amounts and stopping easily"], a:1, e:"Gambling disorder is a behavioural addiction with loss of control, chasing losses, preoccupation, lying and continued gambling despite serious harm, similar in pattern to substance dependence.", rq:"Internet gaming disorder shares which core feature with gambling disorder?", ra:"Loss of control and continued use despite harm", re:"Behavioural addictions involve craving, impaired control and persistence despite negative consequences."},
+    /* ---------- Child & Geriatric Psychiatry, Community Mental Health (25) ---------- */
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is an early sign of autism spectrum disorder in a toddler?", o:["Excessive pointing to share interest with others","Lack of joint attention, poor eye contact and delayed speech","Early fluent speech with advanced vocabulary","Strong imaginative play with peers from infancy"], a:1, e:"Autism typically appears before 3 years with impaired social communication, lack of joint attention and pointing, poor eye contact, delayed speech and repetitive behaviours.", rq:"What is a repetitive behaviour seen in autism?", ra:"Hand flapping, rocking or insistence on sameness and fixed routines", re:"Restricted, repetitive patterns of behaviour are a core diagnostic feature of autism spectrum disorder."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"What is the most appropriate nursing care for a child with autism spectrum disorder?", o:["Change the child's routine frequently to improve flexibility","Force prolonged eye contact during every interaction","Use short, clear communication and maintain a structured, predictable routine","Keep the child in complete isolation from other children"], a:2, e:"Children with autism cope best with a structured, predictable routine, simple clear language, visual cues and gradual introduction of change, which reduce anxiety.", rq:"Why should changes be introduced gradually in autism care?", ra:"Because insistence on sameness makes sudden change distressing and may trigger behavioural outbursts", re:"Resistance to change is a core feature, so transitions should be prepared and gradual."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which triad of features is characteristic of attention deficit hyperactivity disorder (ADHD)?", o:["Inattention, hyperactivity and impulsivity","Delusions, hallucinations and thought disorder","Low mood, anhedonia and psychomotor retardation","Repetitive rituals, obsessions and compulsions"], a:0, e:"ADHD is defined by a persistent pattern of inattention, hyperactivity and impulsivity that interferes with functioning at home and school, usually beginning before 12 years.", rq:"For how long should ADHD symptoms be present for diagnosis?", ra:"At least 6 months, in two or more settings such as home and school", re:"DSM-5 requires 6 months of symptoms present across settings with onset before age 12."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A child on methylphenidate for ADHD should be monitored mainly for which side effects?", o:["Weight gain and excessive sedation","Urinary retention and constipation","Hair loss and hypothyroidism","Appetite suppression, insomnia and slowed growth"], a:3, e:"Methylphenidate is a stimulant that commonly causes loss of appetite, weight loss, insomnia and growth slowing, so it is given in the morning and height and weight are monitored.", rq:"Why is methylphenidate given in the morning rather than at night?", ra:"Because its stimulant effect can cause insomnia if given late in the day", re:"Morning dosing also covers school hours when attention is most needed."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which school guidance is most helpful for a child with ADHD?", o:["Long unstructured homework sessions without breaks","Punishing the child for every episode of restlessness","Seating away from distractions, short tasks and frequent breaks with positive reinforcement","Removing the child from all group activities permanently"], a:2, e:"Children with ADHD learn best with a structured routine, minimal distractions, brief divided tasks, frequent breaks and consistent positive reinforcement for desired behaviour.", rq:"What behavioural technique is most used in ADHD management?", ra:"Behaviour therapy with token economy and positive reinforcement", re:"Reward-based behaviour modification improves attention and self-control alongside medication."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"A person with an IQ of 40 is classified as having which level of intellectual disability?", o:["Mild intellectual disability","Moderate intellectual disability","Severe intellectual disability","Profound intellectual disability"], a:1, e:"By IQ, intellectual disability is mild 50-69, moderate 35-49, severe 20-34 and profound below 20, so an IQ of 40 is moderate.", rq:"What IQ range indicates mild intellectual disability?", ra:"IQ 50-69", re:"People with mild intellectual disability can usually learn academic skills up to about primary level and live semi-independently."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which statement about intellectual disability is correct?", o:["Down syndrome is a common genetic cause of intellectual disability","Intellectual disability always develops after the age of 18 years","Vaccination is a proven cause of intellectual disability","Intellectual disability can be cured completely with stimulant drugs"], a:0, e:"Down syndrome (trisomy 21) is the commonest genetic cause; other causes include congenital infections, birth asphyxia, meningitis, hypothyroidism and fetal alcohol exposure, with onset before 18 years.", rq:"Which preventable cause of intellectual disability is screened for in newborns?", ra:"Congenital hypothyroidism", re:"Early thyroxine treatment after newborn screening prevents intellectual disability from congenital hypothyroidism."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which behaviour pattern best describes conduct disorder in an adolescent?", o:["Occasional lying to avoid homework only","Repetitive hand washing and checking rituals","Fearfulness and avoidance of all social contact","Repetitive violation of others' rights, aggression, stealing and rule breaking"], a:3, e:"Conduct disorder is a repetitive, persistent pattern of antisocial behaviour violating the basic rights of others or major social norms, including aggression, property destruction, deceit and theft.", rq:"Conduct disorder in childhood increases the risk of which adult disorder?", ra:"Antisocial personality disorder", re:"A significant proportion of children with conduct disorder develop antisocial personality disorder in adulthood."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Enuresis is diagnosed when involuntary voiding of urine occurs repeatedly after which age?", o:["After 2 years of age","After 3 years of age","After 5 years of age","After 10 years of age"], a:2, e:"Enuresis is repeated involuntary (or intentional) voiding into bed or clothes after age 5 years, when bladder control is expected; organic causes such as urinary tract infection and diabetes must first be excluded.", rq:"Which behavioural device is most effective for nocturnal enuresis?", ra:"The bell-and-pad (enuresis alarm) conditioning device", re:"The alarm conditions the child to wake to bladder fullness and has the best long-term success rate."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"What is the earliest and most characteristic feature of Alzheimer's disease?", o:["Progressive impairment of recent (short-term) memory","Sudden loss of consciousness","Complete paralysis of the limbs","Acute fluctuating confusion over hours"], a:0, e:"Alzheimer's disease begins insidiously with progressive loss of recent memory, followed by language difficulty, disorientation, impaired judgement and personality change.", rq:"Which neurotransmitter deficit is most linked to Alzheimer's disease?", ra:"Acetylcholine deficiency", re:"Loss of cholinergic neurons underlies memory failure, so cholinesterase inhibitors like donepezil are used."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In the middle stage of Alzheimer's disease, the patient typically shows which feature?", o:["Only mild forgetfulness with full independence","Increasing confusion, wandering, and need for help with activities of daily living","Complete recovery of memory with treatment","Total bedridden state with no speech at all"], a:1, e:"In the middle (moderate) stage, memory loss worsens, the patient becomes disoriented, wanders, has language and personality problems and needs supervision and help with daily activities; the late stage brings total dependence.", rq:"What happens in the final stage of Alzheimer's disease?", ra:"The patient becomes totally dependent, bedridden, incontinent and loses speech", re:"End-stage dementia involves loss of all self-care abilities and high risk of infection and death."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which safety measure is most important when nursing a patient with dementia at home?", o:["Allowing free unsupervised access to medicines and gas stove","Restraining the patient in bed throughout the day","Changing caregivers and rooms daily to stimulate memory","Keeping a regular routine, removing hazards and supervising to prevent wandering and falls"], a:3, e:"Dementia care emphasises a familiar routine, a safe hazard-free environment, supervision against wandering, falls, burns and accidental poisoning, plus orientation cues and adequate nutrition.", rq:"Why should a dementia patient wear an identification bracelet?", ra:"To help safe return if the patient wanders away and gets lost", re:"Wandering with disorientation is common, so identification and a recent photograph aid recovery."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which feature best differentiates delirium from dementia?", o:["Delirium has an acute onset with fluctuating, clouded consciousness","Dementia has an acute onset over a few hours","Delirium always has a clear, alert level of consciousness","Dementia is always fully reversible with antibiotics"], a:0, e:"Delirium develops acutely over hours to days with clouded, fluctuating consciousness and inattention, whereas dementia is chronic, insidious and progressive with clear consciousness until late stages.", rq:"Is delirium reversible?", ra:"Yes, usually reversible when the underlying cause is treated", re:"Delirium results from an acute medical cause, so correcting it usually restores cognition."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"What is the first priority in the management of a patient with delirium?", o:["Starting long-term antipsychotic therapy","Discharging the patient home immediately","Identifying and treating the underlying cause such as infection, dehydration or drug toxicity","Placing the patient in a dark, isolated room"], a:2, e:"Delirium is a medical emergency caused by conditions like urinary infection, dehydration, electrolyte imbalance, fever or drugs; finding and treating the cause, with hydration and a calm, well-lit, supervised environment, is the priority.", rq:"Which is a common cause of delirium in an elderly hospitalised patient?", ra:"Urinary tract infection (also dehydration and electrolyte imbalance)", re:"Infections and metabolic disturbances are the commonest precipitants of delirium in old age."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Depression in an elderly person most often presents with which atypical feature?", o:["Open expression of sadness as the only complaint","Visual hallucinations with euphoria","Grandiosity and decreased need for sleep","Multiple somatic complaints, anxiety and memory complaints rather than stated low mood"], a:3, e:"Elderly depression often presents with somatic complaints, hypochondriasis, anxiety, irritability and subjective memory problems, and may be mistaken for dementia (pseudodementia).", rq:"What is pseudodementia?", ra:"Cognitive impairment caused by depression that improves when depression is treated", re:"Unlike true dementia, the cognitive deficit of pseudodementia reverses with antidepressant treatment."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which elderly patient is at the highest risk of suicide?", o:["A socially active elderly woman with no illness","An elderly widowed man with chronic painful illness, living alone, with a previous suicide attempt","An elderly man whose spouse and children live with him","An elderly woman attending regular community groups"], a:1, e:"Suicide risk in old age is highest in men, the widowed or socially isolated, those with chronic painful illness, depression, alcohol use and especially a previous attempt, which is the strongest single predictor.", rq:"Is it safe to ask a patient directly about suicidal thoughts?", ra:"Yes, direct enquiry does not increase risk and helps assessment and prevention", re:"Asking about suicidal ideas opens communication and allows timely intervention."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is a core principle of community mental health care?", o:["Mental health care should be provided only in large mental hospitals","Families should be excluded from the care of mentally ill persons","Care should be accessible, integrated into primary health care and provided in the least restrictive community setting","Treatment should focus only on medicines, not rehabilitation"], a:2, e:"Community mental health emphasises accessible, affordable, decentralised care integrated with general and primary health services, continuity of care, family and community participation and the least restrictive setting.", rq:"What does deinstitutionalisation mean?", ra:"Shifting care from large mental hospitals to community-based services", re:"Deinstitutionalisation reduces stigma and helps patients live and rehabilitate within their own communities."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Mental health education and stress-management training given to school children is an example of which level of prevention?", o:["Primary prevention","Secondary prevention","Tertiary prevention","Quaternary prevention"], a:0, e:"Primary prevention acts before illness occurs to reduce incidence, for example mental health education, parenting skills, stress management, and prevention of substance abuse and birth injuries.", rq:"What is the goal of primary prevention in mental health?", ra:"To reduce the incidence of mental disorders by removing causes and strengthening coping", re:"Primary prevention targets the whole population or at-risk groups before disease develops."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Screening school children to detect emotional problems early and referring them for prompt treatment is an example of which level of prevention?", o:["Primary prevention","Secondary prevention","Tertiary prevention","Rehabilitative prevention only"], a:1, e:"Secondary prevention means early detection and prompt treatment to shorten the duration of illness, such as screening, early diagnosis at health facilities and timely referral.", rq:"What is the main aim of secondary prevention?", ra:"Early case detection and prompt, adequate treatment", re:"Early treatment improves prognosis and prevents the disorder becoming chronic."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Vocational rehabilitation of a patient recovering from chronic schizophrenia to prevent disability and relapse is an example of which level of prevention?", o:["Primary prevention","Secondary prevention","Tertiary prevention","Primordial prevention"], a:2, e:"Tertiary prevention reduces disability and handicap from established illness through rehabilitation, relapse prevention, social skills and vocational training and community reintegration.", rq:"What does tertiary prevention mainly limit?", ra:"Disability, chronicity and handicap from an established disorder", re:"It aims to restore functioning and quality of life despite residual illness."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Death of a spouse, loss of a job or a natural disaster typically precipitates which type of crisis?", o:["Maturational (developmental) crisis","Psychotic crisis","Adventitious crisis only from war","Situational crisis"], a:3, e:"A situational crisis arises from external, often unexpected events such as bereavement, job loss, divorce or disaster, whereas a maturational crisis occurs at normal developmental transitions like adolescence, marriage or retirement.", rq:"Give an example of a maturational crisis.", ra:"Adolescence, marriage, parenthood or retirement", re:"Maturational crises are predictable transitions requiring new coping skills."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"What is the first step in crisis intervention?", o:["Giving long-term psychotherapy for childhood conflicts","Rapid assessment of the crisis, the person's perception of the event, supports and coping, and ensuring safety","Advising the person to forget the event immediately","Hospitalising every person in crisis routinely"], a:1, e:"Crisis intervention is short-term and goal-oriented: first assess the precipitating event, perception, support systems, coping mechanisms and any risk of harm, ensure safety, then plan and mobilise supports and follow up.", rq:"How long does a crisis state usually last?", ra:"About 4 to 6 weeks, during which the person is most open to help", re:"Crisis is self-limiting, and timely intervention in this window restores equilibrium effectively."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which facility provides supervised work training for rehabilitated psychiatric patients to develop vocational skills?", o:["Sheltered workshop","Acute admission ward","De-addiction centre","Child guidance clinic"], a:0, e:"A sheltered workshop offers protected, supervised employment and vocational training for recovering patients, while day care centres provide daytime structured activities, social skills and occupational therapy as part of psychiatric rehabilitation.", rq:"What is the overall goal of psychiatric rehabilitation?", ra:"To restore the patient to the best possible level of functioning and community reintegration", re:"Rehabilitation targets social, vocational and independent-living skills, not just symptom control."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"In Nepal's community mental health programme, what is a key role of the nurse during a home visit to a patient with schizophrenia?", o:["Stopping the patient's medicine if he appears improved","Keeping the diagnosis secret from the family at all times","Assessing symptoms and drug compliance, educating the family, and referring relapsing patients to the health facility","Advising the family to keep the patient chained at home"], a:2, e:"The community psychiatric nurse does case finding, home visits, follow-up of drug compliance and side effects, family psychoeducation, stigma reduction, record keeping and timely referral, with services integrated into primary health care.", rq:"Why is family psychoeducation important in community psychiatry?", ra:"It improves drug compliance and reduces relapse and expressed emotion in the family", re:"Informed, supportive families are the main caregivers in the community setting."},
+    {s:"Behavioural Science & Psychiatric Nursing", q:"Which is an effective community-level strategy for suicide prevention?", o:["Publicising detailed methods of suicide in the media","Punishing families of persons who attempt suicide","Ignoring people who talk about suicide","Training community gatekeepers to recognise warning signs and restricting access to means such as pesticides"], a:3, e:"Community suicide prevention includes gatekeeper training for teachers, health workers and community leaders, early identification and referral, restricting access to lethal means like pesticides, responsible media reporting and support for survivors and families.", rq:"What is the most common method of suicide in rural Nepal?", ra:"Pesticide (organophosphate) poisoning, followed by hanging", re:"Safe storage and restricted sale of pesticides is therefore a key preventive measure in Nepal."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Psychiatric Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

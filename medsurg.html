@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Medical-Surgical Nursing (Adult &amp; Geriatric) — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Medical-Surgical Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Adult &amp; Geriatric Nursing (Medical-Surgical) · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Medical-Surgical (Adult &amp; Geriatric) Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>System-wise distribution</h2>
+          <table class="dist">
+            <tr><th>System / Topic</th><th>Questions</th></tr>
+            <tr><td>Cardiovascular Nursing</td><td>25</td></tr>
+            <tr><td>Respiratory Nursing</td><td>25</td></tr>
+            <tr><td>Gastrointestinal & Hepatobiliary Nursing</td><td>25</td></tr>
+            <tr><td>Endocrine & Metabolic Nursing</td><td>25</td></tr>
+            <tr><td>Renal, Fluids & Electrolytes</td><td>25</td></tr>
+            <tr><td>Neurological & Musculoskeletal Nursing</td><td>25</td></tr>
+            <tr><td>Perioperative, Burns, Shock & Oncology</td><td>25</td></tr>
+            <tr><td>Geriatric, Haematology, Infectious & Special Senses</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Medical-Surgical Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Medical-Surgical Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Medical-Surgical (Adult & Geriatric) Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Cardiovascular Nursing (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A blood pressure of 150/95 mmHg recorded on two separate occasions in an adult is classified as:", o:["Normal blood pressure","Prehypertension","Hypertension","Hypotension"], a:2, e:"Blood pressure persistently at or above 140/90 mmHg is hypertension; normal adult BP is below 120/80 mmHg, and values in between are raised/prehypertension depending on the guideline used.", rq:"The most common type of hypertension, with no identifiable cause, is:", ra:"Primary (essential) hypertension", re:"About 90-95% of hypertension is primary; secondary hypertension results from causes such as renal disease or endocrine disorders."},
+    {s:"Adult & Geriatric Nursing", q:"The classic triad of symptoms in myocardial infarction is best described as:", o:["Crushing central chest pain radiating to the left arm or jaw, sweating and breathlessness","Sharp pain increased on inspiration","Palpitation, tremor and weight loss","Fever, cough and chest pain"], a:0, e:"MI typically presents with severe, crushing, central or retrosternal chest pain radiating to the left arm, neck or jaw, lasting more than 20-30 minutes, with sweating, nausea and dyspnoea, and it is not relieved by rest.", rq:"The cardiac biomarker of choice for diagnosing myocardial infarction is:", ra:"Troponin I/T", re:"Troponin is highly specific to cardiac muscle, rises within 3-6 hours of MI, peaks at about 24 hours and remains elevated for 7-10 days."},
+    {s:"Adult & Geriatric Nursing", q:"On an ECG, the hallmark finding of acute ST-elevation myocardial infarction (STEMI) is:", o:["ST-segment elevation in contiguous leads","Absent P waves","Prolonged PR interval","ST-segment depression"], a:0, e:"STEMI shows ST-segment elevation of 1 mm or more in two or more contiguous leads, reflecting transmural myocardial injury that needs urgent reperfusion by thrombolysis or PCI.", rq:"The ECG change seen in myocardial ischaemia (angina) is usually:", ra:"ST-segment depression and/or T-wave inversion", re:"Subendocardial ischaemia produces ST depression and inverted T waves, which typically reverse when the ischaemia resolves."},
+    {s:"Adult & Geriatric Nursing", q:"Thrombolytic therapy for acute myocardial infarction is most effective when given within:", o:["30 minutes to 6 hours of symptom onset","24-48 hours of symptom onset","1 week of symptom onset","Any time after 72 hours"], a:0, e:"Thrombolytics such as streptokinase work best within the first 6 hours (ideally within 1 hour, the 'golden hour') of chest pain onset, and are generally not given after 12-24 hours.", rq:"Before giving streptokinase, the nurse must mainly assess the patient for:", ra:"Bleeding risk and recent surgery/stroke", re:"Thrombolytics dissolve clots everywhere, so active bleeding, recent surgery, recent stroke or severe uncontrolled hypertension are contraindications."},
+    {s:"Adult & Geriatric Nursing", q:"The most common complication and cause of death in the first few hours after myocardial infarction is:", o:["Ventricular arrhythmia (ventricular fibrillation)","Heart block","Pericarditis","Cardiac rupture"], a:0, e:"Ventricular fibrillation and other lethal arrhythmias are the commonest cause of death in the early hours after MI, which is why continuous ECG monitoring and early defibrillation are priorities.", rq:"The drug of choice for symptomatic bradycardia after MI is:", ra:"Atropine sulphate", re:"Atropine blocks vagal action and increases heart rate; it is the first-line drug for symptomatic sinus bradycardia."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with left-sided heart failure most characteristically presents with:", o:["Weight gain with pitting oedema of the feet","Raised JVP and ankle oedema","Dyspnoea, orthopnoea and paroxysmal nocturnal dyspnoea","Hepatomegaly and ascites"], a:2, e:"Left ventricular failure causes pulmonary congestion, giving dyspnoea on exertion, orthopnoea, PND and pink frothy sputum in acute pulmonary oedema; right-sided failure gives systemic venous congestion (raised JVP, liver enlargement, dependent oedema).", rq:"Paroxysmal nocturnal dyspnoea is relieved by:", ra:"Sitting upright", re:"Sitting up with legs dependent reduces venous return and pulmonary congestion, easing the sudden night-time breathlessness."},
+    {s:"Adult & Geriatric Nursing", q:"Before administering digoxin, the nurse must check the patient's:", o:["Temperature","Respiratory rate","Apical pulse for one full minute","Blood glucose"], a:2, e:"Digoxin slows the heart and can cause bradycardia and arrhythmias, so the apical pulse is counted for one full minute and the dose is withheld if the rate is below 60/min in an adult.", rq:"Early signs of digoxin toxicity include:", ra:"Anorexia, nausea, vomiting and visual disturbances", re:"Digoxin toxicity commonly presents with GI upset and yellow-green visual changes, and is worsened by hypokalaemia."},
+    {s:"Adult & Geriatric Nursing", q:"The first-line diuretic used to relieve acute pulmonary oedema in heart failure is:", o:["Spironolactone","Hydrochlorothiazide","Frusemide (furosemide)","Mannitol"], a:2, e:"Frusemide is a potent loop diuretic given IV in acute pulmonary oedema; it rapidly removes fluid and also causes venodilation, reducing preload within minutes.", rq:"A patient on long-term frusemide therapy is most at risk of:", ra:"Hypokalaemia", re:"Loop diuretics waste potassium in the urine, so serum potassium is monitored and potassium-rich food or supplements are advised."},
+    {s:"Adult & Geriatric Nursing", q:"Angina pectoris pain is characteristically:", o:["Pain localised to a fingertip area","Sharp, stabbing and pleuritic","Crushing or squeezing retrosternal pain precipitated by exertion and relieved by rest and nitroglycerine","Continuous pain lasting several days"], a:2, e:"Stable angina is a squeezing retrosternal discomfort brought on by exertion, cold or emotion, lasting 3-5 minutes and relieved by rest or sublingual glyceryl trinitrate (GTN).", rq:"Sublingual GTN may be repeated at intervals of:", ra:"Every 5 minutes, up to 3 doses", re:"GTN dilates coronary and systemic veins; if pain persists after 3 doses over 15 minutes, MI must be suspected and emergency help sought."},
+    {s:"Adult & Geriatric Nursing", q:"A patient returns after cardiac catheterisation via the femoral artery. The most important nursing action is to:", o:["Give a full diet immediately","Remove the pressure dressing after 30 minutes","Encourage early ambulation","Check the puncture site for bleeding/haematoma and assess distal pulses"], a:3, e:"After femoral catheterisation the patient lies flat with the leg straight for several hours while the nurse watches for bleeding or haematoma at the site and checks peripheral pulses and limb colour/temperature for ischaemia.", rq:"After cardiac catheterisation, the patient is encouraged to drink plenty of fluids to:", ra:"Flush out the contrast dye and protect the kidneys", re:"Hydration speeds excretion of the nephrotoxic contrast medium and helps prevent contrast-induced renal impairment."},
+    {s:"Adult & Geriatric Nursing", q:"Rheumatic heart disease most commonly damages which valve?", o:["Aortic valve","Pulmonary valve","Tricuspid valve","Mitral valve"], a:3, e:"Acute rheumatic fever following group A streptococcal throat infection most often scars the mitral valve, producing mitral stenosis, the commonest lesion of rheumatic heart disease.", rq:"Rheumatic fever occurs as a complication of infection with:", ra:"Group A beta-haemolytic Streptococcus", re:"An untreated streptococcal sore throat can trigger the autoimmune reaction of rheumatic fever about 2-3 weeks later."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with mitral stenosis typically presents with:", o:["Dyspnoea, haemoptysis and a mid-diastolic murmur","Bounding pulse and wide pulse pressure","Angina and syncope only","Painless jaundice"], a:0, e:"Mitral stenosis raises left atrial and pulmonary pressures, causing exertional dyspnoea, orthopnoea, pink frothy or blood-stained sputum and a low-pitched mid-diastolic murmur at the apex; atrial fibrillation is a common complication.", rq:"The 'water-hammer' (collapsing) pulse is a feature of:", ra:"Aortic regurgitation", re:"Aortic incompetence gives a rapidly rising and collapsing pulse with a wide pulse pressure due to diastolic run-off back into the ventricle."},
+    {s:"Adult & Geriatric Nursing", q:"Infective endocarditis is best confirmed by:", o:["ECG","Echocardiography alone without cultures","Chest X-ray","Repeated positive blood cultures"], a:3, e:"Diagnosis of infective endocarditis rests on isolating the organism from two or more blood culture sets taken before antibiotics, together with echocardiographic evidence of vegetations (Duke criteria).", rq:"Painful red nodules on the finger pads in endocarditis are called:", ra:"Osler's nodes", re:"Osler's nodes are painful immune-complex lesions of the fingertips, whereas painless Janeway lesions appear on the palms and soles."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with acute pericarditis typically describes chest pain that is:", o:["Radiating to the back with sweating","Present only during exercise","Relieved by lying flat","Sharp, worse on inspiration and lying down, and relieved by sitting forward"], a:3, e:"Pericarditic pain is sharp and pleuritic, worsens on deep breathing and lying supine, and characteristically eases when the patient sits up and leans forward; a pericardial friction rub may be heard.", rq:"The most serious complication of pericarditis with effusion is:", ra:"Cardiac tamponade", re:"Rapid fluid accumulation compresses the heart, causing falling BP, raised JVP and muffled heart sounds (Beck's triad) — an emergency treated by pericardiocentesis."},
+    {s:"Adult & Geriatric Nursing", q:"Atrial fibrillation on an ECG is identified by:", o:["Wide QRS complexes in a run","PR interval longer than 0.20 seconds","Regular rhythm with saw-tooth flutter waves","Irregularly irregular pulse with absent P waves"], a:3, e:"In AF the atria fibrillate chaotically, so P waves are absent and the ventricular response is irregularly irregular; rate control and anticoagulation to prevent embolic stroke are mainstays of care.", rq:"A first-degree heart block is defined by a PR interval of more than:", ra:"0.20 seconds", re:"Normal PR interval is 0.12-0.20 seconds; uniform prolongation beyond 0.20 seconds with every impulse still conducted is first-degree block."},
+    {s:"Adult & Geriatric Nursing", q:"The most common cause of cardiogenic shock is:", o:["Sepsis","Anaphylaxis","Severe bleeding","Extensive myocardial infarction"], a:3, e:"Cardiogenic shock results from pump failure, most often after a large MI destroying a major portion of the left ventricle, and presents with hypotension, cold clammy skin, oliguria and altered mentation.", rq:"The earliest sign of shock the nurse can detect is:", ra:"Restlessness with tachycardia and narrowed pulse pressure", re:"Compensatory sympathetic activity causes anxiety/restlessness and a rising heart rate before the blood pressure actually falls."},
+    {s:"Adult & Geriatric Nursing", q:"Deep vein thrombosis (DVT) is suggested by:", o:["Bilateral symmetrical leg swelling","Unilateral calf pain, swelling and warmth with a positive Homans' sign","Pale, cold foot with absent pulse","Intermittent claudication on walking"], a:1, e:"DVT classically causes unilateral calf pain and tenderness, swelling, warmth and redness of one leg; the feared complication is pulmonary embolism when the clot dislodges.", rq:"Virchow's triad for thrombosis consists of venous stasis, endothelial injury and:", ra:"Hypercoagulability of blood", re:"These three factors — stasis, vessel wall damage and increased clotting tendency — together predispose to venous thromboembolism."},
+    {s:"Adult & Geriatric Nursing", q:"A patient receiving IV heparin therapy is monitored by:", o:["Prothrombin time (PT/INR)","Activated partial thromboplastin time (APTT)","Bleeding time","Platelet count only"], a:1, e:"Unfractionated heparin effect is monitored with the APTT, kept at about 1.5-2.5 times the control value; warfarin therapy is monitored with PT/INR instead.", rq:"The antidote for heparin overdose is:", ra:"Protamine sulphate", re:"Protamine sulphate binds and neutralises heparin; the antidote for warfarin is vitamin K (with fresh frozen plasma if bleeding is severe)."},
+    {s:"Adult & Geriatric Nursing", q:"For a patient on warfarin, the therapeutic INR range for most conditions such as DVT or atrial fibrillation is:", o:["0.9-1.2","1.5-2.0","2.0-3.0","4.0-5.0"], a:2, e:"An INR of 2.0-3.0 is therapeutic for DVT, pulmonary embolism and atrial fibrillation; higher ranges (2.5-3.5) are used for mechanical heart valves, and values above range increase bleeding risk.", rq:"A patient on warfarin should be taught to report immediately:", ra:"Unusual bleeding — haematuria, gum bleeding, black stools or bruising", re:"Warfarin impairs clotting factor synthesis, so any sign of bleeding needs prompt review of the INR and dose."},
+    {s:"Adult & Geriatric Nursing", q:"After coronary artery bypass graft (CABG) surgery, the nurse's priority assessment includes:", o:["Chest drainage, cardiac rhythm and signs of bleeding/tamponade","Bowel sounds only","Pupil reactions","Range of joint movements"], a:0, e:"Post-CABG care focuses on haemodynamics, continuous ECG for arrhythmias, chest drain volume (sudden excess or abrupt stoppage may signal bleeding or tamponade), temperature and graft-site (leg/arm) circulation.", rq:"The conduit most commonly used for CABG is the:", ra:"Great (long) saphenous vein", re:"The saphenous vein is easily harvested and long enough for multiple grafts; the internal mammary artery is preferred for the LAD because of better long-term patency."},
+    {s:"Adult & Geriatric Nursing", q:"Following percutaneous transluminal coronary angioplasty (PTCA) with stent placement, the patient is prescribed dual antiplatelet therapy mainly to prevent:", o:["Hypertension","Stent thrombosis","Heart block","Pericarditis"], a:1, e:"Aspirin plus a second antiplatelet drug such as clopidogrel prevents platelet aggregation on the new stent; stopping them early is the commonest cause of life-threatening stent thrombosis.", rq:"The access site most commonly used for coronary angioplasty nowadays is the:", ra:"Radial artery", re:"Radial access bleeds less and allows earlier mobilisation than femoral access, though femoral access is still used for complex procedures."},
+    {s:"Adult & Geriatric Nursing", q:"Intermittent claudication, the hallmark symptom of peripheral arterial disease, is:", o:["Constant burning pain at rest","Cramping leg pain on walking that is relieved by rest","Pain only at night in bed","Swelling of both ankles"], a:1, e:"Claudication is reproducible cramp-like calf pain during exercise caused by inadequate arterial supply, easing within minutes of rest; rest pain signals critical limb ischaemia.", rq:"Buerger's disease (thromboangiitis obliterans) is strongly associated with:", ra:"Heavy tobacco smoking in young men", re:"Buerger's disease affects small and medium vessels of the limbs in young male smokers, and stopping tobacco is the single most important treatment."},
+    {s:"Adult & Geriatric Nursing", q:"A patient suddenly develops severe tearing chest pain radiating to the back with unequal pulses in the arms. The nurse should suspect:", o:["Angina pectoris","Aortic dissection/aneurysm rupture","Gastro-oesophageal reflux","Costochondritis"], a:1, e:"Aortic dissection classically causes abrupt, severe 'tearing' pain radiating to the back, with pulse/BP differences between limbs; it is a surgical emergency with high mortality.", rq:"The most important modifiable risk factor for abdominal aortic aneurysm is:", ra:"Smoking (with hypertension and atherosclerosis)", re:"Atherosclerosis, smoking and uncontrolled hypertension weaken the aortic wall; a pulsatile abdominal mass may be palpable in a thin patient."},
+    {s:"Adult & Geriatric Nursing", q:"In a patient with heart failure, daily weight monitoring is advised because a sudden weight gain indicates:", o:["Improved appetite","Fluid retention and worsening failure","Muscle building","Dehydration"], a:1, e:"A gain of about 1-1.5 kg in a day (or 2 kg in a week) reflects retained fluid rather than fat and is an early warning of decompensating heart failure needing review.", rq:"A low-salt diet is advised in heart failure because sodium causes:", ra:"Water retention, increasing preload and workload of the heart", re:"Sodium holds water in the circulation, worsening congestion and oedema, so salt restriction and fluid balance charts are standard care."},
+    {s:"Adult & Geriatric Nursing", q:"The drug morphine is given in acute myocardial infarction primarily to:", o:["Dissolve the clot","Relieve pain and anxiety and reduce preload","Raise the blood pressure","Slow digestion"], a:1, e:"Morphine relieves the severe pain and anxiety of MI and, through venodilation, reduces preload and myocardial oxygen demand; it is part of early MI management (oxygen only if saturation is low, GTN, aspirin).", rq:"The first drug given to a patient with suspected MI (if not allergic) is:", ra:"Aspirin 300 mg chewed", re:"Chewing aspirin rapidly inhibits platelet aggregation, limiting thrombus growth, and it should be given as early as possible in suspected acute coronary syndrome."},
+    /* ---------- Respiratory Nursing (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"Which condition is characterised by permanent abnormal dilatation of the airways distal to the terminal bronchioles with destruction of alveolar walls, without obvious fibrosis?", o:["Emphysema","Chronic bronchitis","Bronchiectasis","Asthma"], a:0, e:"Emphysema involves destruction of alveolar walls and loss of elastic recoil, causing air trapping and a barrel-shaped chest. Chronic bronchitis is defined by productive cough for at least 3 months in 2 consecutive years.", rq:"A patient with COPD who is predominantly a 'pink puffer' most likely has which condition?", ra:"Emphysema", re:"'Pink puffers' are thin, breathless emphysema patients who maintain near-normal blood gases by hyperventilating, unlike the cyanosed 'blue bloaters' of chronic bronchitis."},
+    {s:"Adult & Geriatric Nursing", q:"Chronic bronchitis is clinically defined as productive cough lasting for at least:", o:["3 months in each of 2 consecutive years","1 month in one year","6 months in one year","2 weeks in each of 3 years"], a:0, e:"The standard clinical definition of chronic bronchitis is cough with sputum production for at least 3 months in each of two successive years, after excluding other causes.", rq:"The most important measure to slow the progression of COPD is:", ra:"Smoking cessation", re:"Quitting smoking is the only intervention proven to slow the decline in FEV1; bronchodilators and oxygen only relieve symptoms or complications."},
+    {s:"Adult & Geriatric Nursing", q:"Long-term oxygen therapy (LTOT) in severe COPD is indicated when the resting PaO2 is:", o:["Less than 55 mmHg (or <59 mmHg with cor pulmonale/polycythaemia)","Less than 70 mmHg","Less than 80 mmHg","Less than 90 mmHg"], a:0, e:"LTOT (at least 15 hours/day) improves survival in COPD when resting PaO2 is 55 mmHg or less, or 56-59 mmHg with evidence of cor pulmonale, oedema or polycythaemia.", rq:"In a COPD patient dependent on hypoxic drive, oxygen should be started at which concentration via Venturi mask?", ra:"24-28%", re:"Low, controlled oxygen (24-28%) avoids suppressing the hypoxic respiratory drive and worsening CO2 retention in chronic CO2 retainers."},
+    {s:"Adult & Geriatric Nursing", q:"The classic triad of signs in a patient with advanced emphysema includes barrel chest, pursed-lip breathing and:", o:["Use of accessory muscles with tripod position","Clubbing with cyanosis","Haemoptysis","Stridor"], a:0, e:"Emphysema patients sit leaning forward (tripod position) and use accessory muscles to fix the shoulder girdle and improve ventilation against air trapping.", rq:"Pursed-lip breathing helps the COPD patient mainly by:", ra:"Preventing premature airway collapse during expiration", re:"Breathing out against pursed lips creates positive back-pressure that stents small airways open, reducing air trapping and improving gas exchange."},
+    {s:"Adult & Geriatric Nursing", q:"Which inhaled drug is the FIRST choice for quick relief of an acute asthma attack?", o:["Short-acting beta-2 agonist (salbutamol)","Inhaled corticosteroid (beclomethasone)","Long-acting beta-agonist (salmeterol)","Ipratropium bromide"], a:0, e:"Salbutamol, a short-acting beta-2 agonist, rapidly relaxes bronchial smooth muscle and is the reliever of choice in acute asthma; inhaled steroids are preventers, not relievers.", rq:"A metered-dose inhaler used with a spacer is especially recommended because the spacer:", ra:"Increases drug deposition in the lungs and reduces oropharyngeal deposition", re:"A spacer slows the aerosol and holds it in suspension, so more drug reaches the lower airways and less impacts the mouth and throat, reducing local side effects like oral candidiasis."},
+    {s:"Adult & Geriatric Nursing", q:"Status asthmaticus is best described as:", o:["A severe acute asthma attack that does not respond to standard bronchodilator therapy","An asthma attack lasting more than 24 hours responding to bronchodilators","Asthma occurring only at night","Asthma triggered by exercise"], a:0, e:"Status asthmaticus (acute severe/life-threatening asthma unresponsive to initial therapy) is a medical emergency that can progress to respiratory failure and requires hospital care, oxygen, nebulisers and systemic steroids.", rq:"Which finding in acute severe asthma is the MOST ominous sign?", ra:"Silent chest (absent breath sounds) with bradycardia", re:"A silent chest means almost no air is moving because of extreme bronchospasm and exhaustion; together with bradycardia and drowsiness it signals impending respiratory arrest."},
+    {s:"Adult & Geriatric Nursing", q:"A peak expiratory flow rate (PEFR) of 33-50% of the patient's best value indicates:", o:["Mild asthma exacerbation","Acute severe asthma","Moderate exacerbation","Life-threatening asthma"], a:1, e:"In acute asthma assessment, PEFR 33-50% of best/predicted denotes acute severe asthma, while below 33% is life-threatening; above 75% is a mild exacerbation.", rq:"The first-line controller (preventer) therapy for persistent asthma is:", ra:"Daily inhaled corticosteroid", re:"Inhaled corticosteroids control the underlying airway inflammation of asthma and reduce exacerbations; they must be taken regularly, not only during attacks."},
+    {s:"Adult & Geriatric Nursing", q:"Lobar pneumonia most commonly affecting a previously healthy adult is caused by:", o:["Mycoplasma pneumoniae","Streptococcus pneumoniae","Klebsiella pneumoniae","Pseudomonas aeruginosa"], a:1, e:"Streptococcus pneumoniae (pneumococcus) is the commonest cause of community-acquired lobar pneumonia, typically presenting with sudden fever, rusty sputum and pleuritic pain.", rq:"'Rusty' coloured sputum is characteristically seen in:", ra:"Pneumococcal pneumonia", re:"Rusty sputum results from altered blood in the alveolar exudate during the red hepatisation stage of pneumococcal lobar pneumonia."},
+    {s:"Adult & Geriatric Nursing", q:"A nurse caring for a patient with pneumonia should FIRST prioritise which assessment?", o:["Bowel sounds","Respiratory rate, oxygen saturation and breathing pattern","Skin turgor","Pupil reaction"], a:1, e:"Pneumonia impairs gas exchange, so monitoring respiratory rate, SpO2, breath sounds and signs of hypoxia takes priority under the ABC approach.", rq:"Which position best improves oxygenation in a patient with pneumonia in the right lower lobe who is breathless?", ra:"Upright (high Fowler's) position", re:"Sitting upright maximises lung expansion and diaphragmatic movement, improving ventilation and reducing the work of breathing."},
+    {s:"Adult & Geriatric Nursing", q:"Under the National Tuberculosis Programme of Nepal, the standard first-line regimen for a new drug-sensitive TB patient is based on:", o:["Three drugs for 9 months","2HRZE followed by 4HR (6 months total)","Only isoniazid for 6 months","Streptomycin-based regimen for 12 months"], a:1, e:"New drug-sensitive TB is treated with a 6-month regimen: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol (intensive phase) followed by 4 months of isoniazid and rifampicin (continuation phase), given under DOTS.", rq:"DOTS in tuberculosis control stands for:", ra:"Directly Observed Treatment, Short-course", re:"In DOTS a trained observer watches the patient swallow each dose, ensuring adherence and preventing drug resistance."},
+    {s:"Adult & Geriatric Nursing", q:"A patient on isoniazid (INH) complains of tingling and numbness of the hands and feet. This adverse effect can be prevented by giving:", o:["Vitamin B12","Pyridoxine (vitamin B6)","Folic acid","Vitamin C"], a:1, e:"INH interferes with pyridoxine metabolism and causes peripheral neuritis; prophylactic vitamin B6 (10 mg/day) is given, especially to diabetics, pregnant women and alcoholics.", rq:"Which anti-tubercular drug causes optic neuritis and red-green colour blindness?", ra:"Ethambutol", re:"Ethambutol can damage the optic nerve, so visual acuity and colour vision are checked before and during therapy; it is avoided in young children who cannot report visual changes."},
+    {s:"Adult & Geriatric Nursing", q:"Rifampicin therapy should include teaching the patient that the drug commonly causes:", o:["Permanent deafness","Orange-red discolouration of urine and body fluids","Severe constipation","Hair loss"], a:1, e:"Rifampicin turns urine, sweat and tears orange-red; this is harmless but patients must be warned so they are not alarmed, and soft contact lenses may be stained.", rq:"Which anti-tubercular drug is most associated with hepatotoxicity along with INH and pyrazinamide, requiring liver function monitoring?", ra:"Pyrazinamide", re:"Pyrazinamide is the most hepatotoxic of the first-line drugs and can also precipitate gout by raising uric acid levels."},
+    {s:"Adult & Geriatric Nursing", q:"The MOST reliable diagnostic test to confirm pulmonary tuberculosis in a patient producing sputum is:", o:["Chest X-ray","Sputum examination for acid-fast bacilli (smear/CBNAAT)","Mantoux (tuberculin) test","ESR"], a:1, e:"Demonstrating Mycobacterium tuberculosis in sputum by Ziehl-Neelsen smear or CBNAAT (GeneXpert) confirms the diagnosis; X-ray and Mantoux are only supportive.", rq:"The Mantoux test is read after:", ra:"48-72 hours", re:"The Mantoux (intradermal tuberculin) test is read at 48-72 hours by measuring the diameter of induration, not the redness."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with a large pleural effusion will typically show which finding on the affected side?", o:["Increased tactile vocal fremitus and bronchial breathing","Hyperresonant percussion note","Stony dull percussion note with absent breath sounds","Trachea shifted towards the affected side"], a:2, e:"Fluid in the pleural space gives a stony dull note, reduced or absent breath sounds and decreased fremitus, and a large effusion pushes the mediastinum to the opposite side.", rq:"Thoracentesis is performed with the patient in which position?", ra:"Sitting upright, leaning forward over a padded table", re:"This position widens the intercostal spaces and lets gravity pool the fluid at the base, making aspiration safer and easier."},
+    {s:"Adult & Geriatric Nursing", q:"After thoracentesis, the maximum amount of pleural fluid usually removed at one sitting is limited to about:", o:["500 mL","3000 mL","1000-1500 mL","No limit"], a:2, e:"Removing more than about 1-1.5 litres at once risks re-expansion pulmonary oedema and sudden hypotension, so drainage is controlled and the patient observed.", rq:"The needle in thoracentesis is inserted along the UPPER border of the lower rib because:", ra:"The intercostal vessels and nerve run along the lower border of the rib above", re:"Inserting just above the rib below avoids injuring the neurovascular bundle that lies in the subcostal groove of the rib above."},
+    {s:"Adult & Geriatric Nursing", q:"In a patient with an intercostal chest drain on underwater seal, continuous bubbling in the water-seal chamber most likely indicates:", o:["Normal expiration","Blocked tubing","An air leak in the system or from the lung","That the lung has fully re-expanded"], a:2, e:"Gentle bubbling with expiration/coughing can be normal while air is draining, but continuous bubbling suggests a persistent air leak from the lung or a loose connection that must be checked.", rq:"Tidaling (swinging) of the fluid level in the chest drain tubing with respiration indicates:", ra:"The tube is patent and communicating with the pleural space", re:"Movement of the fluid column with breathing shows the drain is functioning; absence of swinging may mean the tube is blocked or the lung has fully re-expanded."},
+    {s:"Adult & Geriatric Nursing", q:"If a chest drain tube is accidentally disconnected or the bottle breaks, the nurse's IMMEDIATE action is to:", o:["Remove the tube completely","Apply suction","Clamp or submerge the tube end in sterile water to restore the seal","Send the patient for X-ray"], a:2, e:"Immediately placing the tube end under sterile water (or clamping briefly) prevents air being sucked back into the pleural cavity, which would collapse the lung.", rq:"A chest drain should generally NOT be routinely clamped during transport mainly because clamping may cause:", ra:"Tension pneumothorax if an air leak is present", re:"If air continues to enter the pleural space while the only exit is clamped, pressure builds up and a life-threatening tension pneumothorax develops."},
+    {s:"Adult & Geriatric Nursing", q:"A patient suddenly develops severe dyspnoea, tracheal deviation AWAY from the affected side, distended neck veins and absent breath sounds on one side. The likely diagnosis is:", o:["Pleural effusion","Atelectasis","Tension pneumothorax","Pneumonia"], a:2, e:"Tension pneumothorax is a one-way valve air leak that raises intrapleural pressure, shifting the mediastinum, obstructing venous return and causing obstructive shock - a clinical diagnosis needing immediate needle decompression.", rq:"Immediate emergency management of tension pneumothorax is:", ra:"Needle decompression (wide-bore cannula in the 2nd intercostal space, mid-clavicular line) followed by chest drain", re:"Releasing the trapped air converts the tension pneumothorax to a simple one and restores venous return; a formal intercostal drain is then inserted."},
+    {s:"Adult & Geriatric Nursing", q:"The classic clinical triad of pulmonary embolism includes dyspnoea, pleuritic chest pain and:", o:["Wheeze","Bradycardia","Haemoptysis","Productive cough"], a:2, e:"Sudden dyspnoea, sharp pleuritic pain and haemoptysis (with tachycardia and tachypnoea) form the classic - though not always complete - presentation of pulmonary embolism.", rq:"The investigation of choice to confirm pulmonary embolism in a stable patient is:", ra:"CT pulmonary angiography (CTPA)", re:"CTPA directly visualises clot in the pulmonary arteries; D-dimer is used to exclude PE in low-probability patients, and anticoagulation with heparin is started promptly."},
+    {s:"Adult & Geriatric Nursing", q:"Acute respiratory distress syndrome (ARDS) is best characterised by:", o:["Cardiogenic pulmonary oedema with raised left atrial pressure","Chronic hypercapnia with polycythaemia","Upper airway obstruction","Acute hypoxaemic respiratory failure with bilateral infiltrates NOT explained by cardiac failure"], a:3, e:"By the Berlin definition ARDS is acute-onset hypoxaemia (PaO2/FiO2 <=300) with bilateral chest infiltrates not fully explained by cardiac failure or fluid overload, usually following sepsis, aspiration or trauma.", rq:"A key ventilatory strategy that improves survival in ARDS is:", ra:"Low tidal volume ventilation (about 6 mL/kg predicted body weight) with PEEP", re:"Lung-protective ventilation with low tidal volumes and adequate PEEP prevents ventilator-induced lung injury; prone positioning helps severe cases."},
+    {s:"Adult & Geriatric Nursing", q:"An arterial blood gas report shows pH 7.28, PaCO2 58 mmHg, HCO3 26 mEq/L, PaO2 60 mmHg. This is interpreted as:", o:["Respiratory alkalosis","Metabolic acidosis","Metabolic alkalosis","Respiratory acidosis"], a:3, e:"A low pH with a high PaCO2 indicates primary respiratory acidosis (hypoventilation, e.g. COPD exacerbation); normal pH is 7.35-7.45, PaCO2 35-45 mmHg and HCO3 22-26 mEq/L.", rq:"A patient with pH 7.52, PaCO2 30 mmHg and HCO3 24 mEq/L most likely has:", ra:"Respiratory alkalosis", re:"A high pH with low PaCO2 from hyperventilation (anxiety, pain, early sepsis) defines respiratory alkalosis."},
+    {s:"Adult & Geriatric Nursing", q:"Which oxygen delivery device delivers the MOST accurate, fixed concentration of oxygen?", o:["Nasal cannula","Simple face mask","Non-rebreather mask","Venturi mask"], a:3, e:"The Venturi mask uses interchangeable jets to entrain a precise air-oxygen mix, delivering a fixed FiO2 (24-60%), which is essential for COPD patients needing controlled oxygen.", rq:"A non-rebreather mask with reservoir bag at 15 L/min can deliver an FiO2 of approximately:", ra:"Up to 90-95%", re:"The reservoir bag and one-way valves minimise room-air entrainment, giving the highest oxygen concentration of the low-flow devices."},
+    {s:"Adult & Geriatric Nursing", q:"Before suctioning a tracheostomy patient, the nurse should:", o:["Instil 10 mL normal saline routinely","Suction continuously for 30 seconds","Apply suction while inserting the catheter","Pre-oxygenate (hyperoxygenate) the patient and use sterile technique"], a:3, e:"Hyperoxygenation before and between passes prevents suction-induced hypoxaemia; suction is applied only while withdrawing the catheter, for no more than 10-15 seconds per pass, using sterile technique.", rq:"The correct suction pressure range for adult tracheal suctioning is approximately:", ra:"80-120 mmHg", re:"Excessive negative pressure traumatises the tracheal mucosa and worsens hypoxia; 80-120 mmHg is effective and safe for adults."},
+    {s:"Adult & Geriatric Nursing", q:"After a bronchoscopy, the MOST important nursing action before giving the patient anything orally is to:", o:["Check the blood pressure","Give a full meal","Encourage deep breathing","Assess return of the gag reflex"], a:3, e:"The throat is anaesthetised for bronchoscopy, so oral fluids/food are withheld until the gag reflex returns (usually about 2 hours) to prevent aspiration.", rq:"A serious complication the nurse must watch for after bronchoscopy is:", ra:"Haemoptysis/pneumothorax from biopsy-related bleeding or perforation", re:"Post-bronchoscopy monitoring includes watching for bleeding, respiratory distress and falling saturation, especially after transbronchial biopsy."},
+    {s:"Adult & Geriatric Nursing", q:"The MOST common presenting symptom of lung cancer is:", o:["Haemoptysis","Weight gain","Hoarseness","Persistent cough"], a:3, e:"A chronic, persistent or changing cough is the commonest early symptom of lung cancer, followed by haemoptysis, dyspnoea, chest pain and weight loss; smoking is the leading risk factor.", rq:"Superior vena cava obstruction in lung cancer presents with:", ra:"Swelling of the face and neck with distended neck veins", re:"Tumour compression of the SVC obstructs venous return from the head and arms, causing facial oedema, plethora and venous distension - an oncological emergency."},
+    /* ---------- Gastrointestinal & Hepatobiliary Nursing (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A patient with a duodenal ulcer most characteristically describes pain that:", o:["Occurs 2-3 hours after meals and is relieved by food","Occurs immediately after meals and is relieved by vomiting","Is constant and radiates to the back","Occurs only at night and is relieved by defecation"], a:0, e:"Duodenal ulcer pain typically appears when the stomach is empty (2-3 hours after food, often at night) and is relieved by food or antacids, whereas gastric ulcer pain is aggravated by eating.", rq:"Gastric ulcer pain is most characteristically:", ra:"Aggravated by food intake", re:"Food stimulates acid secretion and irritates the ulcerated gastric mucosa, so gastric ulcer pain worsens soon after meals and may cause weight loss."},
+    {s:"Adult & Geriatric Nursing", q:"The most common cause of peptic ulcer disease worldwide is:", o:["Helicobacter pylori infection","Chronic stress","Spicy food consumption","Excessive alcohol intake"], a:0, e:"H. pylori infection accounts for the majority of duodenal and gastric ulcers; NSAIDs are the second major cause. Eradication therapy combines two antibiotics with a proton pump inhibitor.", rq:"The investigation of choice to confirm H. pylori infection non-invasively is:", ra:"Urea breath test", re:"The urea breath test detects urease produced by H. pylori and is highly sensitive and specific for active infection."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with upper gastrointestinal bleeding vomits bright red blood. This is termed:", o:["Haematemesis","Haematochezia","Melaena","Haemoptysis"], a:0, e:"Haematemesis is vomiting of blood from an upper GI source; coffee-ground vomitus indicates blood altered by gastric acid, while melaena is black tarry stool from digested blood.", rq:"Black, tarry, foul-smelling stool in GI bleeding is called:", ra:"Melaena", re:"Melaena results from digestion of blood (at least 50-100 mL) during transit through the gut and usually indicates an upper GI source."},
+    {s:"Adult & Geriatric Nursing", q:"The priority nursing action for a patient with acute upper GI haemorrhage and signs of shock is to:", o:["Insert a large-bore IV cannula and restore circulating volume","Give oral fluids to replace losses","Administer intramuscular analgesia","Arrange an urgent barium meal examination"], a:0, e:"Hypovolaemic shock from GI bleeding is managed with ABC assessment, two large-bore IV lines, blood grouping/cross-matching and IV fluid or blood resuscitation before definitive endoscopy.", rq:"The most reliable early indicator of hypovolaemic shock is:", ra:"Tachycardia with a narrow pulse pressure", re:"Compensatory sympathetic response first produces tachycardia and peripheral vasoconstriction; hypotension is a later sign of decompensation."},
+    {s:"Adult & Geriatric Nursing", q:"Chronic gastritis associated with vitamin B12 malabsorption and pernicious anaemia is caused by:", o:["Autoimmune destruction of parietal cells with loss of intrinsic factor","Excessive gastric acid hypersecretion","Bile reflux into the stomach","NSAID-induced mucosal injury"], a:0, e:"Autoimmune (type A) gastritis destroys parietal cells, reducing both acid and intrinsic factor; without intrinsic factor, vitamin B12 cannot be absorbed in the ileum, causing pernicious (megaloblastic) anaemia.", rq:"Pernicious anaemia is treated with:", ra:"Parenteral vitamin B12 (hydroxocobalamin) injections", re:"Because intrinsic factor is absent, oral B12 is not absorbed, so lifelong intramuscular B12 replacement is required."},
+    {s:"Adult & Geriatric Nursing", q:"A child with acute gastroenteritis and 'some dehydration' should be managed with:", o:["Oral rehydration solution (ORS) - Plan B, about 75 mL/kg over 4 hours","Antibiotics as the first-line treatment","Intravenous Ringer's lactate immediately","Nil by mouth for 24 hours"], a:0, e:"WHO/IMNCI Plan B treats some dehydration with ORS 75 mL/kg over 4 hours with reassessment; IV fluids (Plan C) are reserved for severe dehydration or shock.", rq:"Along with ORS, diarrhoea management in children includes zinc supplementation for:", ra:"10-14 days", re:"Zinc shortens the duration and severity of the diarrhoeal episode and reduces recurrence in the following months."},
+    {s:"Adult & Geriatric Nursing", q:"McBurney's point, where tenderness is maximal in acute appendicitis, is located:", o:["At the midpoint of a line from the umbilicus to the left iliac crest","One-third of the way from the right anterior superior iliac spine to the umbilicus","In the right hypochondrium below the costal margin","At the midpoint between the umbilicus and the xiphisternum"], a:1, e:"McBurney's point lies one-third of the distance from the right anterior superior iliac spine to the umbilicus and overlies the usual position of the appendix base.", rq:"Pain elicited by passive extension of the right hip in appendicitis is called:", ra:"Psoas sign", re:"A positive psoas sign indicates irritation of the iliopsoas muscle, typically by a retrocaecal appendix."},
+    {s:"Adult & Geriatric Nursing", q:"Before surgery for suspected appendicitis, the nurse should avoid:", o:["Administering prescribed IV fluids","Applying heat to the abdomen and giving laxatives","Monitoring vital signs regularly","Keeping the patient nil by mouth"], a:1, e:"Heat and laxatives/enemas increase peristalsis and blood flow and may precipitate perforation of the inflamed appendix, so they are contraindicated; the patient is kept NPO with IV fluids and antibiotics.", rq:"The most serious complication of delayed treatment of appendicitis is:", ra:"Perforation leading to generalised peritonitis", re:"Perforation spills infected contents into the peritoneal cavity, causing peritonitis, abscess formation and sepsis."},
+    {s:"Adult & Geriatric Nursing", q:"The classic presentation of intestinal obstruction includes:", o:["Bloody diarrhoea, tenesmus and fever","Abdominal pain, vomiting, distension and absolute constipation","Painless jaundice, weight loss and a palpable gallbladder","Burning epigastric pain relieved by food"], a:1, e:"The four cardinal features of intestinal obstruction are colicky abdominal pain, vomiting, abdominal distension and absolute constipation (failure to pass stool or flatus).", rq:"In small bowel obstruction, vomiting is characteristically:", ra:"Early and profuse, becoming faeculent in late obstruction", re:"Proximal obstruction causes early vomiting, while in distal/late obstruction stagnant intestinal contents make the vomitus faeculent."},
+    {s:"Adult & Geriatric Nursing", q:"An inguinal hernia that cannot be reduced and has an impaired blood supply is called:", o:["Reducible hernia","Strangulated hernia","Irreducible hernia","Sliding hernia"], a:1, e:"A strangulated hernia has compromised blood supply to the trapped bowel and is a surgical emergency because gangrene and perforation can follow; an irreducible (incarcerated) hernia cannot be reduced but its blood supply is still intact.", rq:"The priority assessment finding suggesting strangulation of a hernia is:", ra:"Severe pain and tenderness over the hernia with signs of obstruction", re:"Marked tenderness, pain, a tense irreducible swelling and obstructive features indicate ischaemia of the trapped segment requiring urgent surgery."},
+    {s:"Adult & Geriatric Nursing", q:"Nursing advice for a patient with haemorrhoids should include:", o:["A low-fibre diet to reduce stool bulk","Avoiding straining at stool and taking a high-fibre diet with adequate fluids","Prolonged sitting on the toilet to ensure complete evacuation","Daily use of stimulant laxatives indefinitely"], a:1, e:"High-fibre diet, adequate hydration and avoiding straining keep stools soft and reduce venous engorgement and bleeding of haemorrhoids; prolonged toilet sitting increases perianal venous pressure.", rq:"Bleeding from internal haemorrhoids is typically:", ra:"Bright red blood coating the stool or on toilet paper, usually painless", re:"Internal haemorrhoids arise above the dentate line where visceral innervation makes bleeding painless unless prolapsed or thrombosed."},
+    {s:"Adult & Geriatric Nursing", q:"Which feature favours ulcerative colitis over Crohn disease?", o:["Transmural inflammation with skip lesions","Continuous colonic inflammation limited to the mucosa, starting from the rectum","Fistula and perianal disease","Involvement of any part of the gastrointestinal tract from mouth to anus"], a:1, e:"Ulcerative colitis is a continuous mucosal/submucosal inflammation that always starts in the rectum and extends proximally, whereas Crohn disease is transmural, patchy (skip lesions) and can affect any part of the GI tract.", rq:"The most serious colonic complication of severe ulcerative colitis is:", ra:"Toxic megacolon", re:"Toxic megacolon is acute colonic dilatation with systemic toxicity that may perforate and requires urgent medical and often surgical management."},
+    {s:"Adult & Geriatric Nursing", q:"A rigid, board-like abdomen with rebound tenderness in a patient with a perforated peptic ulcer indicates:", o:["Gastritis","Peritonitis","Cholecystitis","Pancreatitis"], a:1, e:"Leakage of gastric contents into the peritoneal cavity causes chemical then bacterial peritonitis, producing generalised rigidity, guarding, rebound tenderness and absent bowel sounds.", rq:"The immediate pre-operative nursing priority in generalised peritonitis is:", ra:"Nil by mouth, nasogastric aspiration, IV fluids and antibiotics", re:"Resting the gut, decompressing the stomach, correcting fluid/electrolyte losses and controlling infection stabilise the patient for laparotomy."},
+    {s:"Adult & Geriatric Nursing", q:"Hepatitis A is most commonly transmitted by:", o:["Sexual contact only","Infected needles only","The faecal-oral route through contaminated food and water","Blood transfusion"], a:2, e:"Hepatitis A (and E) spreads by the faecal-oral route via contaminated water and food, is usually self-limiting and does not cause chronic liver disease.", rq:"Which hepatitis virus is a defective virus that requires hepatitis B to replicate?", ra:"Hepatitis D virus", re:"HDV is an incomplete RNA virus that can only infect hepatocytes in the presence of hepatitis B surface antigen."},
+    {s:"Adult & Geriatric Nursing", q:"The presence of hepatitis B surface antigen (HBsAg) in blood indicates:", o:["Chronic liver failure","Past infection with full immunity","Current hepatitis B infection","Successful vaccination"], a:2, e:"HBsAg is the first serological marker to appear and indicates current (acute or chronic) HBV infection; anti-HBs antibody, by contrast, indicates immunity from vaccination or past infection.", rq:"The marker that indicates immunity after hepatitis B vaccination is:", ra:"Anti-HBs (hepatitis B surface antibody)", re:"Successful vaccination produces anti-HBs alone (HBsAg and anti-HBc remain negative), whereas past natural infection also gives anti-HBc."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with cirrhosis develops ascites mainly because of:", o:["Excess dietary protein intake","Biliary obstruction","Portal hypertension and hypoalbuminaemia","Increased aldosterone destruction by the liver"], a:2, e:"Portal hypertension raises hydrostatic pressure in the splanchnic circulation while reduced albumin synthesis lowers plasma oncotic pressure; secondary hyperaldosteronism adds sodium and water retention, together producing ascites.", rq:"The first-line diuretic used for ascites in cirrhosis is:", ra:"Spironolactone", re:"Spironolactone is an aldosterone antagonist that counters the secondary hyperaldosteronism of cirrhosis and is potassium-sparing."},
+    {s:"Adult & Geriatric Nursing", q:"Bleeding from oesophageal varices in a cirrhotic patient is initially managed by:", o:["Elective barium swallow examination","High-dose oral beta-blocker loading","IV vasoactive drugs (e.g. terlipressin/octreotide), resuscitation and urgent endoscopic band ligation","Immediate oral feeding to maintain nutrition"], a:2, e:"Variceal bleeding is a medical emergency: airway protection, cautious volume/blood resuscitation, vasoactive drugs to reduce portal pressure and early endoscopic band ligation are the mainstays; balloon tamponade is a temporary rescue measure.", rq:"For long-term prevention of variceal rebleeding, the commonly prescribed drug is:", ra:"Non-selective beta-blocker (propranolol)", re:"Propranolol reduces portal pressure by decreasing cardiac output and splanchnic blood flow, lowering the risk of recurrent variceal haemorrhage."},
+    {s:"Adult & Geriatric Nursing", q:"Confusion, flapping tremor (asterixis) and drowsiness in a patient with liver failure indicate:", o:["Hepatorenal syndrome","Hypoglycaemia","Hepatic encephalopathy","Alcohol withdrawal only"], a:2, e:"Hepatic encephalopathy results from accumulation of ammonia and other toxins that the failing liver cannot detoxify and that bypass it through portosystemic shunts; asterixis is a characteristic sign.", rq:"The drug most commonly used to reduce ammonia in hepatic encephalopathy is:", ra:"Lactulose", re:"Lactulose acidifies the colon, traps ammonium and acts as an osmotic laxative, reducing ammonia absorption; it is titrated to 2-3 soft stools daily."},
+    {s:"Adult & Geriatric Nursing", q:"A positive Murphy's sign is characteristic of:", o:["Acute appendicitis","Acute pancreatitis","Acute cholecystitis","Peptic ulcer perforation"], a:2, e:"Murphy's sign is arrest of inspiration when the examiner palpates the right subcostal region, because the inflamed gallbladder descends onto the examining fingers during inspiration.", rq:"The most common type of gallstone worldwide is:", ra:"Cholesterol stone", re:"Cholesterol stones form when bile is supersaturated with cholesterol; pigment stones are more frequent in haemolytic disorders and biliary infection."},
+    {s:"Adult & Geriatric Nursing", q:"After laparoscopic cholecystectomy, shoulder-tip pain is commonly due to:", o:["Wound infection","Atelectasis of the right lung","Bile duct injury","Retained carbon dioxide irritating the diaphragm (referred via the phrenic nerve)"], a:3, e:"CO2 used to create pneumoperitoneum irritates the diaphragm, and pain is referred to the shoulder via the phrenic nerve (C3-C5); it usually settles in 24-48 hours and is eased by mobilisation and simple analgesia.", rq:"If a T-tube is present after open cholecystectomy, expected bile drainage in the first 24 hours is approximately:", ra:"300-500 mL", re:"Initial T-tube drainage of 300-500 mL of bile in 24 hours is normal and decreases as bile flow re-establishes through the common bile duct into the duodenum."},
+    {s:"Adult & Geriatric Nursing", q:"Severe epigastric pain radiating to the back, with vomiting, in a patient with gallstones most suggests:", o:["Intestinal obstruction","Acute cholecystitis","Gastric perforation","Acute pancreatitis"], a:3, e:"Acute pancreatitis classically causes severe epigastric pain boring through to the back, often after gallstones or alcohol, with nausea and vomiting; pain from cholecystitis is right upper quadrant with Murphy's sign.", rq:"The enzyme most specific and commonly elevated in acute pancreatitis is:", ra:"Serum lipase", re:"Serum lipase rises early, is more specific for pancreatic injury than amylase and stays elevated longer (up to 8-14 days)."},
+    {s:"Adult & Geriatric Nursing", q:"In acute pancreatitis, grey-blue discolouration of the flanks is known as:", o:["Cullen's sign","Murphy's sign","Courvoisier's sign","Grey Turner's sign"], a:3, e:"Grey Turner's sign is flank bruising from retroperitoneal haemorrhage tracking through tissue planes; Cullen's sign is similar discolouration around the umbilicus. Both indicate severe necrotising pancreatitis.", rq:"Initial management of acute pancreatitis is mainly:", ra:"Supportive - nil by mouth, aggressive IV fluids, analgesia and monitoring", re:"There is no specific cure; resting the pancreas, fluid resuscitation, pain control and treating the cause (e.g. gallstones) form the basis of care."},
+    {s:"Adult & Geriatric Nursing", q:"The recommended screening test for colorectal cancer in an average-risk adult is:", o:["Barium meal examination","Abdominal ultrasound","Serum amylase","Faecal occult blood test / FIT with colonoscopy follow-up of positives"], a:3, e:"Stool-based tests such as the faecal immunochemical test (FIT) detect hidden blood from colorectal lesions, and a positive result requires colonoscopy, the gold standard for diagnosis.", rq:"A painless palpable gallbladder with obstructive jaundice (Courvoisier's law) most suggests:", ra:"Carcinoma of the head of the pancreas", re:"In malignant distal bile duct obstruction the gallbladder is distended and palpable, unlike stone obstruction where the gallbladder is usually fibrosed and non-distensible."},
+    {s:"Adult & Geriatric Nursing", q:"When caring for a new colostomy, the nurse knows that healthy stoma mucosa should appear:", o:["Black with a foul odour","Pale and dry","Dark purple and swollen","Pink to red, moist and slightly raised"], a:3, e:"A healthy stoma is beefy red/pink and moist because it is bowel mucosa with a rich blood supply; dusky, purple or black discolouration suggests ischaemia or necrosis and must be reported urgently.", rq:"The correct size for cutting the stoma appliance opening is:", ra:"About 2-3 mm larger than the stoma diameter", re:"A small clearance prevents effluent contacting peristomal skin while avoiding constriction or trauma to the stoma itself."},
+    {s:"Adult & Geriatric Nursing", q:"Before starting a nasogastric tube feed, the safest bedside check of tube position is:", o:["Injecting air and listening over the stomach (whoosh test)","Observing the patient for coughing only","Measuring the external tube length only","Testing aspirate with pH indicator paper (pH 5.5 or below)"], a:3, e:"Aspirate testing with pH ≤5.5 is the recommended first-line bedside check (X-ray is the gold standard); the air 'whoosh' test is unreliable and unsafe and should not be used.", rq:"During continuous NG feeding, the patient's head of bed should be elevated to:", ra:"30-45 degrees", re:"Semi-upright positioning during feeding and for 30-60 minutes afterwards reduces gastro-oesophageal reflux and the risk of aspiration."},
+    /* ---------- Endocrine & Metabolic Nursing (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A patient is diagnosed with diabetes mellitus when the fasting plasma glucose on two separate occasions is at least:", o:["110 mg/dL","126 mg/dL","140 mg/dL","200 mg/dL"], a:1, e:"Fasting plasma glucose of 126 mg/dL or more on two occasions confirms diabetes; 100-125 mg/dL is impaired fasting glucose (pre-diabetes).", rq:"A random plasma glucose of which value with classic symptoms of hyperglycaemia also diagnoses diabetes?", ra:"200 mg/dL or more", re:"Random glucose at or above 200 mg/dL together with polyuria, polydipsia and weight loss is diagnostic."},
+    {s:"Adult & Geriatric Nursing", q:"Which HbA1c value is used as a diagnostic criterion for diabetes mellitus?", o:["5.7% or more","6.0% or more","6.5% or more","7.5% or more"], a:2, e:"An HbA1c of 6.5% or more, measured by a standardised method, diagnoses diabetes; it reflects average blood glucose over the previous 2-3 months.", rq:"For most adults with diabetes, the usual HbA1c treatment target is:", ra:"Below 7%", re:"Keeping HbA1c under 7% reduces microvascular complications without causing frequent hypoglycaemia in most adults."},
+    {s:"Adult & Geriatric Nursing", q:"A conscious diabetic patient on insulin becomes sweaty, trembling and confused, with blood glucose 55 mg/dL. The nurse's immediate action is to give:", o:["15 g of fast-acting carbohydrate such as glucose or fruit juice","An extra dose of insulin","A large high-fat meal","Nothing and recheck after one hour"], a:0, e:"Hypoglycaemia is glucose below 70 mg/dL; the 15-15 rule is to give 15 g of fast sugar, recheck after 15 minutes and repeat if still low.", rq:"For an unconscious hypoglycaemic patient who cannot swallow, the treatment of choice is:", ra:"IV 50% dextrose (or IM glucagon)", re:"Nothing is given orally to an unconscious patient because of aspiration risk; IV dextrose or glucagon raises glucose rapidly."},
+    {s:"Adult & Geriatric Nursing", q:"Deep rapid (Kussmaul) breathing, fruity-smelling breath, abdominal pain and dehydration in a type 1 diabetic patient most strongly suggest:", o:["Hypoglycaemia","Diabetic ketoacidosis","Hyperosmolar hyperglycaemic state","Lactic acidosis"], a:1, e:"Diabetic ketoacidosis results from insulin deficiency causing fat breakdown and ketone production, with metabolic acidosis, Kussmaul breathing and acetone (fruity) breath.", rq:"The priority initial management of diabetic ketoacidosis is:", ra:"IV fluid replacement with normal saline, then IV insulin infusion", re:"Restoring circulation and hydration comes first; regular insulin infusion then stops ketone production and lowers glucose."},
+    {s:"Adult & Geriatric Nursing", q:"Hyperosmolar hyperglycaemic state (HHS) differs from diabetic ketoacidosis mainly because in HHS there is:", o:["Severe ketosis with acidosis","Onset only in type 1 diabetes","Low blood glucose","Severe dehydration and very high glucose without significant ketosis"], a:3, e:"HHS occurs mainly in elderly type 2 patients; enough insulin remains to prevent ketosis, but extreme hyperglycaemia (often above 600 mg/dL) causes profound osmotic dehydration.", rq:"The most common precipitating factor of both DKA and HHS is:", ra:"Infection", re:"Infection increases counter-regulatory hormones and insulin resistance, commonly triggering acute hyperglycaemic emergencies."},
+    {s:"Adult & Geriatric Nursing", q:"A diabetic patient who injects insulin repeatedly into the same site develops firm fatty lumps. This lipohypertrophy mainly causes:", o:["Faster insulin absorption","Permanent insulin allergy","Erratic and delayed insulin absorption","Skin infection only"], a:2, e:"Lipohypertrophic tissue has poor blood supply, so insulin absorption becomes unpredictable, causing unexplained glucose swings; sites must be rotated systematically.", rq:"Insulin injection sites should be rotated within an area, keeping each injection at least how far from the previous one?", ra:"About 1-2 cm (a finger-width) away", re:"Spacing injections prevents tissue damage while keeping absorption consistent within the same body region."},
+    {s:"Adult & Geriatric Nursing", q:"Rapid-acting insulin aspart or lispro should be given:", o:["30 minutes before a meal","Immediately before (within 15 minutes of) a meal","Only at bedtime","Two hours after a meal"], a:1, e:"Rapid-acting analogues start working in about 10-15 minutes and peak early, so they are given just before eating to match the meal glucose rise.", rq:"Which insulin is long-acting and given once daily with no pronounced peak?", ra:"Insulin glargine", re:"Glargine provides a steady basal level for about 24 hours and must never be mixed with other insulins in one syringe."},
+    {s:"Adult & Geriatric Nursing", q:"Metformin, the first-line drug for type 2 diabetes, must be used cautiously or withheld because of the risk of:", o:["Lactic acidosis in renal impairment","Hypoglycaemia when used alone","Severe weight gain","Liver failure in all patients"], a:0, e:"Metformin is excreted by the kidneys; in renal failure or acute illness it can accumulate and cause rare but serious lactic acidosis, so it is stopped before iodinated contrast studies and during acute illness.", rq:"Long-term metformin therapy can cause deficiency of which vitamin?", ra:"Vitamin B12", re:"Metformin reduces intestinal B12 absorption, so prolonged use may cause megaloblastic anaemia and neuropathy-like symptoms."},
+    {s:"Adult & Geriatric Nursing", q:"While teaching diabetic foot care, the nurse should advise the patient to:", o:["Walk barefoot at home to toughen the feet","Soak the feet in hot water daily","Inspect the feet daily and never walk barefoot","Cut calluses with a blade"], a:2, e:"Neuropathy and poor circulation make minor injuries dangerous; daily inspection, well-fitting shoes and never walking barefoot prevent ulcers and amputations.", rq:"The main reason diabetic foot ulcers heal poorly is:", ra:"Peripheral neuropathy combined with peripheral vascular disease", re:"Loss of protective sensation allows unnoticed injury while poor blood supply impairs healing and infection control."},
+    {s:"Adult & Geriatric Nursing", q:"Which set correctly lists the three classic microvascular complications of diabetes?", o:["Stroke, myocardial infarction, gangrene","Arthritis, osteoporosis, gout","Cataract, glaucoma, otitis","Retinopathy, nephropathy, neuropathy"], a:3, e:"Chronic hyperglycaemia damages small vessels causing diabetic retinopathy, nephropathy and peripheral/autonomic neuropathy; large-vessel (macrovascular) disease causes stroke and MI.", rq:"The earliest clinical sign of diabetic nephropathy is:", ra:"Microalbuminuria", re:"Small amounts of albumin in urine (30-300 mg/day) appear years before rising creatinine, so annual urine albumin screening is advised."},
+    {s:"Adult & Geriatric Nursing", q:"Exophthalmos, heat intolerance, weight loss despite good appetite, tremor and a diffuse goitre are classic features of:", o:["Hypothyroidism","Graves disease","Cushing syndrome","Addison disease"], a:1, e:"Graves disease is autoimmune hyperthyroidism where TSH-receptor antibodies stimulate the thyroid; eye protrusion (exophthalmos) is its distinctive extra-thyroid feature.", rq:"In Graves disease the expected laboratory pattern is:", ra:"High T3/T4 with suppressed (low) TSH", re:"Excess thyroid hormone suppresses pituitary TSH through negative feedback."},
+    {s:"Adult & Geriatric Nursing", q:"A patient on levothyroxine for hypothyroidism should be taught to take the tablet:", o:["With the evening meal","Only when feeling tired","In the morning on an empty stomach, 30-60 minutes before food","Together with iron tablets"], a:2, e:"Food, iron and calcium reduce levothyroxine absorption, so it is taken first thing in the morning on an empty stomach at a consistent time.", rq:"Hypothyroidism usually requires levothyroxine replacement for:", ra:"Life (lifelong therapy)", re:"Primary hypothyroidism is permanent in most cases, with dose adjusted by periodic TSH monitoring."},
+    {s:"Adult & Geriatric Nursing", q:"Two days after total thyroidectomy a patient complains of tingling around the mouth and in the fingers, with carpopedal spasm. The nurse suspects:", o:["Hypocalcaemia from parathyroid injury","Thyroid storm","Recurrent laryngeal nerve damage","Wound infection"], a:0, e:"Accidental removal or damage of the parathyroid glands during thyroidectomy lowers parathyroid hormone and serum calcium, causing tetany signs such as perioral tingling and carpopedal spasm.", rq:"A positive Chvostek sign is elicited by:", ra:"Tapping over the facial nerve in front of the ear, causing facial twitching", re:"Facial muscle twitching on tapping indicates increased neuromuscular excitability from low ionised calcium."},
+    {s:"Adult & Geriatric Nursing", q:"A post-thyroidectomy patient suddenly develops high fever, tachycardia, restlessness and delirium. In managing this thyroid storm, the nurse anticipates giving:", o:["Levothyroxine","IV calcium gluconate","Insulin infusion","Beta-blocker such as propranolol, antithyroid drugs and cooling measures"], a:3, e:"Thyroid storm is life-threatening thyrotoxicosis; treatment blocks hormone effects with beta-blockers, stops synthesis with antithyroid drugs (given before iodine), plus cooling and supportive care.", rq:"Why should aspirin be avoided for fever in thyroid storm?", ra:"It displaces thyroid hormone from binding proteins, increasing free T4", re:"Paracetamol and physical cooling are preferred because aspirin raises free thyroid hormone levels."},
+    {s:"Adult & Geriatric Nursing", q:"Moon face, buffalo hump, central obesity, purple striae, hypertension and hyperglycaemia together indicate:", o:["Addison disease","Cushing syndrome","Acromegaly","Hypothyroidism"], a:1, e:"Cushing syndrome is chronic cortisol excess causing protein breakdown, fat redistribution to the face and trunk, skin thinning with striae and glucose intolerance.", rq:"The most common overall cause of Cushing syndrome is:", ra:"Long-term (exogenous) glucocorticoid therapy", re:"Prolonged steroid treatment for other diseases is more common than cortisol-secreting tumours."},
+    {s:"Adult & Geriatric Nursing", q:"Bronze hyperpigmentation, weight loss, hypotension, hyponatraemia and hyperkalaemia are features of:", o:["Cushing syndrome","Phaeochromocytoma","Addison disease (primary adrenal insufficiency)","Hyperaldosteronism"], a:2, e:"In Addison disease the adrenal cortex fails to produce cortisol and aldosterone; high ACTH causes pigmentation, and aldosterone loss causes sodium loss, low blood pressure and potassium retention.", rq:"An Addisonian crisis is treated immediately with:", ra:"IV hydrocortisone and rapid IV normal saline (with dextrose)", re:"Stress-dose glucocorticoid plus volume and glucose replacement corrects the life-threatening cortisol deficiency and shock."},
+    {s:"Adult & Geriatric Nursing", q:"An adult patient has gradually enlarging hands, feet and jaw, with coarse facial features. This acromegaly is caused by excess:", o:["ADH excess","Growth hormone before epiphyseal closure","Prolactin deficiency","Growth hormone after epiphyseal closure"], a:3, e:"Excess growth hormone, usually from a pituitary adenoma, after the growth plates have closed thickens bones and soft tissues of the face, hands and feet instead of increasing height.", rq:"Excess growth hormone in a child before epiphyseal closure causes:", ra:"Gigantism", re:"Open growth plates allow generalised skeletal overgrowth and excessive height."},
+    {s:"Adult & Geriatric Nursing", q:"A patient passes very large volumes of dilute urine, is intensely thirsty, and has high serum sodium. Diabetes insipidus is caused by deficiency of:", o:["Antidiuretic hormone (vasopressin)","Insulin","Aldosterone","Parathyroid hormone"], a:0, e:"Without ADH the renal collecting ducts cannot reabsorb water, so large amounts of dilute urine are lost, causing dehydration and hypernatraemia if thirst cannot compensate.", rq:"The drug of choice for central diabetes insipidus is:", ra:"Desmopressin (DDAVP)", re:"Desmopressin is a synthetic ADH analogue that restores water reabsorption in the kidneys."},
+    {s:"Adult & Geriatric Nursing", q:"Syndrome of inappropriate ADH secretion (SIADH) is characterised by:", o:["Water loss and hypernatraemia","Water retention with dilutional hyponatraemia","High urine output of concentrated urine","Hyperkalaemia with dehydration"], a:1, e:"Excess ADH makes the kidneys retain water, diluting serum sodium; urine remains inappropriately concentrated despite low serum osmolality.", rq:"The first-line nursing/medical management of SIADH is:", ra:"Fluid restriction", re:"Limiting water intake allows serum sodium to rise gradually; severe symptomatic cases need careful hypertonic saline."},
+    {s:"Adult & Geriatric Nursing", q:"Stones, bones, groans and moans (renal stones, bone pain, abdominal and psychiatric complaints) result from hypercalcaemia most often caused by:", o:["Hypoparathyroidism","Vitamin D deficiency","Hyperparathyroidism","Thyroidectomy"], a:2, e:"Excess parathyroid hormone raises serum calcium by bone resorption, renal reabsorption and intestinal absorption, producing the classic hypercalcaemia features.", rq:"Hypoparathyroidism most commonly follows which surgery?", ra:"Thyroidectomy", re:"The parathyroids lie on the thyroid's posterior surface and may be removed or devascularised during thyroid surgery."},
+    {s:"Adult & Geriatric Nursing", q:"Which combination of findings best fits metabolic syndrome?", o:["Low waist circumference, low triglycerides, high HDL","High HDL, low LDL and low blood pressure","Weight loss, hypotension and hypoglycaemia","Central obesity, high triglycerides, low HDL, hypertension and raised fasting glucose"], a:3, e:"Metabolic syndrome is a cluster of central obesity, dyslipidaemia (high triglycerides, low HDL), raised blood pressure and impaired fasting glucose that greatly increases cardiovascular and diabetes risk.", rq:"The single most important lifestyle measure for metabolic syndrome is:", ra:"Weight reduction through diet and regular physical activity", re:"Losing even 5-10% of body weight improves insulin sensitivity, lipids and blood pressure together."},
+    {s:"Adult & Geriatric Nursing", q:"A diabetic patient's early-morning (4-6 AM) fasting glucose is repeatedly high without any night-time hypoglycaemia. This dawn phenomenon is due to:", o:["Too much evening insulin","Nocturnal surge of growth hormone and cortisol increasing glucose","Eating snacks at midnight","Rebound after hypoglycaemia"], a:1, e:"Early-morning release of counter-regulatory hormones (growth hormone, cortisol) increases hepatic glucose output, raising fasting glucose in the dawn phenomenon.", rq:"The Somogyi effect differs from the dawn phenomenon because it is:", ra:"Rebound hyperglycaemia following an episode of nocturnal hypoglycaemia", re:"Counter-regulatory hormones released in response to a low night-time glucose overshoot and cause morning highs; checking 3 AM glucose distinguishes the two."},
+    {s:"Adult & Geriatric Nursing", q:"Which oral antidiabetic drug group carries the highest risk of prolonged hypoglycaemia, especially in elderly patients?", o:["Sulfonylureas such as glibenclamide","Biguanides (metformin)","Alpha-glucosidase inhibitors","DPP-4 inhibitors"], a:0, e:"Sulfonylureas stimulate insulin release regardless of glucose level; long-acting glibenclamide in the elderly or those who miss meals can cause severe, prolonged hypoglycaemia.", rq:"Acarbose (an alpha-glucosidase inhibitor) must be taken:", ra:"With the first bite of each meal", re:"It works in the gut by delaying carbohydrate breakdown, so it must be present with the food to be effective."},
+    {s:"Adult & Geriatric Nursing", q:"Immediately after thyroidectomy, which items must be kept ready at the patient's bedside?", o:["Insulin and glucose meter","Chest drain and underwater seal","Tracheostomy set, oxygen and IV calcium gluconate","Urinary catheter set"], a:2, e:"Airway obstruction from haematoma or laryngeal oedema and hypocalcaemic tetany are the dangerous early complications, so a tracheostomy set, oxygen/suction and calcium gluconate must be at hand.", rq:"Hoarseness or a weak voice after thyroidectomy suggests injury to the:", ra:"Recurrent laryngeal nerve", re:"This nerve supplies the vocal cords; the patient's voice is checked regularly after thyroid surgery to detect injury early."},
+    {s:"Adult & Geriatric Nursing", q:"While administering subcutaneous insulin, the nurse should:", o:["Reuse the same needle for a week","Always inject into the deltoid muscle","Massage the site vigorously to spread the insulin","Inject at a 90-degree angle into pinched skin and avoid massaging the site afterwards"], a:3, e:"Subcutaneous insulin is given at 90 degrees (45 degrees in very thin patients) into a skin fold; massaging alters absorption, and needles are changed regularly to prevent lipodystrophy and infection.", rq:"Unopened insulin vials should be stored:", ra:"In the refrigerator (2-8 degrees C), never frozen", re:"Freezing destroys insulin; the vial in current use may be kept at room temperature for about a month."},
+    /* ---------- Renal, Fluids & Electrolytes (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A patient with acute kidney injury is in the oliguric phase. The nurse expects the daily urine output to be approximately:", o:["100-400 mL/day","Less than 100 mL/day","800-1000 mL/day","More than 2000 mL/day"], a:0, e:"Oliguria is defined as urine output of 100-400 mL in 24 hours; output below 100 mL/day is anuria. The oliguric phase of AKI typically lasts 1-3 weeks and carries the highest risk of fluid overload and hyperkalaemia.", rq:"Anuria is defined as urine output less than:", ra:"100 mL/day", re:"Anuria means the kidneys produce less than 100 mL of urine in 24 hours, while oliguria is 100-400 mL/day."},
+    {s:"Adult & Geriatric Nursing", q:"The most life-threatening electrolyte imbalance in a patient with acute renal failure is:", o:["Hyperkalaemia","Hyponatraemia","Hypocalcaemia","Hypomagnesaemia"], a:0, e:"In renal failure the kidneys cannot excrete potassium, and hyperkalaemia can cause fatal cardiac arrhythmias and cardiac arrest. Normal serum potassium is 3.5-5 mEq/L; levels above 6 mEq/L are dangerous.", rq:"The earliest ECG change seen in hyperkalaemia is:", ra:"Tall, peaked T waves", re:"Rising potassium first produces tall peaked T waves, followed by flattened P waves and a widened QRS complex as levels climb."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with hyperkalaemia has tall peaked T waves on ECG. The priority nursing action is to prepare for administration of:", o:["IV calcium gluconate","Oral potassium supplement","IV sodium bicarbonate only","Loop diuretic only"], a:0, e:"IV calcium gluconate is given first in symptomatic hyperkalaemia because it stabilises the cardiac membrane and protects the heart, although it does not lower serum potassium. Insulin with glucose and other measures are then used to shift or remove potassium.", rq:"Insulin given with 50% dextrose in hyperkalaemia works by:", ra:"Shifting potassium into the cells", re:"Insulin drives potassium from the blood into the intracellular compartment, temporarily lowering serum potassium; dextrose prevents hypoglycaemia."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with chronic kidney disease complains of bone pain. This is most likely due to:", o:["Failure to activate vitamin D causing hypocalcaemia and secondary hyperparathyroidism","Excess vitamin D activation","Increased calcium excretion","Low phosphate levels"], a:0, e:"Failing kidneys cannot convert vitamin D to its active form (calcitriol), so calcium absorption falls; the resulting hypocalcaemia stimulates the parathyroid glands, causing renal osteodystrophy and bone pain. Phosphate is retained, which further lowers calcium.", rq:"In chronic kidney disease, serum phosphate level is usually:", ra:"Increased (hyperphosphataemia)", re:"Damaged kidneys cannot excrete phosphate, so phosphate accumulates and binds calcium, worsening hypocalcaemia."},
+    {s:"Adult & Geriatric Nursing", q:"Before haemodialysis, the nurse assesses the arteriovenous (AV) fistula. A patent fistula is confirmed by:", o:["Feeling a thrill and hearing a bruit","A strong radial pulse distal to the fistula","Absence of any sound on auscultation","A blood pressure reading higher in that arm"], a:0, e:"A functioning AV fistula has a palpable thrill (vibration) and an audible bruit on auscultation, indicating good blood flow. Blood pressure and venipuncture should never be done on the fistula arm.", rq:"After creation of an AV fistula, it usually takes how long to mature for use?", ra:"About 4-6 weeks (up to 2-3 months)", re:"The vein needs time to dilate and thicken (arterialise) before it can withstand repeated cannulation for dialysis."},
+    {s:"Adult & Geriatric Nursing", q:"A patient returns from haemodialysis complaining of headache, nausea and confusion. The nurse suspects:", o:["Dialysis disequilibrium syndrome","Hypovolaemic shock","Air embolism","Peritonitis"], a:0, e:"Disequilibrium syndrome occurs when urea is removed from blood faster than from brain cells, causing cerebral oedema; it presents with headache, nausea, confusion and, in severe cases, seizures. It is more common in new dialysis patients.", rq:"The most common complication during haemodialysis is:", ra:"Hypotension", re:"Rapid removal of fluid during dialysis commonly drops blood pressure, causing cramps, dizziness and hypotension."},
+    {s:"Adult & Geriatric Nursing", q:"A patient on peritoneal dialysis returns cloudy (turbid) dialysate outflow. This finding most likely indicates:", o:["Normal dialysis","Peritonitis","Catheter blockage","Fluid overload"], a:1, e:"Cloudy peritoneal effluent is the classic earliest sign of peritonitis, the most common complication of peritoneal dialysis, usually with abdominal pain and fever. The fluid should be sent for cell count and culture and antibiotics started as prescribed.", rq:"In peritoneal dialysis, the exchange process consists of:", ra:"Inflow (fill), dwell and drain phases", re:"Dialysate is instilled into the peritoneal cavity, allowed to dwell for solute exchange, then drained out."},
+    {s:"Adult & Geriatric Nursing", q:"Following renal transplantation, the most important early sign of acute organ rejection the nurse should monitor for is:", o:["Increased urine output and weight loss","Fever, graft tenderness and rising serum creatinine","Hypotension and bradycardia","Polyuria with dilute urine"], a:1, e:"Acute rejection typically occurs within the first 3 months and presents with fever, pain/tenderness over the graft, oliguria, weight gain and rising creatinine. Early detection allows prompt high-dose immunosuppressive therapy to save the graft.", rq:"The drug cyclosporine, used after renal transplant, requires monitoring mainly because it is:", ra:"Nephrotoxic", re:"Cyclosporine prevents rejection but can itself damage the kidney, so blood levels and renal function are closely monitored."},
+    {s:"Adult & Geriatric Nursing", q:"A woman with acute pyelonephritis will most characteristically present with:", o:["Painless haematuria and oedema","Fever, chills and flank (costovertebral angle) pain","Frequency with painless urination","Suprapubic pain only"], a:1, e:"Pyelonephritis is infection of the kidney parenchyma and presents with high fever, chills, flank pain and costovertebral angle tenderness, often with dysuria and frequency. Lower UTI (cystitis) usually causes only suprapubic discomfort, frequency and burning without fever or flank pain.", rq:"The most common organism causing urinary tract infection is:", ra:"Escherichia coli", re:"E. coli from the bowel accounts for about 80-90% of community-acquired UTIs."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with a renal calculus suddenly develops severe colicky flank pain radiating to the groin. The priority nursing intervention is to:", o:["Restrict all fluids","Administer prescribed analgesics and encourage fluids","Apply a cold compress to the flank","Insert an indwelling catheter immediately"], a:1, e:"Renal colic is extremely painful, so prescribed analgesia (often an opioid plus an NSAID) is the priority, along with encouraging fluid intake to help pass the stone. All urine should be strained to collect any passed stone for analysis.", rq:"Most kidney stones are composed of:", ra:"Calcium oxalate", re:"About 70-80% of renal calculi are calcium oxalate stones; others include uric acid, struvite and cystine stones."},
+    {s:"Adult & Geriatric Nursing", q:"After transurethral resection of the prostate (TURP), the nurse notes bright red urine with clots in the drainage bag. The first action should be to:", o:["Stop the irrigation completely","Assess for catheter blockage and ensure free drainage, informing the surgeon","Remove the catheter","Give IM analgesic and reassess in 4 hours"], a:1, e:"Bright red urine with clots after TURP suggests arterial bleeding and possible catheter obstruction by clots; the nurse should check patency, hand-irrigate if prescribed, maintain traction as ordered and notify the surgeon promptly. Continuous bladder irrigation normally keeps urine light pink.", rq:"In continuous bladder irrigation after TURP, the irrigation rate is adjusted to keep the urine:", ra:"Light pink and free of clots", re:"The flow is titrated so urine stays light pink without clots, preventing obstruction while avoiding excessive fluid use."},
+    {s:"Adult & Geriatric Nursing", q:"An elderly man with benign prostatic hyperplasia (BPH) most typically complains of:", o:["Haematuria and fever","Hesitancy, weak stream and nocturia","Stress incontinence","Total incontinence"], a:1, e:"Enlargement of the prostate compresses the urethra, causing lower urinary tract symptoms: hesitancy, weak/interrupted stream, frequency, nocturia, urgency and a feeling of incomplete emptying. Untreated BPH can lead to retention, infection and renal damage.", rq:"The most common complication of untreated BPH is:", ra:"Acute urinary retention", re:"Progressive urethral obstruction can suddenly prevent bladder emptying, causing painful acute retention needing catheterisation."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with fluid volume excess (overhydration) would most likely show:", o:["Dry mucous membranes and tachycardia","Bounding pulse, oedema and crackles in the lungs","Hypotension and flat neck veins","Increased haematocrit"], a:1, e:"Fluid overload expands circulating volume, producing a bounding pulse, raised BP, distended neck veins, dependent oedema and pulmonary crackles from pulmonary oedema. Daily weight is the most reliable indicator of fluid status.", rq:"A weight gain of 1 kg in a patient roughly equals fluid retention of:", ra:"1 litre of fluid", re:"Because 1 litre of water weighs 1 kg, sudden daily weight changes reflect fluid gain or loss."},
+    {s:"Adult & Geriatric Nursing", q:"Which assessment finding best indicates fluid volume deficit (dehydration) in an adult patient?", o:["Oedema and weight gain","Bounding pulse and raised JVP","Poor skin turgor, dry mucous membranes and postural hypotension","Crackles at lung bases"], a:2, e:"Dehydration reduces skin elasticity and saliva, and causes tachycardia with a drop in blood pressure on standing (postural hypotension) as circulating volume falls. Urine becomes concentrated and output decreases.", rq:"In dehydration, urine specific gravity is typically:", ra:"Increased (above 1.030)", re:"The kidneys conserve water, producing small volumes of concentrated urine with high specific gravity."},
+    {s:"Adult & Geriatric Nursing", q:"A patient's serum sodium is 118 mEq/L. The nurse should assess primarily for:", o:["Cardiac arrhythmias","Tetany and muscle cramps","Neurological signs such as confusion and seizures","Dry skin and intense thirst"], a:2, e:"Normal serum sodium is 135-145 mEq/L; hyponatraemia causes water to shift into brain cells, producing headache, confusion, lethargy and seizures. Sodium must be corrected slowly to avoid osmotic demyelination.", rq:"The most common cause of hyponatraemia in hospitalised patients is:", ra:"Excess ADH effect / excess hypotonic fluid (dilutional)", re:"Water retention or excessive hypotonic IV fluids dilute serum sodium; SIADH is a classic cause."},
+    {s:"Adult & Geriatric Nursing", q:"A patient receiving IV potassium chloride complains of burning pain at the IV site. The nurse's first action is to:", o:["Increase the infusion rate","Apply a warm compress and continue","Stop/slow the infusion and assess the site","Add lignocaine to the IV bag"], a:2, e:"Potassium chloride is highly irritating to veins; pain may signal too-rapid infusion or infiltration, so the infusion should be stopped or slowed and the site assessed. IV potassium must never be given as a bolus, as it can cause fatal cardiac arrest.", rq:"The maximum safe rate for peripheral IV potassium infusion is generally:", ra:"10 mEq/hour", re:"Peripheral potassium is usually limited to 10 mEq/hr (with cardiac monitoring at higher rates via central line) to prevent arrhythmias and vein irritation."},
+    {s:"Adult & Geriatric Nursing", q:"Positive Chvostek and Trousseau signs are classic indicators of:", o:["Hypercalcaemia","Hypernatraemia","Hypocalcaemia","Hypokalaemia"], a:2, e:"Low serum calcium increases neuromuscular excitability: tapping the facial nerve causes facial twitching (Chvostek sign) and inflating a BP cuff causes carpal spasm (Trousseau sign). Normal serum calcium is about 8.5-10.5 mg/dL.", rq:"The most common cause of hypocalcaemia after thyroid surgery is:", ra:"Accidental removal or damage of the parathyroid glands", re:"Loss of parathyroid hormone reduces calcium mobilisation, causing hypocalcaemia and tetany."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with hypercalcaemia would most likely present with:", o:["Tetany and convulsions","Carpal spasm and stridor","Muscle weakness, constipation and polyuria","Hyperactive reflexes"], a:2, e:"Excess calcium depresses neuromuscular and GI activity, causing weakness, lethargy, abdominal pain, constipation, polyuria and thirst; severe hypercalcaemia can cause arrhythmias. Common causes are hyperparathyroidism and malignancy.", rq:"The first-line treatment for severe hypercalcaemia is:", ra:"Aggressive IV hydration with normal saline", re:"Large-volume saline increases urinary calcium excretion; calcitonin and bisphosphonates are added as prescribed."},
+    {s:"Adult & Geriatric Nursing", q:"ABG results: pH 7.30, PaCO2 58 mmHg, HCO3 26 mEq/L. This indicates:", o:["Metabolic acidosis","Respiratory alkalosis","Respiratory acidosis","Metabolic alkalosis"], a:2, e:"The pH is low (acidosis) and the PaCO2 is high (normal 35-45 mmHg), showing CO2 retention as the cause - respiratory acidosis, commonly from hypoventilation or COPD. Bicarbonate is near normal, so there is little compensation yet.", rq:"Normal arterial blood pH range is:", ra:"7.35-7.45", re:"A pH below 7.35 is acidosis and above 7.45 is alkalosis; the body keeps pH in this narrow range for enzyme function."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with diabetic ketoacidosis has ABG: pH 7.22, HCO3 12 mEq/L, PaCO2 28 mmHg. The primary disorder is:", o:["Respiratory acidosis","Metabolic alkalosis","Respiratory alkalosis","Metabolic acidosis with respiratory compensation"], a:3, e:"The low pH with markedly low bicarbonate (normal 22-26 mEq/L) indicates metabolic acidosis from accumulated ketoacids; the low PaCO2 shows the lungs compensating by blowing off CO2 (Kussmaul breathing). Treatment targets fluids, insulin and electrolytes.", rq:"The compensatory breathing pattern in metabolic acidosis is:", ra:"Kussmaul respiration (deep, rapid breathing)", re:"Deep rapid breathing lowers PaCO2, which helps raise pH toward normal in metabolic acidosis."},
+    {s:"Adult & Geriatric Nursing", q:"A patient has been vomiting persistently for 3 days. The most likely acid-base imbalance is:", o:["Metabolic acidosis","Respiratory acidosis","Respiratory alkalosis","Metabolic alkalosis"], a:3, e:"Vomiting loses hydrochloric acid from the stomach, leaving excess bicarbonate and causing metabolic alkalosis, often with hypokalaemia and hypochloraemia. Nasogastric suction has the same effect.", rq:"Metabolic alkalosis from vomiting is best treated initially by:", ra:"Replacing fluid and electrolytes (normal saline with potassium)", re:"Volume and chloride replacement allows the kidneys to excrete excess bicarbonate and correct the alkalosis."},
+    {s:"Adult & Geriatric Nursing", q:"Which of the following IV fluids is an isotonic solution?", o:["0.45% sodium chloride","5% dextrose in water after metabolism","50% dextrose","0.9% sodium chloride (normal saline)"], a:3, e:"0.9% sodium chloride has the same osmolarity as plasma (about 275-295 mOsm/L) and stays in the extracellular space, making it ideal for volume replacement. 0.45% saline is hypotonic and 50% dextrose is strongly hypertonic.", rq:"Ringer lactate is contraindicated / used cautiously in patients with:", ra:"Severe liver disease", re:"The liver normally converts lactate to bicarbonate; in liver failure lactate can accumulate, worsening acidosis."},
+    {s:"Adult & Geriatric Nursing", q:"A hypotonic IV solution such as 0.45% saline, when infused, causes water to move:", o:["From cells into the blood vessels","Only within the intravascular space","From the interstitial space into the cells only","From blood vessels into the cells"], a:3, e:"Hypotonic fluids have lower osmolarity than plasma, so water shifts by osmosis from the vessels into the cells, making them useful in cellular dehydration such as hypernatraemia. Excess can cause cell swelling and cerebral oedema.", rq:"A hypertonic solution like 3% saline is mainly used to treat:", ra:"Severe symptomatic hyponatraemia", re:"Hypertonic saline draws water out of swollen brain cells and raises serum sodium in severe hyponatraemia, given slowly with monitoring."},
+    {s:"Adult & Geriatric Nursing", q:"During blood transfusion a patient develops fever, chills, flank pain and hypotension within 15 minutes. The nurse's FIRST action is to:", o:["Slow the transfusion and give paracetamol","Finish the unit quickly and monitor","Give IV antihistamine and continue","Stop the transfusion immediately and keep the vein open with normal saline"], a:3, e:"These are signs of an acute haemolytic transfusion reaction, which can be fatal; the transfusion must be stopped at once, the line kept open with fresh normal saline and tubing, and the blood bank and doctor informed. The blood bag and samples are returned for investigation.", rq:"Blood transfusion should ideally be started within how long after the unit leaves the blood bank?", ra:"Within 30 minutes", re:"Blood must be started within 30 minutes and completed within 4 hours to reduce bacterial growth risk."},
+    {s:"Adult & Geriatric Nursing", q:"The most common type of transfusion reaction, presenting with fever and chills but no haemolysis, is:", o:["Acute haemolytic reaction","Anaphylactic reaction","Transfusion-related acute lung injury","Febrile non-haemolytic reaction"], a:3, e:"Febrile non-haemolytic reactions are the commonest, caused by recipient antibodies reacting to donor white cells, producing fever and chills during or after transfusion. The transfusion is stopped, other causes excluded, and antipyretics given as prescribed.", rq:"Urticaria and itching during transfusion without other symptoms suggest:", ra:"A mild allergic reaction", re:"Allergic reactions to donor plasma proteins cause itching and hives and are managed by stopping/slowing the transfusion and giving an antihistamine as prescribed."},
+    /* ---------- Neurological & Musculoskeletal Nursing (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"A patient with acute ischaemic stroke reaches the emergency department 1 hour after symptom onset. The priority treatment, if CT scan shows no haemorrhage, is:", o:["Oral aspirin 300 mg only","IV thrombolysis with alteplase","IV heparin infusion","Emergency carotid endarterectomy"], a:1, e:"IV alteplase is the treatment of choice for eligible acute ischaemic stroke when given within the 4.5-hour window after excluding intracranial haemorrhage on CT.", rq:"What is the thrombolysis time window for acute ischaemic stroke with IV alteplase?", ra:"Within 4.5 hours of symptom onset", re:"Benefit of alteplase is greatest early and the risk of haemorrhage rises after 4.5 hours, so onset time must be confirmed precisely."},
+    {s:"Adult & Geriatric Nursing", q:"The most important early nursing action for a patient with suspected stroke is:", o:["Give oral fluids to check swallowing","Start IV mannitol immediately","Assess airway, breathing and blood glucose, and note the exact time of symptom onset","Keep the patient completely flat for 24 hours"], a:2, e:"ABC assessment, blood glucose (hypoglycaemia mimics stroke) and the exact onset time decide eligibility for thrombolysis, so these come first.", rq:"A bedside test that must be done before thrombolysis in every stroke patient is:", ra:"Blood glucose measurement", re:"Hypoglycaemia can mimic focal stroke signs and must be corrected and excluded before alteplase is given."},
+    {s:"Adult & Geriatric Nursing", q:"Which finding best differentiates haemorrhagic stroke from ischaemic stroke at the bedside?", o:["Sudden severe headache, vomiting and rapid loss of consciousness","Gradual weakness over several days","Weakness only in one leg","Slurred speech that improves in minutes"], a:0, e:"Haemorrhagic stroke typically presents abruptly with severe headache, vomiting, hypertension and deteriorating consciousness, whereas ischaemic stroke more often causes focal deficit without early coma.", rq:"The investigation that confirms the type of stroke before treatment is:", ra:"Non-contrast CT scan of the head", re:"CT rapidly shows intracranial blood and distinguishes haemorrhagic from ischaemic stroke, guiding thrombolysis decisions."},
+    {s:"Adult & Geriatric Nursing", q:"A head-injured patient opens eyes to pain, makes incomprehensible sounds and withdraws from pain. The Glasgow Coma Scale score is:", o:["7","9","10","8"], a:3, e:"Eye opening to pain = 2, incomprehensible sounds = 2, withdrawal flexion = 4; total GCS = 8, which indicates severe head injury.", rq:"A GCS score of 8 or less indicates the need for:", ra:"Definitive airway protection (intubation)", re:"At GCS 8 or below the patient cannot protect the airway, so intubation is required to prevent aspiration and hypoxia."},
+    {s:"Adult & Geriatric Nursing", q:"Cushing's triad, a late sign of raised intracranial pressure, consists of:", o:["Hypotension, tachycardia and tachypnoea","Hypertension with widening pulse pressure, bradycardia and irregular respiration","Fever, tachycardia and hypotension","Bradycardia, hypotension and hypothermia"], a:1, e:"Cushing's triad — rising systolic BP with widened pulse pressure, slow pulse and irregular breathing — is the brainstem response to critically raised ICP.", rq:"The earliest sign of raised intracranial pressure is:", ra:"Change in level of consciousness (restlessness, confusion)", re:"Altered consciousness appears before pupillary and vital-sign changes and is the most sensitive early indicator of rising ICP."},
+    {s:"Adult & Geriatric Nursing", q:"The best position for a patient with raised intracranial pressure (no hypotension) is:", o:["Head of bed elevated 30 degrees with neck in neutral position","Flat supine","Trendelenburg position","Prone position"], a:0, e:"Elevating the head 30 degrees with the neck neutral promotes venous drainage from the brain and lowers ICP without reducing cerebral perfusion.", rq:"Which nursing action should be AVOIDED in a patient with raised ICP?", ra:"Clustering care activities and frequent suctioning together", re:"Suctioning, coughing, straining and clustered stimulation raise intrathoracic pressure and ICP, so care is spaced and suctioning kept brief."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with bacterial meningitis is most likely to show which sign?", o:["Painless jaundice","Haemoptysis","Positive Kernig's sign and neck stiffness","Polyuria and polydipsia"], a:2, e:"Meningeal irritation produces neck stiffness, positive Kernig's and Brudzinski signs, fever, headache and photophobia in bacterial meningitis.", rq:"The diagnostic investigation of choice for meningitis is:", ra:"Lumbar puncture with CSF examination", re:"CSF in bacterial meningitis is turbid with high protein, low glucose and raised neutrophils, confirming the diagnosis and organism."},
+    {s:"Adult & Geriatric Nursing", q:"During a generalised tonic-clonic seizure, the nurse's priority action is to:", o:["Insert a tongue depressor between the teeth","Restrain the patient's limbs firmly","Give oral antiepileptic medicine immediately","Protect the patient from injury, maintain airway and turn to the lateral position"], a:3, e:"Seizure first aid is to protect from injury, loosen clothing, turn the patient lateral to drain secretions and time the seizure; nothing is forced into the mouth and limbs are not restrained.", rq:"Status epilepticus is defined as continuous seizure activity lasting more than:", ra:"5 minutes (or repeated seizures without regaining consciousness)", re:"Seizures beyond 5 minutes are treated as status epilepticus, a medical emergency needing IV benzodiazepines."},
+    {s:"Adult & Geriatric Nursing", q:"The first-line drug used to stop status epilepticus is:", o:["IV lorazepam or diazepam (benzodiazepine)","IV phenytoin as the very first drug","Oral carbamazepine","IV mannitol"], a:0, e:"IV benzodiazepines (lorazepam/diazepam) are first-line to terminate status epilepticus; phenytoin or levetiracetam follows if seizures continue.", rq:"A patient on long-term phenytoin should be monitored for which common side effect?", ra:"Gingival hyperplasia", re:"Phenytoin commonly causes gum hypertrophy, so regular oral hygiene and dental review are taught to the patient."},
+    {s:"Adult & Geriatric Nursing", q:"The classic triad of Parkinson's disease is:", o:["Spasticity, clonus and hyperreflexia","Tremor, rigidity and bradykinesia","Ataxia, nystagmus and intention tremor","Weakness, wasting and fasciculations"], a:1, e:"Parkinson's disease results from dopamine loss in the substantia nigra and presents with resting tremor, lead-pipe rigidity and bradykinesia, often with a shuffling gait.", rq:"The main drug used in Parkinson's disease is:", ra:"Levodopa combined with carbidopa", re:"Levodopa replaces deficient dopamine and carbidopa prevents its breakdown outside the brain, improving motor symptoms."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with Alzheimer's disease is admitted to the ward. The most appropriate nursing approach is to:", o:["Frequently change the patient's room and routine","Argue with the patient when he misremembers events","Leave the patient alone in an unfamiliar dark room","Keep a calm, consistent routine and simple one-step instructions"], a:3, e:"Dementia care uses consistency, familiar routines, simple one-step communication and a safe calm environment to reduce confusion and agitation.", rq:"The most common cause of dementia in the elderly is:", ra:"Alzheimer's disease", re:"Alzheimer's disease accounts for the majority of dementia cases, causing progressive memory and cognitive decline."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with multiple sclerosis typically presents with:", o:["Permanent paralysis from the first attack","Severe dementia in the early stage","Relapsing-remitting episodes of visual loss, weakness and sensory disturbance","Continuous high fever and rash"], a:2, e:"Multiple sclerosis is a demyelinating disease with relapses and remissions; optic neuritis, limb weakness, paraesthesia and fatigue are typical features.", rq:"Charcot's triad in multiple sclerosis consists of:", ra:"Nystagmus, intention tremor and scanning speech", re:"These three signs reflect cerebellar and brainstem demyelination in advanced multiple sclerosis."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with myasthenia gravis is at greatest risk of:", o:["Hypertensive crisis","Myasthenic crisis with respiratory failure","Hypoglycaemic coma","Status epilepticus"], a:1, e:"Myasthenia gravis causes fatigable weakness of voluntary muscles; weakness of respiratory and bulbar muscles can cause myasthenic crisis needing ventilatory support.", rq:"The drug class used for symptomatic treatment of myasthenia gravis is:", ra:"Anticholinesterases (e.g. pyridostigmine)", re:"Pyridostigmine increases acetylcholine at the neuromuscular junction and improves muscle strength; doses are timed before meals."},
+    {s:"Adult & Geriatric Nursing", q:"Guillain-Barre syndrome is characterised by:", o:["Ascending symmetrical flaccid paralysis, often after a viral infection","Descending paralysis starting from the face","Spastic paralysis of one side of the body","Weakness only in the small muscles of the hand"], a:0, e:"Guillain-Barre syndrome is an acute post-infective polyneuropathy causing symmetrical ascending flaccid weakness with areflexia, which may reach the respiratory muscles.", rq:"The most dangerous complication to monitor in Guillain-Barre syndrome is:", ra:"Respiratory failure from paralysis of respiratory muscles", re:"Vital capacity is monitored regularly because ascending paralysis can require elective ventilation."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with a cervical spinal cord injury develops sudden severe headache, flushing above the lesion and a blood pressure of 220/110 mmHg. The nurse suspects:", o:["Neurogenic shock","Spinal shock","Septic shock","Autonomic dysreflexia"], a:3, e:"Autonomic dysreflexia occurs in injuries above T6, triggered usually by a distended bladder or bowel, causing dangerous hypertension, pounding headache and flushing above the lesion.", rq:"The FIRST nursing action in autonomic dysreflexia is to:", ra:"Sit the patient upright and loosen clothing, then check and drain the bladder", re:"Sitting up lowers BP by venous pooling, and removing the trigger (usually urinary retention) resolves the episode."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with a fractured femur suddenly becomes restless, dyspnoeic and develops petechiae over the chest and axilla 48 hours after injury. The most likely complication is:", o:["Compartment syndrome","Deep vein thrombosis","Fat embolism syndrome","Osteomyelitis"], a:2, e:"Fat embolism syndrome classically appears 24-72 hours after long-bone fracture with the triad of hypoxia/dyspnoea, confusion and a petechial rash.", rq:"The priority management of fat embolism syndrome is:", ra:"Oxygen and respiratory support with early fracture stabilisation", re:"Care is supportive — correct hypoxia, maintain fluids carefully and immobilise/stabilise the fracture to prevent further embolisation."},
+    {s:"Adult & Geriatric Nursing", q:"Which assessment finding is an EARLY sign of acute compartment syndrome in a patient with a leg cast?", o:["Pain out of proportion to the injury, worsened by passive stretching","Absent peripheral pulse","Pale cold foot","Capillary refill of 1 second"], a:0, e:"Severe pain disproportionate to the injury and pain on passive stretch are the earliest signs of compartment syndrome; pulselessness and pallor are late signs.", rq:"The definitive treatment of established compartment syndrome is:", ra:"Emergency fasciotomy", re:"Fasciotomy releases the pressure within the compartment to restore perfusion and prevent muscle and nerve death."},
+    {s:"Adult & Geriatric Nursing", q:"A patient is in skin traction for a fractured femur. The most important nursing care is to:", o:["Remove the weights when the patient is turned","Keep the weights hanging freely and maintain alignment and counter-traction","Lift the weights to relieve pain every hour","Apply the traction bandage tightly over the knee"], a:1, e:"Traction is effective only when weights hang free, ropes run in pulleys and the line of pull and counter-traction are maintained continuously.", rq:"The purpose of Buck's (skin) traction before hip surgery is to:", ra:"Relieve muscle spasm and pain and maintain alignment", re:"Skin traction temporarily reduces spasm and keeps the limb aligned; it is not used for long-term fracture reduction in adults."},
+    {s:"Adult & Geriatric Nursing", q:"While assessing a patient with a fresh plaster cast on the forearm, the nurse should immediately report:", o:["Slight swelling of the fingers that improves with elevation","Mild itching under the cast","Increasing pain, numbness and fingers that are cool and dusky","A small crack on the surface of the cast"], a:2, e:"Escalating pain, numbness, coolness and dusky colour indicate neurovascular compromise or compartment syndrome under the cast and need urgent review and possible cast splitting.", rq:"A wet plaster cast should be handled with:", ra:"The palms of the hands, not the fingertips", re:"Fingertips dent wet plaster and create pressure areas; flat palms support the cast until it dries."},
+    {s:"Adult & Geriatric Nursing", q:"On the first postoperative day after below-knee amputation, the most important nursing action is to:", o:["Keep the stump hanging down to improve circulation","Apply a tight bandage and not inspect it for a week","Encourage the patient to lie prone all day","Keep the stump elevated on pillows for the first 24 hours and watch for bleeding"], a:3, e:"Elevating the stump for the first 24 hours reduces oedema, and the dressing and drain are checked frequently for haemorrhage; a tourniquet is kept at the bedside.", rq:"To prevent hip flexion contracture after above-knee amputation, the patient is encouraged to:", ra:"Lie prone for periods each day and avoid prolonged sitting", re:"Prone lying stretches the hip flexors and prevents the flexion contracture that interferes with prosthesis fitting."},
+    {s:"Adult & Geriatric Nursing", q:"Which set of features best describes rheumatoid arthritis?", o:["Asymmetrical large-joint pain worse with activity, Heberden's nodes","Symmetrical small-joint pain and swelling with morning stiffness over 1 hour","Joint pain only after trauma","Back pain relieved by rest in a young man"], a:1, e:"Rheumatoid arthritis is an autoimmune synovitis causing symmetrical small-joint (MCP, PIP) involvement with prolonged morning stiffness and systemic features.", rq:"The blood test most specific for rheumatoid arthritis is:", ra:"Anti-CCP antibody", re:"Anti-cyclic citrullinated peptide antibody is more specific than rheumatoid factor for diagnosing rheumatoid arthritis."},
+    {s:"Adult & Geriatric Nursing", q:"Osteoarthritis differs from rheumatoid arthritis in that osteoarthritis:", o:["Is caused by cartilage wear and tear, with stiffness usually under 30 minutes","Always affects small joints symmetrically","Is an autoimmune disease","Causes high fever and rash"], a:0, e:"Osteoarthritis is degenerative cartilage loss in weight-bearing joints; pain worsens with use and morning stiffness is brief, unlike the inflammatory pattern of RA.", rq:"Heberden's nodes are found in osteoarthritis at the:", ra:"Distal interphalangeal (DIP) joints", re:"Bony enlargements at the DIP joints (Heberden) and PIP joints (Bouchard) are typical of hand osteoarthritis."},
+    {s:"Adult & Geriatric Nursing", q:"A postmenopausal woman with osteoporosis should be advised that the most useful lifestyle measures are:", o:["Complete bed rest and avoiding sunlight","High-dose steroids and a low-protein diet","Weight-bearing exercise, adequate calcium and vitamin D, and fall prevention","Avoiding all dairy products"], a:2, e:"Osteoporosis management rests on calcium and vitamin D, regular weight-bearing exercise, smoking/alcohol avoidance and home fall-prevention; bed rest worsens bone loss.", rq:"The investigation used to confirm osteoporosis is:", ra:"DEXA scan (bone mineral density)", re:"A DEXA T-score of -2.5 or lower defines osteoporosis and guides treatment with bisphosphonates."},
+    {s:"Adult & Geriatric Nursing", q:"An elderly man presents with sudden severe pain, redness and swelling of the great toe joint after a heavy meal. The most likely diagnosis and first-line treatment are:", o:["Osteoarthritis — physiotherapy only","Septic arthritis — IV antibiotics","Rheumatoid arthritis — methotrexate","Acute gout — NSAIDs (and colchicine) for the attack"], a:3, e:"Acute gout classically affects the first metatarsophalangeal joint (podagra) with abrupt severe pain from urate crystals; acute attacks are treated with NSAIDs or colchicine.", rq:"The long-term drug used to lower uric acid in recurrent gout is:", ra:"Allopurinol", re:"Allopurinol inhibits xanthine oxidase and reduces uric acid production; it is started after the acute attack settles, not during it."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with a herniated lumbar disc (disc prolapse) reports leg pain radiating below the knee. The nurse should assess for emergency referral if the patient develops:", o:["Pain relieved by lying flat","Saddle anaesthesia and loss of bladder or bowel control","Mild stiffness in the morning","Pain only on bending forward"], a:1, e:"Saddle anaesthesia with bladder/bowel dysfunction indicates cauda equina syndrome, a surgical emergency needing urgent decompression to prevent permanent damage.", rq:"The straight leg raising (SLR) test is positive in disc prolapse when it:", ra:"Reproduces radiating leg (sciatic) pain on raising the leg", re:"A positive SLR stretches the irritated sciatic nerve root and reproduces radicular pain, supporting a diagnosis of disc prolapse."},
+    /* ---------- Perioperative, Burns, Shock & Oncology (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"Before an elective surgery under general anaesthesia, an adult patient should be kept nil per oral (NPO) for at least:", o:["6-8 hours","2 hours","4 hours","24 hours"], a:0, e:"Adults are kept NPO for 6-8 hours before general anaesthesia so the stomach is empty, reducing the risk of aspiration of gastric contents into the lungs during induction.", rq:"Clear fluids are usually allowed up to how many hours before elective surgery?", ra:"2 hours", re:"Clear fluids empty from the stomach quickly, so most guidelines permit them until 2 hours before anaesthesia."},
+    {s:"Adult & Geriatric Nursing", q:"The legal responsibility of obtaining informed consent for a surgical procedure rests primarily with the:", o:["Staff nurse","Surgeon performing the operation","Ward in-charge","Anaesthetist"], a:1, e:"The surgeon who will perform the procedure must explain its nature, benefits, risks and alternatives and obtain consent; the nurse witnesses the signature and confirms the patient understands.", rq:"A nurse should withhold a signed consent form and inform the surgeon when the patient:", ra:"States he does not understand the procedure or has unanswered questions", re:"Consent is valid only when it is informed and voluntary, so doubts must be clarified by the surgeon before signing."},
+    {s:"Adult & Geriatric Nursing", q:"Which type of anaesthesia involves injecting local anaesthetic into the subarachnoid space to block sensation below the level of injection?", o:["Epidural anaesthesia","General anaesthesia","Spinal anaesthesia","Peripheral nerve block"], a:2, e:"In spinal (subarachnoid) anaesthesia the drug is injected into the cerebrospinal fluid at L3-L4 or L4-L5, producing rapid anaesthesia and motor block below that level.", rq:"A common complication of spinal anaesthesia caused by CSF leakage is:", ra:"Post-dural puncture headache", re:"Leakage of CSF through the dural puncture lowers intracranial pressure, causing a headache that worsens on sitting or standing."},
+    {s:"Adult & Geriatric Nursing", q:"In the post-anaesthesia care unit (PACU), the FIRST priority assessment of a patient received after general anaesthesia is:", o:["Surgical wound dressing","Pain score","Urine output","Airway patency and breathing"], a:3, e:"Airway obstruction from the relaxed tongue and secretions is the most immediate threat after general anaesthesia, so airway and breathing are assessed before anything else.", rq:"A patient in PACU can usually be shifted to the ward when the Aldrete score reaches:", ra:"9-10", re:"An Aldrete score of 9-10 indicates recovery of activity, respiration, circulation, consciousness and oxygen saturation adequate for ward care."},
+    {s:"Adult & Geriatric Nursing", q:"A patient on the first post-operative day after abdominal surgery has a temperature of 38.4 degree C. The MOST likely cause of fever within the first 24-48 hours after surgery is:", o:["Wound infection","Atelectasis","Urinary tract infection","Deep vein thrombosis"], a:1, e:"Fever in the first 24-48 hours post-operatively is most often due to atelectasis (collapsed alveoli) from shallow breathing and retained secretions; deep breathing and early mobilisation prevent it.", rq:"Wound infection typically presents with fever from which post-operative day onwards?", ra:"From about the 4th-5th post-operative day", re:"Surgical site infection takes a few days to develop, so fever appearing after day 3-4 with a red, painful, discharging wound suggests infection."},
+    {s:"Adult & Geriatric Nursing", q:"The earliest sign of post-operative internal haemorrhage is:", o:["Fall in blood pressure","Cyanosis","Decreased urine output","Rising pulse rate with restlessness"], a:3, e:"Compensatory tachycardia and restlessness appear early in blood loss; hypotension is a late sign that appears only after significant volume has been lost.", rq:"A rapidly expanding swelling with severe pain at the operative site after thyroidectomy most likely indicates:", ra:"Haemorrhage/haematoma compressing the airway", re:"Bleeding into the closed neck space can obstruct the trachea, so the wound must be opened immediately at the bedside if breathing is compromised."},
+    {s:"Adult & Geriatric Nursing", q:"Which nursing intervention is MOST effective in preventing deep vein thrombosis (DVT) after major surgery?", o:["Early ambulation and leg exercises","Keeping the patient in bed for 3 days","Applying heat to the calves","Massaging the calf muscles"], a:0, e:"Early mobilisation and ankle/leg exercises keep venous blood moving and prevent stasis, the main factor in Virchow's triad leading to DVT.", rq:"The classic assessment sign of DVT in the calf is:", ra:"Homan's sign (calf pain on dorsiflexion of the foot)", re:"Pain in the calf on forced dorsiflexion suggests deep vein thrombosis, although it is not fully reliable and Doppler study confirms the diagnosis."},
+    {s:"Adult & Geriatric Nursing", q:"A post-operative patient has absent bowel sounds, abdominal distension and no flatus passed on the second day after laparotomy. This indicates:", o:["Peritonitis","Intestinal perforation","Paralytic ileus","Wound dehiscence"], a:2, e:"Paralytic ileus is temporary loss of intestinal motility after abdominal surgery and handling of the bowel, shown by silent abdomen, distension and failure to pass flatus.", rq:"The nurse encourages which measure to promote return of bowel motility after surgery?", ra:"Early ambulation and early oral sips when permitted", re:"Walking stimulates peristalsis and helps resolve post-operative ileus sooner."},
+    {s:"Adult & Geriatric Nursing", q:"During the inflammatory phase of wound healing, the predominant cells that remove bacteria and debris from the wound are:", o:["Fibroblasts","Epithelial cells","Macrophages and neutrophils","Platelets only"], a:2, e:"In the inflammatory phase (day 1-4), neutrophils arrive first followed by macrophages, which phagocytose bacteria and debris and release growth factors for repair.", rq:"Collagen deposition and granulation tissue formation occur mainly in which phase of wound healing?", ra:"Proliferative phase", re:"During proliferation (about day 3-21) fibroblasts lay down collagen and new capillaries form beefy-red granulation tissue."},
+    {s:"Adult & Geriatric Nursing", q:"A surgical wound healing by secondary intention is one in which the wound is:", o:["Left open and heals by granulation from the base upward","Closed immediately with sutures","Closed after 4-5 days of observation","Covered with a skin graft"], a:0, e:"Secondary intention healing occurs when the wound edges cannot be approximated (e.g. infected or tissue-loss wounds), so it fills with granulation tissue and contracts, leaving a larger scar.", rq:"Delayed primary closure (tertiary intention) is usually done after:", ra:"4-5 days, once infection is controlled and the wound is clean", re:"The wound is left open initially to drain and clear infection, then sutured once healthy granulation is present."},
+    {s:"Adult & Geriatric Nursing", q:"A Jackson-Pratt drain is an example of which type of drainage system?", o:["Open drainage system","T-tube drainage","Water-seal chest drainage","Closed suction drainage system"], a:3, e:"A Jackson-Pratt drain is a closed system in which a compressible bulb creates gentle negative pressure that draws fluid out, reducing infection risk compared with open drains.", rq:"A Penrose drain drains fluid by:", ra:"Capillary action/gravity into the dressing (open system)", re:"The Penrose is a soft open drain that lets fluid escape along its surface onto dressings, so the surrounding skin needs protection."},
+    {s:"Adult & Geriatric Nursing", q:"According to the WHO analgesic ladder, moderate pain (step 2) is managed with:", o:["Paracetamol alone","A weak opioid such as tramadol or codeine, with or without a non-opioid","Morphine infusion","Only non-pharmacological methods"], a:1, e:"WHO step 2 adds a weak opioid (tramadol/codeine) to a non-opioid for moderate pain; step 3 uses strong opioids like morphine for severe pain.", rq:"The most serious side effect of opioid analgesics that the nurse must monitor is:", ra:"Respiratory depression", re:"Opioids depress the respiratory centre, so respiratory rate and sedation level are monitored, and naloxone is kept available as antidote."},
+    {s:"Adult & Geriatric Nursing", q:"Using the rule of nines, a patient with burns over the entire anterior trunk and the whole right arm has approximately what percentage of total body surface area (TBSA) burned?", o:["27%","18%","36%","45%"], a:0, e:"By the rule of nines the anterior trunk is 18% and one whole arm is 9%, giving 18 + 9 = 27% TBSA.", rq:"In the rule of nines, the perineum/genitalia account for:", ra:"1%", re:"Head and neck 9%, each arm 9%, each leg 18%, trunk 36% and perineum 1% make up the adult rule of nines."},
+    {s:"Adult & Geriatric Nursing", q:"A 70 kg patient has 40% TBSA burns. Using the Parkland formula, the total crystalloid required in the first 24 hours is:", o:["5,600 mL","8,400 mL","11,200 mL","2,800 mL"], a:2, e:"Parkland formula = 4 mL x body weight (kg) x % TBSA = 4 x 70 x 40 = 11,200 mL of Ringer's lactate in the first 24 hours from the time of burn.", rq:"Of the total Parkland volume, how much is given in the first 8 hours?", ra:"Half of the total volume", re:"Half is infused in the first 8 hours from the time of injury (not arrival), and the remaining half over the next 16 hours."},
+    {s:"Adult & Geriatric Nursing", q:"The FIRST priority in the emergency care of a patient with major burns at the scene is to:", o:["Apply ice over the burnt area","Stop the burning process and remove the source of heat","Apply antibiotic ointment","Break all blisters"], a:1, e:"Care begins by stopping the burning process (removing the patient from the source, extinguishing flames, removing smouldering clothing), then cooling with clean running water; ice and breaking blisters worsen tissue damage.", rq:"In a burn patient with hoarseness, singed nasal hairs and soot in the mouth, the nurse should anticipate:", ra:"Inhalation injury and possible airway obstruction", re:"These signs suggest thermal injury to the airway; progressive oedema can obstruct it, so early intubation may be needed."},
+    {s:"Adult & Geriatric Nursing", q:"Burns that involve the epidermis and part of the dermis, appear red and blistered, are moist and very painful are classified as:", o:["Superficial (first-degree) burns","Full-thickness (third-degree) burns","Fourth-degree burns","Partial-thickness (second-degree) burns"], a:3, e:"Partial-thickness burns damage epidermis and part of the dermis, producing blisters and a moist, painful, blanching surface because nerve endings remain intact.", rq:"A full-thickness burn wound characteristically feels:", ra:"Dry, leathery and painless (insensate)", re:"Full-thickness burns destroy nerve endings and skin appendages, so the area is dry, white/charred and without sensation."},
+    {s:"Adult & Geriatric Nursing", q:"During the emergent (resuscitative) phase of major burns, the most reliable indicator of adequate fluid resuscitation is:", o:["Blood pressure alone","Central venous pressure","Skin turgor","Urine output of 30-50 mL/hour in an adult"], a:3, e:"Urine output of 0.5 mL/kg/hour (about 30-50 mL/hour in adults) best reflects renal perfusion and adequacy of fluid replacement in the first 24-48 hours after burns.", rq:"The emergent phase of burns ends when:", ra:"Fluid shifts resolve and diuresis begins (usually 24-48 hours)", re:"Once capillary integrity is restored, fluid returns to the vascular space and urine output rises, marking the acute phase."},
+    {s:"Adult & Geriatric Nursing", q:"A trauma patient with rapid blood loss presents with tachycardia, narrow pulse pressure, cold clammy skin and confusion. The nurse recognises these as signs of which type of shock?", o:["Cardiogenic shock","Hypovolaemic shock","Anaphylactic shock","Neurogenic shock"], a:1, e:"Loss of circulating volume from haemorrhage causes hypovolaemic shock with compensatory tachycardia, peripheral vasoconstriction (cold clammy skin) and altered mentation.", rq:"The first-line fluid for resuscitation in hypovolaemic shock is:", ra:"Isotonic crystalloid such as Ringer's lactate or normal saline", re:"Isotonic crystalloids rapidly expand the intravascular volume while the cause of loss is controlled and blood is arranged if needed."},
+    {s:"Adult & Geriatric Nursing", q:"Warm, flushed skin with a bounding pulse and hypotension in a patient with a spinal cord injury above T6 suggests:", o:["Hypovolaemic shock","Septic shock","Neurogenic shock","Obstructive shock"], a:2, e:"Neurogenic shock from loss of sympathetic tone after high spinal cord injury causes vasodilation with warm dry skin and often bradycardia, unlike other shocks where skin is cold.", rq:"Cardiogenic shock most commonly follows:", ra:"Myocardial infarction with pump failure", re:"When over 40% of the left ventricle is damaged, the heart cannot maintain cardiac output despite adequate volume, causing cardiogenic shock."},
+    {s:"Adult & Geriatric Nursing", q:"A post-operative patient develops fever of 39 degree C, tachycardia, hypotension and warm peripheries 3 days after bowel surgery. The nurse should suspect and immediately report:", o:["Sepsis/septic shock","Atelectasis","Pulmonary embolism","Transfusion reaction"], a:0, e:"Fever with tachycardia and hypotension unresponsive to fluids after abdominal surgery suggests sepsis progressing to septic shock, a surgical emergency needing cultures, antibiotics and source control.", rq:"In sepsis management, blood cultures should ideally be collected:", ra:"Before starting antibiotic therapy", re:"Cultures taken before antibiotics give the best chance of identifying the organism, but antibiotics should not be delayed beyond the first hour."},
+    {s:"Adult & Geriatric Nursing", q:"In the CAUTION warning signs of cancer, the letter 'A' stands for:", o:["Anorexia","A sore that does not heal","Anaemia","Abdominal pain"], a:1, e:"CAUTION = Change in bowel/bladder habits, A sore that does not heal, Unusual bleeding/discharge, Thickening/lump, Indigestion/difficulty swallowing, Obvious change in wart/mole, Nagging cough/hoarseness.", rq:"The 'T' in CAUTION stands for:", ra:"Thickening or lump in the breast or elsewhere", re:"Any new thickening or lump should be evaluated early, as early detection greatly improves cancer outcomes."},
+    {s:"Adult & Geriatric Nursing", q:"A patient receiving chemotherapy has an absolute neutrophil count (ANC) below 500/mm3. The MOST important nursing action is to:", o:["Institute neutropenic (protective) precautions and monitor for fever","Encourage a high-protein diet with raw salads","Restrict all visitors permanently","Give IM injections to boost immunity"], a:0, e:"Severe neutropenia (ANC < 500/mm3) leaves the patient defenceless against infection, so strict hand hygiene, protective precautions, avoiding raw foods and crowds, and reporting even low-grade fever are essential.", rq:"Chemotherapy-induced nausea is best controlled by giving antiemetics:", ra:"Prophylactically, before chemotherapy begins", re:"Antiemetics such as ondansetron work best when given 30 minutes before chemotherapy rather than after vomiting starts."},
+    {s:"Adult & Geriatric Nursing", q:"Extravasation of a vesicant chemotherapeutic drug during IV infusion should be managed FIRST by:", o:["Slowing the infusion and watching","Applying a hot compress immediately","Removing the cannula and pressing hard","Stopping the infusion and aspirating the drug, keeping the cannula in place initially"], a:3, e:"Stop the infusion at once, disconnect the tubing and aspirate as much drug as possible through the cannula before removing it, then follow the drug-specific protocol and inform the physician.", rq:"Alopecia in chemotherapy patients occurs because the drugs:", ra:"Damage rapidly dividing hair follicle cells", re:"Cytotoxic drugs attack all rapidly dividing cells, including hair follicles and GI mucosa; hair usually regrows after treatment ends."},
+    {s:"Adult & Geriatric Nursing", q:"A patient receiving external radiation therapy to the chest asks how to care for the marked skin area. The nurse should teach the patient to:", o:["Wash off the ink markings daily","Apply perfumed lotion to prevent dryness","Keep the skin clean and dry, avoid removing markings, and not apply creams or powders unless prescribed","Expose the area to sunlight for healing"], a:2, e:"The treatment field markings guide the radiation beam and must not be removed; the irradiated skin is fragile, so it is kept clean and dry and only prescribed preparations are applied.", rq:"Radiation-induced fatigue is managed primarily by:", ra:"Balancing rest with light activity and energy conservation", re:"Fatigue peaks during treatment; planned rest periods with gentle activity help maintain function without deconditioning."},
+    {s:"Adult & Geriatric Nursing", q:"In palliative care, the primary goal of nursing management for a terminally ill patient is to:", o:["Prolong life at all costs","Achieve the best possible quality of life by relieving pain and other distressing symptoms","Cure the underlying disease","Avoid all medications"], a:1, e:"Palliative care focuses on comfort: relieving pain, breathlessness, nausea and psychosocial distress to maximise quality of life, neither hastening nor postponing death.", rq:"Breakthrough pain in a palliative patient on regular morphine is managed with:", ra:"A rescue (additional) dose of immediate-release morphine", re:"Short-acting opioid doses are given as needed for pain that breaks through the regular round-the-clock regimen."},
+    /* ---------- Geriatric, Haematology, Infectious & Special Senses (25) ---------- */
+    {s:"Adult & Geriatric Nursing", q:"Which physiological change of ageing most increases an elderly patient's risk of postural (orthostatic) hypotension?", o:["Increased baroreceptor sensitivity","Decreased baroreceptor sensitivity and sluggish autonomic response","Increased thirst sensation","Increased cardiac output at rest"], a:1, e:"With ageing the baroreflex becomes sluggish, so blood pressure adjusts slowly on standing and the elderly patient feels dizzy or falls. Nurses should change the patient's position slowly and check postural BP.", rq:"Postural hypotension is diagnosed when systolic BP falls by at least how much within 3 minutes of standing?", ra:"20 mmHg (or diastolic by 10 mmHg)", re:"A drop of ≥20 mmHg systolic or ≥10 mmHg diastolic within 3 minutes of standing defines orthostatic hypotension."},
+    {s:"Adult & Geriatric Nursing", q:"The single most effective nursing measure to prevent falls in a hospitalised elderly patient is:", o:["Restraining the patient in bed","Keeping all four side rails up at all times","Regular rounding, keeping the call bell within reach and assisting ambulation","Sedating the patient at night"], a:2, e:"Hourly rounding, a call bell within reach, good lighting, non-slip footwear and supervised ambulation prevent most inpatient falls. Physical restraints and full side rails actually increase injury risk.", rq:"Which drug group is most commonly implicated in falls in the elderly?", ra:"Sedative-hypnotics (benzodiazepines) and antihypertensives", re:"These drugs cause drowsiness, dizziness and postural hypotension, all of which predispose to falls."},
+    {s:"Adult & Geriatric Nursing", q:"An elderly patient taking five or more regular medicines is described as having:", o:["Polypharmacy","Drug tolerance","Pharmacogenetics","Drug dependence"], a:0, e:"Polypharmacy is usually defined as the regular use of five or more medications; it raises the risk of drug interactions, adverse effects and non-compliance in the elderly. Medication review and deprescribing are key nursing/medical actions.", rq:"Which class of drugs should generally be avoided in the elderly according to the Beers criteria because of confusion and fall risk?", ra:"Long-acting benzodiazepines and strong anticholinergics", re:"These agents cause sedation, cognitive impairment and postural instability in older adults."},
+    {s:"Adult & Geriatric Nursing", q:"Delirium in an elderly hospitalised patient differs from dementia mainly because delirium:", o:["Is irreversible","Never has a physical cause","Has a gradual onset over years","Has an acute onset with fluctuating consciousness and inattention"], a:3, e:"Delirium develops over hours to days, fluctuates during the day and shows disturbed attention and consciousness, usually due to an acute cause such as infection, dehydration or drugs. Dementia is chronic, progressive and consciousness is clear until late stages.", rq:"What is the most common cause of delirium in an elderly admitted patient?", ra:"Acute infection (e.g. UTI, pneumonia) and dehydration", re:"Treating the underlying physical cause is the mainstay of delirium management."},
+    {s:"Adult & Geriatric Nursing", q:"A bedridden elderly patient has a shallow open ulcer over the sacrum with partial-thickness skin loss exposing the dermis. This pressure injury is staged as:", o:["Stage IV","Stage I","Stage II","Stage III"], a:2, e:"Stage II pressure injury is partial-thickness skin loss with a viable, pink-red moist wound bed and no slough. Stage I is intact skin with non-blanchable redness and Stage IV involves muscle/bone.", rq:"How frequently should the position of a bedridden patient be changed to prevent pressure injuries?", ra:"Every 2 hours", re:"Two-hourly repositioning with pressure-relieving surfaces and skin care is the standard preventive measure."},
+    {s:"Adult & Geriatric Nursing", q:"Which nutritional problem is most common in the elderly and needs routine nursing assessment?", o:["Overnutrition with obesity","Protein-energy malnutrition and dehydration","Vitamin K excess","Hypercalcaemia"], a:1, e:"Reduced appetite, poor dentition, loneliness and chronic disease make under-nutrition and dehydration very common in old age. Weight, BMI and intake charts should be monitored and small frequent protein-rich meals offered.", rq:"Which vitamin deficiency is common in elderly who stay indoors, causing bone pain and proximal muscle weakness?", ra:"Vitamin D deficiency", re:"Lack of sunlight exposure reduces vitamin D synthesis, leading to osteomalacia and increased fracture risk."},
+    {s:"Adult & Geriatric Nursing", q:"The most common cause of anaemia worldwide, presenting with microcytic hypochromic red cells, is:", o:["Aplastic anaemia","Haemolysis","Vitamin B12 deficiency","Iron deficiency"], a:3, e:"Iron deficiency from blood loss, poor intake or increased demand is the commonest anaemia and produces small pale (microcytic hypochromic) red cells with low serum ferritin. The underlying cause, especially GI blood loss, must always be found.", rq:"Koilonychia (spoon-shaped nails) and pica are features of which anaemia?", ra:"Iron deficiency anaemia", re:"Chronic iron deficiency affects epithelial tissues, producing brittle spoon-shaped nails, angular cheilitis and pica."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with megaloblastic anaemia has glossitis, a smooth beefy-red tongue and tingling of the hands and feet. The deficient vitamin is:", o:["Vitamin B12","Vitamin D","Vitamin K","Vitamin C"], a:0, e:"Vitamin B12 deficiency causes megaloblastic anaemia plus neurological features such as peripheral paraesthesia and subacute combined degeneration of the cord. Folate deficiency causes similar blood changes but no neurological signs.", rq:"Pernicious anaemia is caused by failure to absorb vitamin B12 due to lack of:", ra:"Intrinsic factor", re:"Autoimmune destruction of gastric parietal cells removes intrinsic factor, so B12 cannot be absorbed in the ileum; treatment is lifelong B12 injection."},
+    {s:"Adult & Geriatric Nursing", q:"Aplastic anaemia is characterised by pancytopenia resulting from:", o:["Failure of the bone marrow to produce blood cells","Acute blood loss","Iron overload","Excess red cell destruction in the spleen"], a:0, e:"In aplastic anaemia the marrow becomes hypocellular and fatty, failing to produce red cells, white cells and platelets, so anaemia, infections and bleeding occur together. Causes include drugs, radiation, chemicals and hepatitis viruses.", rq:"The definitive treatment for severe aplastic anaemia in a young patient with a matched sibling donor is:", ra:"Bone marrow (haematopoietic stem cell) transplantation", re:"Transplantation replaces the failed marrow; others receive immunosuppressive therapy such as ATG with ciclosporin."},
+    {s:"Adult & Geriatric Nursing", q:"A child with sickle cell disease is admitted with severe pain in the limbs and abdomen. The nurse's priority action is:", o:["Restrict all fluids","Start blood transfusion immediately","Apply ice packs to the painful joints","Give analgesics and encourage oral/IV hydration"], a:3, e:"This is a vaso-occlusive (painful) crisis; adequate hydration and prompt analgesia reduce sickling and relieve pain, and warm compresses help vasodilation. Cold, dehydration and hypoxia all precipitate sickling and must be avoided.", rq:"In sickle cell disease, the abnormal haemoglobin is:", ra:"Haemoglobin S (HbS)", re:"A single amino-acid substitution produces HbS, which polymerises when deoxygenated and deforms red cells into sickle shapes."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with chronic lymphocytic leukaemia most typically presents in old age with:", o:["Severe bleeding and purpura","Painless lymphadenopathy and raised lymphocyte count found incidentally","High spiking fever only","Bone pain and renal failure"], a:1, e:"CLL is a malignancy of mature B lymphocytes commonest in the elderly; many patients are asymptomatic and are detected by an incidental raised lymphocyte count with painless lymph node enlargement. Acute leukaemias, by contrast, present acutely with marrow failure features.", rq:"The Philadelphia chromosome (BCR-ABL) is characteristic of which leukaemia?", ra:"Chronic myeloid leukaemia (CML)", re:"The t(9;22) translocation creates the BCR-ABL fusion gene, targeted by imatinib."},
+    {s:"Adult & Geriatric Nursing", q:"A boy with haemophilia A is admitted with a painful swollen knee after minor trauma. The deficient clotting factor is:", o:["von Willebrand factor only","Factor IX","Factor VIII","Factor XI"], a:2, e:"Haemophilia A is an X-linked deficiency of factor VIII causing bleeding into joints (haemarthrosis) and muscles after minor injury. Haemophilia B is factor IX deficiency and is clinically identical.", rq:"The laboratory test characteristically prolonged in haemophilia is:", ra:"Activated partial thromboplastin time (APTT)", re:"The intrinsic pathway is defective so APTT is prolonged, while platelet count and bleeding time remain normal."},
+    {s:"Adult & Geriatric Nursing", q:"Disseminated intravascular coagulation (DIC) is best described as:", o:["Simple vitamin K deficiency","Excess fibrinolysis only","A primary platelet disorder","Widespread activation of clotting with consumption of platelets and clotting factors, causing both thrombosis and bleeding"], a:3, e:"In DIC, triggers such as sepsis, obstetric accidents or malignancy activate coagulation throughout the body; factors and platelets are consumed, so the patient bleeds while microthrombi damage organs. Treatment is of the underlying cause plus blood component support.", rq:"Which laboratory finding is typical of DIC?", ra:"Raised D-dimer with low platelets and prolonged PT/APTT", re:"Fibrin formation and breakdown raise D-dimer while consumption lowers platelets and fibrinogen."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with immune thrombocytopenia has a platelet count of 30,000/mm3. The nurse's most important precaution is:", o:["Observe for bleeding and avoid IM injections and trauma","Give aspirin for pain","Apply tight tourniquets for blood sampling repeatedly","Encourage contact sports"], a:0, e:"Severe thrombocytopenia risks spontaneous bleeding from gums, skin (petechiae/purpura), urine and the GI tract; IM injections, rectal thermometers, aspirin/NSAIDs and trauma must be avoided and bleeding watched for. Normal platelet count is 1.5-4.5 lakh/mm3.", rq:"Petechiae are best described as:", ra:"Pinpoint (1-2 mm) non-blanching haemorrhagic spots in the skin", re:"They result from capillary bleeding due to low platelets or platelet dysfunction and do not blanch on pressure."},
+    {s:"Adult & Geriatric Nursing", q:"A nurse sustains a needle-stick injury from a known HIV-positive patient. The correct immediate action is:", o:["Take a single dose of any antibiotic","Squeeze the wound and apply bleach","Wash the site immediately with soap and running water and report for post-exposure prophylaxis assessment","Wait one month and then get tested only"], a:2, e:"After washing with soap and water (do not scrub or use caustic agents), the exposure must be reported at once; PEP with antiretrovirals should start as early as possible, ideally within 2 hours and not beyond 72 hours, and continue for 28 days. Baseline HIV testing is also done.", rq:"For how many days is HIV post-exposure prophylaxis (PEP) given?", ra:"28 days", re:"A full 28-day course of combination ART maximises prevention of seroconversion after exposure."},
+    {s:"Adult & Geriatric Nursing", q:"A patient in Nepal presents with high fever with chills and rigors in a cyclical pattern, headache and splenomegaly after travel to the Terai. The most likely diagnosis is:", o:["Typhoid fever","Malaria","Dengue fever","Scrub typhus"], a:1, e:"Periodic fever with rigors, sweating phases and splenomegaly in an endemic area is classic for malaria, caused by Plasmodium species (falciparum and vivax in Nepal). Diagnosis is by peripheral blood smear or rapid diagnostic test.", rq:"Which Plasmodium species causes the most severe, potentially fatal malaria?", ra:"Plasmodium falciparum", re:"Falciparum malaria can cause cerebral malaria, severe anaemia and multi-organ failure if not treated promptly."},
+    {s:"Adult & Geriatric Nursing", q:"In dengue fever, the nurse must closely monitor the patient for warning signs of plasma leakage and shock around the time of defervescence. The key laboratory trend to watch is:", o:["Falling haemoglobin with falling haematocrit","Rising haematocrit (≥20%) with rapidly falling platelet count","Rising white cell count","Falling ESR"], a:1, e:"Haemoconcentration (haematocrit rise ≥20%) with thrombocytopenia signals plasma leakage in dengue and warns of dengue haemorrhagic fever/shock, needing careful IV fluid management. Paracetamol is used for fever; aspirin and NSAIDs are avoided because they worsen bleeding.", rq:"Which mosquito transmits dengue fever?", ra:"Aedes aegypti", re:"This day-biting mosquito breeds in clean stored water around homes."},
+    {s:"Adult & Geriatric Nursing", q:"After cataract surgery, the nurse should instruct the patient to:", o:["Sleep on the operated side","Rub the operated eye if it itches","Avoid bending, straining and lifting heavy weights, and use the eye shield as advised","Stop all eye drops after 24 hours"], a:2, e:"After cataract extraction with IOL implantation, activities that raise intraocular pressure — bending, straining, coughing, heavy lifting and eye rubbing — must be avoided to protect the wound, and prescribed antibiotic/steroid drops instilled with aseptic technique. A shield protects the eye, especially at night.", rq:"The most common type of cataract is:", ra:"Senile (age-related) cataract", re:"Progressive opacification of the lens with ageing is the commonest cause of reversible blindness in Nepal and worldwide."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with acute angle-closure glaucoma presents with severe eye pain, blurred vision with haloes around lights, a red eye and a fixed mid-dilated pupil. The immediate priority is to:", o:["Reassure and review after one week","Apply a warm compress and oral analgesic only","Instil atropine drops to dilate the pupil","Lower intraocular pressure urgently with prescribed drugs such as IV acetazolamide and pilocarpine drops"], a:3, e:"Acute angle closure is an emergency: blocked aqueous outflow raises IOP rapidly and can cause permanent blindness within hours, so IOP-lowering drugs (acetazolamide, mannitol, pilocarpine to constrict the pupil) are given urgently before definitive laser/surgery. Miotics constrict the pupil; mydriatics like atropine are contraindicated.", rq:"The drug used to constrict the pupil (miosis) in glaucoma is:", ra:"Pilocarpine", re:"Pilocarpine, a miotic, opens the drainage angle and improves aqueous outflow."},
+    {s:"Adult & Geriatric Nursing", q:"When communicating with an elderly patient with presbycusis (age-related hearing loss), the nurse should:", o:["Face the patient, speak slowly in a lower-pitched clear voice and reduce background noise","Speak only through written notes","Speak rapidly to finish quickly","Shout loudly into the patient's ear"], a:0, e:"Presbycusis mainly affects high-frequency sounds, so facing the patient (allowing lip reading), speaking clearly at a lower pitch, and minimising background noise communicate best; shouting distorts sound and embarrasses the patient. Hearing aids and ear wax removal should also be checked.", rq:"Presbycusis primarily causes which type of hearing loss?", ra:"Sensorineural hearing loss", re:"Degeneration of cochlear hair cells and auditory nerve fibres with ageing impairs sound conduction to the brain."},
+    {s:"Adult & Geriatric Nursing", q:"A patient with scabies complains of intense itching that is worse at night, with burrows in the finger webs and wrists. Correct nursing advice is:", o:["Only the patient needs treatment, contacts do not","Apply the scabicide only to the itchy spots","Apply permethrin cream over the whole body (neck down), treat all close contacts simultaneously and wash bedding/clothing in hot water","Itching after treatment means treatment has failed"], a:2, e:"Scabies is caused by the mite Sarcoptes scabiei and spreads by close contact, so whole-body application of 5% permethrin, simultaneous treatment of all household contacts and hot washing of linen are essential. Itching may persist 2-3 weeks after successful treatment due to hypersensitivity.", rq:"The causative organism of scabies is:", ra:"Sarcoptes scabiei (itch mite)", re:"The female mite burrows into the stratum corneum and lays eggs, provoking intense allergic itching."},
+    {s:"Adult & Geriatric Nursing", q:"During adult CPR (BLS), the correct compression rate and depth for a single rescuer are:", o:["80-100/min and depth 4 cm","140/min and depth 7 cm","60-80/min and depth 2-3 cm","100-120/min and depth 5-6 cm"], a:3, e:"High-quality CPR needs compressions at 100-120 per minute, depth 5-6 cm in adults, with full chest recoil and minimal interruptions; the compression-ventilation ratio is 30:2 for a single rescuer without an advanced airway. Early defibrillation is added for shockable rhythms.", rq:"In adult BLS, the compression-to-ventilation ratio for one rescuer is:", ra:"30:2", re:"Thirty compressions followed by two breaths is used until an advanced airway is placed, after which breaths are given every 6 seconds with continuous compressions."},
+    {s:"Adult & Geriatric Nursing", q:"A patient develops anaphylaxis after an IV antibiotic, with wheezing, lip swelling and hypotension. The first-line drug and route are:", o:["IV hydrocortisone bolus","Intramuscular adrenaline (epinephrine) 1 mg/mL into the mid-outer thigh","Oral antihistamine tablet","Subcutaneous adrenaline in the arm"], a:1, e:"Adrenaline given IM into the vastus lateralis (0.5 mg of 1 mg/mL for an adult, repeated every 5 minutes as needed) is the life-saving first-line treatment of anaphylaxis, reversing bronchospasm and hypotension; antihistamines and steroids are only adjuncts. The patient is laid flat with legs raised and high-flow oxygen given.", rq:"What dose of IM adrenaline is given to an adult in anaphylaxis?", ra:"0.5 mg (0.5 mL of 1 mg/mL solution)", re:"This dose can be repeated every 5 minutes according to response while arranging further care."},
+    {s:"Adult & Geriatric Nursing", q:"A victim is brought after ingesting an unknown pesticide (organophosphate poisoning suspected) with excessive salivation, lacrimation, pinpoint pupils and muscle twitching. The nurse's first actions are to:", o:["Remove contaminated clothing, wash the skin, maintain airway and give atropine as prescribed","Give oral milk in large quantities and delay hospital transfer","Start CPR even though the patient is breathing","Induce vomiting immediately at home/with ipecac"], a:0, e:"In organophosphate poisoning, decontamination (removing clothes, washing skin, protecting staff) and airway/breathing support come first; atropine is the antidote for muscarinic signs (SLUDGE features) and pralidoxime may be added. Induced vomiting is contraindicated because of aspiration risk and reduced consciousness.", rq:"The specific antidote for organophosphate poisoning is:", ra:"Atropine (with pralidoxime as oxime therapy)", re:"Atropine blocks excess acetylcholine at muscarinic receptors; pralidoxime reactivates acetylcholinesterase if given early."},
+    {s:"Adult & Geriatric Nursing", q:"In emergency department triage using a colour-coded system, a patient who needs immediate life-saving intervention is tagged:", o:["Green","Yellow","Red","Black"], a:2, e:"In mass-casualty/ED triage, RED denotes immediate priority (life-threatening but salvageable), YELLOW delayed, GREEN minor (walking wounded) and BLACK expectant/deceased. Triage sorts patients by severity and available resources, not by arrival order.", rq:"In triage, the GREEN tag is used for patients who:", ra:"Have minor injuries and can wait (walking wounded)", re:"Green-category patients are stable and their treatment can safely be delayed after red and yellow cases."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [MedSurg Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

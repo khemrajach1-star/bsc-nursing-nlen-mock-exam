@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Child Health Nursing — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Child Health Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Child Health Nursing · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Child Health Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Growth & Development</td><td>25</td></tr>
+            <tr><td>Nutrition in Children</td><td>25</td></tr>
+            <tr><td>Newborn Care</td><td>25</td></tr>
+            <tr><td>IMNCI / CB-IMNCI</td><td>25</td></tr>
+            <tr><td>Common Childhood Illnesses</td><td>25</td></tr>
+            <tr><td>Paediatric Procedures & Immunisation</td><td>25</td></tr>
+            <tr><td>Genetic, Congenital & Chronic Conditions</td><td>25</td></tr>
+            <tr><td>Accidents, Emergencies & Adolescent Health</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Child Health Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Child Health Nursing Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Child Health Nursing Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Growth & Development (25) ---------- */
+    {s:"Child Health Nursing", q:"At what age does an infant normally develop a social smile in response to a caregiver?", o:["1 month","2 months","4 months","6 months"], a:1, e:"A social smile appears at about 2 months of age. A reflex smile may be seen earlier, but it is not a true social response.", rq:"At what age does an infant start cooing?", ra:"About 3 months", re:"Cooing, producing vowel sounds, typically begins around 3 months."},
+    {s:"Child Health Nursing", q:"An infant achieves steady head control (neck holding) by approximately which age?", o:["1 month","2 months","3 months","5 months"], a:2, e:"Steady head control is achieved by about 3 months. Before this the head lags when the infant is pulled to sit.", rq:"At what age does head lag disappear on pull-to-sit?", ra:"By 3-4 months", re:"Head lag disappears as neck muscle control matures by 3-4 months."},
+    {s:"Child Health Nursing", q:"At what age does a normal infant roll over from prone to supine and supine to prone?", o:["5-6 months","2-3 months","8-9 months","10-11 months"], a:0, e:"Most infants roll over in both directions by 5-6 months. This requires adequate trunk and neck muscle strength.", rq:"At what age does an infant transfer objects from hand to hand?", ra:"About 6-7 months", re:"Hand-to-hand transfer develops around 6-7 months with improving coordination."},
+    {s:"Child Health Nursing", q:"Sitting without support is normally achieved by an infant at about:", o:["5 months","6 months","7 months","8 months"], a:3, e:"An infant sits without support at about 8 months. Sitting with support is possible earlier, around 5-6 months.", rq:"At what age does an infant sit with support?", ra:"About 5 months", re:"With trunk support and propping on the hands, sitting is possible around 5 months."},
+    {s:"Child Health Nursing", q:"A normal child walks alone independently at approximately:", o:["9 months","12-15 months","18 months","20 months"], a:1, e:"Most children walk alone by 12-15 months. Failure to walk by 18 months is a developmental red flag.", rq:"At what age does a child run stiffly?", ra:"About 18 months", re:"Running with a stiff, wide-based gait appears around 18 months."},
+    {s:"Child Health Nursing", q:"The pincer grasp, using thumb and index finger to pick up a small object, develops at:", o:["9 months","5 months","7 months","12 months"], a:0, e:"A mature pincer grasp develops at about 9 months. An immature raking grasp precedes it at around 7 months.", rq:"At what age does an infant use a palmar grasp?", ra:"About 5-6 months", re:"The whole-hand palmar grasp develops around 5-6 months before finger precision improves."},
+    {s:"Child Health Nursing", q:"An infant says the first meaningful words such as mama and dada specifically at about:", o:["6 months","9 months","18 months","12 months"], a:3, e:"First meaningful words are usually spoken at about 12 months. Babbling and non-specific mama/dada occur earlier, around 9 months.", rq:"At what age does an infant babble with consonant sounds?", ra:"About 6 months", re:"Babbling with repeated consonant-vowel sounds begins around 6 months."},
+    {s:"Child Health Nursing", q:"Stranger anxiety normally appears in an infant at:", o:["2-3 months","10-12 months","6-8 months","15-18 months"], a:2, e:"Stranger anxiety appears at about 6-8 months, when the infant can distinguish familiar caregivers from strangers. It peaks in the second half of the first year.", rq:"Separation anxiety is most prominent at which age?", ra:"10-18 months", re:"Separation anxiety peaks between 10 and 18 months as attachment strengthens."},
+    {s:"Child Health Nursing", q:"According to Piaget, object permanence develops during which stage?", o:["Sensorimotor stage","Preoperational stage","Concrete operational stage","Formal operational stage"], a:0, e:"Object permanence, knowing an object exists even when hidden, develops in the sensorimotor stage (birth to 2 years), mainly by 8-12 months.", rq:"Egocentrism is a feature of which Piaget stage?", ra:"Preoperational stage", re:"Children aged 2-7 years in the preoperational stage cannot easily see another person's viewpoint."},
+    {s:"Child Health Nursing", q:"A 4-year-old who believes the moon follows him while walking is showing which Piaget characteristic of the preoperational stage?", o:["Conservation","Egocentrism","Abstract thinking","Object permanence"], a:1, e:"Egocentrism is the inability to take another's perspective, typical of the preoperational stage (2-7 years). Animism and magical thinking are also common in this stage.", rq:"Conservation of mass and volume develops in which stage?", ra:"Concrete operational stage (7-11 years)", re:"Conservation is mastered when logical thinking about concrete objects develops."},
+    {s:"Child Health Nursing", q:"According to Erikson, the psychosocial task of infancy (0-1 year) is:", o:["Autonomy vs shame and doubt","Initiative vs guilt","Trust vs mistrust","Industry vs inferiority"], a:2, e:"In infancy the task is trust vs mistrust, built when caregivers consistently meet the infant's needs for food, comfort and affection.", rq:"What is Erikson's task for the school-age child (6-12 years)?", ra:"Industry vs inferiority", re:"School-age children need success in school and peer activities to develop a sense of competence."},
+    {s:"Child Health Nursing", q:"A toddler who insists on feeding and dressing himself is demonstrating Erikson's stage of:", o:["Autonomy vs shame and doubt","Trust vs mistrust","Identity vs role confusion","Initiative vs guilt"], a:0, e:"Toddlers (1-3 years) are in the autonomy vs shame and doubt stage, striving for independence in self-care. Excessive restriction or criticism produces shame and doubt.", rq:"Erikson's task for the preschooler (3-6 years) is what?", ra:"Initiative vs guilt", re:"Preschoolers actively initiate play and activities and need encouragement without over-control."},
+    {s:"Child Health Nursing", q:"In Freud's psychosexual theory, the phallic stage, with the Oedipus complex, occurs at:", o:["0-1 year","1-3 years","6-12 years","3-6 years"], a:3, e:"The phallic stage occurs at 3-6 years, when the genital area is the focus and the Oedipus/Electra complex appears. The oral stage is 0-1 year and the anal stage is 1-3 years.", rq:"Fixation at the oral stage may lead to which adult habit?", ra:"Smoking, nail biting or overeating", re:"Freud linked unresolved oral-stage conflicts to oral-dependent adult behaviours."},
+    {s:"Child Health Nursing", q:"A child who refuses to steal because he fears punishment is, according to Kohlberg, in which level of moral development?", o:["Preconventional level","Conventional level","Postconventional level","Principled level"], a:0, e:"In the preconventional level, typical of young children, morality is based on avoiding punishment and gaining rewards. Right and wrong are judged by consequences.", rq:"Following rules to gain social approval belongs to which Kohlberg level?", ra:"Conventional level", re:"In the conventional level, behaviour is guided by social norms, approval and law and order."},
+    {s:"Child Health Nursing", q:"The birth weight of a normal infant typically triples by:", o:["5 months","6 months","1 year","2 years"], a:2, e:"Birth weight doubles by about 5 months and triples by 1 year. It quadruples by about 2 years.", rq:"By what age does birth weight double?", ra:"About 5 months", re:"Rapid growth in early infancy doubles birth weight by approximately 5 months."},
+    {s:"Child Health Nursing", q:"The average increase in length/height during the first year of life is approximately:", o:["10 cm","15 cm","35 cm","25 cm"], a:3, e:"Length increases by about 25 cm in the first year, from an average birth length of 50 cm to about 75 cm. Growth velocity slows in the second year.", rq:"What is the average length of a normal newborn?", ra:"About 50 cm", re:"A term newborn's average length is 50 cm, with a normal range of about 47-53 cm."},
+    {s:"Child Health Nursing", q:"The average head circumference of a normal term newborn is:", o:["30 cm","35 cm","40 cm","45 cm"], a:1, e:"Average head circumference at birth is about 35 cm (33-37 cm). It normally exceeds chest circumference at birth.", rq:"At what age do head and chest circumferences become equal?", ra:"About 1 year", re:"Chest circumference catches up with head circumference at around 1 year of age."},
+    {s:"Child Health Nursing", q:"Which finding in a 2-year-old is a developmental red flag requiring further evaluation?", o:["Uses 10-20 words","Walks with a wide-based gait","Does not speak any meaningful words","Plays alongside other children"], a:2, e:"By 2 years a child should speak many words and start combining two words; absence of meaningful words is a red flag. Parallel play and a wide-based toddler gait are normal at this age.", rq:"Not walking independently by what age is a red flag?", ra:"18 months", re:"Failure to walk alone by 18 months warrants developmental assessment."},
+    {s:"Child Health Nursing", q:"The Denver Developmental Screening Test (DDST) assesses development in which four domains?", o:["Personal-social, fine motor-adaptive, language, gross motor","Physical, mental, emotional, spiritual","Cognitive, affective, psychomotor, social","Vision, hearing, speech, movement"], a:0, e:"DDST screens personal-social, fine motor-adaptive, language and gross motor domains in children from birth to 6 years. It is a screening tool, not a diagnostic or IQ test.", rq:"DDST is used for children of which age group?", ra:"Birth to 6 years", re:"The Denver II is designed to screen children from birth through 6 years."},
+    {s:"Child Health Nursing", q:"Playing side by side with other children but without interaction is called:", o:["Cooperative play","Associative play","Parallel play","Solitary play"], a:2, e:"Parallel play is typical of toddlers, who play beside peers with similar toys but do not interact directly. Associative and cooperative play develop in the preschool years.", rq:"Cooperative play is characteristic of which age group?", ra:"Preschool and school-age children (4 years and above)", re:"In cooperative play children organise games with rules, roles and a shared goal."},
+    {s:"Child Health Nursing", q:"Which type of play is most characteristic of an infant in the first year of life?", o:["Solitary play","Parallel play","Associative play","Cooperative play"], a:0, e:"Infants engage in solitary (unoccupied/onlooker progressing to solitary) play, exploring their own body and objects independently. Social play develops gradually in toddlerhood and preschool years.", rq:"Onlooker play means the child does what?", ra:"Watches others play without joining in", re:"In onlooker play the child observes and may talk to players but does not participate."},
+    {s:"Child Health Nursing", q:"Which sign indicates a toddler is ready for toilet training?", o:["Age of exactly 12 months","Can stay dry for 2 hours and communicate the need to void","Can dress completely without help","Speaks in full sentences"], a:1, e:"Readiness signs include staying dry for about 2 hours, regular bowel movements, ability to follow simple instructions, communicate needs, and show discomfort with a wet/soiled diaper, usually at 18-24 months. Voluntary sphincter control matures around 18 months.", rq:"At what age is bladder control at night usually achieved?", ra:"About 4-5 years", re:"Nocturnal bladder control develops later than daytime control, usually by 4-5 years."},
+    {s:"Child Health Nursing", q:"In Tanner staging, the first sign of puberty in girls is usually:", o:["Menarche","Growth of pubic hair","Breast bud development","Axillary hair growth"], a:2, e:"Breast bud development (thelarche), Tanner stage 2, is usually the first sign of puberty in girls, normally between 8 and 13 years. Menarche occurs later, around 12-13 years.", rq:"What is the first sign of puberty in boys?", ra:"Testicular enlargement", re:"Increase in testicular volume, Tanner genital stage 2, is the first pubertal sign in boys, normally at 9-14 years."},
+    {s:"Child Health Nursing", q:"According to Erikson, the major psychosocial task of adolescence is:", o:["Intimacy vs isolation","Identity vs role confusion","Generativity vs stagnation","Industry vs inferiority"], a:1, e:"Adolescents (12-18 years) face identity vs role confusion, developing a sense of self, values and career direction. Peer group influence is very strong at this stage.", rq:"Erikson's task for young adulthood is what?", ra:"Intimacy vs isolation", re:"Young adults focus on forming close, committed relationships."},
+    {s:"Child Health Nursing", q:"A normal 18-month-old toddler is expected to have a vocabulary of approximately:", o:["2-3 words","50-100 words","200-300 words","10-20 words"], a:3, e:"By 18 months a toddler typically uses about 10-20 meaningful words and points to body parts. Vocabulary expands rapidly to 200 or more words by 2 years, with two-word phrases.", rq:"At what age does a child use two-word sentences?", ra:"About 2 years", re:"Telegraphic two-word combinations such as 'mama come' appear around 2 years."},
+    /* ---------- Nutrition in Children (25) ---------- */
+    {s:"Child Health Nursing", q:"For how long should an infant be exclusively breastfed according to WHO and Nepal's infant feeding recommendations?", o:["First 4 months of life","First 12 months of life","First 9 months of life","First 6 months of life"], a:3, e:"Exclusive breastfeeding, with no water or other food, is recommended for the first 6 months; breastfeeding then continues with complementary foods up to 2 years and beyond.", rq:"Up to what age should breastfeeding be continued along with complementary food?", ra:"Up to 2 years of age and beyond", re:"Continued breastfeeding after 6 months still provides energy, vitamin A and protection against infection."},
+    {s:"Child Health Nursing", q:"Colostrum is especially rich in which protective substance?", o:["Lactose","Casein","Secretory IgA antibodies","Iron"], a:2, e:"Colostrum, the thick yellow milk of the first few days, is rich in secretory IgA and other anti-infective factors, vitamin A and protein, and acts as the baby's first immunization.", rq:"Why is colostrum called the first immunization of the baby?", ra:"Because it is rich in antibodies, especially secretory IgA", re:"These antibodies coat the gut and protect the newborn against enteric and respiratory infections."},
+    {s:"Child Health Nursing", q:"Which of the following is a sign of good attachment of the baby to the breast?", o:["The baby's chin touches the breast and the mouth is wide open","More areola is visible below the baby's mouth than above it","Only the nipple is inside the baby's mouth","The baby's lower lip is turned inwards"], a:0, e:"Signs of good attachment are: chin touching the breast, mouth wide open, lower lip turned outward, and more areola visible above the mouth than below it.", rq:"What is the correct position of the baby's lower lip during good attachment?", ra:"Turned outward (everted)", re:"An everted lower lip with the tongue over the lower gum allows effective milk transfer without nipple pain."},
+    {s:"Child Health Nursing", q:"Which advantage of breast milk over cow's milk is most important for the young infant?", o:["It has a higher protein content than cow's milk","It never needs to be given at night","It has more iron in absolute amount than cow's milk","It contains anti-infective factors and is easily digested"], a:3, e:"Breast milk has less but better-quality protein than cow's milk, contains antibodies, lactoferrin and lysozyme, and its fat and protein are easily digested by the infant.", rq:"Which whey protein in breast milk binds iron and inhibits bacterial growth?", ra:"Lactoferrin", re:"Lactoferrin deprives bacteria of iron and, with lysozyme and IgA, protects the breastfed infant from infection."},
+    {s:"Child Health Nursing", q:"At what age should complementary feeding be started in a breastfed infant?", o:["At 4 months","At completed 6 months","At 8 months","At 12 months"], a:1, e:"Complementary feeding starts at completed 6 months (180 days), when breast milk alone no longer meets energy and iron needs; starting earlier increases infection and later risks malnutrition.", rq:"What nutrient gap is a key reason complementary food is needed after 6 months?", ra:"Iron (and energy) gap", re:"The infant's iron stores are largely used up by 6 months and breast milk alone cannot meet iron requirements."},
+    {s:"Child Health Nursing", q:"A mother starts weaning food that is watery and thin. What is the main problem with a watery complementary food?", o:["Its energy density is too low to meet the child's needs","It has too much fat","It contains too much protein","It causes constipation"], a:0, e:"Thin, watery gruels fill the small stomach with too few calories; complementary foods should be thick enough to stay on a spoon and energy-enriched with oil or ghee.", rq:"How can the energy density of a child's porridge be increased at home?", ra:"By adding oil, ghee or butter and groundnut/sugar to a thick porridge", re:"Adding about a teaspoon of oil to each feed raises energy without increasing the volume the child must eat."},
+    {s:"Child Health Nursing", q:"How many meals per day are recommended for a healthy breastfed child aged 6-8 months?", o:["1 meal per day","5-6 meals per day","2-3 meals per day","Only on demand at night"], a:2, e:"At 6-8 months a breastfed child needs 2-3 complementary meals daily plus continued breastfeeding, increasing to 3-4 meals with 1-2 snacks at 9-23 months.", rq:"How much complementary food should a 6-8 month old get at each meal?", ra:"Start with 2-3 tablespoonfuls, increasing to about half a 250 ml cup/bowl", re:"Quantity and frequency are increased gradually as the child grows and accepts thicker, varied foods."},
+    {s:"Child Health Nursing", q:"The presence of bilateral pitting oedema with a flaky-paint dermatosis and hair changes in a malnourished child is characteristic of:", o:["Marasmus","Rickets","Iron deficiency anaemia","Kwashiorkor"], a:3, e:"Kwashiorkor is oedematous malnutrition with bilateral pitting oedema, flaky-paint skin lesions, sparse reddish hair, apathy and an enlarged fatty liver.", rq:"What is marasmic-kwashiorkor?", ra:"Severe wasting (weight-for-height below -3 SD) together with bilateral pitting oedema", re:"It combines features of both marasmus and kwashiorkor and is managed as severe acute malnutrition."},
+    {s:"Child Health Nursing", q:"Which clinical feature best distinguishes marasmus from kwashiorkor?", o:["Presence of bilateral pitting oedema","Severe wasting with an old-man face and no oedema","Hair turning reddish brown","Enlarged fatty liver"], a:1, e:"Marasmus is non-oedematous severe wasting from energy deficiency: weight-for-height is very low, ribs are prominent, the face looks like an old man's and there is no oedema.", rq:"What happens to serum albumin in kwashiorkor compared with marasmus?", ra:"It is markedly reduced in kwashiorkor", re:"Low albumin contributes to oedema in kwashiorkor, whereas albumin is relatively better preserved in marasmus."},
+    {s:"Child Health Nursing", q:"A child aged 6-59 months has a mid-upper arm circumference (MUAC) of 11.0 cm. This indicates:", o:["Normal nutrition","Moderate acute malnutrition","Severe acute malnutrition","Risk of malnutrition only"], a:2, e:"MUAC less than 11.5 cm in a child 6-59 months indicates severe acute malnutrition (SAM) and high risk of death, requiring therapeutic feeding care.", rq:"What MUAC value is commonly used to discharge a child from SAM treatment?", ra:"MUAC of 12.5 cm or more (with no oedema and clinical wellness, as per protocol)", re:"Recovery criteria combine MUAC or weight-for-height recovery with absence of oedema and a good appetite."},
+    {s:"Child Health Nursing", q:"A MUAC reading of 12.0 cm in a 3-year-old child is classified as:", o:["Moderate acute malnutrition","Severe acute malnutrition","Normal","Obesity risk"], a:0, e:"MUAC of 11.5 cm to less than 12.5 cm indicates moderate acute malnutrition (MAM), managed with supplementary feeding and counselling where available.", rq:"Which colour zone on a Shakir MUAC tape corresponds to MAM?", ra:"Yellow zone (11.5 to 12.4 cm)", re:"On the colour-coded tape red is SAM (below 11.5 cm), yellow is MAM and green (12.5 cm and above) is normal."},
+    {s:"Child Health Nursing", q:"The earliest clinical manifestation of vitamin A deficiency is:", o:["Bitot spots","Corneal ulceration","Keratomalacia","Night blindness"], a:3, e:"Night blindness is usually the earliest sign of vitamin A deficiency; xerophthalmia then progresses through conjunctival xerosis and Bitot spots to corneal xerosis, ulceration and keratomalacia.", rq:"What are Bitot spots made of?", ra:"Foamy, whitish, raised deposits of keratinised conjunctival epithelium, usually on the temporal conjunctiva", re:"Bitot spots indicate conjunctival xerosis in xerophthalmia and respond to vitamin A treatment in young children."},
+    {s:"Child Health Nursing", q:"Under Nepal's national programme, what dose of vitamin A capsule is given to a child aged 12-59 months?", o:["50,000 IU every 6 months","200,000 IU every 6 months","100,000 IU every 6 months","200,000 IU once only"], a:1, e:"In Nepal children 6-11 months receive 100,000 IU and children 12-59 months receive 200,000 IU of vitamin A every 6 months during the national supplementation campaigns.", rq:"What vitamin A dose is given to an infant aged 6-11 months in the campaign?", ra:"100,000 IU (one blue capsule)", re:"The 100,000 IU blue capsule is for 6-11 months and the 200,000 IU red capsule is for 12-59 months."},
+    {s:"Child Health Nursing", q:"A toddler presents with bowed legs, widened wrists and delayed dentition. The most likely deficiency is:", o:["Vitamin D (rickets)","Vitamin A","Vitamin C","Iodine"], a:0, e:"Nutritional rickets from vitamin D (and calcium) deficiency causes soft, deformed bones: bow legs or knock knees, widened wrists and ankles, rachitic rosary and delayed dentition.", rq:"What is the cheapest and simplest preventive measure for nutritional rickets?", ra:"Regular exposure of the child to sunlight, with vitamin D and calcium-rich food", re:"Sunlight enables skin synthesis of vitamin D, which is needed for calcium absorption and bone mineralisation."},
+    {s:"Child Health Nursing", q:"Pica, pallor, irritability and a low haemoglobin with microcytic hypochromic red cells in a 2-year-old most suggest:", o:["Thalassaemia trait only","Iron deficiency anaemia","Folate deficiency","Vitamin B12 deficiency"], a:2, e:"Iron deficiency is the commonest cause of anaemia in young children; it presents with pallor, pica, irritability and poor appetite, and the blood picture is microcytic and hypochromic.", rq:"At what haemoglobin level is a child 6-59 months considered anaemic?", ra:"Haemoglobin below 11 g/dl", re:"WHO defines anaemia in children 6-59 months as haemoglobin under 11 g/dl, with severe anaemia below 7 g/dl."},
+    {s:"Child Health Nursing", q:"The most severe consequence of iodine deficiency in a child born to an iodine-deficient mother is:", o:["Simple goitre that always resolves","Rickets","Night blindness","Neurological cretinism with mental retardation"], a:3, e:"Severe intrauterine iodine deficiency causes cretinism with irreversible mental retardation, deaf-mutism and stunted growth; goitre is the visible but less severe manifestation.", rq:"What is the main programme measure to prevent iodine deficiency disorders in Nepal?", ra:"Use of adequately iodised salt (two-child logo salt) by all households", re:"Universal salt iodisation is the sustainable strategy for preventing iodine deficiency disorders."},
+    {s:"Child Health Nursing", q:"On a child's growth chart, a growth curve that becomes flat (horizontal) over successive visits indicates:", o:["Normal healthy growth","Growth faltering and needs investigation and counselling","The child is overnourished","Catch-up growth"], a:1, e:"A rising curve parallel to the reference lines is healthy; a flat curve means no weight gain (growth faltering) and a falling curve is even more serious, both needing prompt action.", rq:"What does a growth curve crossing downwards across percentile/z-score lines suggest?", ra:"The child is losing weight or growing too slowly and is at risk of malnutrition", re:"Direction of the curve is more important than a single plotted point in growth monitoring."},
+    {s:"Child Health Nursing", q:"According to the IAP classification of malnutrition, a child whose weight is 65% of the expected weight-for-age is graded as:", o:["Grade II malnutrition","Grade I malnutrition","Grade III malnutrition","Grade IV malnutrition"], a:0, e:"IAP grading: Grade I is 71-80%, Grade II is 61-70%, Grade III is 51-60% and Grade IV is 50% or less of expected weight-for-age; 81-100% is normal.", rq:"A child with oedema is placed in which IAP grade regardless of weight percentage?", ra:"Grade III, denoted with a K (kwashiorkor)", re:"In the IAP system the presence of oedema upgrades the child to Grade III and the letter K is added."},
+    {s:"Child Health Nursing", q:"Using WHO standards, a child with weight-for-age below -2 SD (z-score) is classified as:", o:["Severely underweight","Normal","Underweight","At risk only"], a:2, e:"Weight-for-age below -2 SD is underweight and below -3 SD is severe underweight; weight-for-age reflects both chronic and acute undernutrition combined.", rq:"Which index best reflects chronic malnutrition (long-term)?", ra:"Height-for-age (low height-for-age is stunting)", re:"Stunting results from prolonged undernutrition, wasting (low weight-for-height) reflects acute malnutrition, and underweight is a composite."},
+    {s:"Child Health Nursing", q:"What is the correct feeding advice for a child during an episode of diarrhoea?", o:["Stop all feeds until diarrhoea stops","Dilute milk feeds to half strength","Give only plain water for 24 hours","Continue breastfeeding and usual feeding, and give extra food during recovery"], a:3, e:"Feeding should never be withheld during illness; continue breastfeeding and normal feeds during diarrhoea and give an extra meal daily for about 2 weeks during convalescence to regain lost weight.", rq:"For how long should zinc be given with ORS in childhood diarrhoea?", ra:"For 10-14 days (20 mg daily; 10 mg for infants under 6 months)", re:"Zinc shortens the duration and severity of diarrhoea and reduces episodes in the following months."},
+    {s:"Child Health Nursing", q:"A low-birth-weight baby who cannot suck effectively should preferably be fed with:", o:["Bottle-fed formula only","Undiluted cow's milk","Expressed breast milk by cup, spoon or nasogastric tube","Glucose water until 2 kg weight"], a:2, e:"Expressed breast milk given by cup/spoon or gavage, with kangaroo mother care, is preferred for low-birth-weight babies who cannot yet suck well; bottles are avoided because of infection and nipple confusion.", rq:"What is kangaroo mother care?", ra:"Continuous skin-to-skin contact of the baby with the mother, with exclusive breastfeeding support", re:"Kangaroo care keeps the preterm/LBW baby warm, promotes breastfeeding and reduces infection and mortality."},
+    {s:"Child Health Nursing", q:"In Nepal's biannual child health campaign, the deworming dose of albendazole for a child aged 24-59 months is:", o:["400 mg single dose","200 mg single dose","100 mg single dose","400 mg daily for 3 days"], a:0, e:"Children 24-59 months receive albendazole 400 mg as a single dose, while children 12-23 months receive 200 mg, given along with the vitamin A campaign rounds.", rq:"From what age are children given deworming tablets in the campaign?", ra:"From 12 months of age", re:"Deworming is offered to children 12-59 months to control soil-transmitted helminths that contribute to anaemia and malnutrition."},
+    {s:"Child Health Nursing", q:"Breastfeeding is absolutely contraindicated when the infant has:", o:["A cleft palate","Classic galactosaemia","Physiological jaundice","A mother taking paracetamol"], a:1, e:"Classic galactosaemia, where the infant cannot metabolise galactose in breast milk, is a true contraindication to breastfeeding; most maternal illnesses and common drugs are not.", rq:"Can a mother with hepatitis B breastfeed her baby?", ra:"Yes, after the baby receives hepatitis B vaccine (and immunoglobulin where indicated) at birth", re:"With timely birth-dose immunisation, breastfeeding does not add appreciable hepatitis B transmission risk."},
+    {s:"Child Health Nursing", q:"Which of the following is a correct principle of complementary feeding?", o:["Start with thin liquids and delay thick foods until 1 year","Add complementary food in a feeding bottle","Force-feed the child to finish the bowl at every meal","Feed responsively, with good hygiene, gradually increasing consistency, quantity and variety"], a:3, e:"Complementary feeding should be timely, adequate, safe and properly fed: hygienically prepared, thick and varied foods given responsively, never force-fed and not through a bottle.", rq:"What does responsive feeding mean?", ra:"Feeding patiently, encouraging the child, responding to hunger and satiety cues, without force", re:"Responsive feeding improves intake and supports the child's psychosocial development."},
+    {s:"Child Health Nursing", q:"A child with SAM and a poor appetite, hypothermia and hypoglycaemia is at risk mainly because of:", o:["Excess body fat stores","Reductive adaptation with impaired physiological responses to infection and fasting","Hyperthyroidism","Dehydration from overfeeding"], a:1, e:"In SAM, reductive adaptation slows body processes, so infection may show no fever, and hypoglycaemia and hypothermia are common and dangerous; such a child needs inpatient care with cautious feeding such as F-75.", rq:"Which starter therapeutic feed is used in the stabilisation phase of SAM?", ra:"F-75 (75 kcal and 0.9 g protein per 100 ml)", re:"Low-energy, low-protein F-75 is used first to stabilise metabolism before catch-up feeding with F-100 or RUTF."},
+    /* ---------- Newborn Care (25) ---------- */
+    {s:"Child Health Nursing", q:"What is the FIRST action in essential newborn care immediately after a normal vaginal birth?", o:["Give vitamin K injection","Dry the baby thoroughly and stimulate breathing","Bathe the baby to remove vernix","Weigh the baby and record birth weight"], a:1, e:"Drying immediately after birth prevents evaporative heat loss and the stimulation helps initiate breathing; all other care follows once the baby is dry, warm and breathing.", rq:"When should the umbilical cord ideally be clamped and cut?", ra:"After 1 to 3 minutes, or when cord pulsations stop", re:"Delayed clamping improves iron stores and blood volume in the newborn."},
+    {s:"Child Health Nursing", q:"Which of the following is NOT a component of the APGAR score?", o:["Heart rate","Respiratory effort","Body temperature","Muscle tone"], a:2, e:"APGAR stands for Appearance (colour), Pulse, Grimace (reflex), Activity (tone) and Respiration, each scored 0 to 2 at 1 and 5 minutes; temperature is not included.", rq:"What does the letter G in APGAR stand for?", ra:"Grimace, the reflex response to stimulation", re:"Grimace is tested by the baby's response to suction or a flick to the sole."},
+    {s:"Child Health Nursing", q:"A newborn has an APGAR score of 5 at 1 minute. How should this be interpreted and managed?", o:["Moderately depressed baby needing stimulation and possibly bag-mask ventilation","Normal baby, routine care only","Severely depressed baby needing immediate chest compressions and drugs","Dead baby, no resuscitation needed"], a:0, e:"A score of 7 to 10 is normal, 4 to 6 is moderately depressed needing stimulation, oxygen and ventilation support as required, and 0 to 3 is severely depressed needing full resuscitation.", rq:"At what times is the APGAR score routinely assessed?", ra:"At 1 minute and 5 minutes after birth", re:"The 1-minute score guides resuscitation and the 5-minute score reflects response to it."},
+    {s:"Child Health Nursing", q:"A newborn loses the most heat immediately after birth by which mechanism, and how is it prevented?", o:["Conduction, prevented by a radiant warmer","Convection, prevented by closing windows","Radiation, prevented by skin-to-skin contact only","Evaporation, prevented by immediate drying"], a:3, e:"Wet skin exposed to air causes rapid evaporative heat loss at birth; immediate thorough drying and removing the wet cloth is the first step of the warm chain.", rq:"What is the normal axillary temperature range of a newborn?", ra:"36.5 to 37.5 degree Celsius", re:"Below 36.5 degree Celsius is hypothermia and above 37.5 degree Celsius is fever in a newborn."},
+    {s:"Child Health Nursing", q:"As per the Nepal national programme, what is applied to the umbilical cord stump of a newborn?", o:["Mustard oil","Antibiotic powder","7.1 percent chlorhexidine digluconate gel","Turmeric paste"], a:2, e:"Nepal pioneered single application of 7.1 percent chlorhexidine digluconate (delivering 4 percent chlorhexidine) to the cord stump to prevent omphalitis and reduce neonatal deaths; nothing else should be applied.", rq:"For how long should chlorhexidine cord care be continued at home in Nepal's programme?", ra:"Once daily for the first 7 days of life for home births as per programme guidance", re:"Chlorhexidine replaces harmful traditional substances and keeps the stump clean and dry."},
+    {s:"Child Health Nursing", q:"Which is the correct technique for routine eye care of a newborn?", o:["Clean each eye with separate sterile swab soaked in sterile water, from inner to outer canthus","Wipe from outer to inner canthus with dry cotton","Instil breast milk into both eyes daily","Apply kajal to protect from infection"], a:0, e:"Eyes are cleaned with separate sterile swabs from the inner to the outer canthus to avoid contaminating the lacrimal duct, and any discharge is reported as possible ophthalmia neonatorum.", rq:"What causes ophthalmia neonatorum?", ra:"Gonococcal or chlamydial infection acquired from the mother's birth canal", re:"It appears in the first month with purulent discharge and needs urgent antibiotic treatment to save vision."},
+    {s:"Child Health Nursing", q:"What is the correct dose and route of vitamin K given to a term newborn to prevent haemorrhagic disease?", o:["0.5 mg orally once","1 mg subcutaneously in the abdomen","2 mg intravenously slowly","1 mg intramuscularly in the vastus lateralis"], a:3, e:"All newborns receive vitamin K 1 mg IM as a single dose in the anterolateral thigh (vastus lateralis) because the newborn gut is sterile and cannot synthesise vitamin K for clotting factors.", rq:"Preterm and low birth weight babies receive what dose of vitamin K?", ra:"0.5 mg intramuscularly", re:"The dose is reduced for babies weighing less than 1500 g to 0.5 mg."},
+    {s:"Child Health Nursing", q:"In neonatal resuscitation, what is meant by the Golden Minute?", o:["The baby should be bathed within one minute","A baby who is not breathing should receive bag-mask ventilation by 60 seconds of life","The cord must be cut within one minute","APGAR must be completed within one minute"], a:1, e:"The Golden Minute concept of Helping Babies Breathe states that drying, stimulation and assessment are done in the first seconds, and ventilation must begin by 60 seconds if the baby is apneic or gasping.", rq:"What is assessed first to decide if a newborn needs resuscitation?", ra:"Whether the baby is crying or breathing well and has good tone", re:"A vigorous term baby needs only routine care; a non-breathing baby enters the resuscitation pathway."},
+    {s:"Child Health Nursing", q:"What is the correct sequence of initial steps of neonatal resuscitation?", o:["Warm, position airway, clear airway if needed, dry and stimulate","Suction, intubate, compress chest, give adrenaline","Give oxygen, give adrenaline, then dry the baby","Start chest compressions before opening the airway"], a:0, e:"Initial steps are provide warmth, position the head in a slight sniffing position, clear the airway only if obstructed, dry and stimulate, then reassess breathing and heart rate.", rq:"Routine suctioning of a vigorous baby born through meconium-stained liquor is recommended. True or false?", ra:"False", re:"A vigorous baby needs no suction; only a non-vigorous baby with obstruction is suctioned under vision."},
+    {s:"Child Health Nursing", q:"During neonatal resuscitation, at what rate should bag-mask ventilation be given?", o:["20 breaths per minute","30 breaths per minute","40 breaths per minute","60 breaths per minute"], a:2, e:"Bag-mask ventilation is given at 40 breaths per minute (40 to 60 range in some guidelines, NLEN answer 40/min) with room air initially, watching for visible chest rise.", rq:"When are chest compressions started during neonatal resuscitation?", ra:"When heart rate remains below 60 per minute despite 30 seconds of effective ventilation", re:"Compressions are coordinated with ventilation in a 3 to 1 ratio, 90 compressions and 30 breaths per minute."},
+    {s:"Child Health Nursing", q:"A baby born at 34 weeks of gestation is classified as what, and needs special attention mainly for what?", o:["Term baby; attention for jaundice only","Post-term baby; attention for meconium aspiration","Small for date baby; attention for hypoglycaemia only","Preterm baby; attention for feeding, warmth and breathing problems"], a:3, e:"Birth before 37 completed weeks is preterm; preterm babies have immature lungs, poor sucking and poor temperature control, so they need support for breathing, feeding and warmth.", rq:"What is a baby born at or after 42 weeks called?", ra:"Post-term baby", re:"Post-term babies are at risk of meconium aspiration and placental insufficiency."},
+    {s:"Child Health Nursing", q:"A newborn weighing 1800 g at birth is classified as what?", o:["Normal birth weight","Low birth weight","Very low birth weight","Extremely low birth weight"], a:1, e:"Low birth weight is less than 2500 g, very low birth weight is less than 1500 g and extremely low birth weight is less than 1000 g, regardless of gestational age.", rq:"What is the cut-off weight defining low birth weight?", ra:"Less than 2500 g", re:"LBW is a major determinant of neonatal mortality in Nepal and needs thermal and feeding support."},
+    {s:"Child Health Nursing", q:"Which baby is eligible for Kangaroo Mother Care (KMC)?", o:["Any baby regardless of condition","An unstable baby on a ventilator with apnoea","A stable low birth weight baby weighing less than 2000 g who can breathe on his own","Only babies above 2500 g"], a:2, e:"KMC is for stable LBW babies, ideally less than 2000 g, who are breathing spontaneously and have no life-threatening illness; unstable babies are stabilised first in conventional care.", rq:"When can KMC be stopped or the baby discharged from KMC follow-up?", ra:"When the baby reaches about 2500 g or 40 weeks corrected age and is gaining weight well", re:"Discharge needs steady weight gain of about 15 to 20 g per day and successful breastfeeding."},
+    {s:"Child Health Nursing", q:"What is the correct KMC position for the baby?", o:["Upright between the mother's breasts, skin-to-skin, head turned to one side, hips flexed in frog position","Lying flat on the mother's abdomen over her clothes","Wrapped in blankets and held in the mother's arms","Lying prone on a cot beside the mother"], a:0, e:"In KMC the naked baby (except cap and nappy) is placed vertically skin-to-skin between the breasts, head to one side with slight extension, hips flexed and abducted like a frog, secured with a binder.", rq:"For how many hours per day should KMC ideally be practised?", ra:"As long as possible, ideally more than 20 hours a day in sessions of at least 1 hour", re:"Longer continuous skin-to-skin contact gives greater thermal, feeding and survival benefits."},
+    {s:"Child Health Nursing", q:"Which of the following is a proven benefit of Kangaroo Mother Care?", o:["It increases the risk of hypothermia","It reduces infection, prevents hypothermia and promotes exclusive breastfeeding","It delays weight gain in LBW babies","It replaces the need for feeding support completely"], a:1, e:"KMC maintains temperature better than an incubator for stable LBW babies, reduces nosocomial infection and apnoea, improves breastfeeding rates and weight gain, and strengthens mother-baby bonding.", rq:"Who else can provide KMC if the mother is ill or resting?", ra:"The father or another family member", re:"Any willing adult can provide skin-to-skin care, called Kangaroo Father Care when the father does it."},
+    {s:"Child Health Nursing", q:"Which feature suggests PHYSIOLOGICAL jaundice in a newborn?", o:["Jaundice appearing within the first 24 hours of life","Jaundice with pale stools and dark urine","Jaundice extending to palms and soles on day 1","Jaundice appearing on day 2 to 3, baby feeding well, resolving by 7 to 10 days"], a:3, e:"Physiological jaundice appears after 24 hours, peaks around day 3 to 5 in term babies due to immature liver conjugation and high red cell breakdown, and resolves spontaneously without treatment.", rq:"Jaundice visible in the first 24 hours of life is always considered what?", ra:"Pathological jaundice needing investigation", re:"Early jaundice suggests haemolysis such as ABO or Rh incompatibility or infection."},
+    {s:"Child Health Nursing", q:"Unconjugated bilirubin crossing the blood-brain barrier and damaging the basal ganglia in severe neonatal jaundice is called what, and how is rising bilirubin mainly treated?", o:["Kernicterus; treated with phototherapy","Hydrocephalus; treated with antibiotics","Meningitis; treated with exchange transfusion only","Cerebral palsy; treated with phenobarbitone only"], a:0, e:"Kernicterus is bilirubin encephalopathy causing permanent brain damage; phototherapy converts bilirubin into water-soluble forms excreted without conjugation, and exchange transfusion is reserved for very high or dangerous levels.", rq:"During phototherapy, which parts of the baby must be protected or monitored?", ra:"Eyes shielded with eye pads, temperature and hydration monitored, and skin exposed maximally", re:"Phototherapy can cause dehydration, loose stools and temperature instability, so feeding and fluids are maintained."},
+    {s:"Child Health Nursing", q:"Which of the following is a major risk factor for neonatal sepsis?", o:["Exclusive breastfeeding","Birth weight of 3000 g","Prolonged rupture of membranes for more than 18 hours","Delivery by elective caesarean section at term"], a:2, e:"Prolonged rupture of membranes, maternal fever, foul-smelling liquor, prematurity, LBW and unclean delivery practices allow ascending infection and greatly raise sepsis risk.", rq:"Neonatal sepsis presenting within the first 72 hours is called what?", ra:"Early onset sepsis", re:"Early onset sepsis is usually acquired from the mother during labour and delivery."},
+    {s:"Child Health Nursing", q:"A 5-day-old baby has poor feeding, lethargy, temperature instability and fast breathing. What is the most likely diagnosis and first-line management?", o:["Physiological jaundice; reassure and discharge","Neonatal sepsis; start empirical ampicillin and gentamicin after taking cultures and refer","Colic; give gripe water","Constipation; give suppository"], a:1, e:"Poor feeding, lethargy, hypothermia or fever and respiratory distress in a neonate are danger signs of possible severe bacterial infection; empirical ampicillin plus gentamicin is started promptly and the baby is referred.", rq:"What is the most common organism causing neonatal sepsis from the birth canal?", ra:"Group B Streptococcus and Escherichia coli for early onset sepsis", re:"Staphylococcus aureus is a common cause of late onset and hospital-acquired sepsis."},
+    {s:"Child Health Nursing", q:"Which is a common sign of neonatal hypoglycaemia in an at-risk baby?", o:["Jitteriness, poor feeding, lethargy and apnoea","Excessive crying with a high fever","Yellow discolouration of skin","Bulging fontanelle with vomiting only"], a:0, e:"Blood glucose below 45 mg/dL in a newborn is hypoglycaemia; jitteriness, poor suck, lethargy, cyanosis, apnoea and convulsions are typical signs, common in preterm, LBW and babies of diabetic mothers.", rq:"What is the immediate management of a symptomatic hypoglycaemic newborn who cannot feed?", ra:"Intravenous 10 percent dextrose bolus followed by maintenance infusion", re:"An asymptomatic baby who can feed is breastfed early and glucose is rechecked."},
+    {s:"Child Health Nursing", q:"A newborn's axillary temperature is 36.2 degree Celsius. How is this classified and what is the immediate care?", o:["Normal; no action needed","Severe hypothermia; immerse in hot water","Fever; give paracetamol","Cold stress (mild hypothermia); warm by skin-to-skin contact and recheck temperature"], a:3, e:"36.0 to 36.4 degree Celsius is cold stress, 32.0 to 35.9 is moderate hypothermia and below 32 is severe; the baby here needs active rewarming with skin-to-skin or a warmer, warm feeding, and temperature monitoring, avoiding rapid rewarming.", rq:"Hypothermia in a newborn most dangerously leads to which complications?", ra:"Hypoglycaemia, apnoea and metabolic acidosis", re:"Cold babies consume glucose and oxygen rapidly, worsening hypoglycaemia and respiratory distress."},
+    {s:"Child Health Nursing", q:"What is the best feeding advice for a baby born with cleft lip and palate?", o:["Never breastfeed; use a bottle with a large hole only","Feed upright with a soft squeezable bottle or special teat, burp frequently, and support breastfeeding for cleft lip alone","Feed lying flat to prevent milk entering the nose","Delay all feeding until surgical repair is done"], a:1, e:"A baby with cleft palate cannot create suction, so upright feeding with a squeezable bottle, Haberman or soft teat, frequent burping and a longer feeding time help; cleft lip alone often allows breastfeeding with the cleft sealed by breast tissue.", rq:"At what age is cleft lip usually repaired?", ra:"At about 3 months of age (rule of 10s)", re:"Repair follows the rule of 10s: 10 weeks old, 10 pounds weight and haemoglobin 10 g/dL; palate repair is at 9 to 18 months."},
+    {s:"Child Health Nursing", q:"A newborn has severe respiratory distress, a scaphoid (sunken) abdomen and bowel sounds heard in the chest. What is the likely diagnosis?", o:["Tracheo-oesophageal fistula","Imperforate anus","Congenital diaphragmatic hernia","Hypertrophic pyloric stenosis"], a:2, e:"In congenital diaphragmatic hernia abdominal organs herniate into the chest through a diaphragmatic defect, causing distress, scaphoid abdomen and displaced heart sounds; bag-mask ventilation is avoided as it inflates the bowel.", rq:"What is the immediate stabilisation for congenital diaphragmatic hernia?", ra:"Endotracheal intubation, nasogastric tube to decompress the bowel, and no bag-mask ventilation", re:"Decompressing the stomach prevents further compression of the lung before surgical repair."},
+    {s:"Child Health Nursing", q:"A newborn drools excessively, froths at the mouth and chokes and becomes cyanosed on the first feed. What condition should be suspected?", o:["Tracheo-oesophageal fistula with oesophageal atresia","Cleft palate","Congenital diaphragmatic hernia","Duodenal atresia"], a:0, e:"Excessive salivation, frothing, and coughing, choking and cyanosis (the 3 Cs) on first feeding are classic for oesophageal atresia with tracheo-oesophageal fistula; feeding is stopped and the baby is kept nil by mouth with suction and referred for surgery.", rq:"How should a baby with suspected spina bifida (meningomyelocele) be nursed before surgery?", ra:"Prone position with the sac covered by sterile saline-moistened dressing and no pressure or rectal temperature", re:"Protecting the sac from rupture and infection and avoiding prone pressure prevents meningitis and cord damage."},
+    {s:"Child Health Nursing", q:"Which of the following is a DANGER SIGN in a newborn that requires immediate referral?", o:["Passing transitional stools on day 2","Not passing meconium within 24 hours, convulsions, or chest indrawing with fast breathing","Mild jaundice on day 3 in a feeding baby","Hiccups after feeding"], a:1, e:"Convulsions, fast breathing with chest indrawing, poor feeding, fever or hypothermia, pus from the cord, and failure to pass meconium in 24 hours (possible imperforate anus or obstruction) are danger signs needing urgent referral.", rq:"By what time should a normal newborn pass meconium and urine?", ra:"Meconium within 24 hours and urine within 24 to 48 hours", re:"Delayed passage suggests imperforate anus, Hirschsprung disease or urinary obstruction and must be examined."},
+    /* ---------- IMNCI / CB-IMNCI (25) ---------- */
+    {s:"Child Health Nursing", q:"Which of the following is a general danger sign in a sick child aged 2 months to 5 years assessed under CB-IMNCI?", o:["Running nose and mild cough","Unable to drink or breastfeed","Playing actively between episodes of illness","Low-grade fever for one day"], a:1, e:"The general danger signs are unable to drink or breastfeed, vomits everything, convulsions, and lethargic or unconscious; any one of them means the child needs urgent referral.", rq:"What should be done first when a child has a general danger sign?", ra:"Refer urgently to hospital after giving pre-referral treatment", re:"A danger sign indicates very severe disease, so delay for routine treatment is unsafe."},
+    {s:"Child Health Nursing", q:"A mother reports her 3-year-old has vomited every feed and medicine since morning. How is this finding classified in IMNCI?", o:["A general danger sign - vomits everything","A sign of some dehydration only","A normal feature of gastroenteritis","An indication to give an antiemetic and send home"], a:0, e:"Vomiting everything, so that nothing is retained, is one of the four general danger signs and points to very severe disease requiring urgent referral.", rq:"Which other history is asked about when checking for danger signs?", ra:"Whether the child has had convulsions during this illness", re:"Convulsions are also a general danger sign and must be asked about directly."},
+    {s:"Child Health Nursing", q:"A lethargic child who is difficult to wake during assessment should be classified and managed as:", o:["Normal sleep; reassess after feeding","A general danger sign needing urgent referral","Mild anaemia needing iron at home","Some dehydration needing Plan B only"], a:1, e:"Lethargy or unconsciousness is a general danger sign; the child is classified as very severe disease and referred urgently after pre-referral care.", rq:"How is lethargy different from a child who is restless and irritable?", ra:"Restlessness suggests some dehydration, while lethargy suggests severe illness or severe dehydration", re:"The level of consciousness helps separate moderate problems from life-threatening ones."},
+    {s:"Child Health Nursing", q:"What respiratory rate is counted as fast breathing in a child aged 2 months up to 12 months?", o:["40 breaths per minute or more","60 breaths per minute or more","30 breaths per minute or more","50 breaths per minute or more"], a:3, e:"Fast breathing cutoffs are 50 breaths per minute or more at 2-12 months, 40 or more at 12 months to 5 years, and 60 or more in a young infant under 2 months.", rq:"What is the fast breathing cutoff for a child aged 18 months?", ra:"40 breaths per minute or more", re:"Children from 12 months to 5 years use the 40 per minute cutoff."},
+    {s:"Child Health Nursing", q:"A 3-year-old with cough has a respiratory rate of 44 breaths per minute and no chest indrawing or danger sign. The IMNCI classification is:", o:["No pneumonia: cough or cold","Severe pneumonia","Very severe disease","Pneumonia"], a:3, e:"At 1-5 years a rate of 40 or more is fast breathing; fast breathing without chest indrawing or danger signs is classified as pneumonia and treated with oral amoxicillin at home.", rq:"What antibiotic is first-line for IMNCI pneumonia in Nepal?", ra:"Oral amoxicillin", re:"Amoxicillin is the recommended first-line treatment for non-severe pneumonia in CB-IMNCI."},
+    {s:"Child Health Nursing", q:"A calm 8-month-old with cough is heard to have stridor. This child should be classified as:", o:["No pneumonia: cough or cold","Pneumonia, treat at home","Severe pneumonia or very severe disease - refer urgently","Wheeze, give a bronchodilator only"], a:2, e:"Stridor in a calm child is a sign of severe pneumonia or very severe disease and needs urgent referral with a first dose of antibiotic before transfer.", rq:"Which other lower chest sign indicates severe disease in a coughing child?", ra:"Severe chest indrawing", re:"Severe chest indrawing shows the child is struggling to breathe and needs hospital care."},
+    {s:"Child Health Nursing", q:"When counting the respiratory rate for IMNCI assessment, the nurse should:", o:["Count for 30 seconds and multiply by two while the child cries","Count for one full minute while the child is calm","Estimate the rate by watching chest movement briefly","Count only if the child has a fever"], a:1, e:"The respiratory rate must be counted for one full minute with the child calm and still, because crying or movement falsely raises the rate.", rq:"If the first count shows fast breathing, what should the nurse do?", ra:"Repeat the count to confirm fast breathing", re:"Repeating the count avoids misclassifying a child whose rate was raised by activity or crying."},
+    {s:"Child Health Nursing", q:"Which combination of two signs is needed to classify a child with diarrhoea as having SOME dehydration?", o:["Lethargy and skin pinch going back very slowly","Sunken eyes and drinking eagerly due to thirst","Floppy limbs and inability to drink","Blood in stool and high fever"], a:1, e:"Some dehydration needs two or more of: restless or irritable, sunken eyes, drinking eagerly or thirsty, and skin pinch going back slowly.", rq:"Which single examination tests skin elasticity in dehydration assessment?", ra:"The skin pinch test on the abdomen", re:"The speed with which the pinched skin returns reflects the degree of fluid loss."},
+    {s:"Child Health Nursing", q:"In severe dehydration, the skin pinch goes back:", o:["Very slowly, in two seconds or more","Slowly, in about one second","Immediately","It does not return at all in every case"], a:0, e:"A skin pinch that goes back very slowly, taking two seconds or more, together with lethargy and sunken eyes, indicates severe dehydration needing Plan C.", rq:"Which fluid plan is used for severe dehydration?", ra:"Plan C - rapid intravenous rehydration", re:"Severe dehydration is life-threatening and needs immediate IV fluids."},
+    {s:"Child Health Nursing", q:"Under Plan A for a child with diarrhoea and no dehydration, how much ORS should be given after each loose stool to a child under 2 years?", o:["200-400 mL","10-20 mL only","50-100 mL","No ORS is needed at home"], a:2, e:"Plan A home treatment gives 50-100 mL ORS after each loose stool for a child under 2 years, and 100-200 mL for a child aged 2 years or more, along with continued feeding and zinc.", rq:"What are the three rules of home treatment in Plan A?", ra:"Give extra fluid, continue feeding, and know when to return", re:"These three rules prevent dehydration and malnutrition during diarrhoea."},
+    {s:"Child Health Nursing", q:"A 10 kg child is classified with SOME dehydration. How much ORS is given under Plan B?", o:["750 mL over 4 hours","250 mL over 2 hours","1000 mL over 1 hour","75 mL over 24 hours"], a:0, e:"Plan B gives 75 mL/kg of ORS over 4 hours; for a 10 kg child this is 750 mL, after which the child is reassessed and reclassified.", rq:"What should be done if the child still has some dehydration after 4 hours of Plan B?", ra:"Repeat Plan B for another 4 hours and reassess", re:"Persistent some dehydration needs continued oral rehydration with regular reassessment."},
+    {s:"Child Health Nursing", q:"For a child aged 12 months or more with severe dehydration, Plan C using Ringer lactate 100 mL/kg is given as:", o:["100 mL/kg all within 15 minutes","50 mL/kg in 6 hours, then 50 mL/kg in 6 hours","30 mL/kg in 30 minutes, then 70 mL/kg in 2 and a half hours","20 mL/kg repeated every 2 hours"], a:2, e:"Plan C for a child 12 months or older is 100 mL/kg IV: 30 mL/kg in the first 30 minutes, then 70 mL/kg over the next 2 and a half hours.", rq:"How is Plan C timed for an infant under 12 months?", ra:"30 mL/kg in 1 hour, then 70 mL/kg over 5 hours", re:"Infants receive the same total volume more slowly to avoid fluid overload."},
+    {s:"Child Health Nursing", q:"For how many days should zinc be given to a child with diarrhoea, and what is the dose for a child aged 6 months or more?", o:["5 days, 10 mg daily","Until the diarrhoea stops, 5 mg daily","3 days, 40 mg daily","10-14 days, 20 mg daily"], a:3, e:"Zinc is given for 10-14 days: 20 mg daily for a child aged 6 months or more and 10 mg daily for an infant under 6 months; it shortens the episode and reduces later episodes.", rq:"Why is zinc continued even after the diarrhoea stops?", ra:"To replace zinc losses and reduce the severity and frequency of future episodes", re:"The full 10-14 day course restores zinc stores depleted during diarrhoea."},
+    {s:"Child Health Nursing", q:"A child passes stools mixed with blood. The IMNCI classification and key management are:", o:["Watery diarrhoea; ORS only","Dysentery; give an appropriate oral antibiotic and follow up in 2 days","Cholera; start Plan C in every case","Intussusception; refer for surgery immediately in all cases"], a:1, e:"Blood in the stool is dysentery, usually treated as shigellosis with an oral antibiotic, plus ORS for dehydration, zinc, continued feeding, and follow-up in 2 days.", rq:"When must a child with dysentery be referred instead of treated at home?", ra:"If the child is under 12 months, malnourished, dehydrated or not improving", re:"These features raise the risk of complications and need hospital assessment."},
+    {s:"Child Health Nursing", q:"In a malaria-endemic area of Nepal, a child with fever and no other obvious cause should be assessed for malaria by:", o:["Clinical impression alone","Giving an antimalarial to every febrile child without testing","Performing a rapid diagnostic test or blood smear for malaria parasites","Waiting 7 days to see if the fever settles"], a:2, e:"IMNCI advises testing febrile children in malaria risk areas with an RDT or microscopy and treating confirmed cases with the recommended antimalarial.", rq:"Which fever pattern finding makes malaria more likely in a risk area?", ra:"Fever with no runny nose or other obvious cause of fever", re:"Absence of another explanation raises the probability that fever is due to malaria."},
+    {s:"Child Health Nursing", q:"A child with measles should receive vitamin A mainly because it:", o:["Reduces the severity of measles and prevents eye damage and blindness","Cures the measles rash within a day","Replaces the need for measles vaccination","Stops transmission to other children"], a:0, e:"Vitamin A given on diagnosis and the next day reduces measles complications and mortality and protects the eyes; the dose is 50,000 IU under 6 months, 100,000 IU at 6-12 months, and 200,000 IU over 12 months.", rq:"Which eye sign in measles needs urgent attention?", ra:"Corneal clouding or pus draining from the eye", re:"Corneal involvement in measles can progress rapidly to blindness without treatment."},
+    {s:"Child Health Nursing", q:"During measles assessment, which additional problems must the nurse look for?", o:["Only the height of the fever","Mouth ulcers, eye infection and malnutrition","Fractures and joint pain","Hair loss and nail changes"], a:1, e:"Measles assessment includes checking for mouth ulcers, eye signs such as pus or corneal clouding, pneumonia, diarrhoea, ear infection and malnutrition.", rq:"Why is nutritional status checked carefully in a child with measles?", ra:"Measles worsens malnutrition, and malnourished children develop more severe complications", re:"Feeding counselling and follow-up are therefore part of measles management."},
+    {s:"Child Health Nursing", q:"A child with ear pain has a tender swelling behind the ear. The classification is:", o:["Chronic ear infection","No ear infection","Mastoiditis - refer urgently","Acute ear infection, review in 5 days"], a:2, e:"Tender swelling behind the ear is mastoiditis, a severe complication needing a first dose of antibiotic and urgent referral to hospital.", rq:"What is the danger if mastoiditis is not treated promptly?", ra:"Spread of infection to the brain, causing meningitis or brain abscess", re:"The mastoid lies close to the brain, so infection can extend intracranially."},
+    {s:"Child Health Nursing", q:"Pus has been draining from a child's ear for 3 weeks. This is classified as:", o:["Acute ear infection","Chronic ear infection","Mastoiditis","Ear infection needing oral antibiotics for 5 days"], a:1, e:"Ear discharge for 14 days or more is a chronic ear infection; management is to dry the ear by wicking and use topical quinolone ear drops, not oral antibiotics.", rq:"For how long must ear discharge persist before it is called acute ear infection?", ra:"Less than 14 days, with ear pain or pus seen on examination", re:"Duration separates acute from chronic ear infection in IMNCI."},
+    {s:"Child Health Nursing", q:"Which finding places a child in the IMNCI severe malnutrition category needing referral?", o:["Mid-upper arm circumference of 13 cm","Weight slightly below the growth curve","Poor appetite for one day during a cold","Visible severe wasting or oedema of both feet"], a:3, e:"Visible severe wasting, oedema of both feet, or a very low weight for age indicate severe acute malnutrition in IMNCI and need urgent referral and careful feeding management.", rq:"What is checked in every sick child to screen for malnutrition in IMNCI?", ra:"Weight for age on the growth chart, plus looking for wasting and oedema", re:"Routine nutrition screening catches malnutrition complicating other illnesses."},
+    {s:"Child Health Nursing", q:"On examination the palms of a 2-year-old are completely pale with no pink colour at all. This indicates:", o:["No anaemia","Some palmar pallor - mild anaemia","Severe palmar pallor - severe anaemia needing referral","Normal finding in dark-skinned children"], a:2, e:"Severe palmar pallor, where the palm is completely pale, means severe anaemia; the child needs urgent referral, while some pallor is treated with iron and follow-up.", rq:"Besides iron, what else is given to a child classified with anaemia?", ra:"Mebendazole if over 12 months and not recently dewormed, plus feeding advice", re:"Worm infestation is a common contributor to anaemia in young children."},
+    {s:"Child Health Nursing", q:"Which sign in a young infant under 2 months indicates possible severe bacterial infection?", o:["Temperature of 37 degrees Celsius","Feeding well and gaining weight","Stopped feeding well, with severe chest indrawing","Occasional sneezing with a clear nose"], a:2, e:"Possible severe bacterial infection in a young infant is suggested by stopped feeding well, convulsions, fast breathing of 60 or more, severe chest indrawing, fever of 38 degrees or more, low temperature below 35.5 degrees, or movement only when stimulated.", rq:"Why are sick young infants referred more readily than older children?", ra:"Infection progresses very fast and signs are non-specific in the first 2 months of life", re:"Young infants can deteriorate within hours, so the referral threshold is deliberately low."},
+    {s:"Child Health Nursing", q:"A 5-week-old infant breathes 64 times per minute on a repeat count. How should this be interpreted?", o:["Normal for a young infant","Fast breathing - a sign of possible severe bacterial infection","Fast breathing only if fever is also present","Significant only if the infant is crying"], a:1, e:"In a young infant under 2 months, a respiratory rate of 60 or more on repeat count is fast breathing and a sign of possible severe bacterial infection needing referral.", rq:"What is the fast breathing cutoff for an infant aged 4 months?", ra:"50 breaths per minute or more", re:"The cutoff falls to 50 per minute once the infant is 2 months or older."},
+    {s:"Child Health Nursing", q:"During feeding assessment of a low-weight 4-month-old, the nurse should check all of the following EXCEPT:", o:["Whether the infant is breastfed and how often","Attachment and positioning at the breast","Whether any bottle feeds or other foods are given","The mother's own haemoglobin level at this visit"], a:3, e:"Feeding assessment covers breastfeeding frequency and duration, night feeds, attachment and suckling, bottle use, other foods, and feeding during illness; the mother's haemoglobin is not part of the child's feeding assessment.", rq:"What are the four signs of good attachment at the breast?", ra:"Chin touching breast, mouth wide open, lower lip turned outward, and more areola visible above the mouth", re:"Good attachment ensures effective milk transfer and prevents sore nipples."},
+    {s:"Child Health Nursing", q:"Before urgently referring a very sick child, the nurse should:", o:["Wait until all routine immunizations are completed","Give a full oral antibiotic course and review next week","Send the child without any treatment to save time","Give pre-referral treatment such as the first dose of antibiotic, keep the child warm and write a referral note"], a:3, e:"Urgent referral includes giving the first dose of an appropriate antibiotic and other pre-referral care, preventing low blood sugar, keeping the young infant warm, and sending a referral note with the child.", rq:"Why is a young infant kept warm during referral transport?", ra:"Young infants lose heat quickly and hypothermia worsens infection outcomes", re:"Skin-to-skin contact and covering the infant help maintain temperature during transfer."},
+    /* ---------- Common Childhood Illnesses (25) ---------- */
+    {s:"Child Health Nursing", q:"A 3-year-old has a runny nose, sneezing, mild cough and low-grade fever for 2 days, but is playful and drinking well. What is the most appropriate management of this common cold?", o:["Start oral amoxicillin immediately","Supportive care with fluids, rest and paracetamol for fever","Give an antihistamine and a cough suppressant routinely","Start nebulised salbutamol four times daily"], a:1, e:"The common cold is a self-limiting viral upper respiratory infection; antibiotics do not help, and care is supportive with fluids, rest and an antipyretic for discomfort.", rq:"Which finding in a child with a cold suggests a secondary bacterial complication?", ra:"Ear pain with a bulging tympanic membrane (acute otitis media)", re:"Viral colds commonly predispose to otitis media and sinusitis, which do need reassessment and may need antibiotics."},
+    {s:"Child Health Nursing", q:"A 7-year-old presents with sudden severe sore throat, fever, tender anterior cervical lymph nodes, tonsillar exudate and absence of cough. Which organism is the most likely cause requiring antibiotic treatment?", o:["Rhinovirus","Epstein-Barr virus","Group A beta-haemolytic Streptococcus","Haemophilus influenzae"], a:2, e:"This picture is classic streptococcal pharyngitis; Group A Streptococcus is treated with penicillin or amoxicillin mainly to prevent acute rheumatic fever.", rq:"How long should oral penicillin be continued for streptococcal pharyngitis?", ra:"A full 10 days", re:"Completing 10 days eradicates the organism from the throat and prevents rheumatic fever, even though symptoms settle earlier."},
+    {s:"Child Health Nursing", q:"A 2-year-old is crying, pulling at the right ear and has fever. Otoscopy shows a bulging, red tympanic membrane with loss of the light reflex. What is the diagnosis?", o:["Acute otitis media","Otitis externa","Impacted ear wax","Otitis media with effusion only"], a:0, e:"Acute otitis media presents with ear pain, fever and a bulging erythematous tympanic membrane, usually following a viral upper respiratory infection.", rq:"What is the first-line antibiotic for acute otitis media in children?", ra:"Oral amoxicillin", re:"Amoxicillin covers Streptococcus pneumoniae and Haemophilus influenzae, the commonest middle-ear pathogens."},
+    {s:"Child Health Nursing", q:"Two children have stridor. Child A has a barking cough, hoarse voice and a steeple sign on neck X-ray; Child B is drooling, sitting in a tripod position, and has a thumbprint sign. What are the correct diagnoses?", o:["Both children have laryngotracheitis (croup)","Child A has epiglottitis and Child B has croup","Child A has a foreign body and Child B has bronchiolitis","Child A has croup and Child B has acute epiglottitis"], a:3, e:"Croup causes subglottic oedema with a barking cough and steeple sign, while epiglottitis causes a swollen epiglottis with drooling, tripod posture and thumbprint sign and is an airway emergency.", rq:"What must never be done in a child suspected of acute epiglottitis?", ra:"Do not inspect the throat with a tongue depressor", re:"Instrumenting the throat can precipitate complete airway obstruction; the airway is secured first in theatre or intensive care."},
+    {s:"Child Health Nursing", q:"A 10-month-old infant presents in winter with 2 days of coryza followed by wheezing, crackles, poor feeding and apnoeic spells. Which virus most commonly causes this bronchiolitis?", o:["Respiratory syncytial virus (RSV)","Measles virus","Adenovirus","Varicella zoster virus"], a:0, e:"RSV is the commonest cause of bronchiolitis in infants under 2 years, producing wheeze, crackles, feeding difficulty and apnoea in young infants.", rq:"What is the mainstay of treatment for bronchiolitis?", ra:"Supportive care with oxygen and adequate hydration or feeding support", re:"Bronchiolitis is viral and self-limiting; antibiotics and routine bronchodilators are not effective."},
+    {s:"Child Health Nursing", q:"Which of the following is a well-recognised trigger that can precipitate an acute asthma attack in a child?", o:["Drinking adequate water","Viral respiratory infection, dust, pollen, smoke and exercise","Regular use of a preventer inhaler","Eating a balanced diet"], a:1, e:"Common asthma triggers include viral infections, house dust mite, pollen, tobacco smoke, cold air, exercise and strong smells, and avoiding them reduces attacks.", rq:"Which drug is the first-line reliever for an acute asthma attack?", ra:"Inhaled salbutamol, a short-acting beta-2 agonist", re:"Salbutamol rapidly relaxes bronchial smooth muscle and relieves bronchospasm."},
+    {s:"Child Health Nursing", q:"A nurse is teaching a 6-year-old to use a metered-dose inhaler with a spacer. Which instruction is correct?", o:["Breathe in as fast and hard as possible without a spacer","Remove the spacer because it reduces the drug dose","Shake the inhaler, attach it to the spacer, breathe out, seal lips on the mouthpiece, press once and breathe in slowly, then hold the breath briefly","Take all the puffs together before breathing in"], a:2, e:"Correct spacer technique is to shake the inhaler, breathe out, press one puff into the spacer and inhale slowly with a short breath-hold, repeating for each puff separately.", rq:"What should a child do after using an inhaled corticosteroid preventer?", ra:"Rinse the mouth with water and spit it out", re:"Rinsing prevents oral candidiasis and hoarseness from steroid deposited in the mouth and throat."},
+    {s:"Child Health Nursing", q:"A 4-year-old has prolonged low-grade fever, weight loss, night sweats and a household contact with sputum-positive pulmonary tuberculosis. Which statement about tuberculosis in children is correct?", o:["Children usually produce large amounts of sputum for testing","A positive Mantoux test alone always means active disease","BCG vaccination guarantees lifelong complete protection","Young children usually swallow their sputum, so early-morning gastric aspirate is used to obtain a specimen"], a:3, e:"Because young children cannot expectorate and swallow sputum, early-morning gastric aspirate is a standard specimen for confirming paediatric tuberculosis, along with Mantoux testing and chest X-ray.", rq:"What does the Mantoux test measure?", ra:"Delayed hypersensitivity to tuberculin protein, read as induration at 48-72 hours", re:"It is the induration, not the redness, that is measured in millimetres."},
+    {s:"Child Health Nursing", q:"A 9-year-old develops migratory joint pains, fever and a new heart murmur 3 weeks after a streptococcal sore throat. According to the Jones criteria, what is required to diagnose a first attack of rheumatic fever?", o:["Evidence of preceding streptococcal infection plus two major criteria, or one major and two minor criteria","Any two minor criteria alone, with no streptococcal evidence","Only a raised ESR, with no clinical features","A positive blood culture for Streptococcus"], a:0, e:"Diagnosis of rheumatic fever requires evidence of a preceding Group A streptococcal infection plus either two major Jones criteria or one major and two minor criteria.", rq:"Which are the major Jones criteria?", ra:"Carditis, migratory polyarthritis, chorea, erythema marginatum and subcutaneous nodules", re:"These five are remembered by the mnemonic JONES, with heart involvement being the most serious."},
+    {s:"Child Health Nursing", q:"A child who had rheumatic carditis is being discharged after an attack of rheumatic fever. Which secondary prophylaxis is prescribed to prevent recurrence?", o:["Oral steroids every month","A single dose of ceftriaxone","Regular intramuscular benzathine penicillin, usually every 3-4 weeks, for years as advised","Daily aspirin for life in all cases"], a:2, e:"Long-term benzathine penicillin prophylaxis every 3-4 weeks prevents further streptococcal infections and recurrent rheumatic fever, which worsens valve damage each time.", rq:"For how long is prophylaxis usually continued after rheumatic fever with carditis?", ra:"At least until 21 years of age or 10 years after the last attack, often longer if valve damage persists", re:"Duration is longest when carditis has left residual valvular heart disease."},
+    {s:"Child Health Nursing", q:"Two weeks after a streptococcal throat infection, a 6-year-old develops periorbital oedema, cola-coloured urine, reduced urine output and raised blood pressure. What is the most likely diagnosis?", o:["Nephrotic syndrome","Acute post-streptococcal glomerulonephritis","Urinary tract infection","Acute pyelonephritis"], a:1, e:"Acute post-streptococcal glomerulonephritis follows streptococcal infection by 1-3 weeks and presents with haematuria giving cola-coloured urine, oedema, oliguria and hypertension.", rq:"Which complement level is typically low in acute post-streptococcal glomerulonephritis?", ra:"Serum C3", re:"Immune-complex deposition activates complement, so C3 falls during the acute phase and recovers in about 6-8 weeks."},
+    {s:"Child Health Nursing", q:"Which nursing care is most important for a child admitted with acute glomerulonephritis and hypertension?", o:["Encourage vigorous play to improve circulation","Give a high-salt diet to replace urinary losses","Daily weighing, strict intake-output charting, regular blood pressure monitoring and salt and fluid restriction as prescribed","Restrict protein completely for several months"], a:2, e:"Care focuses on detecting fluid overload and hypertension: daily weight, strict fluid balance, frequent blood pressure checks, bed rest in the acute phase and restricted salt and fluids.", rq:"Which complication of acute glomerulonephritis must the nurse watch for most closely?", ra:"Hypertensive encephalopathy and cardiac failure from fluid overload", re:"Severe hypertension and retained fluid can cause convulsions, breathlessness and pulmonary oedema."},
+    {s:"Child Health Nursing", q:"A 4-year-old has generalised oedema, frothy urine, serum albumin of 1.8 g/dL and raised cholesterol, with massive proteinuria. What is the diagnosis?", o:["Acute glomerulonephritis","Urinary tract infection","Nephritic syndrome","Nephrotic syndrome"], a:3, e:"Nephrotic syndrome is defined by massive proteinuria (in children over 40 mg/m2/hour, the equivalent of over 3.5 g/day in adults), hypoalbuminaemia, generalised oedema and hyperlipidaemia.", rq:"What is the commonest type of nephrotic syndrome in young children?", ra:"Minimal change disease", re:"Minimal change disease accounts for most cases in children aged 2-6 years and usually responds well to steroids."},
+    {s:"Child Health Nursing", q:"A child with nephrotic syndrome is started on prednisolone. Which nursing advice to the parents is correct?", o:["Stop the steroid as soon as the oedema disappears","Give a high-salt diet while on steroids","Monitor for infection, weight gain and raised blood pressure or sugar, give the drug after food, and never stop it abruptly","Avoid all protein in the diet during treatment"], a:2, e:"Steroid care in nephrotic syndrome includes watching for infection, hypertension, hyperglycaemia and weight gain, giving doses after food, and tapering rather than stopping suddenly; the diet has normal protein for age with restricted salt during oedema.", rq:"How is a relapse of nephrotic syndrome usually first detected at home?", ra:"By testing the urine daily with a dipstick for increasing protein", re:"Rising urine protein on home dipstick testing appears before oedema returns and signals relapse early."},
+    {s:"Child Health Nursing", q:"A 3-year-old girl has fever, dysuria, frequency and foul-smelling urine. Which organism most commonly causes urinary tract infection in children?", o:["Escherichia coli","Staphylococcus aureus","Mycobacterium tuberculosis","Candida albicans"], a:0, e:"E. coli from the bowel flora causes the great majority of childhood urinary tract infections, reaching the bladder by the ascending route, especially in girls with a short urethra.", rq:"Which urine collection method is preferred in a non-toilet-trained infant when a precise sample is needed?", ra:"Suprapubic aspiration or catheter collection", re:"Bag specimens are easily contaminated, so aspiration or catheter samples give reliable culture results."},
+    {s:"Child Health Nursing", q:"Which set of features best describes bacterial meningitis in a young infant compared with an older child?", o:["Infants show clear neck stiffness and always complain of headache","Infants present non-specifically with poor feeding, irritability, high-pitched cry, fever or hypothermia and a bulging anterior fontanelle","Older children never develop a rash","Photophobia is the earliest sign in newborns"], a:1, e:"Infants cannot report headache and may lack neck stiffness; poor feeding, irritability, a high-pitched cry and a bulging fontanelle are key signs, while older children show fever, headache, vomiting, photophobia and neck stiffness.", rq:"Which organism is a classic cause of meningitis with a purpuric rash?", ra:"Neisseria meningitidis (meningococcus)", re:"Meningococcal disease can progress rapidly to septicaemia with a non-blanching purpuric rash."},
+    {s:"Child Health Nursing", q:"On examination of a child with suspected meningitis, the hip and knee are flexed and the knee cannot be extended without pain, and flexing the neck causes the hips and knees to flex. What are these signs called?", o:["Babinski sign and Moro reflex","Cullen sign and Grey Turner sign","Kernig sign and Brudzinski sign","Murphy sign and McBurney sign"], a:2, e:"A positive Kernig sign is pain and resistance on knee extension with the hip flexed, and Brudzinski sign is flexion of the hips and knees when the neck is flexed; both indicate meningeal irritation.", rq:"Before a lumbar puncture, what must be checked in a child with suspected meningitis?", ra:"Signs of raised intracranial pressure and cardiorespiratory stability", re:"Lumbar puncture is deferred if there are signs of raised intracranial pressure, focal neurology or shock, because of the risk of brain herniation."},
+    {s:"Child Health Nursing", q:"A 2-year-old with a temperature of 39.5 degrees C suddenly has a generalised tonic-clonic convulsion lasting 2 minutes during a febrile illness. This is most consistent with a simple febrile seizure. Which age group is typical for febrile seizures?", o:["Newborns in the first 28 days","Children aged 6 months to 5 years","Only children above 10 years","Adolescents aged 13-18 years"], a:1, e:"Febrile seizures typically occur between 6 months and 5 years of age, in association with fever from an infection outside the central nervous system.", rq:"What is the correct first aid during a febrile seizure?", ra:"Place the child on the side, protect from injury, loosen clothing, put nothing in the mouth and note the duration", re:"Most seizures stop within 5 minutes; referral is needed if it lasts over 5 minutes, is focal, repeats, or the child does not recover normally."},
+    {s:"Child Health Nursing", q:"A child presents with fever, headache, vomiting, confusion and a focal seizure a few days after a flu-like illness, and herpes simplex encephalitis is suspected. Which statement about encephalitis is correct?", o:["Encephalitis is inflammation of the brain parenchyma, and suspected herpes simplex encephalitis is treated empirically with intravenous acyclovir without waiting for confirmation","Encephalitis never causes altered consciousness","Antibiotics alone cure viral encephalitis","Lumbar puncture is never done in encephalitis"], a:0, e:"Encephalitis is inflammation of the brain itself, usually viral; because herpes simplex encephalitis causes severe damage if untreated, intravenous acyclovir is started empirically as soon as it is suspected.", rq:"How does encephalitis differ from meningitis?", ra:"Encephalitis mainly involves the brain parenchyma with altered behaviour and consciousness, while meningitis involves the meninges", re:"The two can overlap as meningoencephalitis, but disturbed cerebral function points to encephalitis."},
+    {s:"Child Health Nursing", q:"A child with fever, cough, coryza and conjunctivitis has small bluish-white spots on the buccal mucosa opposite the molars, just before a rash appears. What are these spots and the disease?", o:["Forchheimer spots in rubella","Koplik spots in measles","Rose spots in typhoid","Herpetic ulcers in chickenpox"], a:1, e:"Koplik spots are pathognomonic of measles and appear on the buccal mucosa 1-2 days before the maculopapular rash spreads from behind the ears over the body.", rq:"Which vitamin supplement reduces morbidity and mortality in children with measles?", ra:"Vitamin A", re:"Two doses of vitamin A are recommended for children with measles, especially where deficiency is common."},
+    {s:"Child Health Nursing", q:"A 5-year-old has an itchy rash in which red macules, papules, vesicles and crusts are all present at the same time, mainly on the trunk and face. What is the most likely diagnosis?", o:["Measles","Scarlet fever","Chickenpox (varicella)","Impetigo"], a:2, e:"Chickenpox caused by varicella zoster virus shows lesions in different stages at the same time, the so-called pleomorphic rash, and is highly contagious until all lesions have crusted.", rq:"Which medicine must be avoided in a child with chickenpox, and why?", ra:"Aspirin, because of the risk of Reye syndrome", re:"Paracetamol is used for fever instead; aspirin in viral illnesses is linked to Reye syndrome affecting the liver and brain."},
+    {s:"Child Health Nursing", q:"A 12-year-old boy develops painful swelling in front of and below the ear, with difficulty opening the mouth and pain on eating sour food. Which disease and complication should the nurse keep in mind?", o:["Rubella; the main complication is arthritis only","Chickenpox; the main complication is pneumonia only","Measles; the main complication is subacute sclerosing panencephalitis only","Mumps; orchitis is a recognised complication in adolescent males"], a:3, e:"Mumps causes parotitis, swelling of the parotid gland in front of and below the ear, and in post-pubertal males can cause orchitis; other complications include meningitis and pancreatitis.", rq:"How is mumps mainly spread?", ra:"By respiratory droplets and direct contact with saliva", re:"The child is infectious from a few days before the parotid swelling until about 5 days after it starts."},
+    {s:"Child Health Nursing", q:"A pregnant schoolteacher is exposed to a child with a mild illness consisting of a pink maculopapular rash and swollen glands behind the ears. Why is rubella infection in early pregnancy a serious concern?", o:["It causes rheumatic fever in the newborn","It can cause congenital rubella syndrome with cataracts, heart defects and deafness in the baby","It always causes miscarriage within 24 hours","It has no effect on the fetus at any stage"], a:1, e:"Rubella is usually mild in children, with post-auricular lymphadenopathy and a pink rash, but infection in the first trimester can cause congenital rubella syndrome with eye, heart and hearing defects.", rq:"How is rubella prevented in the community?", ra:"By MMR vaccination of children and ensuring women are immune before pregnancy", re:"The live rubella-containing vaccine is given in childhood and must not be given during pregnancy itself."},
+    {s:"Child Health Nursing", q:"A 6-year-old passes a long, round, pinkish worm in the stool and has vague abdominal pain and poor appetite. Stool examination shows Ascaris lumbricoides eggs. Which advice best prevents reinfection with worm infestations?", o:["Drink only boiled milk for one month","Take antibiotics every month","Handwashing with soap before eating and after defecation, washing raw vegetables, wearing footwear and using a sanitary latrine","Avoid all green vegetables permanently"], a:2, e:"Roundworm and other soil-transmitted worms spread by the faeco-oral route; hygiene, safe water, washed vegetables, footwear and latrine use, along with deworming drugs such as albendazole or mebendazole, prevent reinfection.", rq:"Which worm commonly causes nocturnal perianal itching in children?", ra:"Enterobius vermicularis (pinworm or threadworm)", re:"The female pinworm lays eggs around the anus at night, causing itching and disturbed sleep."},
+    {s:"Child Health Nursing", q:"A 9-year-old has had continuous fever for a week with abdominal pain, coated tongue, relative bradycardia and a few rose spots on the trunk, and typhoid fever is suspected. Which statement about typhoid in children is correct?", o:["It is caused by Salmonella typhi and spreads through contaminated food and water","Blood culture is most useful only in the fourth week of illness","It is prevented mainly by the BCG vaccine","Constipation never occurs in typhoid"], a:0, e:"Typhoid (enteric) fever is caused by Salmonella typhi, transmitted by the faeco-oral route through contaminated food and water; blood culture is the most useful test in the first week of fever.", rq:"Which serious intestinal complications can occur in typhoid fever?", ra:"Intestinal haemorrhage and perforation, usually in the second or third week", re:"Perforation presents with sudden worsening abdominal pain and rigidity and is a surgical emergency."},
+    /* ---------- Paediatric Procedures & Immunisation (25) ---------- */
+    {s:"Child Health Nursing", q:"Using the Holliday-Segar formula, what is the daily maintenance fluid requirement of a child weighing 18 kg?", o:["1400 mL/day","1800 mL/day","1250 mL/day","900 mL/day"], a:0, e:"Holliday-Segar: first 10 kg x 100 mL = 1000 mL, plus next 8 kg x 50 mL = 400 mL, total 1000 + 400 = 1400 mL/day.", rq:"What is the daily maintenance volume for a 25 kg child by Holliday-Segar?", ra:"1600 mL/day (1000 + 500 + 100)", re:"Above 20 kg, add 20 mL/kg for each additional kilogram."},
+    {s:"Child Health Nursing", q:"A child weighing 12 kg is prescribed paracetamol 15 mg/kg/dose. How much should be given in one dose?", o:["120 mg","150 mg","200 mg","180 mg"], a:3, e:"Weight-based dose = 15 mg/kg x 12 kg = 180 mg per dose.", rq:"What is the usual oral paracetamol dose in children?", ra:"10-15 mg/kg/dose every 4-6 hours", re:"Doses are calculated per kilogram of body weight in children, not as a fixed adult dose."},
+    {s:"Child Health Nursing", q:"Using the 4-2-1 rule, what is the hourly maintenance fluid rate for a child weighing 22 kg?", o:["44 mL/hour","62 mL/hour","70 mL/hour","55 mL/hour"], a:1, e:"4-2-1 rule: first 10 kg x 4 = 40 mL/hr, next 10 kg x 2 = 20 mL/hr, remaining 2 kg x 1 = 2 mL/hr; total 40 + 20 + 2 = 62 mL/hour.", rq:"What hourly rate does the 4-2-1 rule give for a 10 kg child?", ra:"40 mL/hour", re:"The first 10 kg are calculated at 4 mL/kg/hour."},
+    {s:"Child Health Nursing", q:"Which vaccine is given at birth in the Nepal National Immunisation Programme along with BCG and OPV-0?", o:["Pentavalent vaccine","Measles-Rubella vaccine","Japanese Encephalitis vaccine","Hepatitis B vaccine"], a:3, e:"At birth the schedule gives BCG, OPV-0 and Hepatitis B (birth dose, ideally within 24 hours).", rq:"At what age is the first pentavalent dose given in Nepal?", ra:"At 6 weeks", re:"Pentavalent (DPT-HepB-Hib) starts at 6 weeks, not at birth."},
+    {s:"Child Health Nursing", q:"By Clark's rule, what dose should a child weighing 30 lb receive if the adult dose of a drug is 500 mg?", o:["50 mg","100 mg","150 mg","250 mg"], a:1, e:"Clark's rule: child dose = (weight in lb / 150) x adult dose = (30 / 150) x 500 = 100 mg.", rq:"Clark's rule is based on which child parameter?", ra:"Body weight in pounds", re:"Clark's rule uses weight, whereas Young's rule uses age."},
+    {s:"Child Health Nursing", q:"At which ages are DPT-HepB-Hib (pentavalent), OPV, PCV and rotavirus vaccines given in the Nepal schedule?", o:["At birth, 6 weeks and 9 months","At 9, 12 and 15 months","At 6, 10 and 14 weeks","At 6, 9 and 12 months"], a:2, e:"Pentavalent, OPV, PCV and rotavirus vaccines are each given as three doses at 6, 10 and 14 weeks of age.", rq:"How many doses of rotavirus vaccine are in the Nepal schedule?", ra:"Three doses, at 6, 10 and 14 weeks", re:"Rotavirus vaccine follows the same 6, 10 and 14 week visits as pentavalent vaccine."},
+    {s:"Child Health Nursing", q:"By Young's rule, what dose should a 4-year-old receive if the adult dose is 800 mg?", o:["200 mg","320 mg","100 mg","400 mg"], a:0, e:"Young's rule: child dose = [age / (age + 12)] x adult dose = [4 / (4 + 12)] x 800 = 0.25 x 800 = 200 mg.", rq:"Young's rule is most applicable to which age group?", ra:"Children over 1 year (roughly 1-12 years)", re:"Young's rule estimates dose from age and is not used for infants under 1 year."},
+    {s:"Child Health Nursing", q:"A 10 kg child is ordered a drug whose safe range is 20-30 mg/kg/day, but the prescription totals 500 mg/day. What should the nurse do?", o:["Give the dose, as the prescriber is always correct","Give half the dose without informing anyone","Withhold the dose and clarify with the prescriber, as it exceeds the safe range","Double-check the child's weight and then give it"], a:2, e:"Safe maximum = 30 mg/kg/day x 10 kg = 300 mg/day; the ordered 500 mg/day exceeds this, so the nurse must withhold it and clarify before giving.", rq:"What is the first step in a paediatric safe-dose check?", ra:"Calculate the safe mg/kg range for the child's actual weight and compare it with the order", re:"Every paediatric order is verified against the weight-based safe range before administration."},
+    {s:"Child Health Nursing", q:"An IV infusion of 240 mL is to run over 6 hours through a microdrip set (60 drops/mL). What is the drip rate?", o:["20 drops/minute","60 drops/minute","80 drops/minute","40 drops/minute"], a:3, e:"Rate = 240 mL / 6 hr = 40 mL/hour; with a microdrip set (60 drops/mL), mL/hour equals drops/minute, so the rate is 40 drops/minute.", rq:"Which giving set is preferred for accurate small-volume infusions in infants?", ra:"A microdrip (paediatric) set, 60 drops/mL", re:"The microdrip set allows precise control of small hourly volumes in children."},
+    {s:"Child Health Nursing", q:"What is the correct dose and route of BCG vaccine for a newborn?", o:["0.05 mL intradermally over the left upper arm","0.5 mL intramuscularly in the thigh","0.1 mL subcutaneously in the abdomen","0.05 mL orally"], a:0, e:"BCG is given as 0.05 mL intradermally over the deltoid region of the left upper arm in infants, producing a wheal and later a scar.", rq:"A successful BCG vaccination is usually confirmed by what sign?", ra:"A small scar at the vaccination site", re:"The intradermal BCG reaction heals leaving a characteristic permanent scar."},
+    {s:"Child Health Nursing", q:"At what ages is the Measles-Rubella (MR) vaccine given in the Nepal National Immunisation Programme?", o:["6 and 10 weeks","At birth and 9 months","12 and 18 months","9 months and 15 months"], a:3, e:"MR vaccine is given in two doses: the first at 9 months and the second at 15 months of age.", rq:"In endemic districts of Nepal, at what age is Japanese Encephalitis vaccine given?", ra:"At 12 months", re:"JE vaccine is included at 12 months in districts where Japanese Encephalitis is endemic."},
+    {s:"Child Health Nursing", q:"On a Vaccine Vial Monitor (VVM), the vaccine must be discarded when:", o:["The inner square is the same colour as the outer circle","The inner square is lighter than the outer circle","The inner square is darker than the outer circle","The vial has been opened on the same day"], a:2, e:"The VVM measures cumulative heat exposure; when the inner square becomes darker than the outer reference circle, the vaccine has passed its discard point and must not be used.", rq:"What does the VVM primarily monitor?", ra:"Cumulative heat exposure of the vaccine vial", re:"VVM is a heat-sensitive label; it does not detect freezing damage."},
+    {s:"Child Health Nursing", q:"At what temperature range should most vaccines be stored in the immunisation refrigerator?", o:["-20 to -15 degrees C","+2 to +8 degrees C","0 to +2 degrees C","+10 to +15 degrees C"], a:1, e:"Vaccines in the cold chain are stored between +2 and +8 degrees C; freezing damages freeze-sensitive vaccines such as pentavalent, while heat damages live vaccines.", rq:"Which test is used to check whether a freeze-sensitive vaccine has been frozen?", ra:"The shake test", re:"A frozen-then-thawed adsorbed vaccine sediments faster than a control vial in the shake test."},
+    {s:"Child Health Nursing", q:"Which condition is a true contraindication to giving a live vaccine such as BCG or OPV to a child?", o:["Mild cold and low-grade fever on the day of vaccination","Prematurity in an otherwise well baby","Severe immunodeficiency","Malnutrition"], a:2, e:"Live vaccines are contraindicated in severely immunocompromised children because the vaccine organism can cause disseminated disease; minor illness, prematurity and malnutrition are not contraindications.", rq:"What is an absolute contraindication to repeating a vaccine dose?", ra:"Severe anaphylaxis to a previous dose or a vaccine component", re:"A previous life-threatening allergic reaction forbids further doses of that vaccine."},
+    {s:"Child Health Nursing", q:"A child develops anaphylaxis after vaccination. What is the first drug and route to give?", o:["Oral antihistamine","Intravenous hydrocortisone","Adrenaline (epinephrine) intramuscularly into the anterolateral thigh","Salbutamol nebulisation"], a:2, e:"Intramuscular adrenaline 1:1000 (0.01 mg/kg) into the anterolateral thigh is the immediate first-line treatment of anaphylaxis and must be in every immunisation anaphylaxis kit.", rq:"Where should a child be observed after vaccination to watch for reactions?", ra:"At the immunisation site for at least 15-30 minutes", re:"Most anaphylactic reactions occur within minutes of vaccination, so a short observation period is standard."},
+    {s:"Child Health Nursing", q:"A baby spits out and vomits the OPV dose within about 10 minutes of administration. What should the vaccinator do?", o:["Repeat the dose of OPV","Record the dose as given and send the baby home","Give the next dose after one month","Give an injectable polio dose instead"], a:0, e:"OPV is given orally as 2 drops; if the child spits out or vomits the dose within about 10 minutes, the dose is repeated so that a full dose is retained.", rq:"How many drops of OPV constitute one dose?", ra:"Two drops given orally", re:"OPV is one of the few vaccines given by the oral route."},
+    {s:"Child Health Nursing", q:"Which restraint is most appropriate to protect the suture line of an infant after cleft lip repair?", o:["Mummy restraint","Jacket restraint","Elbow restraint","Full body restraint for 24 hours"], a:2, e:"Elbow restraints prevent the infant from flexing the arm and touching or rubbing the lip suture line, while allowing some movement.", rq:"A mummy restraint is mainly used for which purpose?", ra:"To immobilise an infant briefly during a procedure such as examination or gastric lavage", re:"The mummy restraint wraps the whole body to limit movement during short procedures."},
+    {s:"Child Health Nursing", q:"Which principle must the nurse follow when a child is restrained?", o:["Leave the child unattended once the restraint is secure","Tie the restraint tightly to the bed frame rails","Keep the restraint on continuously until discharge","Use the least restrictive restraint, check circulation regularly and release it periodically"], a:3, e:"Restraints must be the least restrictive option, applied correctly, with regular checks of circulation and skin, periodic release, and the child never left unattended.", rq:"How often should a restrained limb be assessed at minimum?", ra:"Regularly, with circulation and skin checked and the restraint released at intervals (commonly every 1-2 hours)", re:"Frequent assessment prevents neurovascular injury and pressure damage from restraints."},
+    {s:"Child Health Nursing", q:"A nurse brings a doll and miniature IV set so a 5-year-old can 'treat' the doll before her own cannulation. This is an example of:", o:["Diversion therapy only","Medical (therapeutic) play","Punishment-free discipline","Simple distraction with toys"], a:1, e:"Medical play, a form of therapeutic play, lets the child act out the procedure on a doll, expressing fears and gaining a sense of control before the real procedure.", rq:"What is the main purpose of play for the hospitalised child?", ra:"To express emotions, reduce anxiety and maintain normal development during hospitalisation", re:"Play is a child's work and a key nursing tool for coping in hospital."},
+    {s:"Child Health Nursing", q:"A hospitalised toddler screams, clings to the mother and pushes the nurse away whenever the mother leaves. Which stage of separation anxiety is this?", o:["Stage of despair","Stage of protest","Stage of detachment","Stage of denial only"], a:1, e:"The protest stage is the first stage of separation anxiety: the toddler cries loudly, clings to the parent and rejects substitutes, before progressing to despair and then detachment.", rq:"In which stage does the toddler appear quiet, withdrawn and uninterested in surroundings?", ra:"The stage of despair", re:"Despair follows protest; the child becomes sad and inactive but is not yet detached."},
+    {s:"Child Health Nursing", q:"Which action best reflects atraumatic, family-centred care for a hospitalised child?", o:["Restricting parents to visiting hours only","Allowing a parent to stay with the child and holding the child during procedures when possible","Performing all procedures in the child's bed","Separating the child from parents before every procedure"], a:1, e:"Atraumatic care minimises physical and psychological distress: parents stay with the child, procedures are done in a treatment room rather than the child's bed, and comfort measures are used.", rq:"Why are procedures avoided in the young child's own bed or room?", ra:"So the bed remains a safe place associated with rest, not pain", re:"Keeping painful procedures out of the child's safe space reduces fear and preserves trust."},
+    {s:"Child Health Nursing", q:"The FLACC pain scale is scored by observing which set of parameters?", o:["Face, Legs, Activity, Cry, Consolability","Fever, Lactate, Appetite, Colour, Capillary refill","Fontanelle, Lips, Abdomen, Chest, Colour","Faces, Limbs, Alertness, Crying, Comfort"], a:0, e:"FLACC stands for Face, Legs, Activity, Cry and Consolability; each item scores 0-2, giving a total of 0-10, and it suits children from about 2 months to 7 years who cannot self-report pain.", rq:"Which pain tool is best for a verbal 6-year-old?", ra:"A faces pain scale (such as Wong-Baker FACES) or numeric scale", re:"Children who can communicate can self-report pain using faces or number scales."},
+    {s:"Child Health Nursing", q:"Which oxygen delivery device is most suitable for a young infant who needs a controlled, moderately high concentration of oxygen?", o:["Nasal cannula","Simple face mask held by the mother","Oxygen hood (head box)","Non-rebreather mask"], a:2, e:"An oxygen hood (head box) encloses the infant's head and delivers controlled, humidified oxygen at a known concentration without anything fixed to the face.", rq:"Why must oxygen given to children be humidified and the child monitored?", ra:"Dry oxygen irritates airways, and prolonged high concentrations can cause oxygen toxicity, so SpO2 is monitored continuously", re:"Humidification and saturation monitoring make paediatric oxygen therapy safe and effective."},
+    {s:"Child Health Nursing", q:"During salbutamol nebulisation for a wheezing toddler, the nurse should position the child and monitor mainly for:", o:["Sitting upright with a well-fitted mask; tachycardia and tremors","Lying flat; bradycardia and drowsiness","Prone position; constipation","Side-lying; low blood pressure only"], a:0, e:"Nebulisation is given with the child sitting upright and the mask fitting closely so the mist is inhaled deeply; salbutamol commonly causes tachycardia, tremors and agitation, which the nurse monitors.", rq:"Why is a mouthpiece preferred over a mask for nebulisation in an older child?", ra:"It delivers more drug to the lungs and less is lost on the face and in the air", re:"Older children who can seal their lips around a mouthpiece get more efficient aerosol delivery."},
+    {s:"Child Health Nursing", q:"How is a urine specimen best collected from a non-toilet-trained infant for routine examination?", o:["By squeezing urine from a wet nappy","By catheterising every infant routinely","From urine pooled in the nappy overnight","Using a sterile adhesive urine collection bag applied to cleaned perineum"], a:3, e:"For infants, the perineum is cleaned and a sterile adhesive collection bag is applied; urine squeezed from nappies or pooled specimens is contaminated and unreliable.", rq:"For a capillary blood sample in an infant, which site is used for a heel stick?", ra:"The lateral plantar surface of the heel", re:"The lateral heel avoids the calcaneus and the nerves and vessels of the posterior heel."},
+    /* ---------- Genetic, Congenital & Chronic Conditions (25) ---------- */
+    {s:"Child Health Nursing", q:"What is the karyotype in Down syndrome?", o:["47 chromosomes with an extra chromosome 21","46 chromosomes with deletion of chromosome 5","45 chromosomes with only one X chromosome","47 chromosomes with an extra X chromosome"], a:0, e:"Down syndrome is trisomy 21, giving 47 chromosomes in total. The extra chromosome 21 may result from non-disjunction, translocation or mosaicism.", rq:"What is the karyotype in Turner syndrome?", ra:"45, XO - one X chromosome is missing", re:"Turner syndrome is monosomy X affecting phenotypic females."},
+    {s:"Child Health Nursing", q:"Which feature is characteristic of a newborn with Down syndrome?", o:["Tall stature and long fingers","Single palmar crease, upslanting palpebral fissures and generalized hypotonia","Microcephaly with fused cranial sutures","Webbed neck and widely spaced nipples only"], a:1, e:"Typical features include a flat occiput, upslanting palpebral fissures, epicanthal folds, a single palmar (simian) crease, a wide sandal gap and marked hypotonia.", rq:"Which screening test is done in pregnancy for Down syndrome risk?", ra:"Triple or quadruple test with ultrasound nuchal translucency", re:"Increased nuchal translucency and abnormal maternal serum markers indicate increased risk."},
+    {s:"Child Health Nursing", q:"Which associated problem must be routinely screened for in a child with Down syndrome?", o:["Only dental caries","Only refractive errors of the eye","Congenital heart disease, especially atrioventricular septal defect, and hypothyroidism","Only hearing loss in old age"], a:2, e:"About half of children with Down syndrome have congenital heart disease, most typically atrioventricular septal (endocardial cushion) defect, and they also need regular thyroid, hearing and vision screening.", rq:"What is the most common congenital heart defect in Down syndrome?", ra:"Atrioventricular septal defect (endocardial cushion defect)", re:"Abnormal development of the endocardial cushions is strongly associated with trisomy 21."},
+    {s:"Child Health Nursing", q:"A child has a loud pansystolic murmur at the left lower sternal border and recurrent chest infections but no cyanosis. The most likely defect is:", o:["Tetralogy of Fallot","Transposition of great arteries","Atrial septal defect","Ventricular septal defect"], a:3, e:"VSD is the commonest congenital heart defect; the left-to-right shunt causes a pansystolic murmur, increased pulmonary blood flow and recurrent respiratory infections without cyanosis.", rq:"Why does a large VSD cause heart failure in infancy?", ra:"Because the left-to-right shunt overloads the lungs and left heart as pulmonary resistance falls after birth", re:"Symptoms usually appear at 4-6 weeks when pulmonary vascular resistance drops."},
+    {s:"Child Health Nursing", q:"Which finding is typical of atrial septal defect in a child?", o:["Fixed wide splitting of the second heart sound","Continuous machinery murmur","Differential cyanosis of the lower limbs","Absent femoral pulses"], a:0, e:"ASD produces a left-to-right shunt at atrial level with fixed wide splitting of S2 and an ejection systolic murmur from increased flow across the pulmonary valve.", rq:"What type of ASD is most common?", ra:"Ostium secundum ASD", re:"Ostium secundum defects in the fossa ovalis region account for the majority of ASDs."},
+    {s:"Child Health Nursing", q:"A preterm infant has a continuous machinery murmur, bounding peripheral pulses and a wide pulse pressure. The diagnosis is most likely:", o:["Coarctation of aorta","Mitral stenosis","Aortic stenosis","Patent ductus arteriosus"], a:3, e:"In PDA the ductus remains open after birth, producing a continuous machinery murmur, bounding pulses and wide pulse pressure due to aortic run-off into the pulmonary artery.", rq:"Which drug is used to close a PDA in a preterm newborn?", ra:"Indomethacin (or ibuprofen)", re:"Prostaglandin inhibitors constrict and close the ductus arteriosus."},
+    {s:"Child Health Nursing", q:"Which sign best suggests coarctation of the aorta in a child?", o:["Low blood pressure in the arms and high in the legs","Equal blood pressure in all four limbs","Higher blood pressure and strong pulses in the arms with weak or absent femoral pulses","Cyanosis that improves with crying"], a:2, e:"Coarctation is narrowing of the aorta near the ductus; blood pressure is raised in the upper limbs while femoral pulses are weak, delayed or absent and leg pressure is low.", rq:"What radiological sign is seen in coarctation of aorta?", ra:"Rib notching and a figure-3 sign on chest X-ray", re:"Rib notching results from enlarged collateral intercostal arteries."},
+    {s:"Child Health Nursing", q:"Which set correctly lists the four components of Tetralogy of Fallot?", o:["ASD, pulmonary stenosis, left ventricular hypertrophy and overriding aorta","VSD, pulmonary stenosis, right ventricular hypertrophy and overriding aorta","PDA, aortic stenosis, right ventricular hypertrophy and VSD","VSD, mitral stenosis, left ventricular hypertrophy and overriding aorta"], a:1, e:"Tetralogy of Fallot consists of a large VSD, pulmonary (infundibular/valvular) stenosis, right ventricular hypertrophy and an overriding aorta receiving blood from both ventricles.", rq:"Which component of Tetralogy of Fallot mainly determines severity?", ra:"The degree of pulmonary stenosis", re:"Greater right ventricular outflow obstruction causes more right-to-left shunting and cyanosis."},
+    {s:"Child Health Nursing", q:"During a hypercyanotic (Tet) spell, the immediate nursing action for an infant with Tetralogy of Fallot is to:", o:["Lay the child flat and give oral fluids","Start vigorous chest physiotherapy","Place the child in the knee-chest position and give oxygen","Give a rapid intravenous fluid bolus and leave the child alone"], a:2, e:"The knee-chest position increases systemic vascular resistance and venous return, reducing the right-to-left shunt and improving pulmonary blood flow; oxygen, calming and morphine as prescribed are also used.", rq:"Why do older children with Tetralogy of Fallot squat after exercise?", ra:"Squatting increases systemic vascular resistance and reduces right-to-left shunting", re:"Squatting is the child equivalent of the knee-chest position and relieves dyspnoea."},
+    {s:"Child Health Nursing", q:"In transposition of the great arteries, the basic abnormality is:", o:["The aorta arises from the right ventricle and the pulmonary artery from the left ventricle, so the two circulations run in parallel","A single great vessel arises from both ventricles","The pulmonary veins drain into the right atrium","The aorta is narrowed just distal to the left subclavian artery"], a:0, e:"In TGA the aorta and pulmonary artery are reversed, creating two parallel circulations; survival depends on mixing through a PDA, ASD or VSD, so prostaglandin E1 is given to keep the ductus open until surgery.", rq:"What is the definitive corrective surgery for transposition of great arteries?", ra:"Arterial switch (Jatene) operation", re:"The great arteries are switched back to the correct ventricles, usually in the newborn period."},
+    {s:"Child Health Nursing", q:"Which cluster of signs most suggests heart failure in an infant?", o:["Bradycardia, constipation and dry skin","Polyuria, polydipsia and weight gain","High fever, rash and convulsions","Poor feeding, tachypnoea, sweating during feeds, tachycardia and hepatomegaly"], a:3, e:"Infants with heart failure typically feed poorly and tire during feeds, with tachypnoea, tachycardia, sweating, failure to thrive and an enlarged liver; oedema is less obvious than in adults.", rq:"What is the most common cause of heart failure in infants?", ra:"Congenital heart disease with a large left-to-right shunt", re:"Volume overload from defects such as a large VSD is the leading cause in infancy."},
+    {s:"Child Health Nursing", q:"Which features are characteristic of thalassemia major (Cooley anaemia)?", o:["Severe anaemia in infancy, hepatosplenomegaly, growth retardation and frontal bossing with a mongoloid facies","Mild anaemia appearing only in adult life","Bleeding from the gums after minor trauma","Recurrent painful swelling of the fingers only"], a:0, e:"Thalassemia major presents in the first year with severe haemolytic anaemia, jaundice, hepatosplenomegaly and skeletal changes such as frontal bossing and maxillary overgrowth from marrow expansion.", rq:"Which haemoglobin is markedly raised in thalassemia major?", ra:"Fetal haemoglobin (HbF)", re:"Reduced beta-chain synthesis leads to compensatory persistence of HbF."},
+    {s:"Child Health Nursing", q:"The mainstay of management of thalassemia major in children is:", o:["Regular blood transfusions with iron chelation therapy to prevent iron overload","Daily oral iron supplements","Splenectomy as the first line of treatment","Bone marrow suppression with cytotoxic drugs"], a:0, e:"Regular transfusions maintain haemoglobin and suppress ineffective erythropoiesis, but repeated transfusions cause iron overload, so chelators such as deferasirox or desferrioxamine are essential; splenectomy is reserved for hypersplenism with rising transfusion needs.", rq:"Which vaccine is especially important before splenectomy in thalassemia?", ra:"Pneumococcal vaccine", re:"Encapsulated organisms such as Streptococcus pneumoniae cause life-threatening sepsis after splenectomy."},
+    {s:"Child Health Nursing", q:"Haemophilia A in children is caused by deficiency of:", o:["Factor IX","Von Willebrand factor only","Factor XI","Factor VIII"], a:3, e:"Haemophilia A is an X-linked recessive disorder due to deficiency of clotting factor VIII; haemophilia B is due to factor IX deficiency.", rq:"Why does haemophilia mainly affect boys?", ra:"It is X-linked recessive, so males with one affected X chromosome manifest the disease", re:"Females are usually carriers because they have a second normal X chromosome."},
+    {s:"Child Health Nursing", q:"A boy with haemophilia develops a painful swollen knee after a fall (haemarthrosis). The correct immediate care is:", o:["Apply heat and massage the joint vigorously","Give intramuscular analgesic injection and encourage walking","Rest the joint, apply ice, elevate it, avoid intramuscular injections and give factor replacement as prescribed","Aspirate the joint at the bedside without factor cover"], a:2, e:"Joint bleeds are managed with rest, ice, compression/elevation and prompt factor VIII replacement; intramuscular injections, aspirin and NSAIDs are avoided as they worsen bleeding.", rq:"Which drug must be avoided in a child with haemophilia?", ra:"Aspirin (and other NSAIDs)", re:"Aspirin impairs platelet function and increases bleeding risk."},
+    {s:"Child Health Nursing", q:"A child with sickle cell disease presents with severe pain in the limbs and abdomen. This is most likely a:", o:["Vaso-occlusive (painful) crisis due to sickled cells blocking small vessels","Hypoglycaemic crisis","Hypertensive crisis","Bleeding crisis from factor deficiency"], a:0, e:"In sickle cell disease, deoxygenated HbS polymerises, red cells sickle and obstruct microcirculation, causing painful vaso-occlusive crises; management is hydration, oxygen, analgesia and treating triggers such as infection and cold.", rq:"What is the confirmatory test for sickle cell disease?", ra:"Haemoglobin electrophoresis showing HbS", re:"Electrophoresis identifies the abnormal haemoglobin S."},
+    {s:"Child Health Nursing", q:"Type 1 diabetes mellitus in children results from:", o:["Autoimmune destruction of pancreatic beta cells causing absolute insulin deficiency","Insulin resistance in obese children only","Excess secretion of insulin by the pancreas","Failure of the kidneys to excrete glucose"], a:0, e:"Type 1 diabetes is an autoimmune disorder destroying beta cells, so the child needs lifelong subcutaneous insulin with rotation of injection sites; it typically presents with polyuria, polydipsia, weight loss and sometimes DKA.", rq:"What is essential school care for a child with type 1 diabetes?", ra:"Teachers informed, meals and snacks on time, glucose carried for hypoglycaemia and insulin given as prescribed", re:"Exercise lowers blood glucose, so school staff must recognise and treat hypoglycaemia promptly."},
+    {s:"Child Health Nursing", q:"A diabetic child on insulin becomes sweaty, trembling, irritable and pale before lunch. The nurse should first:", o:["Give the scheduled insulin dose immediately","Put the child to sleep without food","Give a fast-acting oral carbohydrate such as glucose or sweet juice if the child can swallow","Give intravenous insulin infusion"], a:2, e:"These are signs of hypoglycaemia, the commonest acute complication of insulin therapy in children; fast-acting carbohydrate is given first, followed by a snack once symptoms settle, and glucagon is used if the child cannot swallow.", rq:"What blood glucose level generally defines hypoglycaemia?", ra:"Below 70 mg/dL", re:"Symptoms usually appear below this level and need prompt treatment to protect the brain."},
+    {s:"Child Health Nursing", q:"Which set of signs indicates diabetic ketoacidosis in a child?", o:["Slow pulse, constipation and weight gain","Deep rapid (Kussmaul) breathing, acetone or fruity breath, abdominal pain, vomiting and dehydration","Tremor, sweating and hunger relieved by eating","Fever, rash and joint swelling"], a:1, e:"DKA presents with hyperglycaemia, ketosis and acidosis: Kussmaul breathing, fruity acetone breath, abdominal pain, vomiting, dehydration and drowsiness that can progress to coma.", rq:"What is the most dangerous complication of DKA treatment in children?", ra:"Cerebral oedema", re:"Cerebral oedema is the leading cause of death in paediatric DKA, so fluids and insulin are corrected gradually."},
+    {s:"Child Health Nursing", q:"The commonest type of cerebral palsy in children is:", o:["Athetoid (dyskinetic) type","Ataxic type","Spastic type","Mixed type with only hypotonia"], a:2, e:"Spastic cerebral palsy is the most common type, with hypertonia, brisk reflexes and a scissoring gait when lower limbs are mainly affected.", rq:"What is the underlying cause of cerebral palsy?", ra:"A non-progressive injury or maldevelopment of the developing brain", re:"The brain lesion is static, though the clinical picture changes as the child grows."},
+    {s:"Child Health Nursing", q:"Which is an early warning sign of cerebral palsy in an infant?", o:["Walking independently before 9 months","Early preference for speaking in sentences","Persistent fisting of hands beyond 3-4 months, poor head control and delayed milestones","Rapid weight gain with tall stature"], a:2, e:"Early clues include delayed milestones, poor head control, persistent primitive reflexes and hand fisting, abnormal tone and feeding difficulty; care centres on physiotherapy, occupational and speech therapy, positioning and family support to maximise function.", rq:"What is the main aim of rehabilitation in cerebral palsy?", ra:"To maximise functional independence and prevent contractures and deformities", re:"Regular therapy, splints and assistive devices help the child reach full potential."},
+    {s:"Child Health Nursing", q:"A child stares blankly for a few seconds many times a day, with abrupt return to activity and no fall. This is typical of:", o:["Generalised tonic-clonic seizure","Absence (petit mal) seizure","Febrile seizure","Infantile spasm"], a:1, e:"Absence seizures cause brief episodes of impaired awareness with staring, mainly in school-age children, occurring many times daily and affecting school performance.", rq:"What is the most important teaching for a child on antiepileptic drugs?", ra:"Give the drug regularly at the same time and never stop it abruptly", re:"Abrupt withdrawal can precipitate status epilepticus; ethosuximide is the drug of choice for pure absence seizures."},
+    {s:"Child Health Nursing", q:"Congenital hypothyroidism (cretinism), if untreated, characteristically causes:", o:["Precocious puberty and tall stature","Irreversible mental retardation with stunted growth, coarse features and prolonged neonatal jaundice","Hyperactivity and weight loss","Early closure of fontanelles with microcephaly only"], a:1, e:"Thyroid hormone is essential for brain development; untreated congenital hypothyroidism causes cretinism with intellectual disability and growth failure, which is why newborn screening and early levothyroxine are vital.", rq:"What is the treatment of congenital hypothyroidism?", ra:"Lifelong levothyroxine started as early as possible", re:"Early treatment within the first weeks of life prevents intellectual disability."},
+    {s:"Child Health Nursing", q:"Which statement about HIV infection in children is correct?", o:["Most paediatric HIV is acquired vertically from mother to child during pregnancy, delivery or breastfeeding, and early antiretroviral therapy improves survival","HIV in children is mainly acquired through casual contact and playing together","Children with HIV should not be immunised with any vaccine ever","HIV-positive mothers must never be offered any intervention in pregnancy"], a:0, e:"Vertical transmission is the main route in children; it is reduced by maternal ART, safe delivery practices and infant prophylaxis, and infected children need ART, nutrition, immunisation as advised and prevention of opportunistic infections.", rq:"Which test diagnoses HIV in an infant below 18 months?", ra:"HIV DNA PCR (virological test)", re:"Maternal antibodies make antibody tests unreliable in young infants."},
+    {s:"Child Health Nursing", q:"A 3-year-old has a large abdominal mass crossing the midline that was noticed by the mother while bathing. Suspecting Wilms tumour, the nurse must:", o:["Palpate the abdomen firmly and repeatedly to assess the mass","Avoid palpating the abdomen and handle the child gently, as palpation may rupture the tumour and spread it","Encourage the child to play vigorous abdominal exercises","Give an abdominal massage before investigations"], a:1, e:"In Wilms tumour (nephroblastoma) the abdomen should not be palpated, as rough handling can rupture the tumour capsule and disseminate malignant cells; a 'do not palpate' sign is placed at the bedside.", rq:"What is the most common malignancy of childhood overall?", ra:"Acute lymphoblastic leukaemia (ALL)", re:"Leukaemia is the commonest childhood cancer, with ALL the most frequent type."},
+    /* ---------- Accidents, Emergencies & Adolescent Health (25) ---------- */
+    {s:"Child Health Nursing", q:"A 3-year-old is brought after drinking kerosene stored in a soft-drink bottle at home. What should the caregiver be advised NOT to do?", o:["Give large volumes of milk to dilute it","Keep the child upright and rush to hospital","Remove contaminated clothing","Induce vomiting to empty the stomach"], a:3, e:"Kerosene is a hydrocarbon; vomiting risks aspiration into the lungs, causing chemical pneumonitis, which is more dangerous than the ingested amount.", rq:"How can kerosene poisoning be prevented at home?", ra:"Store kerosene locked out of reach in its original labelled container, never in a drink bottle", re:"Toddlers mistake kerosene in soft-drink bottles for a drink; safe storage prevents most cases."},
+    {s:"Child Health Nursing", q:"A child from a farming family presents with pinpoint pupils, excessive salivation, tearing, vomiting and muscle twitching after spraying pesticides. The most likely poisoning is:", o:["Paracetamol poisoning","Iron poisoning","Organophosphate poisoning","Kerosene poisoning"], a:2, e:"Pinpoint pupils, excess secretions, vomiting and twitching are cholinergic signs of organophosphate poisoning, common in agricultural areas of Nepal.", rq:"Pinpoint pupil in organophosphate poisoning is termed as what?", ra:"Miosis", re:"Excess acetylcholine constricts the pupillary sphincter muscle."},
+    {s:"Child Health Nursing", q:"The specific antidote used in organophosphate poisoning to block muscarinic effects is:", o:["Naloxone","Flumazenil","Vitamin K","Atropine"], a:3, e:"Atropine blocks muscarinic cholinergic effects such as salivation, bronchospasm and bradycardia; pralidoxime may also be used early.", rq:"Which drug is the antidote for opioid poisoning?", ra:"Naloxone", re:"Naloxone is a competitive opioid receptor antagonist."},
+    {s:"Child Health Nursing", q:"A child who took an overdose of paracetamol tablets is at greatest risk of which organ damage?", o:["Kidney failure","Bone marrow suppression","Pancreatitis","Liver necrosis"], a:3, e:"Paracetamol overdose produces a toxic metabolite that causes centrilobular liver necrosis, which may appear 24 to 72 hours after ingestion.", rq:"What is the specific antidote for paracetamol poisoning?", ra:"N-acetylcysteine (NAC)", re:"NAC replenishes glutathione and detoxifies the toxic metabolite NAPQI."},
+    {s:"Child Health Nursing", q:"A toddler who swallowed several of his mother's iron tablets develops vomiting, abdominal pain and bloody stools. The antidote used in severe iron poisoning is:", o:["Deferoxamine","Penicillamine","Calcium EDTA","Dimercaprol"], a:0, e:"Deferoxamine chelates free iron and is indicated in severe iron poisoning with shock, metabolic acidosis or very high serum iron.", rq:"Iron poisoning in children most commonly occurs from ingesting what?", ra:"Maternal iron supplement tablets", re:"Sugar-coated iron tablets look like sweets and are attractive to toddlers."},
+    {s:"Child Health Nursing", q:"When estimating burn surface area in a young child, how does the rule of nines differ from that in adults?", o:["The child's head forms a larger proportion and legs a smaller proportion","The child's legs form a larger proportion","The child's trunk forms a smaller proportion","There is no difference at any age"], a:0, e:"A child's head is relatively large (about 18% in an infant) and the legs relatively small, so the adult rule of nines must be modified.", rq:"Which chart is most accurate for estimating burns in children?", ra:"Lund and Browder chart", re:"It adjusts body proportions for age, unlike the simple rule of nines."},
+    {s:"Child Health Nursing", q:"Using the Parkland formula, fluid requirement in the first 24 hours for a burned child is calculated as:", o:["2 ml x weight in kg x percent burn","3 ml x weight in kg x percent burn","4 ml x weight in kg x percent burn","10 ml x weight in kg x percent burn"], a:2, e:"The Parkland formula is 4 ml of Ringer lactate x body weight (kg) x percent total body surface area burned, half given in the first 8 hours.", rq:"Half of the Parkland fluid should be given within what period from the time of burn?", ra:"First 8 hours from the time of injury", re:"Early rapid replacement counters burn shock during peak capillary leak."},
+    {s:"Child Health Nursing", q:"The correct immediate first aid for a child with a fresh thermal burn at home is:", o:["Apply toothpaste over the burnt area","Apply ghee and cover tightly","Cool the area under running water for about 20 minutes","Break all blisters and apply ink"], a:2, e:"Cooling with clean running water limits burn depth and relieves pain; home remedies such as toothpaste, ghee or ink increase infection risk.", rq:"What is the most common cause of burns in young children?", ra:"Scalds from hot liquids", re:"Spilled tea, hot water and cooking liquids account for most paediatric burns."},
+    {s:"Child Health Nursing", q:"A child rescued from a pond is apneic but has a pulse. The FIRST priority in near-drowning management is:", o:["Give abdominal thrusts to expel water","Keep the head low to drain water from lungs","Give hot drinks to raise body temperature","Start rescue breathing and ensure oxygenation"], a:3, e:"Hypoxia is the main problem in drowning; immediate ventilation and oxygenation take priority, and routine attempts to drain water only delay resuscitation.", rq:"Drowning with survival for at least 24 hours is commonly termed as what?", ra:"Near-drowning", re:"It describes survival, at least temporarily, after suffocation by submersion."},
+    {s:"Child Health Nursing", q:"A 2-year-old suddenly develops coughing, choking and stridor while eating peanuts. The most likely diagnosis is:", o:["Acute epiglottitis","Foreign body aspiration","Bronchial asthma","Laryngotracheitis"], a:1, e:"Sudden choking, cough and stridor during eating in a toddler strongly suggests inhaled foreign body, with peanuts being a common and dangerous agent.", rq:"Which lung is more commonly affected by an aspirated foreign body?", ra:"Right lung", re:"The right main bronchus is wider, shorter and more vertical than the left."},
+    {s:"Child Health Nursing", q:"An 8-month-old infant is choking and unable to cry or cough effectively. The correct first aid is:", o:["Abdominal thrusts (Heimlich manoeuvre)","Blind finger sweep inside the mouth","5 back blows followed by 5 chest thrusts","Give water to wash the object down"], a:2, e:"For a conscious choking infant under 1 year, give up to 5 back blows followed by 5 chest thrusts; abdominal thrusts may injure abdominal organs.", rq:"Why are abdominal thrusts avoided in infants?", ra:"Risk of injury to liver and other abdominal organs", re:"The infant liver is relatively large and poorly protected by the rib cage."},
+    {s:"Child Health Nursing", q:"A conscious 6-year-old child is choking and cannot speak or cough. The recommended first aid measure is:", o:["Chest thrusts only","Abdominal thrusts (Heimlich manoeuvre)","Back blows only while lying flat","Induce vomiting immediately"], a:1, e:"In a conscious child over 1 year with ineffective cough, abdominal thrusts are used to raise intrathoracic pressure and expel the foreign body.", rq:"What should be done if a choking child becomes unconscious?", ra:"Start cardiopulmonary resuscitation (CPR)", re:"CPR provides chest compressions that may expel the object and support circulation."},
+    {s:"Child Health Nursing", q:"A child who fell from a tree is being observed for head injury. Which sign most strongly suggests rising intracranial pressure and needs urgent reporting?", o:["A single episode of vomiting just after the fall","Sleepiness from which the child rouses easily","Unequal pupils with deteriorating consciousness","A scalp swelling on one side"], a:2, e:"Deteriorating level of consciousness with pupillary inequality indicates rising intracranial pressure and possible brain herniation, a neurosurgical emergency.", rq:"What is the most important observation after head injury in a child?", ra:"Level of consciousness", re:"A falling conscious level is the earliest reliable sign of worsening brain injury."},
+    {s:"Child Health Nursing", q:"A child is bitten by a snake in the village. Which first aid measure is CORRECT?", o:["Apply a tight tourniquet above the bite","Immobilise the limb, keep it below heart level and rush to hospital","Cut the wound and suck out the venom","Apply herbal paste and observe at home overnight"], a:1, e:"Immobilising the bitten limb slows venom spread; tourniquets, incision and sucking cause tissue damage and delay anti-snake venom treatment.", rq:"The definitive treatment for systemic snake envenomation is what?", ra:"Anti-snake venom (ASV)", re:"ASV neutralises circulating venom and is given in hospital with monitoring."},
+    {s:"Child Health Nursing", q:"Which finding in a young child should make the nurse most strongly suspect physical abuse?", o:["Bruises over the shins of an active 5-year-old","A single graze on the knee after a fall","Multiple bruises of different ages in unusual sites such as ears and trunk","A healed scar from a known accident"], a:2, e:"Bruises of varying ages in non-accidental sites, inconsistent with the history given, are classic warning signs of physical abuse.", rq:"Bruising in a non-ambulant infant is regarded as what?", ra:"A sentinel injury requiring full evaluation", re:"Babies who cannot cruise rarely bruise accidentally, so bruising suggests abuse."},
+    {s:"Child Health Nursing", q:"A nurse confirms signs suggestive of child abuse in a child admitted to the ward. Her MOST appropriate action is:", o:["Document findings objectively and report through proper channel for protection of the child","Confront and punish the parents herself","Discharge the child quickly to avoid conflict","Keep it secret to maintain family trust"], a:0, e:"The nurse must record findings factually, ensure the child's safety and report to the appropriate authority or child protection mechanism as per protocol and law.", rq:"Failure to thrive with poor hygiene and untreated illness in a child most often indicates what?", ra:"Child neglect", re:"Neglect is failure to provide basic physical, nutritional and medical care."},
+    {s:"Child Health Nursing", q:"Anaemia is very common among adolescent girls in Nepal. The main programme measure to prevent it in school-going adolescent girls is:", o:["Daily vitamin A supplementation","Weekly iron and folic acid supplementation with deworming","Monthly vitamin D injection","Daily calcium tablets"], a:1, e:"Weekly iron-folic acid supplementation along with periodic deworming is the key strategy to prevent iron deficiency anaemia in adolescent girls.", rq:"What is the most common cause of anaemia in adolescent girls?", ra:"Iron deficiency from poor intake and menstrual loss", re:"Growth demands, menstrual blood loss and low dietary iron combine in adolescence."},
+    {s:"Child Health Nursing", q:"Which statement about menstrual health management for an adolescent schoolgirl is CORRECT advice?", o:["Sanitary pads should be changed every 4 to 6 hours and hands washed before and after","Used cloth pads can be reused without washing","Menstruating girls should not bathe during periods","Physical exercise is strictly forbidden during menstruation"], a:0, e:"Changing pads every 4 to 6 hours, handwashing and daily bathing maintain menstrual hygiene and prevent reproductive tract infection; normal activity can continue.", rq:"The first menstrual period is called what?", ra:"Menarche", re:"Menarche usually occurs between 10 and 16 years of age."},
+    {s:"Child Health Nursing", q:"An adolescent-friendly health service in Nepal is characterised by:", o:["Services only with written parental permission for every visit","Privacy, confidentiality, non-judgemental staff and convenient timing","Separate payment counters for adolescents","Compulsory presence of a teacher during consultation"], a:1, e:"Adolescent-friendly services provide privacy, confidentiality, respectful non-judgemental care and accessible timing so adolescents actually use them.", rq:"Adolescence as defined by WHO covers which age range?", ra:"10 to 19 years", re:"WHO defines adolescents as persons aged 10 to 19 years."},
+    {s:"Child Health Nursing", q:"A 15-year-old boy has become withdrawn, his school performance has fallen and he sleeps poorly. Which risk should the nurse assess FIRST?", o:["Risk of refractive error","Risk of self-harm and depression","Risk of dental caries","Risk of worm infestation"], a:1, e:"Withdrawal, falling grades and disturbed sleep in an adolescent are warning signs of depression; assessing self-harm risk is the priority for safety.", rq:"Substance most commonly first abused by Nepali adolescents is what?", ra:"Tobacco (including smoking)", re:"Tobacco and alcohol are gateway substances for adolescent substance use."},
+    {s:"Child Health Nursing", q:"The main purpose of a school health programme is:", o:["To provide curative treatment for all diseases in school","To replace the role of parents in child care","Health screening, health education, immunisation follow-up and early referral of defects","To train children as health workers"], a:2, e:"School health services focus on periodic screening for vision, hearing, dental and nutritional problems, health education and timely referral.", rq:"The most common health problem detected in school health screening is what?", ra:"Dental caries and refractive errors", re:"Dental and vision problems are highly prevalent and easily detected at school."},
+    {s:"Child Health Nursing", q:"Bed-wetting in a 7-year-old child who was previously dry at night is called:", o:["Primary nocturnal enuresis","Secondary nocturnal enuresis","Encopresis","Diurnal enuresis"], a:1, e:"Secondary enuresis is wetting that recurs after the child has been dry for at least 6 months, and often has a psychological or organic trigger to look for.", rq:"Involuntary passage of faeces into inappropriate places after age 4 is called what?", ra:"Encopresis", re:"Encopresis is often associated with chronic constipation and overflow soiling."},
+    {s:"Child Health Nursing", q:"A 4-year-old persistently eats mud and wall plaster. This eating of non-nutritive substances is called:", o:["Rumimation","Anorexia","Bulimia","Pica"], a:3, e:"Pica is persistent eating of non-food substances such as mud, chalk or plaster for at least one month, and is associated with iron deficiency and worm infestation.", rq:"Pica in children is most commonly associated with which deficiency?", ra:"Iron deficiency anaemia", re:"Correcting iron deficiency and deworming often reduces pica behaviour."},
+    {s:"Child Health Nursing", q:"Parents complain that their 3-year-old has frequent temper tantrums. The BEST advice by the nurse is:", o:["Beat the child so the behaviour stops","Give whatever the child demands during the tantrum","Stay calm, ensure safety, ignore the tantrum and praise good behaviour","Lock the child alone in a room for one hour"], a:2, e:"Temper tantrums are common in toddlers asserting independence; calmly ignoring them without giving in, while keeping the child safe, gradually reduces their frequency.", rq:"Thumb sucking is considered a matter of concern mainly after what age?", ra:"After 4 years of age", re:"Prolonged thumb sucking beyond 4 years can cause dental malocclusion."},
+    {s:"Child Health Nursing", q:"Community-based rehabilitation (CBR) for a handicapped child mainly aims to:", o:["Enable the child to achieve maximum independence and inclusion within his own family and community","Keep the child permanently in a rehabilitation institution","Provide only surgical correction of the disability","Separate the child from normal school education"], a:0, e:"CBR uses family and community resources to promote the disabled child's development, education and social inclusion at home rather than in institutions.", rq:"The most common cause of preventable childhood disability in Nepal is what?", ra:"Untreated infections and birth asphyxia related conditions", re:"Early treatment of infection, safe delivery and immunisation prevent many disabilities."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Child Health Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

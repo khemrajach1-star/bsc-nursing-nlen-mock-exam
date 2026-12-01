@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Management & Health Economics — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Management & Health Economics — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Management & Health Economics · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Management & Health Economics. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Management Concepts</td><td>25</td></tr>
+            <tr><td>Planning & Organisation</td><td>25</td></tr>
+            <tr><td>Leadership & Motivation</td><td>25</td></tr>
+            <tr><td>Human Resource Management</td><td>25</td></tr>
+            <tr><td>Nursing Service Management</td><td>25</td></tr>
+            <tr><td>Material Management & Budgeting</td><td>25</td></tr>
+            <tr><td>Health Economics</td><td>25</td></tr>
+            <tr><td>Nepal Health Management</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Management & Health Economics — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Management & Health Economics Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Management & Health Economics Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Management Concepts (25) ---------- */
+    {s:"Management & Health Economics", q:"Which definition of management was given by Mary Parker Follett?", o:["Management is the art of doing work oneself as efficiently as possible","Management is the art of getting things done through other people","Management is only the preparation and control of the organisational budget","Management is the enforcement of rules and discipline in an institution"], a:1, e:"Follett defined management as the art of getting things done through others, emphasising human relations and group effort. A manager achieves organisational goals by guiding and coordinating people rather than doing every task personally.", rq:"Who is known for the human relations view that management involves getting work done through people?", ra:"Mary Parker Follett", re:"Follett stressed cooperation, coordination and participation in management."},
+    {s:"Management & Health Economics", q:"Which statement correctly differentiates administration from management?", o:["Administration executes day-to-day work, while management only frames policies","There is no difference at all between administration and management","Management is used only in government, while administration is used only in hospitals","Administration is a top-level, policy-determining function, while management is concerned with executing those policies"], a:3, e:"In the classical view, administration determines objectives and major policies, whereas management puts those policies into practice through planning, organising and directing work. Administration is therefore broader and more top-level in scope.", rq:"At which level of an organisation is administration mainly concerned with policy formulation?", ra:"Top level", re:"Policy formulation is a top-level administrative function."},
+    {s:"Management & Health Economics", q:"How many principles of management were propounded by Henri Fayol?", o:["14 principles","5 principles","7 principles","10 principles"], a:0, e:"Henri Fayol, the father of modern administrative management theory, gave 14 principles of management in his 1916 work on industrial and general administration. These include division of work, unity of command, unity of direction and esprit de corps.", rq:"Who is regarded as the father of modern management theory?", ra:"Henri Fayol", re:"Fayol developed administrative theory and his 14 principles from top-management experience."},
+    {s:"Management & Health Economics", q:"A staff nurse receives orders from two different supervisors for the same duty and becomes confused. Which Fayol principle is violated here?", o:["Unity of direction","Scalar chain","Unity of command","Stability of tenure"], a:2, e:"Unity of command states that each subordinate should receive orders from one superior only and be accountable to that superior. Receiving instructions from two bosses causes confusion, conflict and weakened discipline.", rq:"What does Fayol's principle of unity of direction state?", ra:"One plan and one leader for activities having the same objective", re:"Unity of direction concerns the group of activities, while unity of command concerns the individual subordinate."},
+    {s:"Management & Health Economics", q:"In a hospital, all activities of the nursing department work under one nursing superintendent with one overall plan. This best illustrates Fayol's principle of:", o:["Unity of command","Unity of direction","Centralisation","Order"], a:1, e:"Unity of direction means that activities having the same objective should have one plan and one head to coordinate them. It prevents duplication and conflicting plans within a department.", rq:"A subordinate receiving orders from only one boss is an example of which principle?", ra:"Unity of command", re:"Unity of command applies to the individual employee, unlike unity of direction which applies to a group of activities."},
+    {s:"Management & Health Economics", q:"According to Fayol's scalar chain principle, communication should normally pass through the line of authority, but in an emergency a subordinate may directly contact another at the same level. This shortcut is called:", o:["Span of control","Gang plank","Line of command","Unity of direction"], a:1, e:"The scalar chain is the unbroken line of authority from top to bottom, and Fayol allowed a gang plank so that two employees at the same level can communicate directly in urgent situations with their superiors' knowledge. This avoids delay while respecting authority.", rq:"What is meant by the scalar chain in an organisation?", ra:"The chain of superiors ranging from the highest to the lowest rank", re:"It is the formal line of authority through which communication and orders flow."},
+    {s:"Management & Health Economics", q:"Fayol's principle of esprit de corps mainly emphasises:", o:["Punishing workers who make mistakes so that discipline improves","Dividing workers into competing groups to raise output","Keeping detailed records of every employee's work","Building team spirit, morale and unity among employees"], a:3, e:"Esprit de corps means pride, loyalty and team spirit within the organisation, and Fayol advised managers to avoid a divide-and-rule policy. High morale encourages cooperation and better performance.", rq:"Which Fayol principle warns managers against using a divide and rule policy?", ra:"Esprit de corps", re:"Esprit de corps promotes harmony and unity instead of division among staff."},
+    {s:"Management & Health Economics", q:"Who is known as the father of scientific management?", o:["Frederick Winslow Taylor","Henri Fayol","Luther Gulick","Max Weber"], a:0, e:"F. W. Taylor is called the father of scientific management and published The Principles of Scientific Management in 1911. He applied scientific methods such as time study to improve workers' efficiency.", rq:"In which year was Taylor's book The Principles of Scientific Management published?", ra:"1911", re:"Taylor's 1911 book laid down the principles of scientific management."},
+    {s:"Management & Health Economics", q:"A ward introduces Taylor's differential piece-rate system. Under this system, a worker who completes the standard task within the standard time will receive:", o:["The same wage as every other worker regardless of output","A lower wage rate per piece than a slow worker","A higher wage rate per piece than a worker who fails to meet the standard","Payment only in kind instead of cash wages"], a:2, e:"Taylor's differential piece-rate system pays a higher rate per piece to workers who meet or exceed the standard output and a lower rate to those who fall below it. It was designed to reward efficiency and discourage low productivity.", rq:"Which study by Taylor determined the standard time for completing a job?", ra:"Time study", re:"Time study observes and records the time taken for each element of a task to set a fair standard."},
+    {s:"Management & Health Economics", q:"The acronym POSDCORB, describing the functions of a manager, was coined by:", o:["Henri Fayol","Frederick Taylor","Peter Drucker","Luther Gulick"], a:3, e:"Luther Gulick, with Lyndall Urwick, coined POSDCORB: Planning, Organising, Staffing, Directing, Coordinating, Reporting and Budgeting. It summarises the main functions performed by an executive or manager.", rq:"In POSDCORB, what does the letter B stand for?", ra:"Budgeting", re:"Budgeting covers fiscal planning, accounting and control of resources."},
+    {s:"Management & Health Economics", q:"Which function of management is performed first and forms the basis for all other functions?", o:["Controlling","Planning","Staffing","Reporting"], a:1, e:"Planning is the primary and first function of management; it means deciding in advance what to do, how to do it, when to do it and who will do it. Organising, staffing, directing and controlling all follow the plan.", rq:"Deciding in advance what is to be done in the future is known as which function?", ra:"Planning", re:"Planning bridges the gap between where the organisation is and where it wants to be."},
+    {s:"Management & Health Economics", q:"Grouping nursing activities, assigning duties to staff and delegating authority to ward in-charges is an example of which management function?", o:["Directing","Budgeting","Organising","Coordinating"], a:2, e:"Organising involves identifying and grouping work, defining responsibilities and establishing authority relationships so that people can work together effectively. Duty assignment and delegation within a ward are organising activities.", rq:"What is the process of assigning duties and granting authority to subordinates called?", ra:"Delegation", re:"Delegation is a key part of organising and retains accountability with the delegator."},
+    {s:"Management & Health Economics", q:"Recruitment, selection, placement, orientation and in-service training of nursing personnel together form which function of management?", o:["Staffing","Planning","Directing","Reporting"], a:0, e:"Staffing is the function of manning the organisation structure through recruitment, selection, appointment, placement and development of personnel. Adequate and trained staffing is essential for safe patient care.", rq:"Which staffing activity places a newly appointed staff nurse in a ward according to need and ability?", ra:"Placement", re:"Placement assigns the selected employee to the job for which she is best suited."},
+    {s:"Management & Health Economics", q:"A nursing supervisor guides staff nurses, motivates them, communicates instructions and supervises their bedside work. She is mainly performing which function?", o:["Budgeting","Organising","Staffing","Directing"], a:3, e:"Directing involves instructing, guiding, supervising, motivating and leading subordinates to achieve organisational goals. Its elements are supervision, motivation, leadership and communication.", rq:"Which element of directing helps a manager influence subordinates willingly toward goals?", ra:"Leadership", re:"Leadership is the interpersonal aspect of directing that inspires staff to perform."},
+    {s:"Management & Health Economics", q:"The ward in-charge harmonises the work of nurses, doctors, laboratory and pharmacy so that patient care proceeds without duplication or gaps. This function is:", o:["Reporting","Coordinating","Budgeting","Staffing"], a:1, e:"Coordinating is the orderly arrangement and synchronisation of the efforts of different persons and departments toward a common goal. It is often called the essence of managership because it runs through all other functions.", rq:"Who described coordination as the essence of managership?", ra:"Koontz and O'Donnell", re:"They held that coordination is not a separate function but the essence of managing itself."},
+    {s:"Management & Health Economics", q:"Keeping higher authorities informed about ward activities through records, reports, research and inspection is which POSDCORB function?", o:["Reporting","Planning","Directing","Organising"], a:0, e:"Reporting means informing superiors and subordinates about what is going on, through records, reports and inspection. It creates accountability and supplies information needed for decisions and evaluation.", rq:"In POSDCORB, the letter R stands for which function?", ra:"Reporting", re:"Reporting keeps the executive and staff informed through records and reports."},
+    {s:"Management & Health Economics", q:"Preparing the annual estimate of income and expenditure for a nursing college, along with fiscal planning and accounting, is an example of:", o:["Staffing","Coordinating","Directing","Budgeting"], a:3, e:"Budgeting is the function of fiscal planning, accounting and control, expressed mainly through the budget. A budget is a plan expressed in financial or numerical terms for a defined future period.", rq:"A plan expressed in financial terms for a specific future period is called what?", ra:"A budget", re:"A budget quantifies expected income and expenditure and serves as a control tool."},
+    {s:"Management & Health Economics", q:"Which of the following activities is mainly performed by top-level management in a hospital?", o:["Preparing the daily duty roster of staff nurses","Formulating organisational objectives and policies","Supervising bedside nursing procedures directly","Maintaining the daily stock register of a ward"], a:1, e:"Top-level management, such as the director and nursing superintendent, formulates goals, policies and plans and bears overall responsibility for the organisation. Day-to-day supervision and duty rosters belong to lower levels.", rq:"Who belongs to the top level of management in a nursing service?", ra:"The nursing superintendent or director of nursing", re:"The chief nursing executive occupies the top nursing management position."},
+    {s:"Management & Health Economics", q:"A nursing supervisor who interprets hospital policies to ward staff, coordinates between departments and reports ward problems to the nursing superintendent belongs to which level of management?", o:["Top level","Lower level","Middle level","Operative level"], a:2, e:"Middle-level managers act as a link between top management and the supervisory level; they interpret and implement policies and coordinate departmental activities. Nursing supervisors and head nurses commonly work at this level.", rq:"Middle-level management mainly serves as a link between which two levels?", ra:"Top-level and lower-level management", re:"It transmits policies downward and feedback upward between the two levels."},
+    {s:"Management & Health Economics", q:"Ward sisters and staff nurse in-charges who directly supervise bedside care and daily ward work belong to which level of management?", o:["Lower or supervisory level","Top level","Middle level","Board level"], a:0, e:"Lower-level or supervisory management is in direct contact with operative staff and oversees their day-to-day work. Ward sisters and in-charges assign patients, check care and maintain ward routines at this level.", rq:"Which level of management spends most of its time in direct supervision of workers?", ra:"Lower or first-line level", re:"First-line supervisors work closest to the staff who deliver the actual service."},
+    {s:"Management & Health Economics", q:"According to Robert Katz, the three essential managerial skills are:", o:["Planning, budgeting and reporting skills","Writing, speaking and listening skills","Technical, human and conceptual skills","Clinical, teaching and research skills"], a:2, e:"Katz identified technical skill in a specific field, human skill in working with people, and conceptual skill in seeing the organisation as a whole. The proportion of each skill needed varies with the manager's level.", rq:"Which managerial skill means the ability to work effectively with other people?", ra:"Human skill", re:"Human skill enables a manager to lead, motivate and communicate with the team."},
+    {s:"Management & Health Economics", q:"Which statement about managerial skills at different levels is correct?", o:["Conceptual skill is most needed by top managers, while technical skill is most needed at the supervisory level","Technical skill is most needed by top managers and not needed by supervisors","Human skill is needed only at the middle level of management","Conceptual skill is equally the main requirement at every level"], a:0, e:"Top managers need strong conceptual skill to view the whole organisation and make long-term decisions, while first-line supervisors need the most technical skill for daily work. Human skill remains important at all levels.", rq:"A nursing director planning the future expansion of hospital services mainly uses which skill?", ra:"Conceptual skill", re:"Conceptual skill involves seeing the whole picture and thinking in long-term, abstract terms."},
+    {s:"Management & Health Economics", q:"The span of control of a ward in-charge should generally be narrower when:", o:["The work is simple, routine and the staff are well trained","Subordinates are experienced and need little supervision","The work is complex and subordinates are new and untrained","Communication facilities in the ward are excellent"], a:2, e:"Span of control is the number of subordinates a manager can supervise effectively, and it must be narrower when work is complex, non-routine or staff are untrained. Simple work with trained staff permits a wider span.", rq:"What is meant by span of control?", ra:"The number of subordinates one manager can effectively supervise", re:"An appropriate span ensures supervision is neither overloaded nor unnecessarily layered."},
+    {s:"Management & Health Economics", q:"According to Henry Mintzberg, when a nurse manager passes information about new hospital policies to her staff, she is performing which category of managerial role?", o:["Decisional role","Interpersonal role","Technical role","Informational role"], a:3, e:"Mintzberg grouped managerial roles into interpersonal, informational and decisional categories; transmitting information to subordinates is the disseminator role within the informational category. A manager also acts as monitor and spokesperson in this category.", rq:"The figurehead and leader roles of a manager belong to which Mintzberg category?", ra:"Interpersonal roles", re:"Interpersonal roles arise directly from the manager's formal authority and status."},
+    {s:"Management & Health Economics", q:"A nurse manager negotiates with the hospital administration for extra staff and allocates available nurses among wards during a shortage. These activities belong to Mintzberg's:", o:["Informational roles","Decisional roles","Interpersonal roles","Ceremonial roles"], a:1, e:"Decisional roles involve making choices and taking action, and include entrepreneur, disturbance handler, resource allocator and negotiator. Allocating scarce staff and negotiating for more resources are decisional activities.", rq:"Which Mintzberg decisional role involves distributing manpower, money and materials?", ra:"Resource allocator", re:"The resource allocator decides where organisational resources will be used."},
+    /* ---------- Planning & Organisation (25) ---------- */
+    {s:"Management & Health Economics", q:"Planning is best defined as:", o:["Deciding in advance what to do, how to do it, when to do it and who is to do it","Inspecting the work already completed by subordinates","Correcting deviations between actual and standard performance","Selecting and appointing the right person for each job"], a:0, e:"Planning is the primary managerial function of thinking ahead and deciding a future course of action before acting.", rq:"Which managerial function is performed first before all others?", ra:"Planning", re:"All other functions like organising and staffing are built on the plans first made."},
+    {s:"Management & Health Economics", q:"Strategic planning in a hospital is characterised by:", o:["Day-to-day scheduling of nursing staff for one shift","Long-term planning by top management covering the whole organisation for several years","Preparing the weekly duty roster of a ward","Planning the discharge procedure for a single patient"], a:1, e:"Strategic planning is long-range, organisation-wide planning done by top-level managers to set overall goals and direction.", rq:"Who is mainly responsible for strategic planning in an organisation?", ra:"Top-level management", re:"Top managers set the mission and long-term objectives for the entire organisation."},
+    {s:"Management & Health Economics", q:"Operational planning differs from strategic planning because it:", o:["Covers a period of ten to twenty years","Is done only by the board of directors","Focuses on short-term, detailed activities of lower levels to implement strategic plans","Deals only with the mission and vision of the organisation"], a:2, e:"Operational plans are short-term, detailed plans made at lower levels to carry out day-to-day activities supporting strategic goals.", rq:"A ward in-charge preparing a monthly duty roster is an example of which type of planning?", ra:"Operational planning", re:"It is a short-term, unit-level plan for routine daily functioning."},
+    {s:"Management & Health Economics", q:"Contingency planning means:", o:["Planning only for events that are certain to occur","Planning done after a disaster has already caused damage","Making one rigid plan that must never be altered","Preparing alternative courses of action to be used if the original plan fails or conditions change"], a:3, e:"Contingency plans are backup or alternative plans kept ready for unexpected changes, emergencies or failure of the main plan.", rq:"Keeping a standby generator plan for power failure in an ICU is an example of which planning?", ra:"Contingency planning", re:"It provides an alternative arrangement for an unforeseen disruptive event."},
+    {s:"Management & Health Economics", q:"The first step in the planning process is:", o:["Evaluating alternative courses of action","Selecting the best alternative","Establishing objectives or goals","Implementing the chosen plan"], a:2, e:"Planning begins with setting clear objectives, because all later steps are directed towards achieving those goals.", rq:"What is done immediately after objectives are established in planning?", ra:"Identifying planning premises and alternatives", re:"Assumptions about the future and possible courses of action are examined next."},
+    {s:"Management & Health Economics", q:"Which of the following is the correct sequence in the planning process?", o:["Objectives, premises, identifying alternatives, evaluating alternatives, selecting the best alternative","Selecting the plan, setting objectives, evaluating results, finding alternatives","Implementing the plan, setting objectives, selecting alternatives, follow-up","Premises, implementation, objectives, evaluation of alternatives"], a:0, e:"The logical order is: set objectives, note premises, list alternatives, evaluate them, then choose and implement the best one with follow-up.", rq:"Follow-up action in planning mainly helps to:", ra:"Check progress and revise the plan if needed", re:"Continuous review detects deviations so corrective changes can be made in time."},
+    {s:"Management & Health Economics", q:"A good objective for a nursing unit should be:", o:["Vague so that it can be interpreted in any way","Known only to the top management","Set without any deadline to avoid pressure on staff","Specific, measurable, achievable, realistic and time-bound"], a:3, e:"Effective objectives follow SMART criteria: Specific, Measurable, Achievable, Realistic and Time-bound.", rq:"What does the letter T in SMART objectives stand for?", ra:"Time-bound", re:"Every objective needs a definite time limit within which it is to be achieved."},
+    {s:"Management & Health Economics", q:"Management by Objectives (MBO) was first popularised by:", o:["Henri Fayol","Peter F. Drucker","Frederick Taylor","Max Weber"], a:1, e:"Peter F. Drucker introduced MBO in his book The Practice of Management (1954), emphasising goal setting and self-control.", rq:"In MBO, objectives are set by whom?", ra:"Superior and subordinate jointly", re:"Joint participation in goal setting increases commitment and acceptance of targets."},
+    {s:"Management & Health Economics", q:"The essential feature of Management by Objectives (MBO) is:", o:["Objectives are imposed on subordinates without discussion","Only the manager is responsible for achieving the goals","Evaluation is done only at the end of the year without feedback","Superior and subordinate jointly set goals and periodically review performance against them"], a:3, e:"MBO is a participative approach where goals are mutually agreed and results are reviewed together against those goals.", rq:"Periodic performance review in MBO primarily provides:", ra:"Feedback for improvement and appraisal", re:"Comparing actual results with agreed objectives shows progress and areas needing correction."},
+    {s:"Management & Health Economics", q:"In a line organisation, authority flows:", o:["Horizontally between departments at the same level","Only through staff specialists and advisers","Directly downward from superior to subordinate in an unbroken chain","From subordinates upward to the top manager"], a:2, e:"Line organisation is the simplest form where authority moves vertically downward and responsibility upward in a clear chain.", rq:"Line organisation is most suitable for which type of unit?", ra:"Small units with few subordinates", re:"Its simplicity works well where work is routine and the number of workers is small."},
+    {s:"Management & Health Economics", q:"Functional organisation structure is based on:", o:["One supervisor giving all orders for every type of work","Grouping activities according to specialised functions performed by experts","Informal relationships among workers","Complete absence of specialisation"], a:1, e:"In functional organisation, work is divided by speciality and each specialist supervises workers in his own area of expertise.", rq:"A major disadvantage of functional organisation is:", ra:"Violation of unity of command", re:"A worker receiving orders from several specialists gets confused and accountability is diluted."},
+    {s:"Management & Health Economics", q:"In a line-and-staff organisation, staff officers primarily:", o:["Advise, assist and provide expert service to line managers without command authority","Give direct orders to line workers and punish them","Hold the final accountability for departmental results","Replace the line manager in all decisions"], a:0, e:"Staff specialists support line managers with expert advice and services, while the line retains authority and accountability.", rq:"In a hospital, the infection control nurse advising ward staff is an example of which position?", ra:"Staff position", re:"She provides expert guidance but does not command the ward line staff directly."},
+    {s:"Management & Health Economics", q:"An organisation chart mainly shows:", o:["The salary scale of all employees","Formal relationships, hierarchy levels and lines of authority in the organisation","The personal friendships among staff members","The daily work schedule of each employee"], a:1, e:"An organisation chart is a diagrammatic representation of structure showing positions, departments and who reports to whom.", rq:"A solid vertical line in an organisation chart usually indicates:", ra:"Line authority and chain of command", re:"It shows the direct superior-subordinate reporting relationship."},
+    {s:"Management & Health Economics", q:"Delegation of authority means:", o:["A manager giving up all responsibility for the work permanently","Transferring blame to subordinates when results are poor","Doing all the work oneself to ensure quality","Granting a subordinate the authority and responsibility to perform an assigned task while the manager retains accountability"], a:3, e:"Delegation entrusts authority and responsibility for a task to a subordinate, but ultimate accountability remains with the delegating manager.", rq:"Which element of delegation refers to the obligation to complete the assigned work?", ra:"Responsibility", re:"Responsibility is the duty or obligation created when a task is accepted."},
+    {s:"Management & Health Economics", q:"Which of the following is a sound principle of delegation?", o:["Delegate authority equal and proportionate to the responsibility assigned","Delegate authority but never explain the expected results","Delegate only to one favourite subordinate every time","Retain all decision-making and delegate only the blame"], a:0, e:"The principle of parity of authority and responsibility requires that authority granted must match the responsibility given.", rq:"Delegation should always be made to which level?", ra:"To a position through the immediate subordinate", re:"Bypassing the immediate subordinate undermines his authority and the chain of command."},
+    {s:"Management & Health Economics", q:"A common barrier to delegation from the manager's side is:", o:["Subordinates are fully trained and willing","Clear written job descriptions in the unit","Lack of trust in subordinates and fear that they may outperform or make mistakes","Availability of adequate staff in the ward"], a:2, e:"Managers often fail to delegate because of lack of confidence in subordinates, desire for perfection and fear of losing control.", rq:"Which barrier to delegation arises from the subordinate's side?", ra:"Fear of criticism and lack of confidence or incentives", re:"Subordinates may avoid responsibility when they fear blame or lack skill and motivation."},
+    {s:"Management & Health Economics", q:"Authority can be correctly described as:", o:["The right to command, make decisions and act within a given position","The obligation to perform an assigned duty","Answerability for the final outcome of a task","A personal quality that cannot be delegated"], a:0, e:"Authority is the formal, positional right to decide, command subordinates and use resources to accomplish goals.", rq:"Authority in an organisation flows in which direction?", ra:"Downward, from superior to subordinate", re:"Authority is delegated down the hierarchy while responsibility and accountability flow upward."},
+    {s:"Management & Health Economics", q:"Accountability differs from responsibility in that accountability:", o:["Can be fully delegated to a subordinate","Is answerability to one's superior for the outcome, and cannot be delegated","Refers only to the right to give orders","Is informal and based on personal relations"], a:1, e:"A manager may delegate authority and responsibility, but remains accountable upward for results; accountability cannot be shifted.", rq:"Responsibility in an organisation flows in which direction?", ra:"Upward, from subordinate to superior", re:"The subordinate is obliged to report and answer to the superior who assigned the task."},
+    {s:"Management & Health Economics", q:"Centralisation of authority means:", o:["Decision-making power is widely shared with lower levels","Every ward in-charge takes all major policy decisions","Authority is concentrated and retained at the top level of management","There is no central head in the organisation"], a:2, e:"In centralisation, important decisions are made at the top and lower levels have little discretion.", rq:"Which situation favours centralisation?", ra:"Small organisation with few, routine operations", re:"A small size and uniform work make top-level control practical and economical."},
+    {s:"Management & Health Economics", q:"An important advantage of decentralisation is:", o:["All decisions are delayed until top approval is received","It increases duplication of work in every unit","It completely removes the need for control from the centre","It relieves top managers of routine decisions and develops decision-making ability in subordinates"], a:3, e:"Decentralisation pushes decision-making to lower levels, giving quicker local decisions and training future managers.", rq:"Decentralisation is most needed when an organisation is:", ra:"Large and spread over many locations", re:"Geographically dispersed large organisations cannot be run efficiently from one centre alone."},
+    {s:"Management & Health Economics", q:"Span of control refers to:", o:["The total number of departments in a hospital","The number of subordinates a manager can effectively supervise directly","The length of the scalar chain from top to bottom","The number of years a manager remains in one post"], a:1, e:"Span of control, or span of management, is the number of subordinates reporting directly to and effectively managed by one superior.", rq:"Who gave the mathematical formula for span of control relationships?", ra:"V. A. Graicunas", re:"Graicunas showed relationships increase geometrically as subordinates are added."},
+    {s:"Management & Health Economics", q:"A narrow span of control results in:", o:["A flat organisation with very few levels","Loss of control over subordinates","A tall organisation with many levels of management and close supervision","Faster communication through fewer levels"], a:2, e:"When each manager supervises few subordinates, more hierarchical levels are created, forming a tall structure with tight control.", rq:"A wide span of control is suitable when subordinates are:", ra:"Well-trained and doing routine, similar work", re:"Competent staff doing standardised tasks need less close supervision."},
+    {s:"Management & Health Economics", q:"The principle of unity of command states that a subordinate should:", o:["Receive orders from two supervisors to cross-check work","Report to all departmental heads simultaneously","Take instructions from any senior staff available on duty","Receive orders from one superior only and be accountable to that one superior"], a:3, e:"Unity of command ensures each subordinate has a single boss, avoiding conflicting orders, confusion and divided loyalty.", rq:"Unity of command is most seriously violated in which organisation type?", ra:"Functional organisation", re:"Multiple specialists issuing orders to the same worker break the one-boss principle."},
+    {s:"Management & Health Economics", q:"The scalar chain in an organisation refers to:", o:["The unbroken chain of authority and communication from the highest to the lowest level","The grading scale used for staff salaries","A chain used for storing hospital supplies","The sequence of steps in the nursing process"], a:0, e:"Fayol's scalar chain is the line of authority running from top management down to the lowest subordinate, along which communication normally flows.", rq:"Fayol's shortcut that allows direct cross-level communication in emergencies is called:", ra:"Gang plank", re:"The gang plank permits horizontal contact between equals with superiors' knowledge, avoiding delay."},
+    {s:"Management & Health Economics", q:"Which of the following is a correct principle of coordination?", o:["Coordination should begin only after work is completed","Coordination is best achieved at the early stages of planning and policy making","Coordination depends entirely on strict punishment","Coordination is needed only between departments, never within one"], a:1, e:"Coordination is most effective when started early, during planning itself, with direct contact and continuity, as emphasised by Mary Parker Follett.", rq:"Coordination is described as the essence of management because it:", ra:"Integrates and harmonises all activities and efforts towards common goals", re:"Every managerial function must be coordinated to avoid duplication and conflict."},
+    /* ---------- Leadership & Motivation (25) ---------- */
+    {s:"Management & Health Economics", q:"Which is the main characteristic of autocratic leadership?", o:["The leader makes decisions alone and expects obedience","Staff decide all matters by voting","The leader avoids giving any direction","Decisions are shared equally with subordinates"], a:0, e:"In autocratic leadership, authority is centralized, the leader makes decisions alone and subordinates are expected to follow instructions without questioning.", rq:"In which situation is autocratic leadership most appropriate?", ra:"An emergency situation requiring quick decisions", re:"Emergencies need immediate, centralized decision-making with no time for group discussion."},
+    {s:"Management & Health Economics", q:"A nurse manager involves staff nurses in planning duty rosters and unit policies. This leadership style is:", o:["Autocratic","Laissez-faire","Democratic","Bureaucratic"], a:2, e:"Democratic or participative leadership involves subordinates in decision-making, which increases commitment, satisfaction and quality of decisions.", rq:"What is the main advantage of democratic leadership?", ra:"Higher staff morale and job satisfaction", re:"Participation makes staff feel valued and increases their commitment to decisions."},
+    {s:"Management & Health Economics", q:"Laissez-faire leadership is most effective when subordinates are:", o:["New and inexperienced","Highly skilled, experienced and self-motivated","Unwilling to work","In need of close supervision"], a:1, e:"Laissez-faire leadership gives maximum freedom, so it works only with mature, competent and motivated staff who need little direction.", rq:"What is another name for laissez-faire leadership?", ra:"Free-rein leadership", re:"The leader gives a free rein, interfering minimally in the work of subordinates."},
+    {s:"Management & Health Economics", q:"According to situational leadership theory, the effective leadership style depends mainly on:", o:["The age of the leader","The salary of subordinates","The size of the hospital","The readiness and maturity level of the followers"], a:3, e:"Situational leadership holds that there is no single best style; the leader adapts style to the competence and commitment of followers for each task.", rq:"A new graduate nurse needs close guidance. Which style fits situational leadership?", ra:"Directing or telling style", re:"Low-readiness followers need high task direction and clear instructions."},
+    {s:"Management & Health Economics", q:"Trait theory of leadership is based on the belief that:", o:["Leaders are made only by training","Leaders are born with certain inborn qualities","Leadership depends only on the situation","Anyone can lead without personal qualities"], a:1, e:"Trait theory assumes leaders possess inborn traits such as intelligence, confidence and integrity that distinguish them from non-leaders.", rq:"Which theory focuses on what leaders actually do rather than who they are?", ra:"Behavioural theory of leadership", re:"Behavioural theory studies observable leader actions and styles instead of inborn traits."},
+    {s:"Management & Health Economics", q:"A leader who inspires staff with a vision, motivates change and develops followers is best described as a:", o:["Transactional leader","Laissez-faire leader","Transformational leader","Autocratic leader"], a:2, e:"Transformational leaders inspire and motivate followers through vision, charisma and individual consideration, producing change and higher performance.", rq:"Transactional leadership is mainly based on what?", ra:"Rewards and punishment in exchange for performance", re:"Transactional leaders clarify tasks and exchange rewards for meeting agreed targets."},
+    {s:"Management & Health Economics", q:"According to Maslow, which need must be satisfied first before higher needs motivate a person?", o:["Physiological needs","Self-esteem needs","Safety needs","Self-actualization needs"], a:0, e:"Maslow arranged needs in a hierarchy; basic physiological needs like food, water and rest are the lowest and must be met first.", rq:"In Maslow hierarchy, what is the correct order from lowest to highest?", ra:"Physiological, safety, social, esteem, self-actualization", re:"Maslow proposed this five-level sequence, moving from basic to growth needs."},
+    {s:"Management & Health Economics", q:"In Maslow hierarchy of needs, the highest level is:", o:["Esteem needs","Social needs","Safety needs","Self-actualization needs"], a:3, e:"Self-actualization is the top level, where a person realizes full potential and seeks personal growth after all lower needs are satisfied.", rq:"A nurse seeking love and belonging is at which Maslow level?", ra:"Social or belongingness needs", re:"The need for friendship, acceptance and group membership forms the third level."},
+    {s:"Management & Health Economics", q:"According to Herzberg two-factor theory, salary and working conditions are classified as:", o:["Motivator factors","Hygiene factors","Growth factors","Achievement factors"], a:1, e:"Hygiene or maintenance factors like salary, policy and working conditions prevent dissatisfaction but do not by themselves motivate.", rq:"What happens when hygiene factors are absent?", ra:"Job dissatisfaction develops", re:"Poor hygiene factors cause dissatisfaction, while their presence only removes dissatisfaction."},
+    {s:"Management & Health Economics", q:"Which of the following is a motivator factor in Herzberg theory?", o:["Company policy","Salary","Achievement and recognition","Job security"], a:2, e:"Motivators are intrinsic factors such as achievement, recognition, responsibility and growth that truly increase motivation and satisfaction.", rq:"Herzberg two-factor theory is also known by what other name?", ra:"Motivation-hygiene theory", re:"It separates factors into motivators and hygiene or maintenance factors."},
+    {s:"Management & Health Economics", q:"McGregor Theory X assumes that the average worker:", o:["Dislikes work and must be controlled and directed","Enjoys work as a natural activity","Seeks responsibility willingly","Is motivated mainly by self-actualization"], a:0, e:"Theory X takes a pessimistic view: workers inherently dislike work, avoid responsibility and need coercion and close control.", rq:"A manager using Theory X is most likely to adopt which leadership style?", ra:"Autocratic leadership", re:"Belief that workers need control leads to centralized, directive management."},
+    {s:"Management & Health Economics", q:"According to McGregor Theory Y, employees will exercise self-direction and seek responsibility when:", o:["They are threatened with punishment","They are closely supervised at all times","They are paid the lowest wages","They are committed to organizational objectives"], a:3, e:"Theory Y assumes work is natural and people seek responsibility under proper conditions, especially when committed to the goals.", rq:"Theory Y managers mainly rely on which approach to motivate staff?", ra:"Participation and delegation", re:"Trusting workers leads managers to involve them and give autonomy."},
+    {s:"Management & Health Economics", q:"According to Vroom expectancy theory, motivation is the product of:", o:["Needs and drives only","Hygiene and motivator factors","Expectancy, instrumentality and valence","Effort and salary alone"], a:2, e:"Vroom proposed Motivation = Expectancy x Instrumentality x Valence; if any component is zero, motivation becomes zero.", rq:"Valence in expectancy theory refers to what?", ra:"The value a person places on the reward", re:"Valence is the attractiveness or importance of the outcome to the individual."},
+    {s:"Management & Health Economics", q:"Communication that flows from a higher level to a lower level, such as instructions from a nurse manager to staff nurses, is:", o:["Upward communication","Downward communication","Horizontal communication","Grapevine communication"], a:1, e:"Downward communication carries orders, instructions, policies and feedback from superiors to subordinates.", rq:"Which is an example of upward communication?", ra:"A staff nurse submitting a report to the supervisor", re:"Upward flow carries reports, suggestions and grievances from subordinates to superiors."},
+    {s:"Management & Health Economics", q:"The main purpose of upward communication in a hospital is to:", o:["Convey reports, suggestions and grievances to higher authority","Issue orders to subordinates","Spread informal rumours","Punish poorly performing staff"], a:0, e:"Upward communication lets management receive feedback, reports, problems and suggestions from lower levels for better decisions.", rq:"Why may upward communication get distorted?", ra:"Subordinates may filter out unfavourable information", re:"Fear of superiors leads staff to report only what they think managers want to hear."},
+    {s:"Management & Health Economics", q:"A patient fails to understand discharge advice because the nurse used medical jargon. This barrier to communication is:", o:["Physical barrier","Organizational barrier","Emotional barrier","Semantic barrier"], a:3, e:"Semantic barriers arise from language, jargon and differences in meaning of words between sender and receiver.", rq:"Noise in a busy ward interfering with a handover is which type of barrier?", ra:"Physical barrier", re:"Physical barriers are environmental disturbances such as noise, distance and poor lighting."},
+    {s:"Management & Health Economics", q:"Which of the following is an example of non-verbal communication?", o:["A written memo","A telephone call","Facial expression and gestures","An official circular"], a:2, e:"Non-verbal communication conveys messages without words through facial expressions, gestures, posture, eye contact and tone.", rq:"What proportion of communication is often attributed to body language?", ra:"More than half of the total message", re:"Studies commonly cited in nursing texts attribute the largest share of meaning to non-verbal cues."},
+    {s:"Management & Health Economics", q:"Conflict occurring between two staff nurses in the same ward is classified as:", o:["Intrapersonal conflict","Interpersonal conflict","Intragroup conflict only","Organizational conflict"], a:1, e:"Interpersonal conflict occurs between two or more individuals due to differences in goals, values or personalities.", rq:"Conflict within a single individual is called what?", ra:"Intrapersonal conflict", re:"It arises when a person faces competing goals or roles within themselves."},
+    {s:"Management & Health Economics", q:"Which statement about conflict in an organization is correct?", o:["Moderate conflict can stimulate creativity and improve decisions","All conflict is always harmful","Conflict should always be suppressed immediately","Conflict indicates total failure of management"], a:0, e:"The modern view sees conflict as inevitable; a moderate level can be functional by stimulating new ideas and exposing problems.", rq:"Conflict that hinders group performance is termed what?", ra:"Dysfunctional conflict", re:"Dysfunctional conflict disrupts work, unlike functional conflict which supports goals."},
+    {s:"Management & Health Economics", q:"A manager who insists on winning an argument at the expense of the other party is using which conflict management style?", o:["Accommodating","Avoiding","Collaborating","Competing"], a:3, e:"Competing is assertive and uncooperative, a win-lose approach where one party pursues its own concerns at the expense of others.", rq:"When is the competing style most suitable?", ra:"In emergencies needing quick, decisive action", re:"When time is critical, a firm stand may be necessary despite low cooperation."},
+    {s:"Management & Health Economics", q:"Two nurses resolve a dispute by finding a solution that fully satisfies both of their concerns. This style is:", o:["Compromising","Avoiding","Collaborating","Competing"], a:2, e:"Collaborating is both assertive and cooperative, working with the other party to find a win-win solution meeting both sets of concerns.", rq:"Collaborating is also described as which approach?", ra:"Win-win approach", re:"Both parties gain because the solution fully addresses each side concerns."},
+    {s:"Management & Health Economics", q:"In compromising style of conflict management, both parties:", o:["Give up something to reach a mutually acceptable solution","Ignore the conflict completely","Insist on total victory","Sacrifice all their own concerns"], a:1, e:"Compromising is intermediate in assertiveness and cooperation; each party gives and takes to reach a middle-ground settlement.", rq:"Compromising differs from collaborating mainly because:", ra:"No party fully wins or fully satisfies its concerns", re:"Compromise settles for partial satisfaction, while collaboration seeks full satisfaction for both."},
+    {s:"Management & Health Economics", q:"A nurse who neglects her own concerns to satisfy the other party in a disagreement is using:", o:["Accommodating style","Competing style","Avoiding style","Collaborating style"], a:0, e:"Accommodating is unassertive and cooperative; one party places the other interests above its own to preserve harmony.", rq:"Withdrawing from or postponing a conflict situation describes which style?", ra:"Avoiding style", re:"Avoiding is both unassertive and uncooperative, sidestepping the issue."},
+    {s:"Management & Health Economics", q:"In principled negotiation, the recommended approach is to:", o:["Attack the people involved personally","Insist on one fixed position","Focus only on winning","Separate the people from the problem and focus on interests"], a:3, e:"Principled negotiation focuses on underlying interests rather than positions, separating personal relations from the substantive problem.", rq:"BATNA in negotiation stands for what?", ra:"Best Alternative To a Negotiated Agreement", re:"Knowing your BATNA tells you the best course if negotiation fails, strengthening your position."},
+    {s:"Management & Health Economics", q:"According to Tuckman stages of group development, the stage marked by conflict and competition among members is:", o:["Forming","Norming","Storming","Performing"], a:2, e:"In the storming stage members resist group influence and conflict arises over roles and leadership before norms are established.", rq:"In which Tuckman stage does the group reach mature, effective functioning?", ra:"Performing stage", re:"At performing, roles are clear and the group channels energy into the task."},
+    /* ---------- Human Resource Management (25) ---------- */
+    {s:"Management & Health Economics", q:"Staffing in nursing management refers to:", o:["Determining the right number and mix of nursing personnel to meet patient care needs","Only recruiting new nurses from outside the hospital","Preparing the monthly duty roster only","Evaluating the performance of nursing staff"], a:0, e:"Staffing is the process of determining and providing the adequate number and type of nursing personnel needed to deliver quality patient care.", rq:"What is manpower planning in a hospital?", ra:"Forecasting future staff requirements and planning to meet them", re:"Manpower planning matches future workload demands with the supply of personnel."},
+    {s:"Management & Health Economics", q:"The commonly accepted nurse-patient ratio for an intensive care unit (ICU) is:", o:["1:10","1:1","1:6","1:15"], a:1, e:"Critically ill patients in the ICU require continuous care, so the accepted staffing norm is one nurse for one patient (1:1).", rq:"What is the usual nurse-patient ratio in a general ward?", ra:"About 1:6", re:"General ward patients are more stable and need less intensive observation than ICU patients."},
+    {s:"Management & Health Economics", q:"Which of the following is an internal source of recruitment?", o:["Employment exchange","Campus interview","Promotion of existing staff","Advertisement in a newspaper"], a:2, e:"Promotion, transfer and internal notification recruit from within the organization, so they are internal sources of recruitment.", rq:"Which is an external source of recruitment?", ra:"Advertisement in newspapers and journals", re:"External sources draw candidates from outside the organization."},
+    {s:"Management & Health Economics", q:"The first step in the selection process is usually:", o:["Medical examination","Final interview","Appointment letter issue","Preliminary screening of applications"], a:3, e:"Selection begins with receiving and screening applications to shortlist candidates who meet the basic requirements.", rq:"What is the last step of the selection process?", ra:"Placement and induction of the selected candidate", re:"After appointment, the candidate is placed on the job and oriented to the organization."},
+    {s:"Management & Health Economics", q:"The correct sequence of selection steps is:", o:["Screening, test, interview, medical examination, appointment","Interview, screening, test, medical examination","Medical examination, screening, interview, test","Appointment, interview, test, screening"], a:0, e:"Selection proceeds from screening of applications through tests and interviews to medical examination, and finally appointment of suitable candidates.", rq:"Why is a medical examination done before appointment?", ra:"To ensure the candidate is physically fit for the job", re:"Fitness screening protects both the employee and patients from health-related risks."},
+    {s:"Management & Health Economics", q:"Orientation (induction) of a new nurse mainly aims to:", o:["Test her clinical competence for promotion","Familiarize her with the organization, policies, people and her job","Provide advanced specialist training","Decide her salary increment"], a:1, e:"Induction introduces the new employee to the organization's philosophy, rules, physical facilities, co-workers and job responsibilities so she adjusts quickly.", rq:"A newly appointed nurse is paired with an experienced nurse during orientation. This system is called:", ra:"Buddy system", re:"In the buddy system a senior staff member guides the newcomer during the initial adjustment period."},
+    {s:"Management & Health Economics", q:"Placement means:", o:["Transferring an employee to another hospital","Advertising a vacant post","Assigning the selected candidate to the specific job for which she is best suited","Conducting the exit interview"], a:2, e:"Placement is putting the right person on the right job, matching the candidate's abilities with the requirements of the position.", rq:"What is the principle behind proper placement?", ra:"Right person for the right job", re:"Correct placement improves efficiency, job satisfaction and retention."},
+    {s:"Management & Health Economics", q:"Job description is a written statement of:", o:["Qualifications and qualities required in the job holder","Salary and allowances of the post","Personal biodata of the employee","Duties, responsibilities and conditions of a particular job"], a:3, e:"A job description describes the job itself - its title, duties, responsibilities, working conditions and relationships with other jobs.", rq:"What does a job specification describe?", ra:"The minimum qualifications and qualities required in the person for the job", re:"Job specification focuses on the person, while job description focuses on the job."},
+    {s:"Management & Health Economics", q:"Which document lists the education, experience, skills and personal traits required for a nursing post?", o:["Job specification","Job description","Duty roster","Organizational chart"], a:0, e:"Job specification states the human requirements of the job, such as qualifications, experience, skills and attributes needed in the job holder.", rq:"Job analysis provides information for preparing which two documents?", ra:"Job description and job specification", re:"Job analysis is the systematic study of a job from which both documents are developed."},
+    {s:"Management & Health Economics", q:"Performance appraisal is best defined as:", o:["Punishing staff for mistakes","Systematic evaluation of an employee's performance against set standards","Fixing the salary of new staff","Preparing the annual hospital budget"], a:1, e:"Performance appraisal is the formal, systematic assessment of how well an employee is performing her job in relation to established standards.", rq:"Performance appraisal helps most directly in deciding:", ra:"Promotion, training needs and increments", re:"Appraisal results form the basis for rewards, development and personnel decisions."},
+    {s:"Management & Health Economics", q:"In 360-degree performance appraisal, feedback is obtained from:", o:["Only the immediate supervisor","Only the patients","Supervisor, peers, subordinates and self","Only the hospital administrator"], a:2, e:"360-degree appraisal collects feedback from all around the employee - superiors, colleagues, subordinates and the employee herself - giving a complete picture of performance.", rq:"What is the main advantage of 360-degree appraisal?", ra:"It gives a more objective and comprehensive evaluation", re:"Multiple raters reduce the bias of a single evaluator."},
+    {s:"Management & Health Economics", q:"Halo effect in performance appraisal is an error in which the rater:", o:["Rates everyone as average","Is too strict with all staff","Rates a nurse high because of recent good work only","Allows one outstanding trait to influence the rating of all other traits"], a:3, e:"In the halo effect, a general impression from one favourable trait colours the appraisal of all other traits, making the rating inaccurate.", rq:"Rating all employees as average to avoid extremes is which appraisal error?", ra:"Central tendency error", re:"Central tendency occurs when the rater avoids high and low ratings and clusters everyone in the middle."},
+    {s:"Management & Health Economics", q:"Which of the following is a modern method of performance appraisal?", o:["Management by Objectives (MBO)","Confidential report","Graphic rating scale","Free essay method"], a:0, e:"MBO is a modern appraisal method in which superior and subordinate jointly set goals and evaluate performance against those agreed objectives.", rq:"Behaviourally Anchored Rating Scale (BARS) is based on:", ra:"Specific behavioural examples anchored to each rating level", re:"BARS combines critical incidents with rating scales to make appraisal more objective."},
+    {s:"Management & Health Economics", q:"The graphic rating scale method of appraisal:", o:["Ranks employees from best to worst","Rates traits such as quality of work and cooperation on a numerical or descriptive scale","Uses only narrative essays","Compares one employee with another"], a:1, e:"In the graphic rating scale, the rater marks the degree of each trait or performance factor on a continuous scale, making it simple and widely used.", rq:"Paired comparison is a method in which:", ra:"Each employee is compared with every other employee one by one", re:"Paired comparison is a ranking technique used in performance appraisal."},
+    {s:"Management & Health Economics", q:"In-service education for nursing staff is best described as:", o:["Education received before joining the service","Formal degree education in a university","Planned learning experiences provided by the employer to improve staff performance on the job","Self-study done at home only"], a:2, e:"In-service education is a planned programme of learning activities organized by the employing agency to help staff maintain and improve competence in their current roles.", rq:"Continuing education differs from in-service education because it:", ra:"Is a broader, often formal programme beyond the employing agency to update professional knowledge", re:"Continuing education is pursued for professional growth, not only for the present job."},
+    {s:"Management & Health Economics", q:"Which of the following is NOT a component of a staff development programme?", o:["Orientation programme","Skill training programme","Continuing education programme","Disciplinary termination"], a:3, e:"Staff development includes orientation, in-service education, continuing education and skill or leadership training; termination is a disciplinary action, not development.", rq:"Induction training, job training and refresher training are types of:", ra:"In-service education", re:"These are planned learning activities conducted within the employing institution."},
+    {s:"Management & Health Economics", q:"Discipline in an organization mainly aims to:", o:["Ensure employees follow rules and standards for achieving organizational goals","Punish employees for every error","Create fear among staff","Reduce the salary of staff"], a:0, e:"Discipline is constructive: it promotes orderly behaviour and adherence to rules so that individual and organizational goals are achieved.", rq:"What is positive (constructive) discipline?", ra:"Discipline achieved through guidance, training and self-control rather than punishment", re:"Positive discipline encourages willing cooperation instead of fear-based compliance."},
+    {s:"Management & Health Economics", q:"The correct order of progressive discipline is:", o:["Termination, suspension, warning, counselling","Counselling/verbal warning, written warning, suspension, termination","Written warning, counselling, termination, suspension","Suspension, verbal warning, written warning, demotion"], a:1, e:"Progressive discipline increases in severity: oral warning, written warning, suspension and finally termination, giving the employee chances to correct behaviour.", rq:"Progressive discipline is based on which principle?", ra:"Penalties increase in severity with repeated offences", re:"It gives fair opportunity for correction before the harshest penalty is applied."},
+    {s:"Management & Health Economics", q:"A grievance is:", o:["A request for leave","A suggestion for improving services","A formal complaint by an employee about unfair treatment or dissatisfaction with working conditions","An application for promotion"], a:2, e:"A grievance is a discontent or feeling of injustice by an employee connected with employment, such as pay, promotion, transfer or working conditions, which is formally raised for redressal.", rq:"The first step in grievance handling is usually presenting the complaint to:", ra:"The immediate supervisor", re:"Most grievance procedures begin at the lowest level with the direct supervisor."},
+    {s:"Management & Health Economics", q:"Supervision in nursing primarily means:", o:["Watching staff to find faults","Doing the work of subordinates","Inspecting hospital property only","Guiding, observing and helping staff to improve the quality of nursing care"], a:3, e:"Modern supervision is a supportive process of guiding and developing staff through observation, teaching and feedback to improve patient care.", rq:"The word supervision literally means:", ra:"Super vision - overseeing from above", re:"It derives from 'super' (over) and 'vision' (seeing), meaning to oversee work."},
+    {s:"Management & Health Economics", q:"Which type of supervision allows staff to participate in decisions and work with freedom under general guidance?", o:["Democratic (participative) supervision","Autocratic supervision","Laissez-faire supervision","Close supervision"], a:0, e:"Democratic supervision involves subordinates in decision-making, encourages suggestions and improves morale and job satisfaction.", rq:"Autocratic supervision is characterized by:", ra:"Centralized authority with strict control and one-way communication", re:"The autocratic supervisor decides alone and expects obedience without participation."},
+    {s:"Management & Health Economics", q:"Which of the following is a principle of effective supervision?", o:["Supervision should create fear among workers","Supervision should be planned, continuous and based on good human relations","Supervision should focus only on fault-finding","Supervision should be done only at the end of the year"], a:1, e:"Effective supervision is planned, continuous, democratic and development-oriented, and it rests on sound human relations rather than fear or fault-finding.", rq:"Supervision differs from inspection because supervision:", ra:"Focuses on guidance and improvement, not merely checking and fault-finding", re:"Inspection is fact-finding; supervision adds teaching and staff development."},
+    {s:"Management & Health Economics", q:"An essential quality of a good supervisor is:", o:["Bias towards favourite staff","Avoiding contact with subordinates","Technical competence and good communication skill","Strictness without explanation"], a:2, e:"A good supervisor needs sound technical knowledge, communication and teaching skills, fairness, and the ability to motivate and guide staff.", rq:"Which quality helps a supervisor gain the trust of staff most?", ra:"Fairness and impartiality", re:"Treating all staff equally builds confidence and acceptance of supervision."},
+    {s:"Management & Health Economics", q:"Staff retention in a hospital is most improved by:", o:["Frequent transfers of staff","Strict punishment for minor errors","Withholding increments","Good working conditions, recognition and opportunities for growth"], a:3, e:"Nurses stay in organizations that offer a supportive work environment, fair pay, recognition, career development and good leadership.", rq:"High staff turnover most directly increases which cost?", ra:"Recruitment and training cost of new staff", re:"Each separation requires fresh recruitment, orientation and training expenditure."},
+    {s:"Management & Health Economics", q:"Which staffing activity comes FIRST in the staffing process of a nursing unit?", o:["Estimating manpower requirements based on patient needs","Preparing the duty roster","Conducting performance appraisal","Giving in-service training"], a:0, e:"Staffing begins with determining how many and what categories of staff are required, based on patient census, acuity and workload, before recruitment and scheduling.", rq:"Patient classification (acuity) systems are used in staffing to:", ra:"Determine nursing workload and required nurse-patient ratio", re:"Grouping patients by care needs helps allocate staff according to actual workload."},
+    /* ---------- Nursing Service Management (25) ---------- */
+    {s:"Management & Health Economics", q:"Which of the following is the MOST important role of a ward manager (ward in-charge) in nursing service management?", o:["Performing all bedside nursing procedures personally","Planning, organizing, supervising and evaluating nursing care and ward resources","Prescribing medicines for ward patients","Preparing the hospital's annual budget alone"], a:1, e:"The ward manager is a first-line manager responsible for planning, organizing, staffing, directing and controlling care, staff and resources at unit level.", rq:"Who is considered the first-line manager in a nursing unit?", ra:"The ward in-charge / head nurse", re:"First-line managers work closest to staff nurses and patients and supervise day-to-day unit activities."},
+    {s:"Management & Health Economics", q:"The main purpose of ward rounds by the nurse manager is to:", o:["Punish staff nurses for mistakes","Complete the duty roster for the next month","Assess patient condition, quality of care and ward problems and take corrective action","Collect hospital revenue from patients"], a:2, e:"Nursing rounds allow direct observation of patients, care quality, cleanliness and staff performance so problems are identified and corrected promptly.", rq:"What type of round focuses on checking care given to a selected patient?", ra:"Nursing care round", re:"In a nursing care round, care of a particular patient is observed and discussed with the staff involved."},
+    {s:"Management & Health Economics", q:"Which type of duty roster allows staff nurses to indicate their preferred shifts before the roster is finalized?", o:["Self-scheduling roster","Cyclical roster","Fixed roster","Centralized roster"], a:0, e:"In self-scheduling, staff sign up for preferred shifts within set guidelines, which increases autonomy, satisfaction and commitment to cover the roster.", rq:"What is the main advantage of cyclical scheduling?", ra:"It repeats a fixed pattern, so staff can plan their personal life in advance", re:"A cyclical roster repeats over a set number of weeks, making off-duty predictable."},
+    {s:"Management & Health Economics", q:"Which of the following is a principle of preparing a good duty roster?", o:["The most senior nurse should always get morning duty","Only the ward in-charge's convenience should be considered","Rosters should be changed daily without notice","Adequate coverage for all shifts, fairness in offs and night duties, and advance posting of the roster"], a:3, e:"A good roster ensures safe staffing on every shift, equitable distribution of nights and offs, considers leave requests, and is posted well in advance.", rq:"How far in advance should a duty roster ideally be prepared and displayed?", ra:"At least 2-4 weeks in advance", re:"Advance posting lets staff plan personal commitments and arrange exchanges if needed."},
+    {s:"Management & Health Economics", q:"In a centralized scheduling system, duty rosters for all units are prepared by:", o:["Each patient attendant","A central staffing office of the nursing service department","The medical superintendent personally","Individual staff nurses at home"], a:1, e:"Centralized scheduling is done by a central office, which promotes fairness and better use of float staff, though it may be less flexible for individual units.", rq:"What is the main disadvantage of decentralized scheduling?", ra:"Inconsistency and possible unfairness between units", re:"When each unit schedules independently, policies on offs and nights may be applied unevenly."},
+    {s:"Management & Health Economics", q:"A patient classification system is used in ward management mainly to:", o:["Determine the nursing care hours and staffing required based on patient acuity","Diagnose diseases of patients","Classify patients according to their ability to pay","Decide the diet of each patient"], a:0, e:"Patient classification (acuity) systems group patients by severity of illness and dependency, so nurse-patient ratios and staffing can be matched to actual care needs.", rq:"A critically ill patient needing continuous observation belongs to which dependency category?", ra:"Category IV (intensive / maximum care)", re:"Category IV patients are totally dependent and require one-to-one or continuous nursing care."},
+    {s:"Management & Health Economics", q:"In the case method of nursing care delivery, the nurse:", o:["Provides total care to one or a few assigned patients during her shift","Performs only one task, such as giving medicines, for all patients","Supervises a team of auxiliary staff only","Cares for patients only in the operation theatre"], a:0, e:"In the case method (total patient care), one nurse assumes responsibility for the complete care of assigned patients for that shift, giving high satisfaction but requiring more RN staff.", rq:"The case method of assignment is most suitable for which setting?", ra:"Intensive care unit", re:"ICU patients need continuous, comprehensive care best provided by one nurse per patient."},
+    {s:"Management & Health Economics", q:"In functional nursing, work is divided according to:", o:["Patients assigned to each nurse","Geographical location of beds","Tasks or procedures, with each nurse performing a specific task for all patients","The seniority of the doctors"], a:2, e:"Functional nursing is task-oriented: one nurse gives all medications, another does dressings, and so on. It is economical and efficient but fragments care and reduces patient satisfaction.", rq:"What is the major disadvantage of functional nursing?", ra:"Fragmented, impersonal care with no single nurse accountable for a patient", re:"Because many nurses each do one task, continuity and holistic care are lost."},
+    {s:"Management & Health Economics", q:"In team nursing, the team leader is responsible for:", o:["Doing all procedures for every patient in the ward","Planning and coordinating care for a group of patients through team members of mixed skill levels","Preparing the hospital budget","Maintaining only the ward inventory"], a:1, e:"Team nursing uses a team of RN, LPN and aides led by an RN team leader who plans care, assigns patients according to ability and evaluates outcomes.", rq:"Team nursing was developed mainly to overcome the drawbacks of which method?", ra:"Functional nursing", re:"Team nursing was introduced to restore patient-centered, coordinated care lost in task-based functional nursing."},
+    {s:"Management & Health Economics", q:"The key feature of primary nursing is that:", o:["A different nurse cares for the patient every shift with no accountability","Only auxiliary nurses provide bedside care","One nurse is accountable for planning and coordinating a patient's care 24 hours a day throughout the hospital stay","Care is planned by the physician alone"], a:2, e:"In primary nursing, the primary nurse holds 24-hour accountability for her patients from admission to discharge, while associate nurses follow the care plan in her absence.", rq:"What is a major requirement for implementing primary nursing?", ra:"A high proportion of qualified registered nurses", re:"Primary nursing needs enough RNs to take individual accountability, making it costly."},
+    {s:"Management & Health Economics", q:"Which nursing care delivery model combines elements of team and primary nursing to use staff of different levels cost-effectively?", o:["Modular nursing","Case method","Functional nursing","Private duty nursing"], a:0, e:"Modular nursing divides the unit into modules with a team led by an RN caring for a group of patients, blending team and primary concepts for continuity within resources.", rq:"In which model does a professional nurse partner with a nursing assistant to care for a group of patients?", ra:"Practice partnership model", re:"The partnership model pairs an RN with a non-professional partner who works together consistently."},
+    {s:"Management & Health Economics", q:"A retrospective nursing audit is carried out:", o:["While the patient is receiving care at the bedside","Before the patient is admitted","During the nurse's job interview","After the patient's discharge, by reviewing the patient's records"], a:3, e:"Retrospective audit evaluates completed care through discharged patients' charts, whereas concurrent audit is done while care is being given.", rq:"Concurrent audit is also known by which other name?", ra:"Open chart audit", re:"Concurrent audit reviews the open chart of a patient still under care so corrections can be made immediately."},
+    {s:"Management & Health Economics", q:"The main purpose of nursing audit is to:", o:["Find fault and punish individual nurses","Evaluate the quality of nursing care against established standards and improve it","Increase the income of the hospital","Replace the need for nursing care plans"], a:1, e:"Nursing audit is a systematic appraisal of the quality of care using records and standards; its aim is improvement of care, not punishment of staff.", rq:"Who usually conducts a nursing audit in a hospital?", ra:"A nursing audit committee", re:"A committee of experienced nurses reviews records against criteria and recommends corrective action."},
+    {s:"Management & Health Economics", q:"Quality assurance in nursing can best be defined as:", o:["Guaranteeing that no error will ever occur","A systematic process of setting standards, measuring care against them and taking corrective action","Inspecting nurses' uniforms daily","Increasing the number of beds in a ward"], a:1, e:"Quality assurance involves defining standards and criteria, monitoring actual practice, comparing the two, and acting on the gaps to maintain quality.", rq:"What is the first step in a quality assurance programme?", ra:"Establishing standards and criteria of care", re:"Care can only be measured for quality when explicit standards exist first."},
+    {s:"Management & Health Economics", q:"Which of the following is an example of a structure indicator in quality assessment?", o:["Percentage of patients developing pressure sores","Patient satisfaction score at discharge","Number of falls per 1,000 patient days","Nurse-patient ratio and availability of qualified staff and equipment"], a:3, e:"In Donabedian's model, structure indicators cover resources such as staffing, qualifications, facilities and equipment; process indicators cover activities, and outcome indicators cover results like pressure sores and falls.", rq:"Pressure sore incidence is which type of quality indicator?", ra:"Outcome indicator", re:"Outcomes reflect the end results of care on the patient's health status."},
+    {s:"Management & Health Economics", q:"Continuous quality improvement (CQI) differs from traditional quality assurance mainly because CQI:", o:["Focuses on finding and punishing poor performers","Is done only once a year","Focuses on improving processes and systems continuously with staff involvement","Does not require any data collection"], a:2, e:"QA traditionally detects defects after they occur, while CQI/TQM proactively and continuously improves work processes, assuming most problems arise from systems, not individuals.", rq:"The PDCA cycle used in quality improvement stands for:", ra:"Plan-Do-Check-Act", re:"PDCA is Deming's cycle for testing and refining improvements in small steps."},
+    {s:"Management & Health Economics", q:"Accreditation of a hospital means:", o:["Recognition by an external agency that the institution meets predetermined quality standards","Registration of nurses with the nursing council","Permission to construct a hospital building","Approval of the hospital's electricity connection"], a:0, e:"Accreditation is a voluntary external evaluation against published standards; in Nepal, hospitals seek quality certification/accreditation to demonstrate safe, standard-based services.", rq:"What is the difference between licensure and accreditation?", ra:"Licensure is mandatory government permission to operate; accreditation is voluntary external recognition of quality", re:"Licensure sets minimum legal requirements, while accreditation recognizes achievement of higher quality standards."},
+    {s:"Management & Health Economics", q:"An incident report should be filled when:", o:["A nurse completes her shift normally","A patient is discharged in good condition","A staff nurse takes approved leave","An unusual event such as a patient fall, medication error or injury occurs"], a:3, e:"Incident (occurrence) reports document any event inconsistent with routine care - falls, errors, injuries, equipment failure - so causes can be analyzed and recurrence prevented.", rq:"How should a medication error be recorded in the patient's chart?", ra:"Factually - what drug/dose was given and the patient's condition, without mentioning the incident report", re:"The chart records clinical facts and actions taken; reference to the incident report is avoided in the patient record."},
+    {s:"Management & Health Economics", q:"Which of the following statements about incident reports is CORRECT?", o:["They should be written in a blaming language naming the guilty nurse","They are part of the patient's permanent medical record","They should be factual, objective and completed promptly by the person who witnessed the event","They are written only by the medical superintendent"], a:2, e:"Incident reports are confidential quality tools: written promptly and objectively by the witness, stating facts only, and used for analysis and prevention - not as part of the chart or for blame.", rq:"What is the main use of incident report data by nurse managers?", ra:"Identifying trends and system causes to prevent recurrence", re:"Aggregated incident data reveal patterns that guide staff education and system changes."},
+    {s:"Management & Health Economics", q:"Patient records in a hospital should be retained because they serve all of the following purposes EXCEPT:", o:["Personal diary of the treating nurse to take home","Communication among the health team","Legal evidence of care provided","Data for research, audit and planning"], a:0, e:"Records are legal documents and tools for communication, continuity of care, audit, research and statistics; they are institutional property and must never be taken home by staff.", rq:"For how long are medico-legal records generally required to be preserved?", ra:"For a longer period than routine records - often indefinitely or as per institutional/legal policy", re:"Medico-legal documents may be needed in court years later, so they are retained much longer."},
+    {s:"Management & Health Economics", q:"The 24-hour ward report prepared by the night supervisor mainly contains:", o:["The menu served in the hospital canteen","Census, admissions, discharges, deaths, critically ill patients and significant incidents of the past 24 hours","The salary details of all nursing staff","The list of medicines to be purchased next year"], a:1, e:"The 24-hour report summarizes patient movement, serious conditions, deaths, births and untoward incidents, keeping administration and the next shift informed.", rq:"What does the daily census of a ward indicate?", ra:"The number of patients present in the ward at a given time (usually midnight)", re:"Census data are used for staffing, bed management and hospital statistics."},
+    {s:"Management & Health Economics", q:"According to Kurt Lewin, the three stages of planned change are:", o:["Planning, organizing and controlling","Assessment, diagnosis and evaluation","Unfreezing, moving (changing) and refreezing","Orientation, working and termination"], a:2, e:"Lewin's model describes change as unfreezing existing behaviour, moving to the new behaviour, and refreezing to stabilize the new pattern.", rq:"In Lewin's force field analysis, forces that hinder change are called:", ra:"Restraining forces", re:"Change succeeds when driving forces are strengthened or restraining forces are reduced."},
+    {s:"Management & Health Economics", q:"The MOST common reason for resistance to change among nursing staff is:", o:["Excess salary","Fear of the unknown and perceived threat to security or routine","Too much free time on duty","Lack of patients in the ward"], a:1, e:"Resistance usually stems from insecurity, fear of extra workload or incompetence, and habit; involving staff early, communicating benefits and providing training reduce it.", rq:"Which strategy best overcomes resistance to change?", ra:"Participation and involvement of staff in planning the change", re:"People support changes they help to create, so participation is the most effective strategy."},
+    {s:"Management & Health Economics", q:"In time management, the nurse manager should deal with important and urgent tasks:", o:["Last, after all routine work","By delegating them to the newest staff member","Only at the end of the month","First, as the top priority"], a:3, e:"In the time management matrix, important-and-urgent tasks (Quadrant I) demand immediate attention and are handled first; important-but-not-urgent tasks are planned next.", rq:"Spending most time on important but not urgent activities helps a manager mainly by:", ra:"Preventing crises through planning and preparation", re:"Quadrant II activities like planning and training reduce future emergencies."},
+    {s:"Management & Health Economics", q:"Which of the following is an effective time management technique for a ward manager?", o:["Doing every task personally without delegation","Keeping all work pending until the deadline","Attending to visitors and phone calls before patient care","Setting priorities, planning the day in advance and delegating appropriate tasks"], a:3, e:"Priority setting, daily planning, appropriate delegation and avoiding procrastination and unnecessary interruptions are core time management strategies in ward management.", rq:"What is the biggest time waster in a nursing unit?", ra:"Unplanned interruptions and poor delegation / disorganization", re:"Frequent interruptions and failure to delegate fragment the manager's time and delay priority work."},
+    /* ---------- Material Management & Budgeting (25) ---------- */
+    {s:"Management & Health Economics", q:"What is the primary meaning of material management in a hospital?", o:["The integrated process of planning, procuring, storing, issuing and controlling materials so the right items are available at the right time, place, quantity and cost","Managing only the purchase of medicines","Keeping surplus stock in every ward to avoid shortages","Disposing of all expired items at the end of the year"], a:0, e:"Material management integrates indenting, procurement, storage, distribution and control to ensure uninterrupted care at minimum cost without overstocking.", rq:"What is the main objective of material management in nursing services?", ra:"Ensuring continuous availability of quality supplies at the lowest possible cost", re:"Availability with economy, not hoarding or cheap poor-quality stock, is the core objective."},
+    {s:"Management & Health Economics", q:"Which of the following is NOT an objective of material management?", o:["Ensuring uninterrupted supply of materials","Maximising stock levels in all departments regardless of need","Reducing inventory carrying and wastage costs","Maintaining quality and proper storage of materials"], a:1, e:"Objectives include continuity of supply, economy, quality and proper storage; maximising stock ties up capital and increases wastage and expiry.", rq:"Excess inventory in a hospital mainly leads to what problem?", ra:"Blocked capital, expiry and increased storage cost", re:"Overstocking locks funds and raises losses from expiry and deterioration."},
+    {s:"Management & Health Economics", q:"The first step in the procurement or purchase process for hospital supplies is:", o:["Calling for tenders or quotations","Receiving and inspecting the goods","Raising an indent or purchase requisition based on assessed need","Making payment to the supplier"], a:2, e:"Procurement begins with indenting: the user department specifies the item, quantity and specifications based on consumption and stock position.", rq:"What document is prepared by a ward to request supplies from the store?", ra:"An indent or requisition form", re:"The indent initiates the issue or purchase process from the consuming unit."},
+    {s:"Management & Health Economics", q:"In the purchase procedure, inspection of received goods is done primarily to:", o:["Delay payment to the supplier","Prepare the annual budget","Decide the selling price of the item","Verify quantity, quality and specifications against the purchase order before acceptance"], a:3, e:"Inspection and verification against the purchase order and specifications protect the hospital from short, damaged or substandard supplies before stock entry and payment.", rq:"Goods received in a hospital store are first entered in which record?", ra:"The goods received register or stock register after inspection", re:"Only accepted goods are taken onto stock records."},
+    {s:"Management & Health Economics", q:"In ABC analysis of inventory control, A items are best described as:", o:["About 10% of items accounting for about 70% of total annual consumption value","About 70% of items accounting for about 10% of total value","Items that are least costly and need no control","Items used only in emergencies"], a:0, e:"ABC analysis classifies by annual consumption value: A items are few (about 10%) but consume about 70% of value, so they need the tightest control.", rq:"Which category in ABC analysis requires maximum managerial control?", ra:"A items", re:"A items carry the highest financial value, so errors or wastage cost the most."},
+    {s:"Management & Health Economics", q:"In ABC analysis, C items typically:", o:["Form about 10% of items and 70% of value","Form about 70% of items but only about 10% of total value and need simple control","Are always vital life-saving drugs","Need daily physical verification"], a:1, e:"C items are numerous, low-value items such as cotton and gauze; simple, less frequent control is economical for them.", rq:"B items in ABC analysis account for approximately what share of items and value?", ra:"About 20% of items and about 20% of total value", re:"B items are the intermediate group between high-value A and low-value C items."},
+    {s:"Management & Health Economics", q:"VED analysis classifies inventory items according to:", o:["Their unit price","Their annual consumption value","Their criticality for patient care: Vital, Essential and Desirable","Their date of expiry"], a:2, e:"VED analysis is based on criticality: vital items must never be out of stock, essential items can tolerate short shortages, and desirable items can be missed longer.", rq:"Which VED category item must never be allowed to go out of stock?", ra:"Vital items", re:"Absence of vital items such as emergency drugs can directly endanger life."},
+    {s:"Management & Health Economics", q:"An item that is both high value (A) and vital (V) in the ABC-VED matrix belongs to which category and needs what level of control?", o:["Category III; loose control","Category III; bulk purchase once a year","Category II; no control needed","Category I; strict control with low safety stock decisions made at top level"], a:3, e:"The ABC-VED matrix combines value and criticality: Category I (AV, BV, CV combinations headed by AV) needs the strictest control; AV items are costly and life-saving.", rq:"In the ABC-VED matrix, Category III mainly consists of which items?", ra:"CD items: low value and desirable", re:"Low-value, non-critical items need the least stringent control."},
+    {s:"Management & Health Economics", q:"FIFO in stores management stands for and means:", o:["First In, First Out: items received first are issued first","Fast Issue For Operations","Final Inspection of Finished Output","First Item Fully Observed"], a:0, e:"FIFO ensures older stock is used before newer stock, reducing expiry and deterioration, especially for drugs and perishables.", rq:"Which issue method is most suitable for items with a limited shelf life?", ra:"FIFO, issuing earliest received and earliest expiring stock first", re:"Using oldest stock first minimises expiry losses."},
+    {s:"Management & Health Economics", q:"The main purpose of maintaining a bin card in a hospital store is to record:", o:["Staff duty roster of store personnel","Receipts, issues and balance of each item kept at the bin or shelf","The market price of all hospital equipment","Patient-wise consumption of medicines"], a:1, e:"A bin card is attached to each item location and shows receipts, issues and running balance, supporting physical verification and stock control.", rq:"A stock register differs from a bin card in that the stock register is maintained where?", ra:"In the store office as the main ledger record of stock", re:"Bin cards sit with the items; the stock or ledger register is the office record."},
+    {s:"Management & Health Economics", q:"Reorder level of a store item is best defined as the stock level at which:", o:["The item is condemned","Physical verification is done","A fresh order or indent should be placed so supply arrives before stock is exhausted","The financial year ends"], a:2, e:"Reorder level is set considering lead time and consumption rate so that replenishment arrives before the minimum or safety stock is breached.", rq:"What is safety or buffer stock?", ra:"Extra stock kept to meet unexpected demand or delayed supply", re:"Buffer stock protects services against lead-time and demand fluctuations."},
+    {s:"Management & Health Economics", q:"Condemnation of hospital articles means:", o:["Repairing articles that are broken","Purchasing new articles to replace old ones","Issuing articles to another ward","Declaring unserviceable, obsolete or beyond-economical-repair articles unfit for use and removing them from stock after due procedure"], a:3, e:"Condemnation follows inspection by a condemnation committee or board; condemned articles are written off the stock register and disposed of as per rules.", rq:"Who usually recommends condemnation of unserviceable hospital equipment?", ra:"A condemnation committee or board of survey", re:"A committee verifies the condition before write-off and disposal are approved."},
+    {s:"Management & Health Economics", q:"Which is the most appropriate method of disposal for condemned but saleable hospital scrap and unserviceable items?", o:["Public auction or approved sale after write-off from stock records","Giving them free to any staff member","Throwing them in the hospital waste pit","Keeping them in the store indefinitely"], a:0, e:"Disposal by auction or approved sale after formal condemnation and write-off ensures transparency and recovers residual value for the institution.", rq:"Infectious condemned items such as contaminated linen should be disposed of by which method?", ra:"Safe destruction or incineration as per waste management rules", re:"Hazardous and infectious material cannot be auctioned and must be destroyed safely."},
+    {s:"Management & Health Economics", q:"A budget is best defined as:", o:["A record of money already spent last year","A quantitative financial plan estimating income and expenditure for a defined future period","A list of staff salaries only","An audit report of hospital accounts"], a:1, e:"A budget is a forward-looking financial plan, expressed in monetary terms, for a specific period, guiding allocation and control of resources.", rq:"The usual period covered by a government hospital budget in Nepal is:", ra:"One fiscal year", re:"Budgets are normally prepared annually for the fiscal year."},
+    {s:"Management & Health Economics", q:"In a line-item or incremental budget, allocation is mainly based on:", o:["Programme outcomes achieved","Starting every activity from zero justification","Previous year expenditure, adjusted by an increment, listed object-wise such as salaries and supplies","Unit cost of each patient treated"], a:2, e:"Line-item or incremental budgeting funds objects of expenditure and builds on the previous year base, which is simple but weakly linked to performance.", rq:"What is a major limitation of incremental budgeting?", ra:"It continues past inefficiencies because the previous base is rarely questioned", re:"The old base is accepted and only the increment is examined."},
+    {s:"Management & Health Economics", q:"Zero-based budgeting differs from traditional budgeting because it:", o:["Allocates funds without any justification","Considers only salary expenditure","Is prepared only once in ten years","Requires every activity to be justified from a zero base each budget cycle, regardless of past allocation"], a:3, e:"In zero-based budgeting no item is automatically continued; each programme competes for funds on current need, cost and benefit.", rq:"What is the main advantage of zero-based budgeting?", ra:"It eliminates wasteful and obsolete activities and improves allocation", re:"Fresh justification each cycle exposes low-priority spending."},
+    {s:"Management & Health Economics", q:"Performance budgeting emphasises:", o:["Linking funds to activities, outputs and results achieved rather than only inputs","Only the amount of money spent under each head","Keeping the same budget every year","Reducing staff performance appraisal"], a:0, e:"Performance budgeting classifies expenditure by functions and activities and measures accomplishment, shifting focus from inputs spent to results produced.", rq:"Programme budgeting is mainly organised around what?", ra:"Programmes and their objectives, such as immunisation or safe motherhood", re:"Programme budgeting groups costs by programme goals rather than by line items."},
+    {s:"Management & Health Economics", q:"The first step in preparation of a departmental budget is:", o:["Approving the final budget","Assessing needs and reviewing past expenditure, workload and future plans","Spending the allocated amount","Conducting the final audit"], a:1, e:"Budget preparation starts with need assessment: reviewing previous utilisation, service statistics and planned activities before estimating and submitting proposals upward.", rq:"After departmental estimates are prepared, what is the next major step?", ra:"Review, consolidation and approval by higher authority", re:"Estimates are scrutinised, consolidated and sanctioned before funds are released."},
+    {s:"Management & Health Economics", q:"Which of the following is a fixed cost in a hospital?", o:["Cost of medicines consumed","Cost of surgical gloves used per operation","Monthly salary of permanent staff and building rent","Cost of reagents used per laboratory test"], a:2, e:"Fixed costs remain constant over a period regardless of patient volume, such as salaries, rent and insurance; drug and consumable costs vary with volume.", rq:"Food cost for inpatients is an example of which type of cost?", ra:"Variable cost", re:"Diet cost rises and falls with the number of patients served."},
+    {s:"Management & Health Economics", q:"Direct costs in a nursing unit are those that:", o:["Cannot be traced to any department","Are always fixed in nature","Include only hospital administration expenses","Can be directly attributed to that unit or patient care activity, such as ward nursing salaries and supplies used there"], a:3, e:"Direct costs are traceable to a specific cost centre; indirect or overhead costs such as administration, laundry and maintenance are shared and apportioned.", rq:"Electricity and central administration costs of a hospital are examples of:", ra:"Indirect costs or overheads", re:"They benefit all departments and cannot be traced to one unit alone."},
+    {s:"Management & Health Economics", q:"Unit cost of a service, such as cost per outpatient visit, is calculated as:", o:["Total cost of the service divided by the total number of units of service provided","Total cost multiplied by number of patients","Number of staff divided by total cost","Total income minus total cost"], a:0, e:"Unit cost equals total cost divided by output volume, for example total OPD cost divided by total OPD visits, and is used for efficiency comparison.", rq:"Why is unit cost calculation useful to a nurse manager?", ra:"It helps compare efficiency, control costs and plan budgets", re:"Unit costs reveal where resources are used efficiently or wasted."},
+    {s:"Management & Health Economics", q:"Economic order quantity (EOQ) in inventory control aims to:", o:["Order the maximum possible quantity at one time","Determine the order quantity that minimises total ordering and carrying costs","Avoid ordering until stock is zero","Fix the price of medicines"], a:1, e:"EOQ balances ordering cost, which falls with larger orders, against carrying cost, which rises with larger stock, giving the most economical order size.", rq:"If carrying cost of inventory rises, the economic order quantity will tend to:", ra:"Decrease", re:"Costlier storage makes smaller, more frequent orders economical."},
+    {s:"Management & Health Economics", q:"Which store practice best prevents pilferage and loss of costly hospital items?", o:["Keeping the store open and unlocked at all times","Issuing items without indents to save time","Restricting store access, maintaining proper records and doing regular physical verification","Avoiding stock registers"], a:2, e:"Controlled access, indent-based issue, accurate bin cards and stock registers, and periodic physical verification together deter and detect pilferage and loss.", rq:"Physical verification of stores is usually carried out how often?", ra:"At least once a year, and periodically for costly items", re:"Annual verification reconciles physical stock with book balances."},
+    {s:"Management & Health Economics", q:"Financial management in a hospital is mainly concerned with:", o:["Only collecting fees from patients","Maintaining clinical records of patients","Preparing duty rosters of accountants","Planning, organising and controlling funds: raising, allocating and monitoring money to achieve hospital objectives"], a:3, e:"Financial management covers budgeting, resource mobilisation, allocation, expenditure control, accounting and audit so funds are used efficiently for care.", rq:"What is the role of audit in hospital financial management?", ra:"To verify that expenditure follows rules and accounts are correct", re:"Audit provides an independent check on financial propriety and compliance."},
+    {s:"Management & Health Economics", q:"A nurse manager preparing the ward budget estimate for supplies should base the estimate mainly on:", o:["Past consumption pattern, bed occupancy, stock in hand and expected workload","A guess made without records","The budget of an unrelated department copied exactly","Suppliers advertisements and offers"], a:0, e:"Realistic estimates use consumption data, occupancy and service statistics, deduct stock in hand, and allow for expected workload and price changes.", rq:"What happens to unspent budget at the end of the fiscal year in government institutions?", ra:"It generally lapses and is surrendered, not carried forward automatically", re:"Annual appropriations lapse at year end under government financial rules."},
+    /* ---------- Health Economics (25) ---------- */
+    {s:"Management & Health Economics", q:"Which of the following best defines economics?", o:["The study of how money is printed and distributed by the central bank","The study of how scarce resources are allocated among unlimited human wants","The study of how hospitals maintain their accounts and budgets","The study of how diseases spread in a population"], a:1, e:"Economics studies the allocation of limited resources to satisfy unlimited human wants, which is the basic economic problem in every society.", rq:"What is the basic economic problem faced by all societies?", ra:"Scarcity of resources relative to unlimited wants", re:"Because wants are unlimited but resources are finite, every society must choose what to produce, how, and for whom."},
+    {s:"Management & Health Economics", q:"Health economics is best described as:", o:["The auditing of health facility accounts only","The calculation of salaries paid to health workers","The marketing of pharmaceutical products to hospitals","The application of economic principles to the production, distribution and consumption of health care"], a:3, e:"Health economics applies economic theory to health and health care, including financing, resource allocation, efficiency and equity.", rq:"Which branch of economics deals specifically with health care resources?", ra:"Health economics", re:"It analyses scarcity, demand, supply, costs and financing within the health sector."},
+    {s:"Management & Health Economics", q:"Scarcity in health care means that:", o:["Health workers are not available in any country","Demand for health services is zero","Resources available for health care are limited compared with the needs and wants for them","All health services must be provided free of cost"], a:2, e:"Scarcity exists because resources such as money, staff, beds and medicines are finite while health needs are virtually unlimited, forcing choices.", rq:"Why does scarcity force priority setting in health?", ra:"Because not all needs can be met with limited resources", re:"Priority setting ensures limited resources go to interventions giving the greatest health benefit."},
+    {s:"Management & Health Economics", q:"A district health manager uses the only available ambulance to transfer a maternity emergency instead of a stable follow-up patient. The cost of this decision in economic terms is:", o:["The fuel used for the trip","The salary of the driver","The purchase price of the ambulance","The benefit lost from the next best alternative use of the ambulance"], a:3, e:"Opportunity cost is the value of the best alternative forgone when a choice is made, here the benefit the follow-up patient would have received.", rq:"What is opportunity cost?", ra:"The value of the next best alternative forgone", re:"Every use of a scarce resource sacrifices the benefit that resource could have produced elsewhere."},
+    {s:"Management & Health Economics", q:"According to the law of demand in health care, other things being equal:", o:["As the price of a service rises, the quantity demanded falls","As the price of a service rises, the quantity demanded rises","Price has no effect on the use of health services","Demand increases when income falls"], a:0, e:"The law of demand states an inverse relationship between price and quantity demanded, so higher user fees generally reduce utilization, especially among the poor.", rq:"What happens to demand for OPD services when user fees are increased sharply?", ra:"Utilization generally decreases", re:"Higher price raises the cost of seeking care, discouraging visits, particularly for preventive and minor illness care."},
+    {s:"Management & Health Economics", q:"According to the law of supply, other things being equal:", o:["Suppliers offer more of a service as its price rises","Suppliers offer less of a service as its price rises","Supply is fixed regardless of price","Supply falls when production costs fall"], a:0, e:"The law of supply states a direct relationship: at higher prices, providers are willing to supply a greater quantity of a service.", rq:"Why do private clinics expand services when fees they can charge increase?", ra:"Higher price increases the incentive to supply more", re:"Greater expected revenue makes providing additional services more attractive to suppliers."},
+    {s:"Management & Health Economics", q:"Demand for emergency life-saving care is usually price inelastic because:", o:["It has many close substitutes","It is a luxury service","Consumers will seek it regardless of price changes within a range","Its price is fixed by the government"], a:2, e:"Inelastic demand changes little with price; emergency care is a necessity with no substitute, so quantity demanded falls very little when price rises.", rq:"What does price elasticity of demand measure?", ra:"The responsiveness of quantity demanded to a change in price", re:"It is calculated as the percentage change in quantity demanded divided by the percentage change in price."},
+    {s:"Management & Health Economics", q:"If a 10 percent increase in the price of elective cosmetic surgery causes a 30 percent fall in its demand, the demand is:", o:["Perfectly inelastic","Unit elastic","Inelastic","Elastic"], a:3, e:"Demand is elastic when the percentage change in quantity demanded exceeds the percentage change in price, as with discretionary elective services.", rq:"Demand for essential medicines such as insulin is best described as?", ra:"Price inelastic", re:"Patients need insulin to survive and have no substitute, so demand changes little with price."},
+    {s:"Management & Health Economics", q:"Health care differs from an ordinary market good mainly because:", o:["Consumers often lack information to judge its quality and need, creating information asymmetry","It is always provided by the government","It is never scarce","Its demand can be predicted exactly"], a:0, e:"Patients usually cannot assess diagnosis and treatment quality, so they depend on providers, an asymmetry that makes health care a special good.", rq:"What is information asymmetry in health care?", ra:"Providers know much more about treatment than patients", re:"This imbalance can lead to supplier-induced demand and weakens the patient's role as a sovereign consumer."},
+    {s:"Management & Health Economics", q:"Which of the following is an example of market failure in health care?", o:["A private clinic earning a normal profit","A patient choosing between two hospitals","Unvaccinated people spreading infection because the benefit of vaccination to others is ignored","Government publishing a health budget"], a:2, e:"Immunization creates positive externalities for others; a free market under-provides such services because buyers consider only their private benefit.", rq:"Why does the government subsidize immunization programmes?", ra:"Because of positive externalities and market failure", re:"Vaccination protects the whole community, so public support ensures optimal coverage."},
+    {s:"Management & Health Economics", q:"Supplier-induced demand is a form of market failure in which:", o:["Patients demand unnecessary antibiotics","Government fixes prices too low","Suppliers create demand for services beyond what patients would choose if fully informed","Insurance companies refuse claims"], a:2, e:"Because of information asymmetry, providers may recommend extra tests or procedures that mainly increase their own income rather than patient benefit.", rq:"Information asymmetry between doctor and patient can lead to?", ra:"Supplier-induced demand", re:"The better-informed provider acts as the patient's agent but may also benefit financially from more services."},
+    {s:"Management & Health Economics", q:"Which of the following is NOT a major source of health financing?", o:["Government tax revenue","Out-of-pocket payment by households","Social and private health insurance","Sale of hospital furniture only"], a:3, e:"The main sources of health financing are government revenues, out-of-pocket payments, health insurance contributions, and external aid from donors.", rq:"What is the most common source of health financing in Nepal?", ra:"Out-of-pocket payment by households", re:"Households directly pay a large share of total health expenditure in Nepal, increasing financial hardship risk."},
+    {s:"Management & Health Economics", q:"Out-of-pocket expenditure on health is a concern mainly because it:", o:["Can push households into poverty through catastrophic health spending","Reduces the workload of health workers","Increases government revenue","Improves equity in access to care"], a:0, e:"Direct payments at the time of illness can be catastrophic, forcing families to borrow, sell assets, or fall below the poverty line.", rq:"What is catastrophic health expenditure?", ra:"Health spending so large it threatens a household's standard of living", re:"It is commonly measured when out-of-pocket health payments exceed a set share, such as 10 percent, of household expenditure."},
+    {s:"Management & Health Economics", q:"In health insurance, the premium is:", o:["The amount the patient pays at the hospital for each visit","The fine for late renewal of a policy","The bonus paid to health workers","The regular contribution paid by the insured to the insurer for coverage"], a:3, e:"A premium is the periodic payment, monthly or yearly, that an insured person or household pays to remain covered under an insurance scheme.", rq:"What is a co-payment in health insurance?", ra:"The share of the treatment cost paid by the insured at the time of care", re:"Cost-sharing through co-payments or deductibles is used partly to discourage unnecessary use of services."},
+    {s:"Management & Health Economics", q:"Risk pooling in health insurance means:", o:["Healthy and sick members share the financial risk of illness through a common fund","Each person pays exactly for his or her own treatment","Only sick people contribute to the fund","The insurer keeps all premiums as profit"], a:0, e:"Risk pooling combines the contributions of many people so the cost of care for the few who fall ill is shared by the whole pool.", rq:"Why does a larger insurance pool work better than a small one?", ra:"Risk is spread more widely and costs become more predictable", re:"With more members, the average cost per person stabilizes and the fund can absorb expensive cases."},
+    {s:"Management & Health Economics", q:"Moral hazard in health insurance refers to:", o:["Insured people using more health services than necessary because they do not bear the full cost","Sick people hiding their illness from the insurer","Doctors refusing to treat insured patients","Insurers charging very high premiums"], a:0, e:"Once insured, people may overuse services and providers may over-provide, since a third party pays the bill; this is moral hazard.", rq:"Which measure is commonly used to control moral hazard?", ra:"Co-payment or cost-sharing by the insured", re:"Requiring patients to pay part of the cost makes them more cost-conscious when using services."},
+    {s:"Management & Health Economics", q:"Adverse selection in health insurance occurs when:", o:["Healthy people enrol and sick people stay out","People at higher risk of illness are more likely to buy insurance than healthy people","The insurer selects only rich clients","Premiums fall as more people enrol"], a:1, e:"Adverse selection happens when high-risk individuals enrol disproportionately, raising average costs and premiums, which may drive healthy people out.", rq:"Making insurance enrolment compulsory mainly helps to control?", ra:"Adverse selection", re:"Compulsion keeps healthy people in the pool, balancing the risk and keeping premiums affordable."},
+    {s:"Management & Health Economics", q:"The Health Insurance Programme of Nepal is implemented and regulated by:", o:["Ministry of Finance","Nepal Rastra Bank","Health Insurance Board","Nepal Nursing Council"], a:2, e:"The Health Insurance Board, established under the Health Insurance Act 2074, runs the national Health Insurance Programme and contracts service providers.", rq:"Under which act was the Health Insurance Board of Nepal established?", ra:"Health Insurance Act, 2074 BS", re:"The Act provided the legal basis for the Board and the social health insurance programme."},
+    {s:"Management & Health Economics", q:"In the Nepal Health Insurance Programme, the benefit package mainly covers:", o:["Only cosmetic and foreign treatment costs","Specified outpatient, inpatient, emergency, diagnostic and medicine services at contracted facilities up to an annual ceiling per family","All expenses without any limit","Only traditional healing services"], a:1, e:"Enrolled families receive a defined package of outpatient, emergency, inpatient, laboratory, imaging and listed medicine services at contracted facilities up to a set annual sum insured.", rq:"Who is the unit of enrolment in Nepal's Health Insurance Programme?", ra:"The family (household)", re:"A family of up to five members is enrolled as one unit, with additional premium for extra members."},
+    {s:"Management & Health Economics", q:"Cost-benefit analysis differs from cost-effectiveness analysis in that cost-benefit analysis:", o:["Ignores costs completely","Expresses both costs and benefits in monetary terms","Measures outcomes only in natural units like lives saved","Is used only for drug trials"], a:1, e:"Cost-benefit analysis values health outcomes in money, allowing comparison across sectors, whereas cost-effectiveness analysis keeps outcomes in natural health units.", rq:"A study reporting cost per life saved is an example of?", ra:"Cost-effectiveness analysis", re:"The outcome, lives saved, is in natural units rather than converted into money."},
+    {s:"Management & Health Economics", q:"A programme costs Rs. 5,00,000 and prevents 50 cases of disease, while another costs the same and prevents 25 cases. Based on cost-effectiveness, the preferred programme is the one that:", o:["Prevents 25 cases","Prevents 50 cases, as it has a lower cost per case prevented","Spends the money fastest","Employs more staff"], a:1, e:"Cost-effectiveness compares cost per unit of outcome; preventing 50 cases for the same cost gives Rs. 10,000 per case, better than Rs. 20,000 per case.", rq:"What is the main question cost-effectiveness analysis answers?", ra:"Which option achieves a given health outcome at the lowest cost", re:"It compares alternative ways of reaching the same type of outcome using cost per unit of effect."},
+    {s:"Management & Health Economics", q:"QALY, used in cost-utility analysis, stands for:", o:["Qualified Average Life Yield","Quantitative Annual Life Yield","Quality Assured Laboratory Year","Quality Adjusted Life Year"], a:3, e:"A Quality Adjusted Life Year combines length of life with quality of life, where one QALY equals one year lived in perfect health.", rq:"Cost per QALY gained is the outcome measure of which analysis?", ra:"Cost-utility analysis", re:"Cost-utility analysis is a form of cost-effectiveness analysis using QALYs or DALYs as the outcome."},
+    {s:"Management & Health Economics", q:"Equity in health care financing means that:", o:["Everyone pays exactly the same amount regardless of income","People contribute according to their ability to pay and receive care according to need","Only urban people receive free care","Rich patients are treated first in all facilities"], a:1, e:"Vertical equity requires contributions based on ability to pay and services distributed according to health need, not purchasing power.", rq:"What is horizontal equity in health care?", ra:"Equal treatment for equal need", re:"People with the same health need should receive the same care regardless of income, caste, sex or place of residence."},
+    {s:"Management & Health Economics", q:"Efficiency in the health sector means:", o:["Spending the entire budget before the fiscal year ends","Achieving maximum health benefit from the available resources","Employing the maximum number of staff possible","Providing every service free of cost"], a:1, e:"Efficiency is about getting the greatest possible health output from given inputs, avoiding waste of scarce resources.", rq:"Allocative efficiency in health means?", ra:"Resources are directed to interventions that produce the greatest overall benefit", re:"It concerns choosing the right mix of programmes, while technical efficiency concerns producing a service at least cost."},
+    {s:"Management & Health Economics", q:"Which statement about GDP and health expenditure is correct?", o:["GDP is the total government spending on health only","GNP excludes income earned by citizens abroad","Health expenditure is often expressed as a percentage of GDP to compare spending across countries and time","GDP measures only the income of hospitals"], a:2, e:"Total health expenditure as a percentage of Gross Domestic Product is a standard indicator comparing how much of national income a country devotes to health.", rq:"What does per capita health expenditure indicate?", ra:"Average health spending per person in a population", re:"It is total health expenditure divided by the population and allows comparison of spending levels between countries."},
+    /* ---------- Nepal Health Management (25) ---------- */
+    {s:"Management & Health Economics", q:"What is the main purpose of the Health Management Information System (HMIS) in Nepal?", o:["To collect, process and provide health data for planning, monitoring and decision-making","To inspect and punish poorly performing health workers","To replace clinical registers and patient records in hospitals","To prepare the payroll and attendance of health staff"], a:0, e:"HMIS routinely gathers service data from all levels of the health system and converts it into information used for planning, monitoring, evaluation and evidence-based decisions.", rq:"What is the lowest level from which HMIS data usually originate?", ra:"The health facility (health post / basic health service centre)", re:"Facility registers and tally sheets are the primary source from which all higher-level HMIS reports are compiled."},
+    {s:"Management & Health Economics", q:"Which of the following is a RECORDING tool, rather than a reporting tool, in HMIS?", o:["Monthly reporting form sent to the district","Daily register / tally sheet maintained at the health facility","Annual health report of the Department of Health Services","DHIS2 dashboard displayed at the ministry"], a:1, e:"Recording tools such as registers and tally sheets capture each client and service at the point of care, while reporting tools summarise that recorded data for submission upward.", rq:"Data recorded in facility registers are summarised into which periodic report?", ra:"The monthly HMIS report", re:"Facilities compile their register and tally data into a monthly report submitted through the local and provincial levels."},
+    {s:"Management & Health Economics", q:"DHIS2, used for HMIS reporting in Nepal, is best described as:", o:["A paper register used only in tertiary hospitals","A private commercial software sold only to NGOs","A web-based, open-source health information software for collecting and analysing routine data","A laboratory information system for blood banks only"], a:2, e:"DHIS2 (District Health Information Software 2) is a free, open-source, web-based platform adopted by Nepal for routine HMIS data entry, validation, analysis and dashboard display.", rq:"In DHIS2, a single counted event or service, such as number of ANC visits, is called what?", ra:"A data element", re:"Data elements are the raw values entered into DHIS2, which are then combined to calculate indicators."},
+    {s:"Management & Health Economics", q:"In the monthly HMIS reporting cycle, a health post should compile and submit its monthly report:", o:["Only once a year, at the end of the fiscal year","Every day, directly to the federal ministry","Only when a supervisory visit is due","Monthly, within the prescribed time after the end of each reporting month, through the local level"], a:3, e:"Routine HMIS reporting in Nepal is monthly: each facility compiles the previous month's data from its registers and submits it on time through the municipality so it can be entered into DHIS2.", rq:"Late and incomplete monthly reports mainly lead to what problem?", ra:"Inaccurate and untimely information for planning and decision-making", re:"Decisions are only as good as the data behind them, so completeness and timeliness are core HMIS quality dimensions."},
+    {s:"Management & Health Economics", q:"An HMIS indicator differs from a data element because an indicator:", o:["Combines data, often as a rate, ratio or percentage, to measure performance or health status","Is always recorded on paper rather than in DHIS2","Counts only deaths reported from hospitals","Is collected only during national surveys"], a:0, e:"Indicators such as percentage of children fully immunised are calculated from data elements and allow managers to judge coverage, quality and progress against targets.", rq:"Percentage of pregnant women receiving four ANC visits is an example of which type of measure?", ra:"A coverage indicator", re:"Coverage indicators show the proportion of the target population that actually received a service."},
+    {s:"Management & Health Economics", q:"Nepal's current periodic (five-year) plan guiding national development, including health, is the:", o:["Tenth Plan","Twelfth Plan","Sixteenth Plan (FY 2081/82 to 2085/86 BS)","Third Plan"], a:2, e:"Nepal's Sixteenth Periodic Plan covers FY 2024/25 to 2028/29 AD (2081/82-2085/86 BS) and sets national goals and priorities within which sectoral health plans are prepared.", rq:"Periodic plans in Nepal are prepared by which body?", ra:"The National Planning Commission", re:"The National Planning Commission formulates periodic and annual plans and coordinates sectoral planning with ministries."},
+    {s:"Management & Health Economics", q:"A basic feature of the National Health Policy of Nepal (2076 BS / 2019 AD) is its commitment to:", o:["Providing all health services only through private hospitals","Ensuring free basic health services and moving towards universal health coverage","Abolishing all government health facilities","Restricting health services to urban areas only"], a:1, e:"The National Health Policy 2076 aims to ensure citizens' right to health through free basic health services, an effective referral system and progressive universal health coverage.", rq:"Which constitutional article guarantees the right to health in Nepal?", ra:"Article 35 of the Constitution of Nepal", re:"Article 35 provides that every citizen shall have the right to free basic health services from the state and access to health services."},
+    {s:"Management & Health Economics", q:"Under Nepal's federal structure, which level of government is mainly responsible for national health policy, standards, and specialised and academic health services?", o:["Ward committee","Local level (municipality)","Provincial government only","Federal level (Ministry of Health and Population)"], a:3, e:"The federal Ministry of Health and Population sets national policy, laws, standards and quality regulation and manages central, specialised and academic institutions, while basic services are delivered locally.", rq:"Basic health services and sanitation fall under the responsibility of which level?", ra:"The local level (rural municipality / municipality)", re:"The Constitution and Local Government Operation Act assign basic health services and sanitation to local governments."},
+    {s:"Management & Health Economics", q:"At the provincial level, health services in Nepal are coordinated mainly through the:", o:["Provincial health ministry / ministry responsible for health and the Provincial Health Directorate","District Education Office","Federal Department of Drug Administration only","Municipal ward office"], a:0, e:"Each province has a ministry responsible for health and a Provincial Health Directorate that plans, coordinates, supervises and supports provincial hospitals and programmes within the province.", rq:"Provincial hospitals and provincial health logistics functions are managed by which level?", ra:"The provincial government", re:"Provinces manage provincial-level hospitals, health training and supply functions as part of the three-tier federal health system."},
+    {s:"Management & Health Economics", q:"After federal restructuring, health posts and basic health service centres are operated and supervised by:", o:["The federal ministry directly from Kathmandu","Private companies only","The local government (municipality / rural municipality) through its health section","The provincial police office"], a:2, e:"With decentralisation and federalism, health posts, primary health care centres and basic health service centres came under local governments, which manage them through their health sections.", rq:"The health section of a municipality is headed at local level by which unit?", ra:"The health section / health branch of the municipality", re:"The municipal health section plans, budgets, supervises and reports on all basic health services within its area."},
+    {s:"Management & Health Economics", q:"Decentralisation of health services is expected to benefit a health system mainly by:", o:["Removing the need for any local health planning","Bringing decision-making closer to the community, improving responsiveness and local accountability","Increasing the distance between managers and service users","Centralising all budgets at the federal level"], a:1, e:"Decentralisation transfers authority, resources and responsibility to levels closer to the people, so services can respond to local needs and communities can hold providers accountable.", rq:"Transfer of authority to lower levels while staff remain central employees describes which form?", ra:"Deconcentration", re:"Decentralisation includes deconcentration, delegation and devolution; devolution to elected local governments is the strongest form used in Nepal."},
+    {s:"Management & Health Economics", q:"Public-private partnership (PPP) in health means:", o:["The government closing all public hospitals","Private providers working without any agreement or regulation","Only NGOs providing free services with no government role","A long-term arrangement in which government and private sector share roles, risks and resources to deliver health services"], a:3, e:"In PPP the public sector contracts or collaborates with private providers, sharing investment, risk and responsibility while the government retains stewardship and regulation of services.", rq:"Contracting a private firm to run a hospital's laundry or ambulance service is an example of what?", ra:"Contracting out (a form of PPP / outsourcing)", re:"Contracting out specific services to private providers under a defined agreement is a common PPP arrangement in health."},
+    {s:"Management & Health Economics", q:"A major potential advantage of public-private partnership in the health sector is:", o:["It can mobilise private resources, skills and efficiency to expand access to services","It removes the need for government regulation and monitoring","It guarantees profit for the private partner at any cost","It makes all health services free of charge automatically"], a:0, e:"PPP can add private capital, technology, management skill and service capacity to the public system, expanding access, provided contracts are well designed and monitored.", rq:"A key risk of poorly managed PPP in health is:", ra:"Reduced equity, with services favouring those who can pay", re:"Without strong regulation and contract monitoring, PPP may raise costs and neglect poor and remote populations."},
+    {s:"Management & Health Economics", q:"In managing a national health programme such as the National Immunisation Programme, microplanning at health facility level mainly helps to:", o:["Identify the target population, session sites and logistics needed to reach every eligible child","Decide the national budget for all health programmes","Select which vaccines Nepal should purchase internationally","Evaluate the programme after ten years"], a:0, e:"Microplanning maps the catchment population, identifies hard-to-reach groups, fixes session sites and dates and estimates vaccine and logistics needs so no target child is missed.", rq:"Estimating the number of children under one year in a catchment area is part of which planning step?", ra:"Target population estimation (denominator setting)", re:"Accurate denominators are essential for planning sessions and for calculating true coverage."},
+    {s:"Management & Health Economics", q:"During implementation of a national health programme, supportive supervision differs from routine inspection because it:", o:["Focuses only on finding faults and punishing staff","Is done only once, at the end of the programme","Emphasises coaching, problem-solving and improving staff performance together with the staff","Requires no follow-up visit or feedback"], a:2, e:"Supportive supervision is a facilitative process of observing, giving feedback, solving problems on the spot and building staff capacity, rather than fault-finding inspection.", rq:"Checking vaccine stock and cold chain temperature during a visit is part of which function?", ra:"Supervision and monitoring of programme implementation", re:"Routine supervision verifies that inputs and processes match programme standards during implementation."},
+    {s:"Management & Health Economics", q:"Monitoring differs from evaluation in that monitoring is:", o:["Done only once at the very end of a project","A judgement of the overall value and impact of a programme","Concerned only with long-term health impact","A continuous, routine tracking of inputs, activities and outputs against the plan"], a:3, e:"Monitoring continuously follows whether resources are used and activities and outputs happen as planned, whereas evaluation periodically judges relevance, effectiveness, impact and lessons.", rq:"Reviewing monthly HMIS reports to check progress is an example of monitoring or evaluation?", ra:"Monitoring", re:"Routine review of ongoing progress data against targets is the essence of monitoring."},
+    {s:"Management & Health Economics", q:"Reduction in under-five mortality rate five years after a child health programme is an example of measuring:", o:["Input","Outcome / impact","Process","Activity"], a:1, e:"Changes in health status such as mortality reduction are outcome and impact-level results, beyond the inputs, processes and outputs that produced them.", rq:"Number of nurses trained by a programme is classified as which level of indicator?", ra:"An output indicator", re:"Outputs are the direct products of programme activities, such as people trained or sessions conducted."},
+    {s:"Management & Health Economics", q:"Formative evaluation is carried out:", o:["During programme implementation, to improve and correct the programme as it proceeds","Only after a programme has completely ended","Before a programme idea is ever conceived, with no data","Only by external foreign evaluators"], a:0, e:"Formative evaluation takes place during implementation and feeds findings back immediately so managers can strengthen design, coverage and quality while the programme is running.", rq:"A final judgement of a completed programme's worth is made by which type of evaluation?", ra:"Summative evaluation", re:"Summative evaluation is done at the end to judge overall achievement, value and whether to continue or replicate a programme."},
+    {s:"Management & Health Economics", q:"Summative evaluation is most useful to decision-makers because it helps them decide whether to:", o:["Change a poster used in one health talk","Continue, expand, modify or terminate a programme based on its overall results","Order next month's drug supply","Prepare a duty roster for the coming week"], a:1, e:"By judging a finished programme's effectiveness, efficiency and impact, summative evaluation informs policy decisions about continuation, scale-up or closure.", rq:"Evaluation done in the middle of a programme period is commonly called what?", ra:"Mid-term evaluation", re:"Mid-term evaluation sits between formative and summative work and allows major course correction."},
+    {s:"Management & Health Economics", q:"The Logistics Management Information System (LMIS) in Nepal's health system mainly provides information for:", o:["Diagnosing patients at health facilities","Selecting candidates for nursing admission","Ensuring the right health commodities are available in the right quantity, place and time","Conducting national health surveys"], a:2, e:"LMIS collects stock, consumption and distribution data so managers can forecast, procure and distribute drugs and commodities without stock-outs or overstocking - the 'six rights' of logistics.", rq:"A stock-out of essential drugs at a health post most directly indicates failure of which system?", ra:"The logistics / supply chain management system", re:"LMIS data drive resupply decisions that keep essential commodities continuously available."},
+    {s:"Management & Health Economics", q:"In Nepal's health logistics system, most health facilities obtain essential drugs and commodities mainly through which system?", o:["A push system in which the centre sends fixed kits regardless of need","Receiving supplies only as donations from abroad","Buying all supplies from local retail pharmacies daily","A pull system in which facilities indent / request supplies based on their own consumption"], a:3, e:"Nepal largely follows a pull (requisition) system for essential drugs: facilities calculate their needs from consumption and stock data and indent through the local and provincial supply chain, though some programme items are pushed.", rq:"The record used at facility level to track stock received and issued is called what?", ra:"The stock card / bin card (with LMIS reporting forms)", re:"Stock and bin cards, together with requisition and report forms, are the basic LMIS tools at facility level."},
+    {s:"Management & Health Economics", q:"While issuing drugs from a health facility store, the FEFO principle means issuing first the stock that:", o:["Was purchased most recently","Has the highest price","Expires earliest","Was donated by an NGO"], a:2, e:"FEFO - First Expiry, First Out - ensures medicines nearest their expiry date are used first, reducing wastage from expired drugs in the logistics system.", rq:"Keeping buffer stock to meet unexpected demand is known as maintaining what?", ra:"Safety stock", re:"Safety (buffer) stock protects services against delays in supply and sudden increases in consumption."},
+    {s:"Management & Health Economics", q:"Health manpower (human resources for health) planning is best defined as:", o:["Preparing the monthly duty roster of a ward","Estimating the number and type of health workers needed, now and in the future, and planning how to produce and retain them","Transferring staff who request a transfer","Conducting examinations for nursing students"], a:1, e:"Health manpower planning forecasts the supply of and demand for each category of health worker and plans production, deployment, retention and development to match service needs.", rq:"A shortage of nurses in rural health facilities mainly reflects a problem of manpower what?", ra:"Distribution and retention (deployment)", re:"Nepal often produces enough staff overall but faces maldistribution, with rural and remote posts hardest to fill and retain."},
+    {s:"Management & Health Economics", q:"The first step in health manpower planning is usually:", o:["Assessing the current situation - existing staff, services, population and health needs","Recruiting staff immediately for all vacant posts","Dismissing surplus staff","Fixing the salary scale of new staff"], a:0, e:"Manpower planning starts with situational assessment of the present workforce, workload, population and service needs, from which future requirements and gaps are forecast.", rq:"The gap between required and available health workers indicates the need for what?", ra:"Additional production, recruitment or redistribution of staff", re:"Gap analysis converts manpower forecasts into concrete training, hiring and deployment plans."},
+    {s:"Management & Health Economics", q:"In health planning, a SWOT analysis is used during situational analysis to identify:", o:["Only the budget sources of a programme","The names of staff due for promotion","The expiry dates of all medicines in stock","Strengths, Weaknesses, Opportunities and Threats of the organisation or programme"], a:3, e:"SWOT analysis examines internal strengths and weaknesses and external opportunities and threats, giving planners a realistic basis for setting objectives and strategies.", rq:"Setting measurable targets after situational analysis belongs to which stage of the planning cycle?", ra:"Formulation of goals, objectives and plan of action", re:"The planning cycle moves from situational analysis to priority setting, objectives, implementation, and then monitoring and evaluation."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Management Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

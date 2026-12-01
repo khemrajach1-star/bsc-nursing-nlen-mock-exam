@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nutrition in Health & Illness — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Nutrition in Health & Illness — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Nutrition in Health & Illness · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Nutrition in Health & Illness. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Nutrition Basics</td><td>25</td></tr>
+            <tr><td>Carbohydrates, Proteins & Fats</td><td>25</td></tr>
+            <tr><td>Fat-Soluble Vitamins A, D, E, K</td><td>25</td></tr>
+            <tr><td>Water-Soluble Vitamins B & C</td><td>25</td></tr>
+            <tr><td>Minerals</td><td>25</td></tr>
+            <tr><td>Nutrition Across Life Cycle & PEM</td><td>25</td></tr>
+            <tr><td>Therapeutic Diets</td><td>25</td></tr>
+            <tr><td>Food Safety & National Nutrition Programmes</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Nutrition in Health & Illness — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Nutrition in Health & Illness Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Nutrition in Health & Illness Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Nutrition Basics (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"Which of the following is a macronutrient?", o:["Protein","Iron","Vitamin C","Zinc"], a:0, e:"Macronutrients are needed in large amounts and include protein, carbohydrate and fat. Iron, zinc and vitamin C are micronutrients needed in small amounts.", rq:"Which nutrient provides the maximum energy per gram?", ra:"Fat, at 9 kcal/g", re:"Fat is more energy-dense than protein or carbohydrate, which each provide 4 kcal/g."},
+    {s:"Nutrition in Health & Illness", q:"The energy value of 1 gram of carbohydrate is:", o:["2 kcal","4 kcal","7 kcal","9 kcal"], a:1, e:"Carbohydrate provides 4 kcal per gram, the same as protein. Fat provides 9 kcal/g and alcohol provides 7 kcal/g.", rq:"How much energy does 10 g of fat provide?", ra:"90 kcal", re:"10 g multiplied by 9 kcal/g equals 90 kcal."},
+    {s:"Nutrition in Health & Illness", q:"Which vitamin is classified as fat-soluble?", o:["Vitamin B1","Vitamin C","Vitamin D","Vitamin B12"], a:2, e:"Vitamins A, D, E and K are fat-soluble and can be stored in the body. B-complex vitamins and vitamin C are water-soluble.", rq:"Which fat-soluble vitamin is essential for blood clotting?", ra:"Vitamin K", re:"Vitamin K is required for synthesis of clotting factors in the liver."},
+    {s:"Nutrition in Health & Illness", q:"A balanced diet is best defined as a diet that:", o:["Contains only protein-rich foods","Excludes all fats and oils","Contains equal amounts of every food group","Provides all nutrients in correct proportions for health"], a:3, e:"A balanced diet supplies energy, protein, fats, vitamins, minerals, fibre and water in adequate and correct proportions. No single food group should be excluded completely.", rq:"Which food is considered a complete protein source?", ra:"Egg", re:"Egg contains all essential amino acids in adequate proportions and has high biological value."},
+    {s:"Nutrition in Health & Illness", q:"What is the basal metabolic rate (BMR)?", o:["Minimum energy needed to maintain vital body functions at rest","Energy used during heavy exercise","Energy needed for digestion of food","Total energy spent in 24 hours of activity"], a:0, e:"BMR is the energy required at complete physical and mental rest, in a post-absorptive state, to maintain vital functions such as breathing and circulation. It forms the largest part of daily energy expenditure.", rq:"Which hormone increases basal metabolic rate?", ra:"Thyroxine", re:"Thyroid hormone raises metabolic rate, so hyperthyroidism increases BMR."},
+    {s:"Nutrition in Health & Illness", q:"Recommended Dietary Allowance (RDA) is best described as:", o:["The minimum intake to prevent death","The average daily intake sufficient for nearly all healthy individuals in a group","The maximum safe intake of a nutrient","The intake prescribed only for sick patients"], a:1, e:"RDA is the average daily dietary intake level sufficient to meet the nutrient requirement of about 97 to 98 percent of healthy individuals in a life-stage and sex group. It is used for planning diets for groups and individuals.", rq:"What does EAR stand for in dietary reference values?", ra:"Estimated Average Requirement", re:"EAR is the intake estimated to meet the requirement of half the healthy individuals in a group."},
+    {s:"Nutrition in Health & Illness", q:"Dietary fibre is mainly composed of:", o:["Starch that is fully digested in the small intestine","Simple sugars absorbed rapidly","Non-starch polysaccharides that resist digestion in the small intestine","Saturated fatty acids"], a:2, e:"Dietary fibre consists mainly of non-starch polysaccharides such as cellulose that are not digested by human enzymes in the small intestine. It adds bulk, aids bowel movement and helps control blood glucose and cholesterol.", rq:"Which food is a rich source of dietary fibre?", ra:"Whole wheat flour / vegetables and fruits with skin", re:"Unrefined cereals, pulses, vegetables and fruits retain their fibre-rich outer layers."},
+    {s:"Nutrition in Health & Illness", q:"Approximately what percentage of total body weight in a healthy adult is water?", o:["20 to 30 percent","40 to 45 percent","85 to 90 percent","60 to 70 percent"], a:3, e:"Water makes up about 60 to 70 percent of adult body weight and is the largest single component of the body. The proportion is higher in infants and lower in obese and elderly persons.", rq:"What is the average daily water requirement for a healthy adult?", ra:"About 2 to 2.5 litres per day from all sources", re:"An adult needs roughly 1 ml of water per kcal of energy intake, about 2 to 2.5 litres daily under normal conditions."},
+    {s:"Nutrition in Health & Illness", q:"In the food exchange system, foods are grouped together mainly because they:", o:["Have similar calorie, protein, carbohydrate and fat content per serving","Have the same colour and taste","Come from the same plant family","Are cooked by the same method"], a:0, e:"In a food exchange list, foods within one group have approximately equal energy and macronutrient values per standard serving, so one can be substituted for another. This helps in planning diabetic and therapeutic diets.", rq:"One cereal exchange provides approximately how many kilocalories?", ra:"About 70 kcal", re:"A standard cereal exchange of about 20 g raw cereal provides roughly 70 kcal and 15 g carbohydrate."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is a micronutrient?", o:["Carbohydrate","Iodine","Fat","Protein"], a:1, e:"Micronutrients are vitamins and minerals needed in milligram or microgram amounts, such as iodine, iron and zinc. Carbohydrate, fat and protein are macronutrients.", rq:"Deficiency of iodine in adults most commonly causes which condition?", ra:"Goitre", re:"Iodine is needed for thyroid hormone synthesis, and its deficiency enlarges the thyroid gland."},
+    {s:"Nutrition in Health & Illness", q:"The energy value of 1 gram of protein is:", o:["7 kcal","9 kcal","4 kcal","2 kcal"], a:2, e:"Protein provides 4 kcal per gram, equal to carbohydrate. Fat provides 9 kcal/g, which is why high-fat diets are energy dense.", rq:"A meal contains 20 g protein. How much energy does the protein alone provide?", ra:"80 kcal", re:"20 g multiplied by 4 kcal/g equals 80 kcal."},
+    {s:"Nutrition in Health & Illness", q:"Which factor decreases basal metabolic rate?", o:["Fever","Pregnancy","Hyperthyroidism","Starvation and prolonged undernutrition"], a:3, e:"BMR falls during starvation and prolonged undernutrition as the body conserves energy. Fever, pregnancy and hyperthyroidism all increase BMR.", rq:"By how much does BMR rise for each 1 degree Celsius rise in body temperature?", ra:"About 13 percent", re:"Fever increases metabolic rate by roughly 13 percent per degree Celsius above normal."},
+    {s:"Nutrition in Health & Illness", q:"The first principle of meal planning is to:", o:["Meet the nutritional needs and RDA of the individual or family","Plan the most expensive menu possible","Serve the same menu every day","Avoid all locally available foods"], a:0, e:"Meal planning starts with meeting nutritional requirements according to age, sex, activity and physiological state, within the family budget and food habits. Variety, satiety and food preferences are then considered.", rq:"While planning meals for a pregnant woman, which nutrient needs special attention?", ra:"Iron and folic acid", re:"Iron and folate demands rise in pregnancy to support increased blood volume and prevent neural tube defects."},
+    {s:"Nutrition in Health & Illness", q:"Which food group is the main source of energy in a typical Nepali diet based on dal, bhat and tarkari?", o:["Milk group","Cereals and grains group","Fats and oils group","Meat group"], a:1, e:"Cereals such as rice, wheat and maize form the staple and provide the bulk of energy, mainly as carbohydrate. Pulses in dal add protein, and vegetables add vitamins, minerals and fibre.", rq:"Which combination improves the protein quality of a cereal-based diet?", ra:"Cereal plus pulse, such as rice with dal", re:"Pulses supply lysine, which cereals lack, while cereals supply methionine, making the mixture complementary."},
+    {s:"Nutrition in Health & Illness", q:"Soluble dietary fibre is especially helpful in:", o:["Increasing blood cholesterol","Causing constipation","Lowering blood cholesterol and blunting post-meal glucose rise","Replacing all protein in the diet"], a:2, e:"Soluble fibre in oats, pulses, fruits and vegetables forms a gel that slows glucose absorption and binds bile acids, helping lower blood cholesterol. Insoluble fibre mainly adds stool bulk.", rq:"Which food is a good source of soluble fibre?", ra:"Oats", re:"Oats contain beta-glucan, a soluble fibre known to lower LDL cholesterol."},
+    {s:"Nutrition in Health & Illness", q:"Which statement about water in the body is correct?", o:["Water provides 4 kcal per gram","Water is stored mainly in bones","Healthy adults need no water if they eat solid food","Water acts as a solvent, transport medium and temperature regulator"], a:3, e:"Water provides no calories but is essential as a solvent, a medium for transport of nutrients and wastes, a lubricant and a regulator of body temperature through sweating. Even solid foods cannot replace daily fluid needs.", rq:"Which is an early sign of dehydration in an adult?", ra:"Thirst with dry mouth and concentrated urine", re:"Thirst, dry mucous membranes and dark scanty urine appear before severe signs such as hypotension."},
+    {s:"Nutrition in Health & Illness", q:"A reference man for RDA purposes in standard nutrition texts is described as an adult man who is:", o:["Moderately active, weighing about 60 kg in the Indian reference standard","Sedentary with no physical work","A heavy industrial worker weighing 80 kg","An adolescent boy of 16 years"], a:0, e:"RDA tables are based on reference individuals; the commonly used Indian reference man is a healthy adult of about 60 kg doing moderate activity. Energy and protein allowances are adjusted from this standard for age, sex, activity and physiological state.", rq:"Protein requirement for a healthy adult is approximately how much per kg body weight per day?", ra:"About 1 g per kg body weight per day", re:"An adult needs roughly 0.83 to 1 g protein per kg per day to maintain nitrogen balance."},
+    {s:"Nutrition in Health & Illness", q:"Which nutrient is the most concentrated source of energy?", o:["Protein","Fat","Carbohydrate","Water"], a:1, e:"Fat provides 9 kcal per gram, more than double the 4 kcal/g from protein or carbohydrate, making it the most concentrated energy source. Water provides no energy.", rq:"Which vitamin is absorbed along with dietary fat?", ra:"Vitamin A", re:"Vitamins A, D, E and K are fat-soluble and need dietary fat and bile for absorption."},
+    {s:"Nutrition in Health & Illness", q:"Invisible fat in the diet refers to fat that is:", o:["Added as ghee or oil during cooking","Completely absent from cereals","Present naturally within foods such as nuts, seeds, milk and meat","Found only in fried foods"], a:2, e:"Invisible fat is the fat naturally present inside foods like oilseeds, nuts, egg, milk and meat and is not seen separately. Visible fat is the ghee, butter or oil added in cooking.", rq:"What proportion of total energy should ideally come from fat in a balanced diet?", ra:"About 20 to 30 percent of total energy", re:"Most guidelines recommend fat provide about 20 to 30 percent of daily energy, with saturated fat below 10 percent."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is a protective food rich in vitamins and minerals?", o:["White sugar","Refined oil","Polished white rice only","Green leafy vegetables"], a:3, e:"Protective foods are rich in protein, vitamins and minerals, such as milk, eggs and green leafy vegetables, and protect against deficiency diseases. Sugar and refined oil are mainly energy-giving foods.", rq:"Green leafy vegetables are a good source of which vitamin important in pregnancy?", ra:"Folic acid (folate)", re:"Leafy greens provide folate, needed to prevent neural tube defects in the baby."},
+    {s:"Nutrition in Health & Illness", q:"The specific dynamic action (SDA) of food refers to:", o:["Increase in metabolic rate after eating due to digestion and metabolism of food","Energy lost in urine","Energy used only during sleep","Heat produced by shivering"], a:0, e:"Specific dynamic action, also called the thermic effect of food, is the extra energy used for digestion, absorption and metabolism after a meal. It is highest for protein, about 30 percent of its energy value.", rq:"Which nutrient has the highest specific dynamic action?", ra:"Protein", re:"Protein has the highest thermic effect, around 20 to 30 percent, compared with fat at about 0 to 3 percent."},
+    {s:"Nutrition in Health & Illness", q:"In meal planning, including foods from all food groups daily mainly ensures:", o:["The meal looks expensive","Dietary diversity and adequacy of all nutrients","The cooking time is longer","Only carbohydrate needs are met"], a:1, e:"No single food contains all nutrients, so selecting items from cereals, pulses, milk, vegetables, fruits and fats groups each day ensures dietary diversity and nutrient adequacy. This is a core principle of planning a balanced diet.", rq:"How many basic food groups are commonly used in the five food group system?", ra:"Five groups", re:"The five food group system includes cereals, pulses and meat, milk, vegetables and fruits, and fats and sugars."},
+    {s:"Nutrition in Health & Illness", q:"Which condition most increases the daily water requirement of a patient?", o:["Sleeping in a cool room","Mild constipation","Fever with vomiting and diarrhoea","Bed rest without illness"], a:2, e:"Fever increases insensible water loss, and vomiting and diarrhoea cause direct fluid and electrolyte losses, greatly raising water needs. Failure to replace these losses leads to dehydration.", rq:"Which electrolyte is lost in large amounts in diarrhoeal stool along with water?", ra:"Sodium and potassium", re:"Diarrhoea causes loss of water with sodium and potassium, which oral rehydration solution replaces."},
+    {s:"Nutrition in Health & Illness", q:"Empty calorie foods are those that:", o:["Provide no energy at all","Are rich in protein and fibre","Contain only water and minerals","Provide energy but very few or no other nutrients"], a:3, e:"Foods like sugar, soft drinks and alcohol provide energy with little or no protein, vitamins or minerals, so they are called empty calorie foods. Excess intake displaces nutrient-rich foods from the diet.", rq:"Alcohol provides how many kilocalories per gram?", ra:"7 kcal per gram", re:"Alcohol yields 7 kcal/g but no essential nutrients, so its calories are considered empty."},
+    {s:"Nutrition in Health & Illness", q:"Which statement about dietary fibre requirement is most appropriate for a healthy adult?", o:["About 30 to 40 g of fibre per day is recommended","Fibre should be completely avoided","Only 2 g per day is enough","Fibre intake has no relation to bowel health"], a:0, e:"A healthy adult is generally advised to consume about 30 to 40 g of dietary fibre daily from whole cereals, pulses, vegetables and fruits. Adequate fibre prevents constipation and lowers risk of diabetes, heart disease and colon disorders.", rq:"Sudden large increase in fibre intake without enough water may cause what?", ra:"Flatulence and abdominal discomfort, and may worsen constipation", re:"Fibre absorbs water, so it must be increased gradually with adequate fluid intake."},
+    /* ---------- Carbohydrates, Proteins & Fats (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"What is the primary function of carbohydrates in the body?", o:["To provide energy","To build and repair tissues","To regulate body temperature","To form enzymes and hormones"], a:0, e:"Carbohydrates are the body's main and preferred source of energy, especially for the brain and during physical activity.", rq:"How much energy is provided by 1 gram of carbohydrate?", ra:"4 kcal", re:"Carbohydrates and proteins each provide 4 kcal/g, while fat provides 9 kcal/g."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is the richest dietary source of carbohydrates?", o:["Fish","Rice","Butter","Egg"], a:1, e:"Cereals such as rice, wheat and maize are rich in starch and are the main source of carbohydrates and energy in most diets.", rq:"Which carbohydrate is the storage form of glucose in plants?", ra:"Starch", re:"Plants store glucose as starch, while animals store it as glycogen in liver and muscle."},
+    {s:"Nutrition in Health & Illness", q:"Digestion of starch begins in the mouth by the action of which enzyme?", o:["Lactase","Pepsin","Salivary amylase (ptyalin)","Lipase"], a:2, e:"Salivary amylase, also called ptyalin, begins starch digestion in the mouth, converting starch into maltose and dextrins.", rq:"Where does protein digestion begin?", ra:"In the stomach", re:"Pepsin in gastric juice begins protein digestion in the stomach; there is no protein digestion in the mouth."},
+    {s:"Nutrition in Health & Illness", q:"The end product of carbohydrate digestion that is absorbed into the blood is mainly:", o:["Maltose","Sucrose","Starch","Glucose"], a:3, e:"All digestible carbohydrates are ultimately broken down to monosaccharides, mainly glucose, which is absorbed from the small intestine.", rq:"Which organ maintains blood glucose level between meals by releasing stored glycogen?", ra:"Liver", re:"The liver stores glycogen and breaks it down to glucose to maintain blood glucose when food is not available."},
+    {s:"Nutrition in Health & Illness", q:"Lactose intolerance is caused by deficiency of which enzyme?", o:["Lactase","Maltase","Amylase","Sucrase"], a:0, e:"Deficiency of lactase in the small intestine prevents digestion of lactose, the sugar in milk, causing bloating, flatulence and diarrhoea after milk intake.", rq:"What is the sugar present in milk called?", ra:"Lactose", re:"Lactose is a disaccharide made of glucose and galactose and is the main carbohydrate in milk."},
+    {s:"Nutrition in Health & Illness", q:"What does glycaemic index (GI) of a food indicate?", o:["The protein quality of the food","How quickly the food raises blood glucose compared with glucose","Total carbohydrate content of the food","How much fat is present in the food"], a:1, e:"Glycaemic index ranks carbohydrate foods by how quickly they raise blood glucose after eating, using pure glucose (GI 100) as the reference.", rq:"Which food generally has a low glycaemic index?", ra:"Lentils (dal)", re:"Pulses, lentils and most non-starchy vegetables digest slowly and have a low GI, unlike white bread and glucose."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following foods has a high glycaemic index and raises blood glucose rapidly?", o:["Whole lentils","Apple","White bread","Peanuts"], a:2, e:"Refined foods such as white bread, white rice and glucose have a high GI (70 or more) and cause a rapid rise in blood glucose.", rq:"For a patient with diabetes mellitus, which type of carbohydrate food is generally preferred?", ra:"Low glycaemic index, high-fibre foods", re:"Low GI and high-fibre foods release glucose slowly and help in better blood glucose control."},
+    {s:"Nutrition in Health & Illness", q:"The main function of dietary fibre in the diet is to:", o:["Build muscle tissue","Increase absorption of cholesterol","Provide 9 kcal/g of energy","Add bulk to stool and promote bowel movement"], a:3, e:"Dietary fibre is not digested by human enzymes; it adds bulk to stool, promotes peristalsis and helps prevent constipation.", rq:"Which disease risk is reduced by a high-fibre diet?", ra:"Constipation and colon cancer risk", re:"Fibre improves bowel motility and is associated with lower risk of constipation, diverticular disease and colorectal cancer."},
+    {s:"Nutrition in Health & Illness", q:"How much energy is provided by 1 gram of protein?", o:["4 kcal","2 kcal","9 kcal","7 kcal"], a:0, e:"Protein provides 4 kcal per gram, the same as carbohydrate, though its main role is growth and repair rather than energy.", rq:"Which nutrient provides the maximum energy per gram?", ra:"Fat (9 kcal/g)", re:"Fat is the most concentrated source of energy, providing more than double the energy of carbohydrate or protein per gram."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is an essential amino acid?", o:["Alanine","Lysine","Glycine","Serine"], a:1, e:"Essential amino acids cannot be synthesized by the body and must be obtained from food; lysine is one of them, while alanine, glycine and serine are non-essential.", rq:"How many amino acids are considered essential for adults?", ra:"9 essential amino acids", re:"Histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan and valine are essential for adults."},
+    {s:"Nutrition in Health & Illness", q:"Why is egg considered a reference protein?", o:["It is the cheapest protein source","It contains only essential amino acids","Its amino acid pattern is best utilized and it has the highest biological value","It contains no fat"], a:2, e:"Egg protein contains all essential amino acids in proportions closest to human needs and is almost completely utilized, so other proteins are compared with it.", rq:"What is the biological value of egg protein?", ra:"100", re:"Egg is given a biological value of 100 and is used as the standard reference protein."},
+    {s:"Nutrition in Health & Illness", q:"Biological value (BV) of a protein refers to:", o:["The speed of digestion of the protein","The total amount of protein in a food","The cost of the protein food","The percentage of absorbed nitrogen retained by the body for growth and maintenance"], a:3, e:"Biological value measures protein quality as the proportion of absorbed protein nitrogen that is retained in the body; higher BV means better quality.", rq:"Which food protein has a lower biological value, egg or cereals?", ra:"Cereals", re:"Cereal proteins have lower BV because they are deficient in the essential amino acid lysine."},
+    {s:"Nutrition in Health & Illness", q:"PDCAAS, used to evaluate protein quality, is based on:", o:["Amino acid score corrected for protein digestibility","Only the fat content of the food","Only the calorie content of the food","The glycaemic index of the food"], a:0, e:"Protein Digestibility Corrected Amino Acid Score (PDCAAS) combines the limiting amino acid score with the true digestibility of the protein; the maximum score is 1.0.", rq:"Which protein source generally achieves a PDCAAS of 1.0?", ra:"Egg, milk and soy protein", re:"Egg, milk proteins and soy have balanced essential amino acids and high digestibility, giving them a PDCAAS of 1.0."},
+    {s:"Nutrition in Health & Illness", q:"Cereal proteins are mainly deficient in which essential amino acid?", o:["Tryptophan","Lysine","Leucine","Methionine"], a:1, e:"Cereals such as rice and wheat are deficient in lysine, which limits their protein quality when eaten alone.", rq:"Pulses are mainly deficient in which essential amino acid?", ra:"Methionine", re:"Pulses are rich in lysine but deficient in the sulphur-containing amino acid methionine."},
+    {s:"Nutrition in Health & Illness", q:"The combination of dal with rice improves protein quality in the diet. This principle is called:", o:["Deamination","Protein sparing","Mutual supplementation / protein complementation","Nitrogen balance"], a:2, e:"Protein complementation combines two plant proteins whose amino acid deficiencies compensate for each other: pulses supply lysine lacking in cereals, and cereals supply methionine lacking in pulses.", rq:"Give another example of protein complementation.", ra:"Rice with milk, or wheat roti with dal / khichdi (rice + dal)", re:"Combining cereals with pulses or with milk in the same meal improves the overall essential amino acid pattern."},
+    {s:"Nutrition in Health & Illness", q:"A protein that contains all essential amino acids in adequate proportions is called a:", o:["Incomplete protein","Non-essential protein","Structural protein only","Complete (first-class) protein"], a:3, e:"Complete or first-class proteins, mostly from animal sources such as egg, milk, meat and fish, contain all essential amino acids in adequate amounts.", rq:"Which plant protein is considered nearly complete?", ra:"Soybean protein", re:"Soybean is unusual among plant foods for containing all essential amino acids in good proportions."},
+    {s:"Nutrition in Health & Illness", q:"How much energy is provided by 1 gram of fat?", o:["9 kcal","5 kcal","7 kcal","4 kcal"], a:0, e:"Fat is the most concentrated source of energy, providing 9 kcal per gram, and is stored in adipose tissue as an energy reserve.", rq:"What is the main storage form of fat in the body?", ra:"Triglycerides in adipose tissue", re:"Excess energy from any nutrient is converted and stored mainly as triglycerides in adipose tissue."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is an essential fatty acid?", o:["Palmitic acid","Linoleic acid","Oleic acid","Stearic acid"], a:1, e:"Linoleic acid (omega-6) and alpha-linolenic acid (omega-3) are essential fatty acids that cannot be made by the body and must come from the diet.", rq:"What can essential fatty acid deficiency cause?", ra:"Dry scaly skin, poor wound healing and growth retardation", re:"Essential fatty acids are needed for cell membranes, skin integrity and synthesis of prostaglandins."},
+    {s:"Nutrition in Health & Illness", q:"The richest dietary sources of omega-3 fatty acids (EPA and DHA) are:", o:["Sunflower oil","Butter and ghee","Fatty fish such as mackerel and sardine","White rice"], a:2, e:"Fatty (oily) fish are the best source of long-chain omega-3 fatty acids EPA and DHA, which support heart and brain health; flaxseed provides the plant omega-3 ALA.", rq:"Which plant food is a good source of alpha-linolenic acid (ALA)?", ra:"Flaxseed (alsi) and walnuts", re:"Flaxseed, chia seeds and walnuts provide ALA, the plant form of omega-3 fatty acid."},
+    {s:"Nutrition in Health & Illness", q:"Omega-6 fatty acids are most abundant in:", o:["Fish","Egg white","Coconut oil","Most vegetable seed oils such as sunflower and soybean oil"], a:3, e:"Vegetable seed oils such as sunflower, safflower, corn and soybean oil are rich in linoleic acid, the main omega-6 fatty acid.", rq:"Why should the diet not contain omega-6 in great excess over omega-3?", ra:"An imbalanced ratio favours inflammation", re:"A balanced omega-6 to omega-3 ratio is recommended because excess omega-6 relative to omega-3 promotes inflammatory processes."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is an example of invisible fat?", o:["Fat present naturally in egg yolk, meat and nuts","Butter spread on bread","Ghee served on dal","Cooking oil used for frying"], a:0, e:"Invisible fats are present within foods and not seen separately, such as fat in egg yolk, meat, fish, nuts and oilseeds; visible fats like ghee, butter and oils are added and can be seen.", rq:"Why is invisible fat important in diet planning?", ra:"It contributes significantly to total fat intake and can be easily overlooked", re:"Ignoring invisible fat leads to underestimation of total fat and calorie intake, especially in obesity and heart disease diets."},
+    {s:"Nutrition in Health & Illness", q:"Trans fatty acids are mainly formed during:", o:["Boiling of milk","Partial hydrogenation of vegetable oils","Fermentation of curd","Germination of grains"], a:1, e:"Industrial trans fats are formed when liquid vegetable oils are partially hydrogenated to make solid fats such as vanaspati ghee and some margarines.", rq:"What is the effect of trans fat on blood cholesterol?", ra:"It raises LDL cholesterol and lowers HDL cholesterol", re:"Trans fat has a worse effect on blood lipids than saturated fat and increases the risk of coronary heart disease."},
+    {s:"Nutrition in Health & Illness", q:"Which statement about cholesterol is correct?", o:["It provides 9 kcal/g of energy","It is an essential nutrient that must be obtained only from diet","It is found only in animal foods and is also synthesized in the liver","It is present in both plant and animal foods equally"], a:2, e:"Cholesterol is a sterol found only in animal foods; the body, mainly the liver, also synthesizes it, and it does not provide energy.", rq:"Cholesterol is a precursor for the synthesis of which vitamin?", ra:"Vitamin D", re:"Cholesterol is a precursor for vitamin D, steroid hormones and bile acids."},
+    {s:"Nutrition in Health & Illness", q:"Which lipoprotein is commonly called 'good cholesterol' because it carries cholesterol away from tissues to the liver?", o:["Chylomicron","LDL","VLDL","HDL"], a:3, e:"High-density lipoprotein (HDL) removes excess cholesterol from peripheral tissues and transports it to the liver for excretion, protecting against heart disease.", rq:"Which lipoprotein is called 'bad cholesterol'?", ra:"LDL (low-density lipoprotein)", re:"High LDL cholesterol deposits cholesterol in arterial walls and increases the risk of atherosclerosis and coronary heart disease."},
+    {s:"Nutrition in Health & Illness", q:"Digestion of fat occurs mainly in the small intestine with the help of:", o:["Bile for emulsification and pancreatic lipase for digestion","Salivary amylase and pepsin","Hydrochloric acid only","Lactase and sucrase"], a:0, e:"Bile salts from the liver emulsify large fat globules into small droplets, increasing surface area for pancreatic lipase to digest fat into fatty acids and glycerol.", rq:"What is the end product of fat digestion?", ra:"Fatty acids and glycerol (and monoglycerides)", re:"Triglycerides are broken down mainly to fatty acids, glycerol and monoglycerides, which are absorbed in the small intestine."},
+    /* ---------- Fat-Soluble Vitamins A, D, E, K (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"Which of the following is the richest dietary source of preformed vitamin A (retinol)?", o:["Fish liver oil","Green leafy vegetables","Carrot","Papaya"], a:0, e:"Fish liver oils such as cod and halibut liver oil contain the highest concentration of preformed retinol. Plant foods provide the provitamin beta-carotene instead.", rq:"Which plant pigment is the precursor of vitamin A?", ra:"Beta-carotene", re:"Beta-carotene from yellow-orange and green leafy vegetables is converted to retinol in the intestinal mucosa."},
+    {s:"Nutrition in Health & Illness", q:"In Nepal's vitamin A supplementation programme, children aged 6 months to 5 years receive high-dose vitamin A capsules every:", o:["Month","2 months","6 months","Year"], a:2, e:"Nepal's national programme gives 200,000 IU vitamin A to children 6-59 months every 6 months (100,000 IU at 6-11 months), which reduced child mortality and prevents xerophthalmia.", rq:"The vitamin A dose given to a child of 8 months in this programme is:", ra:"100,000 IU", re:"Children 6-11 months receive half the standard dose (100,000 IU); those 12 months and above receive 200,000 IU."},
+    {s:"Nutrition in Health & Illness", q:"Bitot spots in vitamin A deficiency are best described as:", o:["Haemorrhages on the retina","Opaque plaques on the cornea","Triangular foamy patches on the bulbar conjunctiva","Ulcers on the cornea"], a:2, e:"Bitot spots are raised, triangular, foamy white patches of keratinised epithelium on the bulbar conjunctiva, usually on the temporal side. They are a sign of xerophthalmia.", rq:"What is the term for dryness of the conjunctiva in vitamin A deficiency?", ra:"Xerosis (conjunctival xerosis)", re:"Loss of goblet cells and keratinisation make the conjunctiva dry, wrinkled and non-wettable."},
+    {s:"Nutrition in Health & Illness", q:"Keratomalacia refers to:", o:["Softening and necrosis of the cornea leading to blindness","Dryness of the conjunctiva only","Cloudiness of the lens","Inflammation of the retina"], a:0, e:"Keratomalacia is the softening, necrosis and ulceration of the cornea in severe vitamin A deficiency and is a major cause of preventable childhood blindness. It is a medical emergency requiring immediate high-dose vitamin A.", rq:"What is the collective term for all eye signs of vitamin A deficiency?", ra:"Xerophthalmia", re:"Xerophthalmia covers the spectrum from night blindness and conjunctival xerosis to corneal ulceration and keratomalacia."},
+    {s:"Nutrition in Health & Illness", q:"Under the vitamin A prophylaxis programme, the dose given to a child aged 12 to 59 months is:", o:["50,000 IU orally once","100,000 IU orally every month","200,000 IU orally every 4 to 6 months","200,000 IU by intramuscular injection"], a:2, e:"Children 12-59 months receive 200,000 IU of vitamin A orally every 4-6 months, while infants 6-11 months receive 100,000 IU. The large dose is stored in the liver and released gradually.", rq:"What dose of vitamin A is given to an infant aged 6 to 11 months?", ra:"100,000 IU orally (single dose)", re:"The prophylactic dose is half the older-child dose because of the infant's smaller liver stores and body size."},
+    {s:"Nutrition in Health & Illness", q:"Most of the vitamin A in the body is stored in the:", o:["Kidney","Spleen","Liver","Adipose tissue only"], a:2, e:"About 90 percent of body vitamin A is stored in the liver as retinyl esters, which is why deficiency signs appear slowly and large periodic doses are effective. Liver is therefore also a rich dietary source.", rq:"Why are fat-soluble vitamins more likely to cause toxicity than water-soluble vitamins?", ra:"They are stored in the liver and fat and not readily excreted", re:"Storage and slow excretion allow vitamins A, D, E and K to accumulate to toxic levels."},
+    {s:"Nutrition in Health & Illness", q:"Excessive intake of vitamin A during early pregnancy is dangerous mainly because it:", o:["Causes maternal anaemia","Is teratogenic and can cause birth defects","Prevents calcium absorption","Causes bleeding in the newborn"], a:1, e:"High doses of preformed vitamin A (above about 10,000 IU per day) in early pregnancy are teratogenic, affecting the fetal nervous system, face and heart. Pregnant women should avoid high-dose supplements and excess liver.", rq:"Which fat-soluble vitamin is routinely given to the newborn at birth?", ra:"Vitamin K", re:"A single intramuscular dose of vitamin K prevents haemorrhagic disease of the newborn."},
+    {s:"Nutrition in Health & Illness", q:"A child with measles and eye signs of vitamin A deficiency should receive:", o:["Only dietary advice","Iron and folic acid","Vitamin D supplements","High-dose vitamin A on two consecutive days as per protocol"], a:3, e:"WHO recommends vitamin A treatment for measles and xerophthalmia: the age-appropriate dose (200,000 IU for children over 12 months) given on the day of diagnosis and repeated the next day, with a third dose later for eye disease. Vitamin A reduces measles mortality and severity.", rq:"Vitamin A deficiency increases susceptibility to infections mainly because it impairs:", ra:"Epithelial barrier integrity and immune function", re:"Vitamin A maintains mucosal epithelium and supports immune responses, so deficiency raises infection risk and severity."},
+    {s:"Nutrition in Health & Illness", q:"Vitamin D is synthesised in the skin from 7-dehydrocholesterol under the action of:", o:["Infrared rays","Visible light","Ultraviolet rays of sunlight","X-rays"], a:2, e:"Ultraviolet B rays of sunlight convert 7-dehydrocholesterol in the skin to cholecalciferol (vitamin D3). The active hormone calcitriol is then formed after hydroxylation in the liver and kidney.", rq:"What is the active hormonal form of vitamin D?", ra:"Calcitriol (1,25-dihydroxycholecalciferol)", re:"Calcitriol, formed by hydroxylation in liver then kidney, acts on gut, bone and kidney to regulate calcium."},
+    {s:"Nutrition in Health & Illness", q:"The principal function of vitamin D in the body is to:", o:["Promote intestinal absorption of calcium and phosphorus","Act as an antioxidant","Help in blood clotting","Form visual pigments"], a:0, e:"Calcitriol increases intestinal absorption of calcium and phosphorus and maintains blood calcium levels needed for normal bone mineralisation. Without it, only about 10-15 percent of dietary calcium is absorbed.", rq:"Deficiency of vitamin D in adults causes which condition?", ra:"Osteomalacia", re:"In adults the growth plates are closed, so defective mineralisation softens existing bone, causing osteomalacia."},
+    {s:"Nutrition in Health & Illness", q:"Rickets in children is characterised by all of the following EXCEPT:", o:["Bow legs and knock knees","Delayed dentition and fontanelle closure","Pigeon chest and rickety rosary","Hypercalcaemia with metastatic calcification"], a:3, e:"Rickets is defective mineralisation of growing bone due to vitamin D deficiency, causing bow legs, rickety rosary, pigeon chest and delayed fontanelle closure, with low or normal calcium. Hypercalcaemia with calcification of soft tissues is a feature of vitamin D toxicity, not deficiency.", rq:"What is the corresponding vitamin D deficiency disease in adults called?", ra:"Osteomalacia", re:"Osteomalacia means soft bones from failed mineralisation after growth is complete."},
+    {s:"Nutrition in Health & Illness", q:"A woman who remains indoors fully covered develops bone pain, muscle weakness and soft bones. The most likely diagnosis is:", o:["Osteoporosis only","Scurvy","Osteomalacia due to vitamin D deficiency","Beri-beri"], a:2, e:"Osteomalacia commonly affects women with little sunlight exposure and low dietary vitamin D, presenting with diffuse bone pain, tenderness and proximal muscle weakness. Treatment is vitamin D with calcium and increased sunlight exposure.", rq:"Which biochemical finding is typical in osteomalacia?", ra:"Raised serum alkaline phosphatase with low calcium and phosphorus", re:"Increased osteoblastic activity raises alkaline phosphatase while mineralisation fails from low calcium-phosphate product."},
+    {s:"Nutrition in Health & Illness", q:"The richest natural food source of vitamin D is:", o:["Egg white","Fatty fish and fish liver oils","Green vegetables","Citrus fruits"], a:1, e:"Fatty fish such as salmon, mackerel and sardine, and fish liver oils, are the richest natural sources of vitamin D; egg yolk and fortified milk contain smaller amounts. Most vitamin D normally comes from sunlight synthesis.", rq:"Vitamin D formed in the skin by sunlight is known as:", ra:"Cholecalciferol (vitamin D3)", re:"D3 comes from skin synthesis and animal foods, while D2 (ergocalciferol) comes from plant sources."},
+    {s:"Nutrition in Health & Illness", q:"Toxicity of vitamin D most commonly presents with:", o:["Bleeding tendency","Peripheral neuropathy","Night blindness","Hypercalcaemia with excessive thirst, polyuria and soft-tissue calcification"], a:3, e:"Excess vitamin D causes hypercalcaemia from increased calcium absorption and bone resorption, producing thirst, polyuria, anorexia, vomiting and calcification of kidneys and other soft tissues. Vitamin D is the most toxic of the fat-soluble vitamins in overdose.", rq:"Which fat-soluble vitamin toxicity is teratogenic in pregnancy?", ra:"Vitamin A", re:"Excess preformed vitamin A in early pregnancy can cause congenital malformations."},
+    {s:"Nutrition in Health & Illness", q:"The recommended dietary intake of vitamin D for a healthy adult is approximately:", o:["15 micrograms (600 IU) per day","2 micrograms (80 IU) per day","100 micrograms (4000 IU) daily as a minimum","150 micrograms (6000 IU) per day"], a:0, e:"The RDA for vitamin D for most adults is about 15 micrograms per day, equal to 600 IU (1 microgram equals 40 IU). Requirements rise to 20 micrograms (800 IU) in older adults.", rq:"How many IU are equal to 1 microgram of vitamin D?", ra:"40 IU", re:"This conversion is used to compare supplement labels stated in micrograms with doses stated in IU."},
+    {s:"Nutrition in Health & Illness", q:"The main physiological role of vitamin E is to act as a:", o:["Antioxidant protecting cell membranes from free-radical damage","Coenzyme in energy metabolism","Factor in collagen synthesis","Hormone regulating calcium"], a:0, e:"Vitamin E (tocopherol) is the major fat-soluble antioxidant; it protects polyunsaturated fatty acids in cell membranes and prevents oxidation of vitamin A and LDL cholesterol. Deficiency is rare and mainly seen with fat malabsorption.", rq:"Which vitamin protects vitamin A and carotene from oxidation?", ra:"Vitamin E", re:"By scavenging free radicals, vitamin E spares vitamin A and PUFA from oxidative destruction."},
+    {s:"Nutrition in Health & Illness", q:"The richest dietary sources of vitamin E are:", o:["Vegetable oils, nuts and seeds","Milk and curd","Lean meat and fish","Rice and wheat flour"], a:0, e:"Vegetable oils such as sunflower, safflower and wheat-germ oil, along with nuts, seeds and green leafy vegetables, are the richest sources of tocopherol. Animal foods contain comparatively little vitamin E.", rq:"What is the chemical name of vitamin E?", ra:"Tocopherol", re:"Alpha-tocopherol is the most biologically active form of vitamin E."},
+    {s:"Nutrition in Health & Illness", q:"Vitamin E deficiency in premature infants may cause:", o:["Haemolytic anaemia","Haemorrhagic disease","Rickets","Scurvy"], a:0, e:"In preterm infants, vitamin E deficiency increases red cell membrane fragility to oxidants and can cause haemolytic anaemia. In adults, prolonged deficiency may cause loss of reflexes, ataxia and impaired proprioception.", rq:"Which vitamin deficiency causes haemorrhagic disease of the newborn?", ra:"Vitamin K deficiency", re:"The newborn gut is sterile and breast milk is low in vitamin K, so clotting factor synthesis is inadequate without prophylaxis."},
+    {s:"Nutrition in Health & Illness", q:"A patient on long-term fat malabsorption therapy develops a prolonged prothrombin time. The vitamin most likely deficient is:", o:["Vitamin A","Vitamin D","Vitamin K","Vitamin C"], a:2, e:"All fat-soluble vitamins suffer in malabsorption, but a prolonged prothrombin time specifically points to vitamin K deficiency because vitamin K is required to activate clotting factors II, VII, IX and X. Vitamin C is water-soluble and unrelated to clotting factor activation.", rq:"Which clotting factor is also known as prothrombin?", ra:"Factor II", re:"Prothrombin (factor II) is converted to thrombin during clotting and its synthesis requires vitamin K."},
+    {s:"Nutrition in Health & Illness", q:"Vitamin K is essential for the hepatic synthesis of:", o:["Albumin","Insulin","Haemoglobin","Prothrombin and clotting factors II, VII, IX and X"], a:3, e:"Vitamin K is required for the carboxylation and activation of clotting factors II (prothrombin), VII, IX and X in the liver. Its deficiency prolongs prothrombin time and causes bleeding.", rq:"Which laboratory test is prolonged first in vitamin K deficiency?", ra:"Prothrombin time (PT)", re:"Factor VII has the shortest half-life, so PT prolongs early in vitamin K deficiency."},
+    {s:"Nutrition in Health & Illness", q:"To prevent haemorrhagic disease of the newborn, the recommended practice at birth is:", o:["Oral vitamin K daily for one month to the mother","A single intramuscular injection of 1 mg vitamin K to the newborn","Transfusion of fresh blood to the newborn","Vitamin K added to the first breastfeed only"], a:1, e:"A single intramuscular dose of 1 mg of vitamin K (phytomenadione) is given to the newborn soon after birth to prevent vitamin K deficiency bleeding. The newborn gut is sterile, placental transfer is poor and breast milk is low in vitamin K.", rq:"Why are newborns at risk of vitamin K deficiency bleeding?", ra:"Sterile gut, poor placental transfer and low vitamin K in breast milk", re:"Without gut bacteria to synthesise vitamin K and with low stores, the newborn cannot activate clotting factors adequately."},
+    {s:"Nutrition in Health & Illness", q:"A significant amount of vitamin K in adults is obtained from:", o:["Synthesis by intestinal bacteria","Synthesis in the skin by sunlight","Storage in the bone marrow","Conversion from beta-carotene"], a:0, e:"Intestinal bacteria synthesise vitamin K2 (menaquinones), which contributes substantially to adult requirements along with dietary vitamin K1 from green leafy vegetables. Prolonged antibiotics can reduce this source and increase bleeding risk.", rq:"Which foods are rich in vitamin K1 (phylloquinone)?", ra:"Green leafy vegetables such as spinach and cabbage", re:"Phylloquinone from green leaves is the main dietary form of vitamin K."},
+    {s:"Nutrition in Health & Illness", q:"Vitamin K is used as an antidote in poisoning or overdosage of:", o:["Heparin","Aspirin","Warfarin (coumarin anticoagulants)","Streptokinase"], a:2, e:"Vitamin K reverses the effect of warfarin and other coumarin anticoagulants, which act by blocking vitamin K recycling needed for clotting factor activation. Protamine sulphate, not vitamin K, is the antidote for heparin.", rq:"Patients on warfarin are counselled about vitamin K because it:", ra:"Reduces the anticoagulant effect of warfarin", re:"A sudden increase in vitamin K intake restores clotting factor synthesis and lowers the INR."},
+    {s:"Nutrition in Health & Illness", q:"Late haemorrhagic disease of the newborn typically occurs in exclusively breastfed infants at:", o:["The first 24 hours of life","2 to 12 weeks of age","6 to 12 months of age","After 2 years of age"], a:1, e:"Late vitamin K deficiency bleeding occurs between 2 and 12 weeks, mainly in exclusively breastfed infants who did not receive vitamin K at birth, and often presents with intracranial haemorrhage. Early disease occurs within 24 hours and classical disease in the first week.", rq:"What single preventive measure at birth prevents most cases of this condition?", ra:"Intramuscular vitamin K 1 mg given at birth", re:"One IM dose provides enough vitamin K until the gut is colonised and complementary feeding begins."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following statements about fat-soluble vitamins is correct?", o:["They are absorbed along with dietary fat and stored in the liver","They must be consumed daily because they are not stored","They are excreted rapidly in urine when taken in excess","Bile is not required for their absorption"], a:0, e:"Vitamins A, D, E and K are absorbed with dietary fat, require bile salts, are transported in chylomicrons and are stored in the liver and adipose tissue. This storage makes daily intake less critical but increases toxicity risk.", rq:"Which condition most commonly causes deficiency of all fat-soluble vitamins together?", ra:"Fat malabsorption (e.g. obstructive jaundice, cystic fibrosis, coeliac disease)", re:"Without fat digestion and bile, vitamins A, D, E and K cannot be absorbed even if intake is adequate."},
+    /* ---------- Water-Soluble Vitamins B & C (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"A patient eating mainly polished white rice presents with bilateral leg weakness, calf tenderness and loss of ankle jerks. Which deficiency is most likely?", o:["Dry beriberi due to thiamine deficiency","Wet beriberi due to niacin deficiency","Pellagra due to thiamine deficiency","Scurvy due to vitamin C deficiency"], a:0, e:"Polishing removes the thiamine-rich husk of rice. Dry beriberi is the peripheral neuropathy form of thiamine (vitamin B1) deficiency, with wasting, weakness and loss of reflexes.", rq:"What is the main feature of wet beriberi?", ra:"Oedema with high-output cardiac failure", re:"Wet beriberi affects the cardiovascular system, causing fluid retention, tachycardia and heart failure."},
+    {s:"Nutrition in Health & Illness", q:"Wet beriberi is primarily characterised by which clinical feature?", o:["Dermatitis of sun-exposed skin","Perifollicular haemorrhages","Oedema with high-output cardiac failure","Cheilosis and magenta tongue"], a:2, e:"Wet beriberi, from thiamine deficiency, causes vasodilation, sodium and water retention, oedema and high-output cardiac failure. It can progress rapidly to Shoshin beriberi if untreated.", rq:"Which vitamin deficiency causes beriberi?", ra:"Vitamin B1 (thiamine)", re:"Both dry (neurological) and wet (cardiac) beriberi result from thiamine deficiency."},
+    {s:"Nutrition in Health & Illness", q:"An alcoholic patient presents with confusion, ataxic gait and abnormal eye movements (ophthalmoplegia). This triad is known as:", o:["Korsakoff psychosis alone","Subacute combined degeneration","Pellagra","Wernicke encephalopathy"], a:3, e:"Wernicke encephalopathy is an acute thiamine deficiency emergency seen in alcoholism, with confusion, ataxia and ophthalmoplegia. Untreated, it may progress to the irreversible Korsakoff psychosis with confabulation.", rq:"Why should thiamine be given before intravenous glucose in a malnourished alcoholic?", ra:"Glucose load can precipitate or worsen Wernicke encephalopathy", re:"Glucose metabolism consumes thiamine, so giving glucose first can exhaust the last thiamine stores in a deficient patient."},
+    {s:"Nutrition in Health & Illness", q:"Cracks at the corners of the mouth, a magenta-red tongue and photophobia with burning and itching of the eyes most suggest deficiency of:", o:["Thiamine","Niacin","Riboflavin","Vitamin C"], a:2, e:"Ariboflavinosis (vitamin B2 deficiency) causes angular stomatitis, cheilosis, glossitis with a magenta tongue, seborrhoeic dermatitis and photophobia. Riboflavin is needed to form the coenzymes FMN and FAD.", rq:"Which coenzymes are derived from riboflavin?", ra:"FMN and FAD", re:"Riboflavin is the precursor of flavin mononucleotide and flavin adenine dinucleotide, used in oxidation-reduction reactions."},
+    {s:"Nutrition in Health & Illness", q:"Pellagra is classically described by the 3 Ds, which are:", o:["Dermatitis, diarrhoea and dementia","Diarrhoea, dysphagia and dyspnoea","Depression, deafness and dermatitis","Dyspepsia, dizziness and dryness"], a:0, e:"Pellagra results from niacin (vitamin B3) deficiency and shows photosensitive dermatitis, diarrhoea and dementia; a fourth D, death, may follow if untreated. It occurs with maize-based diets low in tryptophan.", rq:"What is the characteristic rash distribution in pellagra?", ra:"Symmetrical dermatitis on sun-exposed areas, including Casal necklace around the neck", re:"Niacin deficiency dermatitis is photosensitive and appears on the face, neck, hands and other exposed skin."},
+    {s:"Nutrition in Health & Illness", q:"Niacin can be partly synthesised in the body from which amino acid?", o:["Methionine","Phenylalanine","Lysine","Tryptophan"], a:3, e:"About 60 mg of dietary tryptophan yields 1 mg of niacin equivalent. This conversion explains why milk and eggs, though low in niacin, protect against pellagra.", rq:"How many milligrams of tryptophan equal 1 mg niacin equivalent?", ra:"60 mg tryptophan", re:"The standard conversion ratio used in nutrition is 60:1."},
+    {s:"Nutrition in Health & Illness", q:"A patient on isoniazid (INH) for tuberculosis develops peripheral neuritis. Which vitamin should be given prophylactically with INH?", o:["Pyridoxine (vitamin B6)","Vitamin C","Vitamin B12","Folic acid"], a:0, e:"INH inactivates pyridoxine, so vitamin B6 (commonly 10 mg daily) is co-prescribed to prevent peripheral neuritis. B6 deficiency can also cause sideroblastic anaemia, cheilosis and, in infants, convulsions.", rq:"Which form of anaemia is associated with vitamin B6 deficiency?", ra:"Sideroblastic anaemia", re:"Pyridoxine is required for haem synthesis, so its deficiency impairs haemoglobin formation in a sideroblastic pattern."},
+    {s:"Nutrition in Health & Illness", q:"Pernicious anaemia is caused by failure to absorb vitamin B12 because of lack of:", o:["Hydrochloric acid alone","Bile salts from the liver","Transcobalamin in plasma","Intrinsic factor from gastric parietal cells"], a:3, e:"In pernicious anaemia, autoimmune destruction of gastric parietal cells reduces intrinsic factor (Castle factor), which is essential for B12 absorption in the terminal ileum. Treatment is parenteral or high-dose oral B12.", rq:"Where is vitamin B12 absorbed in the gut?", ra:"Terminal ileum", re:"The B12-intrinsic factor complex is absorbed specifically in the terminal ileum."},
+    {s:"Nutrition in Health & Illness", q:"Which statement about dietary sources of vitamin B12 is correct?", o:["It is abundant in green leafy vegetables","It is mainly obtained from citrus fruits","It is found only in animal foods such as meat, milk, eggs and fish","Cereals are its richest source"], a:2, e:"Vitamin B12 is synthesised by microorganisms and found naturally only in animal products, so strict vegans are at risk and need fortified foods or supplements. Liver is the richest source and the main storage site.", rq:"Where is most vitamin B12 stored in the body?", ra:"Liver", re:"Hepatic stores of 2-5 mg can meet needs for several years, delaying deficiency after absorption fails."},
+    {s:"Nutrition in Health & Illness", q:"A patient with megaloblastic anaemia has numbness and tingling of the feet, loss of vibration sense and an unsteady gait. This neurological picture points to deficiency of:", o:["Folic acid only","Vitamin B12","Vitamin C","Riboflavin"], a:1, e:"Only vitamin B12 deficiency causes neurological damage, through subacute combined degeneration of the posterior and lateral columns of the spinal cord. Folate deficiency causes an identical blood picture but no spinal cord degeneration.", rq:"What is the spinal cord lesion of B12 deficiency called?", ra:"Subacute combined degeneration", re:"Demyelination of the dorsal and lateral columns produces loss of vibration and position sense, ataxia and spasticity."},
+    {s:"Nutrition in Health & Illness", q:"In megaloblastic anaemia, the most characteristic finding in the peripheral blood film is:", o:["Microcytic hypochromic red cells","Spherocytes with reticulocytosis","Target cells with basophilic stippling","Hypersegmented neutrophils with macro-ovalocytes"], a:3, e:"Impaired DNA synthesis from B12 or folate deficiency produces large macro-ovalocytes and hypersegmented neutrophils (more than 5 lobes), with an MCV usually above 100 fL. Cell division lags behind cytoplasmic maturation.", rq:"What MCV value indicates macrocytosis?", ra:"MCV above 100 fL", re:"A raised mean corpuscular volume with megaloblasts in the marrow defines megaloblastic anaemia."},
+    {s:"Nutrition in Health & Illness", q:"A key difference between folate and vitamin B12 deficiency is that folate deficiency:", o:["Causes subacute combined degeneration of the cord","Never causes megaloblastic anaemia","Develops within a few months because body stores are small","Occurs only after gastrectomy"], a:2, e:"Folate stores last only about 3-4 months, so deficiency develops quickly with poor intake, pregnancy or malabsorption. B12 stores in the liver last several years, so B12 deficiency develops slowly.", rq:"How long do hepatic vitamin B12 stores usually last?", ra:"About 3-5 years", re:"Large liver stores explain the delayed onset of B12 deficiency after gastrectomy or pernicious anaemia begins."},
+    {s:"Nutrition in Health & Illness", q:"Why must vitamin B12 status be checked before treating megaloblastic anaemia with folic acid alone?", o:["Folic acid may correct the anaemia while B12 neurological damage progresses","Folic acid blocks B12 absorption in the ileum","Folic acid destroys intrinsic factor","Folic acid causes haemolysis in B12 deficiency"], a:0, e:"Giving folate alone can improve the blood picture and mask B12 deficiency while spinal cord degeneration continues irreversibly. B12 deficiency must therefore be excluded or treated first.", rq:"Which deficiency must be ruled out before high-dose folate therapy?", ra:"Vitamin B12 deficiency", re:"Untreated B12 deficiency risks permanent neurological injury even if the anaemia resolves."},
+    {s:"Nutrition in Health & Illness", q:"The recommended periconceptional folic acid dose for a woman planning pregnancy to prevent neural tube defects is:", o:["100 mcg daily","400 mcg daily","5 mg daily for all women","400 mg daily"], a:1, e:"Women of reproductive age should take 400 mcg (0.4 mg) folic acid daily starting at least one month before conception and continuing through the first 12 weeks of pregnancy. Higher doses are reserved for high-risk women.", rq:"When does the neural tube normally close in the embryo?", ra:"By about day 28 after conception (end of the 4th week)", re:"Closure occurs before many women know they are pregnant, which is why supplementation must start before conception."},
+    {s:"Nutrition in Health & Illness", q:"Folic acid supplementation is started before conception mainly because neural tube defects arise from failure of neural tube closure during:", o:["The third trimester","The second trimester","The period just before delivery","The first 4 weeks of embryonic development"], a:3, e:"The neural tube closes by around day 28 after conception, often before pregnancy is recognised. Periconceptional folate prevents defects such as spina bifida and anencephaly.", rq:"Name two neural tube defects prevented by folic acid.", ra:"Spina bifida and anencephaly", re:"Both result from failure of neural tube closure in the first month of development."},
+    {s:"Nutrition in Health & Illness", q:"A woman who has previously delivered a baby with a neural tube defect should receive which folic acid regimen in her next pregnancy?", o:["No supplement is needed","400 mcg daily only after delivery","A high dose of 4-5 mg daily periconceptionally as prescribed","Vitamin B12 instead of folate"], a:2, e:"Women with a previous NTD-affected pregnancy, on antiepileptic drugs, or with diabetes are high risk and are prescribed 4-5 mg folic acid daily from before conception through the first 12 weeks. The exact dose follows national protocol and medical advice.", rq:"Which commonly used drug increases folate requirement and NTD risk?", ra:"Antiepileptic drugs such as valproate and phenytoin (and antifolates like methotrexate)", re:"These drugs interfere with folate metabolism, raising the risk of deficiency and neural tube defects."},
+    {s:"Nutrition in Health & Illness", q:"A sailor on a long voyage without fresh food develops swollen bleeding gums, loosening of teeth and poor wound healing. The diagnosis is:", o:["Scurvy","Beriberi","Pellagra","Ariboflavinosis"], a:0, e:"Scurvy is caused by vitamin C (ascorbic acid) deficiency, which impairs collagen formation, leading to bleeding spongy gums, perifollicular haemorrhages, delayed wound healing and anaemia. It is prevented by fresh fruits and vegetables.", rq:"Which biochemical role of vitamin C explains the wound healing defect in scurvy?", ra:"It is required for hydroxylation of proline and lysine in collagen synthesis", re:"Without ascorbic acid, collagen is unstable, weakening blood vessels, gums and healing tissue."},
+    {s:"Nutrition in Health & Illness", q:"Vitamin C improves the absorption of which mineral from plant foods, and how?", o:["Calcium, by forming calcium ascorbate","Iodine, by aiding thyroid uptake","Zinc, by increasing gastric acid","Iron, by reducing ferric iron to the absorbable ferrous form"], a:3, e:"Ascorbic acid reduces ferric (Fe3+) iron to ferrous (Fe2+) iron and keeps it soluble, greatly enhancing non-haem iron absorption from cereals and vegetables. Taking citrus or amla with meals helps prevent iron deficiency anaemia.", rq:"Which type of dietary iron is enhanced by vitamin C?", ra:"Non-haem iron from plant foods", re:"Haem iron from animal foods is already well absorbed; vitamin C mainly boosts plant-source iron uptake."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is among the richest natural sources of vitamin C?", o:["Polished rice","Refined sugar","Amla (Indian gooseberry) and guava","Egg yolk"], a:2, e:"Amla is one of the richest known sources of vitamin C, and guava, citrus fruits, tomato and capsicum are also excellent sources. Vitamin C is absent from cereals, fats and refined sugar.", rq:"Why are germinated (sprouted) cereals and pulses a useful source of vitamin C?", ra:"Germination synthesises vitamin C in the sprouting grain", re:"Dry cereals contain almost no vitamin C, but sprouting generates ascorbic acid and improves nutrient availability."},
+    {s:"Nutrition in Health & Illness", q:"Water-soluble vitamins are lost during cooking mainly because they:", o:["Are destroyed only by frying in oil","Leach into cooking water and are sensitive to heat and oxidation","Evaporate completely at room temperature","Bind irreversibly to protein"], a:1, e:"B-complex vitamins and vitamin C dissolve in cooking water and are degraded by heat, air and alkaline media. Using minimal water, short cooking times and consuming the cooking liquid (as in soups and dals) reduces losses.", rq:"Which cooking practice best preserves vitamin C in vegetables?", ra:"Steaming or cooking briefly in minimal water, starting with hot water", re:"Shorter exposure to water, heat and air limits both leaching and oxidative destruction of ascorbic acid."},
+    {s:"Nutrition in Health & Illness", q:"Adding baking soda (sodium bicarbonate) while cooking green vegetables is nutritionally harmful because it:", o:["Creates an alkaline medium that destroys vitamin C and thiamine","Destroys vitamin A completely","Removes all the protein from vegetables","Converts folate into vitamin B12"], a:0, e:"Although soda keeps vegetables bright green, the alkaline medium accelerates destruction of vitamin C and thiamine. Vegetables should be cooked without soda in a covered pan for a short time.", rq:"Which vitamin is most rapidly destroyed by heat, air and alkalis?", ra:"Vitamin C (ascorbic acid)", re:"Ascorbic acid is the most labile vitamin and serves as a marker of cooking losses."},
+    {s:"Nutrition in Health & Illness", q:"Milk stored in a clear glass bottle in sunlight loses a significant amount of which vitamin?", o:["Vitamin B12","Folic acid","Thiamine","Riboflavin"], a:3, e:"Riboflavin is highly sensitive to light, so milk exposed to sunlight in transparent bottles can lose much of its riboflavin. Milk should be stored in opaque containers away from light.", rq:"Which vitamin is most sensitive to light?", ra:"Riboflavin (vitamin B2)", re:"Photodegradation of riboflavin is why light protection matters for milk and other dairy foods."},
+    {s:"Nutrition in Health & Illness", q:"A pregnant woman with poor diet presents with pallor, glossitis and a blood film showing macrocytes and hypersegmented neutrophils, but no neurological signs. The most likely deficiency is:", o:["Folic acid","Vitamin B12","Vitamin C","Thiamine"], a:0, e:"Pregnancy greatly increases folate demand, and folate deficiency is a common cause of megaloblastic anaemia in pregnancy, typically without neurological signs. Neurological features would instead suggest B12 deficiency.", rq:"Why does pregnancy increase folate requirement?", ra:"Rapid cell division in the growing fetus, placenta and expanding maternal red cell mass", re:"Folate is essential for DNA synthesis, so demand rises sharply during pregnancy."},
+    {s:"Nutrition in Health & Illness", q:"Which drug is a folate antagonist that can cause megaloblastic anaemia?", o:["Penicillin","Paracetamol","Methotrexate","Metformin"], a:2, e:"Methotrexate inhibits dihydrofolate reductase, blocking folate metabolism and causing megaloblastic anaemia and mucositis; folinic acid (leucovorin) is used as rescue therapy. Other antifolates include trimethoprim and some antiepileptics.", rq:"What is used to rescue normal cells from methotrexate toxicity?", ra:"Folinic acid (leucovorin)", re:"Folinic acid bypasses the blocked enzyme and restores folate-dependent DNA synthesis in normal tissues."},
+    {s:"Nutrition in Health & Illness", q:"Which statement correctly describes water-soluble vitamins as a group?", o:["They are stored in large amounts in body fat","Excess amounts are mostly excreted in urine, so regular dietary intake is needed","They never cause deficiency because the body makes them","Vitamin C and B-complex are absorbed only with dietary fat"], a:1, e:"Water-soluble vitamins (B-complex and C) are not stored extensively, except B12 in the liver, and excess is excreted in urine, so deficiency develops if intake stops. Fat-soluble vitamins A, D, E and K, by contrast, are stored and can accumulate to toxic levels.", rq:"Which water-soluble vitamin is the exception, being stored for years?", ra:"Vitamin B12", re:"Large hepatic B12 stores delay deficiency for several years after intake or absorption fails."},
+    /* ---------- Minerals (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"Haem iron, which is absorbed much more efficiently than non-haem iron, is found mainly in which foods?", o:["Green leafy vegetables and cereals","Pulses and legumes","Milk and milk products","Meat, fish and poultry"], a:3, e:"Haem iron from animal flesh foods is absorbed at about 15-35%, while non-haem iron from plant foods is absorbed at only about 2-20%.", rq:"What is the approximate absorption rate of non-haem iron?", ra:"About 2-20%", re:"Non-haem iron absorption is low and strongly influenced by enhancers and inhibitors in the meal."},
+    {s:"Nutrition in Health & Illness", q:"A vegetarian client wants to improve iron absorption from a meal of lentils and rice. Which advice is most appropriate?", o:["Drink a cup of tea with the meal","Add milk to the meal","Include a vitamin C-rich food such as lemon or amla with the meal","Avoid all fruits with meals"], a:2, e:"Vitamin C reduces ferric iron to the more absorbable ferrous form and forms a soluble complex, greatly enhancing non-haem iron absorption.", rq:"Which vitamin enhances non-haem iron absorption?", ra:"Vitamin C (ascorbic acid)", re:"Ascorbic acid keeps iron in the ferrous state, which is absorbed better in the duodenum."},
+    {s:"Nutrition in Health & Illness", q:"Tea taken with meals inhibits iron absorption mainly because it contains:", o:["Tannins","Oxalates only","Vitamin C","Haem compounds"], a:0, e:"Tannins and other polyphenols in tea (and coffee) bind non-haem iron in the gut, forming insoluble complexes that cannot be absorbed.", rq:"When should a patient on iron tablets avoid tea?", ra:"With meals and around the time of the iron dose", re:"Separating tea from meals and iron doses by 1-2 hours reduces tannin binding of iron."},
+    {s:"Nutrition in Health & Illness", q:"Which clinical feature is characteristic of iron-deficiency anaemia?", o:["Koilonychia (spoon-shaped nails)","Bitot spots","Spongy bleeding gums","Bow legs"], a:0, e:"Koilonychia, along with pallor, angular cheilosis, glossitis and pica, is a classic sign of chronic iron deficiency.", rq:"What is pica in iron deficiency?", ra:"Craving and eating non-food substances such as clay or raw rice", re:"Pica is a well-recognised behavioural sign of iron deficiency, especially in pregnancy and childhood."},
+    {s:"Nutrition in Health & Illness", q:"According to WHO criteria, a pregnant woman is diagnosed as anaemic when her haemoglobin is below:", o:["13 g/dL","12 g/dL","10 g/dL","11 g/dL"], a:3, e:"WHO defines anaemia in pregnancy as Hb below 11 g/dL; for non-pregnant women the cut-off is below 12 g/dL and for adult men below 13 g/dL.", rq:"What is the Hb cut-off for anaemia in a non-pregnant woman?", ra:"Below 12 g/dL", re:"WHO uses sex- and pregnancy-specific haemoglobin cut-offs to define anaemia."},
+    {s:"Nutrition in Health & Illness", q:"Which is the most effective community-level measure to prevent iron-deficiency anaemia in pregnant women?", o:["Giving vitamin A capsules","Iron and folic acid supplementation with deworming and dietary counselling","Giving calcium tablets alone","Restricting tea only after delivery"], a:1, e:"Antenatal iron-folic acid supplementation, treatment of hookworm infestation, malaria control and dietary improvement together prevent most pregnancy-related iron deficiency.", rq:"Why is folic acid given with iron in pregnancy?", ra:"To prevent neural tube defects and megaloblastic anaemia", re:"Folate demand rises in pregnancy for fetal growth and red cell production."},
+    {s:"Nutrition in Health & Illness", q:"The recommended dietary intake of calcium for a normal adult is approximately:", o:["400 mg/day","600 mg/day","1000 mg/day","2500 mg/day"], a:2, e:"Adults require about 1000 mg of calcium per day, with higher needs in adolescence, pregnancy, lactation and older age.", rq:"Which group needs extra calcium for peak bone mass?", ra:"Adolescents", re:"Adolescence is the critical period for building peak bone mass, so calcium needs are high."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is the richest dietary source of calcium?", o:["Banana","White rice","Potato","Milk and milk products such as curd and cheese"], a:3, e:"Milk and milk products are the richest and most bioavailable sources of calcium; ragi, sesame seeds and green leafy vegetables also contribute.", rq:"Which cereal is a good plant source of calcium?", ra:"Ragi (finger millet)", re:"Ragi contains considerably more calcium than rice or wheat."},
+    {s:"Nutrition in Health & Illness", q:"Besides building bones and teeth, calcium is essential for:", o:["Oxygen transport in blood","Vision in dim light","Formation of thyroxine","Blood clotting, nerve transmission and muscle contraction"], a:3, e:"Ionised calcium is required as a clotting factor, for release of neurotransmitters and for contraction of cardiac and skeletal muscle.", rq:"Tetany in hypocalcaemia is due to failure of which function?", ra:"Normal neuromuscular function", re:"Low ionised calcium increases neuromuscular excitability, producing carpopedal spasm and tetany."},
+    {s:"Nutrition in Health & Illness", q:"A toddler presents with bow legs, delayed dentition and widened wrists. The most likely nutritional disorder is:", o:["Scurvy","Rickets","Marasmus","Goitre"], a:1, e:"Rickets is defective mineralisation of growing bone due to vitamin D and/or calcium deficiency, causing bow legs, rachitic rosary and delayed dentition in children.", rq:"Rickets in children corresponds to which disease in adults?", ra:"Osteomalacia", re:"Both result from defective bone mineralisation; rickets affects growing bones and osteomalacia affects adult bone."},
+    {s:"Nutrition in Health & Illness", q:"Osteoporosis in postmenopausal women is mainly related to:", o:["Excess vitamin D intake","High fluoride intake","Low peak bone mass, calcium deficiency and oestrogen withdrawal","Excess sodium intake alone"], a:2, e:"After menopause, oestrogen deficiency accelerates bone resorption; inadequate calcium and vitamin D and low physical activity further increase fracture risk.", rq:"Which fracture is most typical of osteoporosis?", ra:"Vertebral compression and hip (femoral neck) fracture", re:"Fragility fractures of the spine, hip and wrist are the hallmark complications of osteoporosis."},
+    {s:"Nutrition in Health & Illness", q:"Endemic goitre is caused by deficiency of which mineral?", o:["Iron","Iodine","Zinc","Fluoride"], a:1, e:"Iodine is required for synthesis of thyroxine (T4) and tri-iodothyronine (T3); deficiency causes compensatory enlargement of the thyroid gland, called goitre.", rq:"Which hormones require iodine for their synthesis?", ra:"Thyroxine (T4) and tri-iodothyronine (T3)", re:"Iodine atoms form an essential part of the thyroid hormone molecules."},
+    {s:"Nutrition in Health & Illness", q:"Severe iodine deficiency during fetal life and early infancy causes cretinism, which is characterised by:", o:["Reversible mild tiredness only","Irreversible mental retardation, stunted growth and deaf-mutism","Excessive height and weight gain","Precocious puberty"], a:1, e:"Cretinism results from untreated congenital hypothyroidism due to iodine deficiency and causes permanent intellectual disability, short stature and speech and hearing defects.", rq:"Why must iodine deficiency be prevented before and during early pregnancy?", ra:"Because fetal brain damage from deficiency is irreversible", re:"The fetal brain depends on maternal thyroxine in early pregnancy, before its own thyroid functions."},
+    {s:"Nutrition in Health & Illness", q:"The universal strategy recommended to prevent iodine deficiency disorders is:", o:["Giving iodine injections yearly","Fortifying drinking water with iodine","Use of iodised salt for all household cooking","Avoiding seafood"], a:2, e:"Universal salt iodisation is the cheapest and most effective method; salt at consumer level should contain at least 15 ppm iodine.", rq:"Iodised salt should be added at which stage of cooking to reduce iodine loss?", ra:"Towards the end of cooking, with the vessel covered", re:"Iodine is volatile and is lost on prolonged heating and open storage."},
+    {s:"Nutrition in Health & Illness", q:"A child with acute diarrhoea is given oral rehydration solution. Adding which mineral as a supplement for 10-14 days reduces the duration and severity of diarrhoea?", o:["Zinc","Fluoride","Phosphorus","Magnesium"], a:0, e:"WHO recommends zinc supplementation (10-20 mg/day for 10-14 days) with ORS for childhood diarrhoea; zinc also supports growth, immunity and wound healing.", rq:"Deficiency of zinc in children mainly causes what?", ra:"Growth retardation and impaired immunity", re:"Zinc is essential for cell division, protein synthesis and immune function."},
+    {s:"Nutrition in Health & Illness", q:"Phosphorus is important in the body mainly because it:", o:["Carries oxygen in haemoglobin","Is the main extracellular cation","Forms part of bones, ATP and cell membranes","Produces thyroid hormone"], a:2, e:"Phosphorus is the second most abundant mineral in the body; about 85% is in bones and teeth, and the rest forms ATP, nucleic acids and phospholipid membranes.", rq:"Which two minerals together form hydroxyapatite in bone?", ra:"Calcium and phosphorus", re:"Hydroxyapatite crystals of calcium phosphate give bone its hardness."},
+    {s:"Nutrition in Health & Illness", q:"Sodium is the principal cation of which body fluid compartment?", o:["Intracellular fluid","Synovial fluid","Cerebrospinal fluid only","Extracellular fluid"], a:3, e:"Sodium is the main extracellular cation and maintains extracellular fluid volume, osmotic pressure and acid-base balance; potassium is the main intracellular cation.", rq:"Excess dietary sodium is a major risk factor for which condition?", ra:"Hypertension", re:"High salt intake raises blood pressure and increases cardiovascular and stroke risk."},
+    {s:"Nutrition in Health & Illness", q:"Which set of features best suggests hypokalaemia?", o:["Muscle weakness, ileus and flattened T waves on ECG","Peaked T waves and cardiac arrest in diastole","Tetany and positive Chvostek sign","Oedema and raised blood pressure"], a:0, e:"Low serum potassium (below 3.5 mEq/L) causes muscle weakness, paralytic ileus, arrhythmias and ECG changes such as flattened T waves and prominent U waves.", rq:"What is the normal serum potassium range?", ra:"3.5-5.0 mEq/L", re:"Potassium must be kept within this narrow range for normal cardiac and muscle function."},
+    {s:"Nutrition in Health & Illness", q:"The most dangerous effect of hyperkalaemia is on the:", o:["Liver","Skin","Heart, causing arrhythmia and cardiac arrest","Bones"], a:2, e:"High serum potassium (above 5.0 mEq/L) alters cardiac conduction, producing peaked T waves, widened QRS complexes and potentially fatal ventricular arrhythmia.", rq:"Which ECG change is earliest in hyperkalaemia?", ra:"Tall, peaked T waves", re:"Peaked T waves appear before QRS widening as potassium rises."},
+    {s:"Nutrition in Health & Illness", q:"Magnesium deficiency in a patient with prolonged vomiting and alcohol use is most likely to present with:", o:["Night blindness","Goitre and weight gain","Mottling of teeth","Neuromuscular irritability, tremors and convulsions"], a:3, e:"Magnesium is a cofactor for over 300 enzyme systems; deficiency causes tremor, tetany-like signs, arrhythmias and convulsions, and often coexists with hypokalaemia and hypocalcaemia.", rq:"Magnesium sulphate is the drug of choice for which obstetric emergency?", ra:"Prevention and treatment of convulsions in eclampsia", re:"Magnesium sulphate is a central nervous system depressant and anticonvulsant used in eclampsia."},
+    {s:"Nutrition in Health & Illness", q:"Fluoride protects against dental caries when drinking water contains approximately:", o:["0.1 ppm","1 ppm","3 ppm","5 ppm"], a:1, e:"About 1 ppm fluoride in drinking water strengthens enamel and reduces dental caries without causing fluorosis in most people.", rq:"Fluoride makes enamel resistant to caries by forming what?", ra:"Fluorapatite", re:"Fluorapatite is harder and more acid-resistant than hydroxyapatite in enamel."},
+    {s:"Nutrition in Health & Illness", q:"Mottling of dental enamel and, in severe cases, stiffness and pain in the spine and joints indicate:", o:["Fluorosis from excess fluoride intake","Iodine deficiency","Calcium excess from milk","Zinc deficiency"], a:0, e:"Chronic intake of water containing more than about 1.5 ppm fluoride causes dental fluorosis (mottled enamel) and, at higher levels, skeletal fluorosis.", rq:"Above what level of fluoride in water does fluorosis risk increase?", ra:"Above about 1.5 ppm", re:"The WHO guideline value for fluoride in drinking water is 1.5 mg/L (ppm)."},
+    {s:"Nutrition in Health & Illness", q:"Most dietary iron is absorbed from which part of the gastrointestinal tract?", o:["Stomach","Ileum","Duodenum and upper jejunum","Colon"], a:2, e:"Iron is absorbed mainly in the duodenum and proximal jejunum, where gastric acid and vitamin C help keep it in the soluble ferrous form.", rq:"In what form is iron stored in the body?", ra:"Ferritin (and haemosiderin)", re:"Ferritin in the liver, spleen and bone marrow is the main storage form of iron."},
+    {s:"Nutrition in Health & Illness", q:"A patient on a low-salt diet for hypertension should be counselled that the WHO recommended maximum salt intake for an adult is:", o:["Less than 5 g per day","10 g per day","15 g per day","No limit if potassium intake is high"], a:0, e:"WHO recommends less than 5 g of salt (about 2 g sodium) per day for adults to reduce blood pressure and cardiovascular risk.", rq:"Hidden salt in the diet comes mainly from which foods?", ra:"Processed foods such as pickles, papad, sauces and packaged snacks", re:"Most dietary sodium comes from processed and preserved foods, not only added table salt."},
+    {s:"Nutrition in Health & Illness", q:"Absorption of calcium from the intestine is increased by:", o:["Excess phytates and oxalates in the meal","Vitamin D (calcitriol)","Taking calcium with iron tablets","A very high-fibre meal"], a:1, e:"Active vitamin D (calcitriol) stimulates intestinal calcium absorption; phytates in cereals and oxalates in some leafy vegetables bind calcium and reduce its absorption.", rq:"Which hormone raises blood calcium by acting on bone, kidney and gut?", ra:"Parathyroid hormone (PTH)", re:"PTH maintains serum calcium by increasing bone resorption, renal reabsorption and vitamin D activation."},
+    /* ---------- Nutrition Across Life Cycle & PEM (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"What is the additional energy requirement of a pregnant woman during the second and third trimesters?", o:["About 150 kcal/day","About 350 kcal/day","About 600 kcal/day","About 800 kcal/day"], a:1, e:"Pregnancy needs an extra about 350 kcal/day in the second and third trimesters to support fetal growth, placenta and maternal tissues. Eating for two in quantity is not required; quality matters more.", rq:"What is the extra energy need during lactation?", ra:"About 600 kcal/day in the first 6 months", re:"Milk production is energy-expensive, so lactation needs more extra energy than pregnancy."},
+    {s:"Nutrition in Health & Illness", q:"A lactating mother in the first 6 months after delivery needs approximately how much extra energy daily?", o:["About 600 kcal/day","About 150 kcal/day","About 250 kcal/day","No extra energy is needed"], a:0, e:"Lactation requires about an extra 600 kcal/day in the first 6 months, along with extra protein, calcium and fluids. The need falls somewhat after 6 months as milk volume decreases.", rq:"How much extra protein does a lactating mother need?", ra:"About 13-19 g/day extra protein", re:"Extra protein supports milk protein synthesis and repair of maternal tissues."},
+    {s:"Nutrition in Health & Illness", q:"Folic acid supplementation before conception and in early pregnancy mainly prevents which condition in the baby?", o:["Diabetes mellitus","Rickets","Neural tube defects","Congenital heart block"], a:2, e:"Periconceptional folic acid prevents neural tube defects such as spina bifida and anencephaly, because the neural tube closes in the first 4 weeks of pregnancy. Women of reproductive age are advised about 400 micrograms daily before conception.", rq:"When does the neural tube close in fetal development?", ra:"By about the 28th day after conception", re:"Closure occurs so early that folate must be adequate before many women know they are pregnant."},
+    {s:"Nutrition in Health & Illness", q:"The average total weight gain recommended during a normal pregnancy for a woman of normal BMI is about:", o:["2-4 kg","5-6 kg","20-25 kg","10-12 kg"], a:3, e:"A total gain of about 10-12 kg is expected in a normal pregnancy, made up of the fetus, placenta, amniotic fluid, increased blood volume and maternal fat stores. Both too little and excessive gain carry risks.", rq:"Poor weight gain in pregnancy is most associated with which outcome?", ra:"Low birth weight baby", re:"Inadequate maternal nutrition and weight gain restrict intrauterine growth."},
+    {s:"Nutrition in Health & Illness", q:"Exclusive breastfeeding is recommended for the first how many months of life?", o:["3 months","12 months","9 months","6 months"], a:3, e:"Exclusive breastfeeding, with no other food or drink except medicines, is recommended for the first 6 months of life. Breast milk alone meets all energy and nutrient needs during this period.", rq:"Up to what age should breastfeeding be continued along with complementary foods?", ra:"Up to 2 years or beyond", re:"Breast milk continues to provide energy, protein and protective factors into the second year."},
+    {s:"Nutrition in Health & Illness", q:"Complementary feeding should be started at the completion of which age?", o:["4 months","8 months","6 months","12 months"], a:2, e:"Complementary foods are introduced at 6 completed months, when breast milk alone no longer meets energy and iron needs and the infant can swallow semisolid food. Starting too early increases infection risk; starting too late causes growth faltering.", rq:"What type of food is suitable as the first complementary food?", ra:"Thick, energy-dense semisolid food such as mashed porridge or jaulo", re:"Thick foods give more energy per spoon than thin watery gruels."},
+    {s:"Nutrition in Health & Illness", q:"Colostrum, the first breast milk, is especially rich in which protective substance?", o:["Immunoglobulin A (IgA)","Vitamin D","Iron","Essential fatty acids only"], a:0, e:"Colostrum is rich in secretory IgA and other anti-infective factors that coat the newborn gut and protect against infection. It should never be discarded; it acts like the baby's first immunization.", rq:"Within what time after birth should breastfeeding be initiated?", ra:"Within the first hour of birth", re:"Early initiation promotes bonding, milk production and uptake of colostrum."},
+    {s:"Nutrition in Health & Illness", q:"A mother is worried her 7-month-old gets too little energy from thin rice gruel. The best nursing advice is to:[", o:["Stop breastfeeding and give only gruel","Add more water to make it easier to swallow","Make the food thicker and add a little oil or ghee","Give fruit juice instead of meals"], a:2, e:"Young children have small stomachs, so complementary food must be energy-dense: thick in consistency with added oil or ghee and mashed animal or pulse foods. Thin watery foods fill the stomach without meeting energy needs.", rq:"How many meals a day does a breastfed 6-8 month old usually need besides breast milk?", ra:"2-3 meals a day", re:"Meal frequency rises with age as the child's stomach capacity and needs grow."},
+    {s:"Nutrition in Health & Illness", q:"Iron deficiency anaemia is a particular nutritional risk in adolescent girls mainly because of:", o:["Growth spurt combined with menstrual blood loss","Excessive intake of milk","Decreased appetite in adolescence","High intake of vitamin C"], a:0, e:"Adolescent girls face a rapid growth spurt with expanding blood volume plus regular menstrual iron loss, while diets are often low in iron. This makes them a priority group for iron and folic acid supplementation and deworming.", rq:"Which food combination best improves iron absorption in adolescents?", ra:"Iron-rich food taken with a vitamin C source such as lemon or amala", re:"Vitamin C converts ferric iron to the absorbable ferrous form and counters phytate inhibition."},
+    {s:"Nutrition in Health & Illness", q:"During the adolescent growth spurt, the nutrient most needed in increased amount to support rapid bone growth is:", o:["Vitamin K","Sodium","Calcium","Vitamin B12 only"], a:2, e:"About half of adult bone mass is laid down in adolescence, so calcium needs peak during the growth spurt, along with protein and vitamin D. Milk, curd, small fish eaten with bones and green leafy vegetables are good sources.", rq:"Peak bone mass is usually attained by about what age?", ra:"By about 20-30 years of age", re:"Adequate calcium in adolescence builds the bone bank that protects against later osteoporosis."},
+    {s:"Nutrition in Health & Illness", q:"Which dietary advice is most appropriate for a healthy elderly person?", o:["A very low protein diet to rest the kidneys","A liquid-only diet","Skipping meals to reduce body weight","Small frequent nutrient-dense meals with adequate protein, calcium and fibre"], a:3, e:"Elderly people have reduced appetite, chewing problems and lower energy needs but still need adequate protein, calcium, fibre and fluids, best given as small frequent nutrient-dense meals. This helps prevent sarcopenia, constipation and osteoporosis.", rq:"Why are elderly people at higher risk of dehydration?", ra:"They have a reduced thirst sensation and lower total body water", re:"Blunted thirst means fluid intake must be encouraged rather than left to thirst."},
+    {s:"Nutrition in Health & Illness", q:"A 2-year-old with protein-energy malnutrition has pitting oedema, flaky paint dermatosis, sparse reddish hair and a miserable, apathetic look. The most likely diagnosis is:", o:["Marasmus","Scurvy","Kwashiorkor","Rickets"], a:2, e:"Kwashiorkor is characterised by pitting oedema, skin changes described as flaky paint dermatosis, hair that becomes sparse, straight and reddish, and apathy. Oedema is its hallmark and may mask the true degree of weight loss.", rq:"What happens to serum albumin in kwashiorkor?", ra:"It is low (hypoalbuminaemia)", re:"Low plasma protein reduces oncotic pressure, contributing to oedema."},
+    {s:"Nutrition in Health & Illness", q:"Which feature best distinguishes marasmus from kwashiorkor?", o:["Severe wasting with an old man's appearance and no oedema","Presence of bilateral pitting oedema","Reddish discolouration of hair","Flaky paint dermatosis"], a:0, e:"Marasmus results from severe deficiency of both energy and protein, producing extreme wasting, loss of subcutaneous fat, prominent ribs and an old man's face, without oedema. The child is often alert and hungry, unlike the apathetic kwashiorkor child.", rq:"How does appetite usually differ between marasmus and kwashiorkor?", ra:"Appetite is often good in marasmus but poor in kwashiorkor", re:"Preserved appetite in marasmus makes oral feeding easier to establish."},
+    {s:"Nutrition in Health & Illness", q:"In kwashiorkor, the hair changes typically seen are:", o:["Thick, curly black hair","Hair becomes sparse, thin, straight and reddish-brown, and pulls out easily","Complete absence of body hair from birth","Premature greying only"], a:1, e:"Protein and pigment deficiency in kwashiorkor makes hair sparse, dry, straight and reddish-brown, easily pluckable, sometimes with alternating bands of colour called the flag sign. Hair recovers its colour with nutritional rehabilitation.", rq:"What does the flag sign of hair indicate?", ra:"Alternating periods of malnutrition and better nutrition during hair growth", re:"Bands of depigmented and normal hair record the child's past nutritional history."},
+    {s:"Nutrition in Health & Illness", q:"A child with severe acute malnutrition (SAM) and no complications is best managed initially by:", o:["Immediate high-protein, high-energy diet at full quantity","Giving only oral rehydration solution for a week","Intravenous feeding for 2 weeks","Gradual therapeutic feeding, starting with cautious feeds such as F-75 in the stabilization phase"], a:3, e:"SAM is managed in phases: cautious low-protein, low-sodium therapeutic feeds such as F-75 during stabilization, then F-100 or ready-to-use therapeutic food in rehabilitation. Rapid aggressive feeding can precipitate fatal refeeding problems.", rq:"What is F-75?", ra:"A therapeutic milk providing 75 kcal per 100 ml used in the stabilization phase", re:"Its low protein and sodium content suits the fragile metabolic state of SAM."},
+    {s:"Nutrition in Health & Illness", q:"Refeeding a severely malnourished child too rapidly is dangerous mainly because it can cause:", o:["Immediate weight gain and obesity","Allergic reaction to milk","Refeeding syndrome with falls in phosphate, potassium and magnesium and cardiac failure","Hypervitaminosis A"], a:2, e:"In refeeding syndrome, renewed carbohydrate intake triggers insulin release that shifts phosphate, potassium and magnesium into cells, causing dangerous electrolyte falls, cardiac failure and death. This is why feeding in SAM starts slowly and electrolytes are monitored.", rq:"Which electrolyte fall is the hallmark of refeeding syndrome?", ra:"Hypophosphataemia", re:"Phosphate is consumed rapidly for energy metabolism when feeding restarts."},
+    {s:"Nutrition in Health & Illness", q:"Stunting in a child is defined as:", o:["Weight-for-height below -2 SD of the reference median","Height-for-age below -2 SD of the reference median","Weight-for-age below -2 SD of the reference median","Mid-upper arm circumference below 125 mm"], a:1, e:"Stunting is height-for-age below -2 standard deviations and reflects chronic, long-term undernutrition, often beginning in the first 1000 days. It is largely irreversible after about 2 years of age.", rq:"What does wasting indicate about the timing of undernutrition?", ra:"Acute, recent undernutrition", re:"Wasting reflects recent weight loss, whereas stunting reflects a chronic process."},
+    {s:"Nutrition in Health & Illness", q:"Wasting is identified in a child when:", o:["Weight-for-height is below -2 SD of the reference median","Height-for-age is below -2 SD of the reference median","The child has bilateral pitting oedema","Head circumference is below the 3rd percentile"], a:0, e:"Wasting is weight-for-height below -2 SD and indicates acute malnutrition from recent food shortage or illness. Below -3 SD, or with oedema, it is severe acute malnutrition requiring therapeutic care.", rq:"Which simple measurement is used in the community to screen for wasting?", ra:"Mid-upper arm circumference (MUAC)", re:"MUAC needs only a tape and predicts mortality risk well in children 6-59 months."},
+    {s:"Nutrition in Health & Illness", q:"Underweight in children is defined using which index?", o:["Height-for-age","Body mass index for adults","Weight-for-age below -2 SD of the reference median","Weight-for-height"], a:2, e:"Underweight means weight-for-age below -2 SD; it is a composite index influenced by both stunting and wasting. It is the indicator commonly tracked on growth monitoring cards.", rq:"A child can be underweight due to which two conditions combined?", ra:"Stunting and wasting", re:"Low weight-for-age may reflect short stature, recent weight loss, or both."},
+    {s:"Nutrition in Health & Illness", q:"In a child aged 6-59 months, a MUAC of less than 115 mm indicates:", o:["Normal nutrition","Moderate acute malnutrition","Overweight","Severe acute malnutrition"], a:3, e:"MUAC below 115 mm in a child 6-59 months defines severe acute malnutrition and high mortality risk, needing therapeutic feeding. MUAC of 115 to below 125 mm indicates moderate acute malnutrition.", rq:"Besides MUAC, which clinical sign alone classifies a child as SAM?", ra:"Bilateral pitting oedema", re:"Oedematous malnutrition is severe even if weight indices look less extreme."},
+    {s:"Nutrition in Health & Illness", q:"During pregnancy, iron and folic acid supplementation is especially important because maternal anaemia increases the risk of:", o:["Low birth weight and preterm delivery","Twins","Post-term pregnancy","Gestational diabetes only"], a:0, e:"Anaemia in pregnancy reduces oxygen delivery to the fetus and is associated with preterm birth, low birth weight and increased maternal mortality from haemorrhage. Iron needs rise because of expanded red cell mass and fetal requirements.", rq:"Haemoglobin below what level defines anaemia in pregnancy?", ra:"Below 11 g/dl", re:"This WHO cut-off is used to diagnose anaemia in pregnant women."},
+    {s:"Nutrition in Health & Illness", q:"Which statement about breastfeeding and maternal nutrition counselling is correct?", o:["A mother on a poor diet must stop breastfeeding","Even a moderately undernourished mother produces adequate milk, so support her diet and continue breastfeeding","Formula is always superior for preterm babies","Breastfeeding should stop during any maternal illness"], a:1, e:"Breast milk quantity and quality are remarkably preserved even with moderate maternal undernutrition; the priority is to improve the mother's own diet, not to stop breastfeeding. Breastfeeding also delays return of fertility and protects maternal health.", rq:"Which vitamin supplement is given to the mother soon after delivery in Nepal's programme?", ra:"A high dose of vitamin A within 6 weeks postpartum", re:"Postpartum vitamin A improves maternal stores and the vitamin A content of breast milk."},
+    {s:"Nutrition in Health & Illness", q:"A school-age child's packed lunch is most improved nutritionally by:", o:["Adding only sweets for quick energy","Removing protein foods","Replacing all food with a soft drink","Including a mix of staple food, pulses or egg, and vegetables or fruit"], a:3, e:"Children need a varied diet combining an energy staple, a protein food such as pulses, egg or milk, and vegetables or fruit for micronutrients to support growth and learning. Diets of only refined snacks cause both undernutrition and dental caries.", rq:"Iodine deficiency in school children most affects which function?", ra:"Cognitive development and learning ability", re:"Iodine is essential for thyroid hormones that drive brain development."},
+    {s:"Nutrition in Health & Illness", q:"An elderly patient complains of constipation and low appetite. The most appropriate nutritional measures include:", o:["Increasing dietary fibre and fluid intake with regular activity","A fibre-free diet","Restricting fluids to 500 ml a day","Skipping breakfast daily"], a:0, e:"Ageing slows gut motility, and low fibre and fluid intake worsen constipation; increasing whole grains, vegetables, fruits and fluids plus activity usually relieves it. Constipation in the elderly should not be managed by fluid restriction.", rq:"Deficiency of which vitamin is common in elderly people with little sun exposure?", ra:"Vitamin D", re:"Reduced skin synthesis and outdoor activity lower vitamin D and worsen bone health."},
+    {s:"Nutrition in Health & Illness", q:"The 'first 1000 days' of life, critical for preventing stunting, refers to the period from:", o:["Birth to the first birthday","Conception to the child's second birthday","Age 1 year to 3 years","Birth to school entry"], a:1, e:"The first 1000 days, from conception to 2 years, are the window of fastest brain and body growth when undernutrition causes largely irreversible stunting and cognitive loss. Interventions in pregnancy, breastfeeding and complementary feeding are concentrated in this window.", rq:"What proportion of stunting is estimated to begin before birth or in the first 2 years?", ra:"Most of it originates in this 1000-day window", re:"Growth faltering after age 2 is much harder to reverse, so prevention must start early."},
+    /* ---------- Therapeutic Diets (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"What is the basic principle of a therapeutic diet?", o:["It is a modification of the normal diet to meet the needs of a disease condition","It is a completely new diet unrelated to the normal diet","It eliminates all carbohydrates and fats","It is prescribed only for surgical patients"], a:0, e:"A therapeutic diet is a planned modification of a normal diet in quality, quantity, consistency or nutrients to treat a disease while meeting nutritional needs.", rq:"What factors are considered when planning a therapeutic diet?", ra:"Disease condition, duration, metabolic changes and patient tolerance", re:"The diet must suit the disease, its duration and what the patient can eat and tolerate."},
+    {s:"Nutrition in Health & Illness", q:"In a diabetic diet, how should carbohydrate be distributed through the day?", o:["Carbohydrate should be completely stopped on alternate days","Carbohydrate intake should vary randomly each day","Carbohydrate should be distributed evenly over meals and snacks to match insulin action","All carbohydrate should be taken at breakfast only"], a:2, e:"Even distribution of carbohydrate, usually 50-55% of total calories, over meals and snacks prevents wide swings in blood glucose and matches insulin or drug action.", rq:"What percentage of total calories should carbohydrate provide in a diabetic diet?", ra:"About 50-55% of total calories, mainly complex carbohydrate", re:"Complex carbohydrate with fibre releases glucose slowly and improves glycaemic control."},
+    {s:"Nutrition in Health & Illness", q:"Which food should a patient with diabetes mellitus strictly limit?", o:["Skimmed milk","Free sugar, honey, jaggery and sweetened drinks","Whole grain bread","Green leafy vegetables"], a:1, e:"Free sugars such as sugar, honey, jaggery, sweets and sweetened drinks are rapidly absorbed and raise blood glucose quickly, so they are restricted in diabetes.", rq:"Why is fibre encouraged in a diabetic diet?", ra:"It slows glucose absorption and improves satiety", re:"Soluble fibre delays carbohydrate digestion and blunts postprandial glucose rise."},
+    {s:"Nutrition in Health & Illness", q:"A diabetic patient on insulin develops fever and vomiting and cannot eat normally. What is the correct sick-day advice?", o:["Stop insulin completely until recovery","Take double dose of insulin","Avoid all fluids until vomiting stops","Continue insulin, monitor blood glucose frequently and take frequent fluids and easily digested carbohydrate"], a:3, e:"During illness insulin should not be stopped because infection raises counter-regulatory hormones and glucose; frequent monitoring, fluids and small carbohydrate feeds prevent ketoacidosis and hypoglycaemia.", rq:"What complication is a diabetic patient at risk of during acute illness if insulin is omitted?", ra:"Diabetic ketoacidosis", re:"Insulin deficiency during illness promotes fat breakdown and ketone formation."},
+    {s:"Nutrition in Health & Illness", q:"In chronic kidney disease not on dialysis, dietary protein is usually restricted to about:", o:["1.5 g/kg body weight/day","No protein at all","0.6-0.8 g/kg body weight/day","2.0 g/kg body weight/day"], a:2, e:"A protein intake of about 0.6-0.8 g/kg/day of high biological value protein reduces nitrogenous waste and uraemic symptoms in pre-dialysis CKD.", rq:"Why is high biological value protein preferred in CKD?", ra:"It provides essential amino acids with less nitrogenous waste", re:"Egg and milk protein are used efficiently, producing less urea for the failing kidney to excrete."},
+    {s:"Nutrition in Health & Illness", q:"Which food should be restricted in a CKD patient with hyperkalaemia?", o:["Banana, orange juice and coconut water","White bread","White rice","Refined sugar"], a:0, e:"Banana, citrus fruits and juices, coconut water, tomato and potato are rich in potassium and are restricted when serum potassium is high in CKD.", rq:"What cardiac risk is associated with hyperkalaemia in CKD?", ra:"Cardiac arrhythmia and cardiac arrest", re:"High potassium alters cardiac conduction and can cause fatal arrhythmias."},
+    {s:"Nutrition in Health & Illness", q:"How is daily fluid allowance usually calculated for an oliguric CKD patient?", o:["Fixed 3 litres for all patients","No fluid is allowed at all","Fluid equal to body weight in litres","Previous day's urine output plus about 500 ml for insensible loss"], a:3, e:"Fluid allowance is commonly the previous 24-hour urine output plus about 500 ml to replace insensible losses, adjusted for oedema and weight gain.", rq:"What daily observation best monitors fluid retention in CKD?", ra:"Daily body weight recording", re:"A gain of 1 kg in a day roughly equals 1 litre of retained fluid."},
+    {s:"Nutrition in Health & Illness", q:"What is the recommended salt restriction for a patient with hypertension?", o:["No restriction is needed","Less than 5 g of salt per day","Salt only in cooking, unlimited at the table","10-12 g of salt per day"], a:1, e:"WHO recommends less than 5 g of salt per day, about 2 g sodium, for blood pressure control; this means avoiding added salt, pickles, papad and processed foods.", rq:"Which hidden source contributes large amounts of sodium in the diet?", ra:"Processed and preserved foods such as pickles, sauces and canned foods", re:"Preservatives and flavourings in processed foods contain high sodium even when not obviously salty."},
+    {s:"Nutrition in Health & Illness", q:"Which dietary pattern is recommended as the DASH diet for hypertension?", o:["Rich in fruits, vegetables, whole grains and low-fat dairy, low in saturated fat and sodium","High protein with no vegetables","High red meat, butter and refined flour","Only liquid foods"], a:0, e:"DASH stands for Dietary Approaches to Stop Hypertension and emphasises fruits, vegetables, whole grains, low-fat dairy, nuts and legumes with low sodium, saturated fat and red meat.", rq:"Which minerals in the DASH diet help lower blood pressure?", ra:"Potassium, calcium and magnesium", re:"These minerals from fruits, vegetables and dairy promote vasodilation and sodium excretion."},
+    {s:"Nutrition in Health & Illness", q:"A high-protein diet is most clearly indicated in which condition?", o:["Uncomplicated hypertension","Acute viral fever of one day","Chronic constipation","Extensive burns with large protein losses"], a:3, e:"Burns cause major protein loss through exudate and hypermetabolism, so a high-protein diet of about 1.5-2 g/kg/day supports wound healing and replaces losses.", rq:"Name another condition where a high-protein diet is indicated.", ra:"Nephrotic syndrome, surgery recovery or protein-energy malnutrition", re:"These conditions involve protein loss or increased need for tissue repair."},
+    {s:"Nutrition in Health & Illness", q:"A low-fat diet with fat restricted to about 20-30 g/day is mainly prescribed in:", o:["Iron deficiency anaemia","Gout","Gallbladder disease and fat malabsorption","Diabetes insipidus"], a:2, e:"Fat stimulates gallbladder contraction and causes pain in cholecystitis and gallstones, and is poorly absorbed in malabsorption, so fat is restricted to about 20-30 g/day.", rq:"Which fat-soluble vitamins may become deficient on prolonged fat malabsorption?", ra:"Vitamins A, D, E and K", re:"These vitamins are absorbed with dietary fat in micelles."},
+    {s:"Nutrition in Health & Illness", q:"Which item is allowed in a clear liquid diet given after surgery?", o:["Custard and ice cream","Clear strained fruit juice, clear broth and black tea without milk","Milk and cream soup","Mashed potato"], a:1, e:"A clear liquid diet includes transparent liquids that leave little residue, such as strained juice, clear broth, black tea and glucose water; milk is not allowed.", rq:"For how long should a clear liquid diet normally be continued?", ra:"Only 24-48 hours", re:"It is nutritionally inadequate in protein and calories and is used only as a temporary transition."},
+    {s:"Nutrition in Health & Illness", q:"What is the main difference between a full liquid diet and a clear liquid diet?", o:["Full liquid diet contains no milk products","Full liquid diet includes solid soft foods","There is no difference between them","Full liquid diet includes all liquids and foods that become liquid at body temperature, including milk"], a:3, e:"A full liquid diet includes milk, strained soups, custard, ice cream and juices, providing more calories and protein than a clear liquid diet as a step towards a soft diet.", rq:"In which patient is a full liquid diet commonly used?", ra:"After oral surgery or in patients unable to chew", re:"It provides nourishment when chewing or swallowing solid food is not possible."},
+    {s:"Nutrition in Health & Illness", q:"After abdominal surgery, when should the diet be advanced from liquids to a soft diet?", o:["After bowel sounds return, flatus is passed and liquids are tolerated without vomiting","Only after discharge from hospital","After one full week in all cases","Immediately on return from the operation theatre"], a:0, e:"Diet is progressed clear liquid to full liquid to soft to normal only when peristalsis has returned, shown by bowel sounds and passing flatus, and the previous stage is tolerated.", rq:"What is the first sign that gastrointestinal function is returning after surgery?", ra:"Return of bowel sounds and passing of flatus", re:"These indicate recovery from postoperative ileus and readiness for oral feeding."},
+    {s:"Nutrition in Health & Illness", q:"Which set of foods is suitable for a soft diet?", o:["Dry toast crusts and tough meat","Khichdi, porridge, boiled egg, mashed vegetables and ripe banana","Fried meat, raw salad and whole nuts","Pickles, chips and roasted chana"], a:1, e:"A soft diet is soft in consistency, easily digested, low in fibre and free from strong spices, such as khichdi, porridge, mashed foods and ripe banana.", rq:"For which patients is a soft diet indicated?", ra:"Patients recovering from surgery or with chewing and mild GI problems", re:"It provides normal nutrition in a form that is easy to chew and digest."},
+    {s:"Nutrition in Health & Illness", q:"A bland diet is mainly prescribed to:", o:["Increase gastric acid secretion","Provide extra fibre for constipation","Avoid chemical and mechanical irritation of the gastrointestinal tract","Replace all meals with liquids"], a:2, e:"A bland diet avoids spices, strong condiments, fried foods, alcohol and very hot or cold foods to reduce irritation of an inflamed or ulcerated GI mucosa.", rq:"Which items are avoided in a bland diet?", ra:"Chillies, spices, fried foods, tea, coffee and alcohol", re:"These stimulate acid secretion or directly irritate the gastric mucosa."},
+    {s:"Nutrition in Health & Illness", q:"Before starting nasogastric tube feeding, the most important nursing action is to:", o:["Verify correct tube placement and check gastric residual","Keep the patient completely flat","Flush the tube with air only","Give the feed quickly as a bolus"], a:0, e:"Tube position must be verified, for example by aspirating gastric contents and checking pH, and residual volume assessed before each feed to prevent aspiration into the lungs.", rq:"What does a large gastric residual volume before a feed indicate?", ra:"Delayed gastric emptying and increased aspiration risk", re:"Retained feed suggests the stomach is not emptying, so feeding should be held and reviewed."},
+    {s:"Nutrition in Health & Illness", q:"To prevent aspiration during and after NG tube feeding, the patient should be positioned:", o:["Sitting for feeding then immediately flat","Flat supine during and after feeding","In left lateral position with head down","Head end elevated 30-45 degrees during feeding and for 30-60 minutes after"], a:3, e:"Semi-Fowler's position at 30-45 degrees during feeding and for at least 30-60 minutes afterwards uses gravity to keep feed in the stomach and prevents reflux and aspiration.", rq:"What is the most serious complication of enteral tube feeding?", ra:"Aspiration pneumonia", re:"Feed entering the airway causes chemical and infective pneumonia, which can be fatal."},
+    {s:"Nutrition in Health & Illness", q:"Why is total parenteral nutrition usually given through a central vein rather than a peripheral vein?", o:["Central veins are easier to cannulate","TPN solutions are hypertonic and irritate small peripheral veins, while a large central vein dilutes them rapidly","Peripheral veins cannot carry any fluid","Central lines do not need sterile care"], a:1, e:"TPN solutions are highly concentrated and hypertonic; infusion into a large central vein such as the subclavian allows rapid dilution and prevents thrombophlebitis.", rq:"Which vein is commonly used for long-term central TPN access?", ra:"Subclavian or internal jugular vein", re:"These provide direct access to the superior vena cava with high blood flow."},
+    {s:"Nutrition in Health & Illness", q:"A patient on TPN must be monitored most closely for which two major groups of complications?", o:["Constipation and hiccough","Joint pain and visual changes","Catheter-related infection and metabolic complications such as hyperglycaemia and electrolyte imbalance","Skin rash and hair loss"], a:2, e:"The main TPN risks are central line infection and sepsis, and metabolic problems including hyperglycaemia, electrolyte imbalance and refeeding disturbances, requiring regular blood glucose and electrolyte monitoring.", rq:"Why should TPN infusion never be stopped abruptly?", ra:"It can cause rebound hypoglycaemia", re:"Sudden withdrawal while insulin secretion is high drops blood glucose rapidly."},
+    {s:"Nutrition in Health & Illness", q:"What dietary management is appropriate for a patient with high fever?", o:["Restrict fluids to reduce sweating","Starve the patient until fever subsides","Give only dry solid foods","Increase fluids, calories and protein with frequent small easily digested feeds"], a:3, e:"Fever raises basal metabolic rate by about 7% for each degree Fahrenheit rise, increasing calorie, protein and fluid needs, so frequent small high-calorie, high-protein fluid feeds are given.", rq:"Why does fluid requirement increase in fever?", ra:"Due to increased sweating and insensible water loss", re:"Evaporative losses rise with temperature and can cause dehydration if not replaced."},
+    {s:"Nutrition in Health & Illness", q:"Which dietary advice is most appropriate for a patient with peptic ulcer?", o:["Eat one large spicy meal at night","Take small frequent meals, avoid alcohol, smoking, strong tea/coffee and NSAID irritants","Drink citrus juice on an empty stomach","Skip meals for long periods to rest the stomach"], a:1, e:"Small frequent bland meals buffer gastric acid, while alcohol, smoking, caffeine, spices and NSAIDs aggravate ulcer pain and delay healing and are avoided.", rq:"What is the role of milk in a modern peptic ulcer diet?", ra:"Milk gives temporary relief but is no longer used as the main treatment", re:"Milk protein and calcium later stimulate acid secretion, causing rebound acidity."},
+    {s:"Nutrition in Health & Illness", q:"In a patient with liver disease who develops hepatic encephalopathy, which dietary change is required?", o:["Temporarily restrict protein and treat the precipitating cause","Stop all carbohydrate","Give a high-fat diet","Increase protein to 2 g/kg/day"], a:0, e:"In hepatic encephalopathy the failing liver cannot detoxify ammonia from protein breakdown, so protein is temporarily restricted and increased gradually as the patient improves.", rq:"What substance mainly accumulates to cause hepatic encephalopathy?", ra:"Ammonia", re:"Ammonia from intestinal protein breakdown reaches the brain and impairs consciousness."},
+    {s:"Nutrition in Health & Illness", q:"For a patient with cirrhosis of the liver without encephalopathy, the diet should generally be:", o:["Only clear liquids long term","High fat and low carbohydrate","High carbohydrate, adequate protein, low fat, with sodium restriction if ascites is present","No carbohydrate and high salt"], a:2, e:"Cirrhosis needs high carbohydrate to spare protein and provide energy, adequate protein for repair, low fat, vitamin supplementation and sodium restriction when ascites or oedema is present.", rq:"Why is sodium restricted in a cirrhotic patient with ascites?", ra:"Sodium retention worsens fluid accumulation in the abdomen", re:"Portal hypertension and low albumin promote ascites, which dietary sodium aggravates."},
+    {s:"Nutrition in Health & Illness", q:"Which principle should a nurse follow when serving a therapeutic diet to a patient?", o:["Serve the diet without any explanation to avoid anxiety","Explain the purpose of the diet, consider food habits and preferences, and serve it attractively at the right temperature","Force the patient to finish the full diet at every meal","Replace prescribed diet items with family food if the patient requests"], a:1, e:"Therapeutic diets succeed only with patient cooperation, so education about its purpose, cultural and personal preferences, attractive serving and correct timing are essential principles.", rq:"What is the nurse's role in therapeutic diet compliance?", ra:"Assess intake, record consumption and report poor acceptance to the dietitian and doctor", re:"Monitoring actual intake detects inadequate nutrition early and allows timely diet modification."},
+    /* ---------- Food Safety & National Nutrition Programmes (25) ---------- */
+    {s:"Nutrition in Health & Illness", q:"Metanil yellow is a common adulterant added to which of the following foods?", o:["Milk","Mustard oil","Turmeric powder and sweets","Black pepper"], a:2, e:"Metanil yellow is a non-permitted coal-tar dye added to turmeric, dal and sweets to enhance yellow colour; it is toxic and carcinogenic.", rq:"How is metanil yellow in turmeric detected?", ra:"Add concentrated HCl; a pink colour appears", re:"Metanil yellow turns pink with concentrated hydrochloric acid."},
+    {s:"Nutrition in Health & Illness", q:"Argemone oil adulteration of mustard oil causes which condition?", o:["Lathyrism","Epidemic dropsy","Endemic ascites","Pellagra"], a:1, e:"Argemone oil contains sanguinarine, which increases capillary permeability and causes epidemic dropsy with oedema, cardiac failure and glaucoma.", rq:"Which test detects argemone oil in mustard oil?", ra:"Nitric acid test - brown/reddish colour", re:"Nitric acid gives a brown to reddish colour with argemone oil."},
+    {s:"Nutrition in Health & Illness", q:"Kesari dal (Lathyrus sativus) adulteration or excessive consumption leads to?", o:["Ergotism","Epidemic dropsy","Aflatoxicosis","Neurolathyrism with spastic paralysis of lower limbs"], a:3, e:"Kesari dal contains the neurotoxin BOAA (beta-oxalyl amino alanine), causing neurolathyrism - irreversible spastic paralysis of the legs.", rq:"Which toxin is present in kesari dal?", ra:"BOAA (beta-oxalyl-L-alpha, beta-diaminopropionic acid)", re:"BOAA is the neurotoxic amino acid in Lathyrus sativus."},
+    {s:"Nutrition in Health & Illness", q:"A simple test to detect chalk powder adulteration in flour or sugar is based on?", o:["It floats on water","It dissolves completely in water","Effervescence with dilute hydrochloric acid","It turns iodine blue"], a:2, e:"Chalk powder is calcium carbonate; it produces brisk effervescence (CO2) when dilute HCl is added, unlike pure flour or sugar.", rq:"What does the iodine test detect in food?", ra:"Starch adulteration", re:"Iodine turns blue-black in the presence of starch."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is a common adulterant of milk that can be detected by it failing to leave the lactometer reading normal and by water separation?", o:["Added water","Urea only","Starch only","Detergent only"], a:0, e:"Added water is the commonest milk adulterant; it lowers specific gravity on a lactometer and dilutes nutrients, and may introduce contaminated water.", rq:"What is the normal specific gravity of milk?", ra:"1.028 to 1.032", re:"A lactometer reading below this range suggests added water."},
+    {s:"Nutrition in Health & Illness", q:"Pasteurization of milk is done by the holder method at?", o:["100 degrees C for 30 minutes","72 degrees C for 5 minutes","63 degrees C for 30 minutes","121 degrees C for 15 minutes"], a:2, e:"In the holder (batch) method milk is heated to 63 degrees C (145 degrees F) for 30 minutes and rapidly cooled; HTST uses 72 degrees C for 15 seconds.", rq:"What is the HTST (flash) pasteurization temperature and time?", ra:"72 degrees C for 15 seconds", re:"High Temperature Short Time is the common commercial method."},
+    {s:"Nutrition in Health & Illness", q:"Which food preservation method works by removing water and lowering water activity below microbial growth level?", o:["Pasteurization","Dehydration / drying","Refrigeration","Pickling in oil only"], a:1, e:"Drying reduces moisture and water activity so bacteria, yeasts and moulds cannot grow; examples include dried fruits, fish and grains.", rq:"At what refrigerator temperature should perishable food be stored?", ra:"Below 5 degrees C (ideally 0-4 degrees C)", re:"Cold storage below 5 degrees C slows most bacterial growth."},
+    {s:"Nutrition in Health & Illness", q:"Canning preserves food mainly by?", o:["Adding salt only","Adding colour","Freezing the food","Heat sterilization and hermetic sealing to prevent recontamination"], a:3, e:"Canning applies heat sufficient to destroy spoilage and pathogenic organisms, then seals food in airtight containers to prevent re-entry of microbes.", rq:"Which organism is the main concern in improperly canned food?", ra:"Clostridium botulinum", re:"Its toxin causes botulism, a potentially fatal paralytic illness."},
+    {s:"Nutrition in Health & Illness", q:"An example of food fortification practised in Nepal is?", o:["Adding iodine to salt","Adding metanil yellow to turmeric","Adding water to milk","Adding chalk to flour"], a:0, e:"Fortification adds a nutrient to a widely consumed food; universal salt iodisation adds potassium iodate to salt to prevent iodine deficiency disorders.", rq:"What is the level of iodine in salt at the consumer level in Nepal?", ra:"15 ppm (production level about 30 ppm)", re:"Salt is iodised to retain at least 15 ppm iodine at consumption."},
+    {s:"Nutrition in Health & Illness", q:"Which of the following is a correctly matched fortification example?", o:["Vitamin D - fortified milk","Iron - plain white sugar only","Vitamin A - iodised salt","Calcium - mustard oil"], a:0, e:"Milk is commonly fortified with vitamins A and D; other examples are iron-fortified flour and vitamin A-fortified oil or sugar in some countries.", rq:"What is food enrichment?", ra:"Restoring nutrients lost during processing", re:"Enrichment replaces nutrients lost in milling or refining, unlike fortification which adds extra."},
+    {s:"Nutrition in Health & Illness", q:"Staphylococcal food poisoning is characterised by?", o:["High fever for one week","Onset in 5 days with bloody diarrhoea","Paralysis starting from the eyes","Onset in 1-6 hours with vomiting, caused by a preformed heat-stable enterotoxin"], a:3, e:"Staphylococcus aureus produces a heat-stable enterotoxin in food; symptoms start rapidly (1-6 hours) with vomiting and cramps and usually settle in 24-48 hours.", rq:"Why does reheating not make staphylococcal-contaminated food safe?", ra:"The enterotoxin is heat-stable", re:"Cooking kills the bacteria but not the preformed toxin."},
+    {s:"Nutrition in Health & Illness", q:"Salmonella food poisoning typically has an incubation period of?", o:["1-2 hours","12-36 hours","7-14 days","30 days"], a:1, e:"Salmonellosis usually appears 12-36 hours after eating contaminated eggs, poultry or meat, with fever, diarrhoea and abdominal cramps.", rq:"Which food is a classic source of Salmonella?", ra:"Undercooked eggs and poultry", re:"Poultry and eggs are the commonest vehicles for Salmonella."},
+    {s:"Nutrition in Health & Illness", q:"The most important personal hygiene rule for a food handler is?", o:["Wearing jewellery while cooking","Tasting food with the cooking spoon repeatedly","Handwashing with soap before handling food and after toilet use","Working while suffering from diarrhoea"], a:2, e:"Hands transfer pathogens such as Staphylococcus and faecal organisms to food; handwashing with soap at critical times is the single most effective food hygiene measure.", rq:"At what temperature should cooked food be kept hot to be safe?", ra:"Above 60 degrees C", re:"The danger zone 5-60 degrees C allows rapid bacterial multiplication."},
+    {s:"Nutrition in Health & Illness", q:"In Nepal, vitamin A supplementation for children is given at which schedule?", o:["200,000 IU every 6 months to children 1-5 years (100,000 IU for 6-11 months)","Daily for one year","Only once at birth","Only to school children"], a:0, e:"Nepal's national vitamin A programme gives 100,000 IU to infants 6-11 months and 200,000 IU every 6 months to children 12-59 months, usually with deworming in campaigns.", rq:"Who distributes vitamin A capsules at community level in Nepal?", ra:"Female Community Health Volunteers (FCHVs)", re:"FCHVs run the biannual vitamin A and deworming campaigns."},
+    {s:"Nutrition in Health & Illness", q:"Under Nepal's iron and folic acid programme, a pregnant woman should receive iron/folic acid tablets?", o:["From the 2nd trimester, daily for 180 days (and 45 days postpartum as per protocol)","Only in the first month of pregnancy","Only after delivery","Only if haemoglobin is below 7 g/dL"], a:0, e:"Nepal provides iron (60 mg elemental iron) with folic acid (400 mcg) daily from the second trimester through pregnancy - 180 tablets - to prevent maternal anaemia.", rq:"How much elemental iron and folic acid is in one IFA tablet in Nepal's programme?", ra:"60 mg elemental iron and 400 mcg folic acid", re:"This is the standard IFA tablet supplied through health facilities."},
+    {s:"Nutrition in Health & Illness", q:"Universal Salt Iodisation (USI) in Nepal aims primarily to prevent?", o:["Iron deficiency anaemia","Iodine deficiency disorders including goitre and cretinism","Vitamin A deficiency","Protein energy malnutrition"], a:1, e:"Iodising all salt for human and animal consumption prevents iodine deficiency disorders - goitre, cretinism, impaired mental development and pregnancy loss.", rq:"What is the most sensitive indicator of iodine deficiency in a population?", ra:"Median urinary iodine concentration", re:"Urinary iodine reflects recent iodine intake at population level."},
+    {s:"Nutrition in Health & Illness", q:"The 'Golden 1000 Days' (Sunahula Hazar Din) refers to the period from?", o:["Birth to 1 year","Adolescence","Age 2 to 5 years","Conception to the child's 2nd birthday"], a:3, e:"The first 1000 days - about 270 days of pregnancy plus 730 days of the first two years - are the critical window for nutrition to prevent irreversible stunting.", rq:"Which programme in Nepal promotes the Golden 1000 Days approach?", ra:"Suaahara / Multi-Sector Nutrition Plan (MSNP)", re:"Suaahara and the MSNP promote nutrition in the first 1000 days."},
+    {s:"Nutrition in Health & Illness", q:"Suaahara, a major nutrition programme in Nepal, mainly focuses on?", o:["Improving nutrition of women and children in the first 1000 days through integrated health, WASH, agriculture and behaviour change","Building hospitals only","Food fortification of salt only","School feeding only"], a:0, e:"Suaahara is an integrated programme improving maternal and child nutrition in the first 1000 days, combining health services, homestead food production, WASH and social behaviour change.", rq:"What does Suaahara mean in Nepali context?", ra:"Good nutrition (Su = good, Aahara = food/nutrition)", re:"The name itself promotes good food and nutrition."},
+    {s:"Nutrition in Health & Illness", q:"School health and nutrition programmes in Nepal commonly include all EXCEPT?", o:["Weekly iron/folic acid supplementation for adolescent girls","Deworming","Mid-day meal in community schools","Daily vitamin A megadose to adolescents"], a:3, e:"School programmes provide mid-day meals, deworming, health screening and weekly IFA for adolescent girls to prevent anaemia; daily vitamin A megadoses are not given.", rq:"Why is weekly IFA given to adolescent girls?", ra:"To prevent iron deficiency anaemia before pregnancy", re:"Building iron stores in adolescence improves maternal and newborn outcomes."},
+    {s:"Nutrition in Health & Illness", q:"In a child aged 6-59 months, a MUAC of less than 11.5 cm indicates?", o:["Normal nutrition","Moderate acute malnutrition","Severe acute malnutrition","Overweight"], a:2, e:"MUAC cut-offs: less than 11.5 cm = severe acute malnutrition (SAM), 11.5 to less than 12.5 cm = moderate acute malnutrition (MAM), 12.5 cm or more = normal.", rq:"What MUAC range indicates moderate acute malnutrition?", ra:"11.5 cm to less than 12.5 cm", re:"MAM children need supplementary feeding and follow-up."},
+    {s:"Nutrition in Health & Illness", q:"A man weighs 70 kg and is 1.75 m tall. His BMI is approximately?", o:["40.0","17.5","22.9","28.6"], a:2, e:"BMI = weight (kg) / height (m)^2 = 70 / (1.75 x 1.75) = 70 / 3.06 = 22.9, which is in the normal range.", rq:"What is the formula for BMI?", ra:"Weight in kg divided by height in metres squared", re:"BMI = kg/m^2 is the standard index of adult weight status."},
+    {s:"Nutrition in Health & Illness", q:"According to WHO classification, a BMI of 27.5 kg/m2 in an adult is classified as?", o:["Underweight","Normal","Overweight (pre-obese)","Obese class II"], a:2, e:"WHO ranges: underweight <18.5, normal 18.5-24.9, overweight 25.0-29.9, obese 30 or more; 27.5 falls in the overweight range.", rq:"What BMI defines obesity in adults (WHO)?", ra:"30 kg/m2 or more", re:"BMI 30-34.9 is obese class I."},
+    {s:"Nutrition in Health & Illness", q:"Which anthropometric index best reflects acute malnutrition (wasting) in children?", o:["Height-for-age","Head circumference","Weight-for-age only","Weight-for-height"], a:3, e:"Weight-for-height compares a child with a healthy child of the same height and reflects recent weight loss - wasting; low height-for-age reflects chronic stunting.", rq:"Low height-for-age indicates which condition?", ra:"Stunting (chronic malnutrition)", re:"Stunting results from long-term nutritional deprivation."},
+    {s:"Nutrition in Health & Illness", q:"Which biochemical test is most commonly used to assess iron status / anaemia in a nutrition survey?", o:["Serum albumin","Haemoglobin concentration","Random blood sugar","Serum calcium"], a:1, e:"Haemoglobin is the routine biochemical indicator for anaemia; serum ferritin further reflects iron stores but is affected by infection and inflammation.", rq:"What haemoglobin level defines anaemia in a pregnant woman (WHO)?", ra:"Below 11 g/dL", re:"Hb <11 g/dL in pregnancy indicates anaemia."},
+    {s:"Nutrition in Health & Illness", q:"The 24-hour dietary recall method of diet survey involves?", o:["Weighing all food for 7 days","Asking the respondent to recall all food and drink consumed in the previous 24 hours","Measuring blood nutrient levels","Recording food purchases for a month"], a:1, e:"In 24-hour recall a trained interviewer records everything eaten in the preceding day; it is quick and useful for groups but depends on memory and may miss usual intake variation.", rq:"Which diet survey method is considered most accurate but most burdensome?", ra:"Weighment / weighed food record method", re:"Actually weighing food gives precise intake but is time-consuming."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Nutrition Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

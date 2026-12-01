@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Community Health Nursing — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Community Health Nursing — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Community Health Nursing · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Community Health Nursing. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Community Health Concepts & Primary Health Care</td><td>25</td></tr>
+            <tr><td>Epidemiology & Disease Control</td><td>25</td></tr>
+            <tr><td>Nepal Health System & Programmes</td><td>25</td></tr>
+            <tr><td>Immunisation & Cold Chain</td><td>25</td></tr>
+            <tr><td>Family Health Programmes</td><td>25</td></tr>
+            <tr><td>Environmental & Occupational Health</td><td>25</td></tr>
+            <tr><td>School Health, Home Visiting & Health Education</td><td>25</td></tr>
+            <tr><td>Demography, Indicators & Health Agencies</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Community Health Nursing — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Community Health Nursing Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Community Health Nursing Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Community Health Concepts & Primary Health Care (25) ---------- */
+    {s:"Community Health Nursing", q:"According to WHO, health is defined as a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity. In which year was this definition adopted?", o:["1946","1948","1978","1958"], a:1, e:"The WHO definition was adopted in the WHO Constitution in 1948 and has not been officially changed since. It emphasizes positive well-being rather than only absence of disease.", rq:"Which dimension was later proposed to be added to the WHO definition of health?", ra:"Spiritual dimension", re:"Spiritual well-being is widely proposed as a fourth dimension along with physical, mental and social."},
+    {s:"Community Health Nursing", q:"Which of the following is the main focus of community health nursing?", o:["Health of the total population or community","Treatment of sick individuals in hospital","Curative care for admitted patients only","Specialized tertiary care services"], a:0, e:"Community health nursing focuses on the health of populations and communities, emphasizing prevention and health promotion rather than only individual curative care.", rq:"What is the primary goal of community health nursing?", ra:"To preserve and promote the health of the community", re:"Its goal is optimum health for the whole community through preventive, promotive and rehabilitative services."},
+    {s:"Community Health Nursing", q:"The Alma-Ata Declaration, which gave the concept of Primary Health Care, was adopted in which year?", o:["1977","1988","1978","2000"], a:2, e:"The International Conference on Primary Health Care was held at Alma-Ata, USSR, in 1978, declaring Health for All by 2000 AD.", rq:"Where was the Alma-Ata Conference held?", ra:"Alma-Ata, Kazakhstan (then USSR)", re:"The 1978 conference in Alma-Ata formally launched primary health care globally."},
+    {s:"Community Health Nursing", q:"Which of the following is NOT an element of primary health care as per Alma-Ata?", o:["Immunization against major infectious diseases","Provision of essential drugs","Highly specialized cardiac surgery","Maternal and child health care including family planning"], a:2, e:"PHC has eight essential elements including immunization, MCH care, essential drugs, safe water, nutrition and treatment of common diseases; highly specialized surgery is tertiary care, not PHC.", rq:"How many essential elements of PHC were listed at Alma-Ata?", ra:"Eight elements", re:"The eight elements range from health education and nutrition to immunization and essential drugs."},
+    {s:"Community Health Nursing", q:"Which principle of primary health care emphasizes that people should be involved in planning and implementing their own health care?", o:["Community participation","Equitable distribution","Intersectoral coordination","Appropriate technology"], a:0, e:"Community participation means involving individuals, families and communities in decisions about their own health and in planning, organizing and controlling PHC.", rq:"What is meant by equitable distribution in PHC?", ra:"Health services shared fairly according to need, regardless of ability to pay", re:"Equity ensures care reaches all, especially vulnerable and underserved groups."},
+    {s:"Community Health Nursing", q:"Immunization of a child against measles is an example of which level of prevention?", o:["Primordial prevention","Secondary prevention","Tertiary prevention","Primary prevention"], a:3, e:"Immunization is specific protection, a primary prevention measure applied before disease onset to prevent occurrence.", rq:"Health education about balanced diet to prevent disease is which type of primary prevention?", ra:"Health promotion", re:"Primary prevention includes health promotion and specific protection such as immunization."},
+    {s:"Community Health Nursing", q:"Primordial prevention mainly aims at:", o:["Preventing the emergence of risk factors in populations","Early diagnosis and prompt treatment","Limiting disability after disease","Rehabilitation of chronic patients"], a:0, e:"Primordial prevention prevents the development of risk factors themselves, e.g. discouraging children from adopting smoking or unhealthy eating habits.", rq:"Prohibiting smoking in public places to prevent emergence of risk behaviour is an example of?", ra:"Primordial prevention", re:"It acts before risk factors develop in the population."},
+    {s:"Community Health Nursing", q:"Screening for cervical cancer by Pap smear test is an example of:", o:["Primary prevention","Primordial prevention","Tertiary prevention","Secondary prevention"], a:3, e:"Secondary prevention involves early diagnosis and prompt treatment; screening detects disease in its early, pre-symptomatic stage.", rq:"Mammography screening for breast cancer belongs to which level of prevention?", ra:"Secondary prevention", re:"All screening tests for early detection are secondary prevention."},
+    {s:"Community Health Nursing", q:"Physiotherapy and rehabilitation of a patient after a stroke is an example of:", o:["Primary prevention","Secondary prevention","Primordial prevention","Tertiary prevention"], a:3, e:"Tertiary prevention includes disability limitation and rehabilitation to restore function and reduce impairment from established disease.", rq:"Providing a prosthetic limb to an amputee is which level of prevention?", ra:"Tertiary prevention", re:"Rehabilitation measures after disease or injury are tertiary prevention."},
+    {s:"Community Health Nursing", q:"In the epidemiological triad, disease results from interaction between:", o:["Agent, host and environment","Doctor, nurse and patient","Hospital, community and family","Prevention, cure and rehabilitation"], a:0, e:"The epidemiological triad explains disease causation through interaction of the causative agent, the susceptible host and the environment.", rq:"Biological agents, chemical agents and physical agents are classified under which component of the triad?", ra:"Agent factor", re:"Agent is the factor whose presence or deficiency initiates the disease process."},
+    {s:"Community Health Nursing", q:"The web of causation model of disease is most applicable to:", o:["Chronic diseases with multiple interrelated factors","Acute infectious diseases with a single agent","Traumatic injuries only","Genetic disorders only"], a:0, e:"The web of causation, proposed by MacMahon and Pugh, shows multiple interrelated factors and is suited to chronic diseases like coronary heart disease where no single agent exists.", rq:"Who proposed the web of causation model?", ra:"MacMahon and Pugh", re:"They introduced the model to explain multifactorial causation of chronic diseases."},
+    {s:"Community Health Nursing", q:"The period between entry of an infectious agent into the host and appearance of first signs and symptoms is called:", o:["Communicable period","Generation time","Incubation period","Prodromal period"], a:2, e:"Incubation period is the interval between invasion by an infectious agent and appearance of the first sign or symptom of the disease.", rq:"The incubation period of measles is approximately?", ra:"10 to 14 days", re:"Measles usually has an incubation period of about 10-14 days before fever and rash appear."},
+    {s:"Community Health Nursing", q:"In the natural history of disease, the phase in which signs and symptoms are clearly evident is known as:", o:["Stage of susceptibility","Stage of subclinical disease","Stage of clinical disease","Stage of recovery"], a:2, e:"Natural history progresses from susceptibility and subclinical (pre-pathogenesis) stages to the clinical stage where characteristic signs and symptoms appear.", rq:"Interventions applied in the pre-pathogenesis phase belong to which level of prevention?", ra:"Primary prevention", re:"Before pathogenesis begins, health promotion and specific protection are used."},
+    {s:"Community Health Nursing", q:"Which of the following is a social determinant of health?", o:["Age of the individual","Genetic makeup","Sex of the individual","Education level"], a:3, e:"Social determinants include education, occupation, income, housing and social class; age, sex and genetics are biological determinants.", rq:"Which determinant refers to income, occupation and social status together?", ra:"Socioeconomic status", re:"Socioeconomic conditions strongly influence access to care, nutrition and health outcomes."},
+    {s:"Community Health Nursing", q:"Safe drinking water, proper excreta disposal and vector control are components of which determinant of health?", o:["Biological environment","Physical environment","Psychological environment","Genetic environment"], a:1, e:"The physical environment includes water, air, housing, sanitation, climate and vectors, all of which directly affect community health.", rq:"Lack of safe water supply most commonly leads to which group of diseases?", ra:"Water-borne diseases like cholera, typhoid and diarrhoea", re:"Contaminated water transmits faeco-oral diseases common in Nepal."},
+    {s:"Community Health Nursing", q:"The Ottawa Charter for Health Promotion was adopted in which year?", o:["1978","2005","1998","1986"], a:3, e:"The First International Conference on Health Promotion was held in Ottawa, Canada, in 1986, defining health promotion and its five action areas.", rq:"How many action areas were identified in the Ottawa Charter?", ra:"Five action areas", re:"They include building healthy public policy, creating supportive environments and strengthening community action."},
+    {s:"Community Health Nursing", q:"Health promotion is best defined as:", o:["Treating diseases at an early stage","The process of enabling people to increase control over and improve their health","Providing free medicines to the poor","Conducting immunization campaigns only"], a:1, e:"As per the Ottawa Charter, health promotion enables people to increase control over the determinants of health and thereby improve their health.", rq:"Reorienting health services is one of the action areas of which charter?", ra:"Ottawa Charter (1986)", re:"Reorientation of services towards prevention is a key Ottawa Charter action area."},
+    {s:"Community Health Nursing", q:"The first step of the community health nursing process is:", o:["Planning","Implementation","Community assessment / diagnosis","Evaluation"], a:2, e:"The nursing process in the community begins with assessment of the community's health needs, resources and problems, leading to a community diagnosis.", rq:"What is the final step of the community health nursing process?", ra:"Evaluation", re:"Evaluation measures whether planned interventions achieved the desired health outcomes."},
+    {s:"Community Health Nursing", q:"When a community health nurse collects demographic data, vital statistics and information on health resources of a village, she is performing:", o:["Community diagnosis only","Community assessment","Referral service","Health supervision"], a:1, e:"Systematic collection and analysis of data about population, environment and resources is community assessment, the basis for community diagnosis.", rq:"A statement of the community's health problem derived from assessment data is called?", ra:"Community diagnosis", re:"Community diagnosis identifies priority health problems of the population."},
+    {s:"Community Health Nursing", q:"Which role does a community health nurse perform when she speaks on behalf of the community to obtain safe water supply from the municipality?", o:["Care provider role","Advocate role","Researcher role","Clinician role"], a:1, e:"As an advocate, the nurse represents and protects the community's interests and helps it obtain needed services and resources.", rq:"When a nurse links a sick villager to a district hospital, which role is she playing?", ra:"Referral / liaison role", re:"Connecting community members to appropriate health facilities is a key liaison function."},
+    {s:"Community Health Nursing", q:"In Nepal, the lowest level health institution providing primary health care services at ward level is:", o:["District hospital","Primary health care centre","Health post / basic health service centre","Zonal hospital"], a:2, e:"Health posts (now basic health and wellness centres at local level) are the first contact point for PHC services in Nepal's health system.", rq:"Female Community Health Volunteers (FCHVs) in Nepal were introduced in which year?", ra:"1988 (2045 BS)", re:"The FCHV programme began in 1988 to promote maternal and child health at community level."},
+    {s:"Community Health Nursing", q:"Which of the following best describes the concept of community?", o:["A group of people living in the same geographical area sharing common interests and values","Patients admitted in one hospital ward","Staff working in a health institution","Members of a single family only"], a:0, e:"A community is a group of people in a defined geographical area with common interests, values, norms and shared institutions.", rq:"A community where people live in close proximity in a village is classified by place as?", ra:"Geographical / locational community", re:"Communities are classified by place, common interest or common problem."},
+    {s:"Community Health Nursing", q:"The concept that health care should be scientifically sound, acceptable to the community and affordable is known as:", o:["Intersectoral coordination","Appropriate technology","Community participation","Manpower development"], a:1, e:"Appropriate technology is a PHC principle meaning methods and materials that are scientifically valid, locally adaptable, acceptable and affordable.", rq:"Using ORS for diarrhoea management at home is an example of which PHC principle?", ra:"Appropriate technology", re:"ORS is cheap, simple, scientifically sound and usable at household level."},
+    {s:"Community Health Nursing", q:"Collaboration between health, agriculture, education and water supply sectors to improve community health is an example of:", o:["Equitable distribution","Community participation","Intersectoral coordination","Appropriate technology"], a:2, e:"Intersectoral coordination recognizes that health is influenced by many sectors, so joint action of related ministries and agencies is essential in PHC.", rq:"School health programmes jointly run by health and education sectors demonstrate which principle?", ra:"Intersectoral coordination", re:"Health outcomes improve when non-health sectors work together with health."},
+    {s:"Community Health Nursing", q:"Disability limitation for a patient with leprosy who has developed deformity is an example of:", o:["Primordial prevention","Primary prevention","Secondary prevention","Tertiary prevention"], a:3, e:"When disease is advanced, measures to limit further disability and rehabilitate the patient constitute tertiary prevention.", rq:"Prompt treatment of leprosy with MDT to prevent deformity is which level?", ra:"Secondary prevention", re:"Early diagnosis and prompt treatment prevent complications and disability."},
+    /* ---------- Epidemiology & Disease Control (25) ---------- */
+    {s:"Community Health Nursing", q:"Which definition best describes epidemiology?", o:["The study of the treatment of diseases in hospitals","The study of the distribution and determinants of health-related states or events in specified populations, and the application of this study to control health problems","The study of microorganisms that cause communicable diseases only","The study of surgical techniques used in community settings"], a:1, e:"This is the WHO definition of epidemiology; it covers distribution, determinants and application to disease control, not treatment alone.", rq:"What are the two main components studied in epidemiology?", ra:"Distribution and determinants of disease", re:"Distribution describes person, place and time, while determinants are the causes and risk factors."},
+    {s:"Community Health Nursing", q:"Which of the following is a use of epidemiology?", o:["Setting the price of essential medicines","Diagnosing an individual patient in the outpatient department","Studying the natural history and prognosis of disease in a community","Performing laboratory culture of organisms"], a:2, e:"Epidemiology is used to study natural history of disease, identify causes, plan and evaluate health services and assess community health problems.", rq:"Epidemiology helps in evaluation of which type of programmes?", ra:"Preventive and control programmes", re:"Comparing disease trends before and after an intervention shows whether the programme worked."},
+    {s:"Community Health Nursing", q:"Incidence of a disease refers to:", o:["The number of new cases occurring in a defined population during a specified period","All existing cases at a given point of time","The number of deaths from a disease in one year","The total cases, old and new, during a whole year"], a:0, e:"Incidence measures new cases only and therefore reflects the risk of contracting the disease and the speed of spread.", rq:"What does a high incidence with short duration do to prevalence?", ra:"Prevalence remains low", re:"Cases leave the pool quickly through cure or death, so few accumulate at any one time."},
+    {s:"Community Health Nursing", q:"Prevalence is best described as:", o:["The number of new cases in a specified period","The number of deaths divided by mid-year population","The rate at which susceptibles become infected","The proportion of a population having a disease at a point or period of time, including old and new cases"], a:3, e:"Prevalence includes all existing cases, old and new, and is useful for planning health services and rehabilitation needs.", rq:"Which measure is most useful for planning hospital beds and chronic care services?", ra:"Prevalence", re:"Prevalence shows the total burden of existing cases needing care at a given time."},
+    {s:"Community Health Nursing", q:"If the duration of a disease increases due to better treatment that prolongs life without curing it, what happens to prevalence?", o:["Prevalence decreases","Prevalence remains unchanged","Prevalence increases","Incidence increases immediately"], a:2, e:"Prevalence is approximately incidence multiplied by average duration, so longer duration raises prevalence even if incidence is unchanged.", rq:"What is the approximate relationship between prevalence and incidence?", ra:"Prevalence = Incidence x average duration of disease", re:"This holds when incidence and duration are stable in the population."},
+    {s:"Community Health Nursing", q:"A study that describes disease occurrence by person, place and time without a comparison group is a:", o:["Case-control study","Descriptive study","Cohort study","Randomized controlled trial"], a:1, e:"Descriptive studies use person, place and time characteristics to generate hypotheses about disease causation.", rq:"Which study is usually the first step in investigating an outbreak?", ra:"Descriptive study", re:"Describing cases by time, place and person helps form a hypothesis about source and spread."},
+    {s:"Community Health Nursing", q:"In a case-control study, the investigator starts with:", o:["People exposed to a risk factor and follows them forward","Healthy people randomly assigned to treatment groups","The whole population screened for a disease","People with and without the disease and looks back for past exposure"], a:3, e:"Case-control studies begin with cases and controls and look retrospectively for exposure, making them useful and economical for rare diseases.", rq:"Which measure of association is calculated in a case-control study?", ra:"Odds ratio", re:"Because incidence cannot be measured directly in this design, exposure odds in cases and controls are compared."},
+    {s:"Community Health Nursing", q:"The major limitation of a case-control study is:", o:["Recall bias about past exposure","It takes a very long time to complete","It is very expensive for rare diseases","It cannot study more than one disease"], a:0, e:"Cases and controls may remember past exposures differently, producing recall bias, a classic weakness of retrospective designs.", rq:"Case-control study is the method of choice for which type of diseases?", ra:"Rare diseases", re:"Starting from cases avoids following a huge population to find a few cases."},
+    {s:"Community Health Nursing", q:"In a cohort study, the population is selected on the basis of:", o:["Presence or absence of disease","Response to treatment","Exposure status, then followed up for development of disease","Admission to hospital"], a:2, e:"Cohort studies group people by exposure and follow them forward in time to compare incidence in exposed and unexposed groups.", rq:"Which measure is directly calculated from a cohort study?", ra:"Relative risk (incidence ratio)", re:"Incidence can be measured in both exposure groups, so their ratio gives relative risk."},
+    {s:"Community Health Nursing", q:"Randomization in a randomized controlled trial mainly helps to:", o:["Increase the sample size","Make the comparison groups similar in known and unknown confounding factors","Ensure the investigator knows who receives treatment","Eliminate the need for a control group"], a:1, e:"Random allocation distributes confounders evenly between groups, so differences in outcome can be attributed to the intervention.", rq:"What is blinding in a clinical trial intended to prevent?", ra:"Bias in outcome assessment and reporting", re:"When participants or observers do not know the allocation, expectations cannot distort the results."},
+    {s:"Community Health Nursing", q:"The occurrence of a disease in excess of normal expectancy in a community within a short period is called:", o:["Epidemic","Endemic","Sporadic","Pandemic"], a:0, e:"An epidemic is disease occurrence clearly in excess of normal expectancy; when it spreads across countries and continents it becomes a pandemic.", rq:"What is the constant presence of a disease in a geographic area called?", ra:"Endemic", re:"Endemic refers to the usual, expected occurrence of a disease within an area."},
+    {s:"Community Health Nursing", q:"A disease that occurs irregularly, infrequently and haphazardly in a community is termed:", o:["Endemic","Hyperendemic","Pandemic","Sporadic"], a:3, e:"Sporadic means cases occur scattered and irregularly with no clear pattern, unlike the constant presence seen in endemic disease.", rq:"Malaria occurring throughout the year at high intensity in an area is best termed?", ra:"Hyperendemic", re:"Hyperendemic denotes persistent high incidence affecting all age groups."},
+    {s:"Community Health Nursing", q:"Which of the following is an example of direct transmission of infection?", o:["Transmission through contaminated water","Transmission by mosquito bite","Direct contact, droplet spread and transplacental transfer","Transmission through fomites such as utensils"], a:2, e:"Direct transmission occurs by direct contact, droplet, contact with soil, inoculation or vertically across the placenta, without an intermediate vehicle or vector.", rq:"Droplet infection is considered direct transmission up to approximately what distance?", ra:"About 1 metre", re:"Large droplets travel only a short distance before falling, unlike airborne droplet nuclei."},
+    {s:"Community Health Nursing", q:"Breaking the chain of infection at its weakest link is most practically achieved by targeting:", o:["The mode of transmission, for example hand hygiene and safe water","The causative agent only","The reservoir only","The susceptible host only"], a:0, e:"The chain has agent, reservoir, portal of exit, transmission, portal of entry and host; interrupting transmission by hygiene, sanitation and barriers is usually the most feasible link.", rq:"Which link of the chain of infection does immunization strengthen?", ra:"The susceptible host", re:"Immunization increases host resistance so infection cannot establish even after exposure."},
+    {s:"Community Health Nursing", q:"Active surveillance differs from passive surveillance in that in active surveillance:", o:["Health staff wait for reports to arrive from facilities","The health system actively searches for cases in the community","Only deaths are reported","Reports are sent only once a year"], a:1, e:"In active surveillance health workers actively seek cases, for example during house-to-house searches, giving more complete data at higher cost.", rq:"Which type of surveillance relies on routine reports sent by health facilities?", ra:"Passive surveillance", re:"It is cheaper and continuous but may under-report cases."},
+    {s:"Community Health Nursing", q:"Integrated Disease Surveillance and Response (IDSR) mainly aims to:", o:["Provide curative care in tertiary hospitals","Replace all vertical disease programmes with private clinics","Train doctors in surgical skills","Detect, report, investigate and respond to priority diseases and public health events in an integrated way"], a:3, e:"IDSR links surveillance and laboratory data for priority diseases so outbreaks are detected early and a coordinated response is mounted.", rq:"At community level, unusual health events should first be reported to whom?", ra:"The nearest health facility / health post", re:"Community reports enter the formal system through the local facility, which verifies and forwards them."},
+    {s:"Community Health Nursing", q:"Which is the correct first step in the investigation of an epidemic?", o:["Implementing control measures for the whole district","Preparing the final report for publication","Confirming the existence of an epidemic and verifying the diagnosis","Conducting a case-control study immediately"], a:2, e:"Investigation begins by verifying the diagnosis and confirming that cases truly exceed normal expectancy, before case definition, case finding and descriptive analysis.", rq:"Plotting cases by date of onset during an outbreak produces which curve?", ra:"Epidemic curve", re:"The epidemic curve shows the time course and pattern of spread of the outbreak."},
+    {s:"Community Health Nursing", q:"Quarantine is applied to:", o:["A person confirmed to have the disease","Healthy persons who have been exposed to a communicable disease, for the duration of the maximum incubation period","Only animals suspected of rabies","Patients after they have fully recovered"], a:1, e:"Quarantine restricts healthy exposed contacts for the longest incubation period, whereas isolation separates persons already ill and infectious.", rq:"Separation of a person who is ill with a communicable disease from others is called?", ra:"Isolation", re:"Isolation lasts for the period of communicability of that disease."},
+    {s:"Community Health Nursing", q:"Sterilization differs from disinfection in that sterilization:", o:["Destroys all microorganisms including bacterial spores","Removes only dust and dirt","Is done only with sunlight","Reduces microbes only on living skin"], a:0, e:"Sterilization, for example by autoclaving at 121 degrees Celsius for 15 minutes at 15 lbs pressure, kills all microbes including spores; disinfection does not reliably kill spores.", rq:"Destruction of microbes on living tissue, such as skin, is called?", ra:"Antisepsis", re:"Antiseptics are chemical agents safe enough for use on living tissue."},
+    {s:"Community Health Nursing", q:"For a child with diarrhoea and some dehydration in Nepal's community programme, the correct management is:", o:["Withhold all fluids and food","Start intravenous fluids in every case","Give anti-diarrhoeal drugs as first line","Give oral rehydration solution (Jeevan Jal) in the health facility over about 4 hours and reassess"], a:3, e:"Plan B of dehydration management gives ORS approximately 75 ml per kg over 4 hours with reassessment; zinc supplementation for 10 to 14 days is also recommended for children.", rq:"For how many days is zinc given to a child with diarrhoea as per protocol?", ra:"10 to 14 days", re:"Zinc reduces duration and severity of the episode and protects against subsequent episodes."},
+    {s:"Community Health Nursing", q:"In the community management of acute respiratory infection in children under five, the most important danger sign assessed by counting is:", o:["Running nose","Fast breathing for age, indicating possible pneumonia","Mild cough for one day","Loss of appetite for one meal"], a:1, e:"Fast breathing thresholds, such as 50 or more breaths per minute in a child 2 to 12 months, classify pneumonia at community level under CB-IMNCI in Nepal.", rq:"Chest indrawing in a young child with cough indicates which classification?", ra:"Severe pneumonia / very severe disease needing referral", re:"Chest indrawing shows increased work of breathing and needs urgent referral and first-dose antibiotic as per protocol."},
+    {s:"Community Health Nursing", q:"Which measure is most effective for malaria control at community level in endemic areas of Nepal?", o:["Giving antibiotics to all fever cases","Isolating malaria patients in separate wards","Use of long-lasting insecticidal nets and indoor residual spraying","Boiling drinking water"], a:2, e:"Vector control with long-lasting insecticidal nets and indoor residual spraying, plus early diagnosis and complete treatment, forms the basis of malaria control in the Terai and other risk areas.", rq:"Malaria is transmitted by the bite of which mosquito?", ra:"Female Anopheles mosquito", re:"Only female Anopheles mosquitoes feed on blood and transmit Plasmodium parasites."},
+    {s:"Community Health Nursing", q:"Dengue prevention at household level mainly focuses on:", o:["Eliminating Aedes breeding sites by removing standing water in and around homes","Wearing masks in crowded places","Taking prophylactic antibiotics weekly","Avoiding consumption of cold food"], a:0, e:"Aedes aegypti breeds in clean standing water in containers, tyres and coolers, so source reduction through search-and-destroy of breeding sites is the key community measure.", rq:"Aedes mosquito characteristically bites during which time?", ra:"Daytime, especially early morning and late afternoon", re:"Unlike Anopheles, Aedes is a day biter, so daytime protection matters."},
+    {s:"Community Health Nursing", q:"The community-level strategy for tuberculosis control under Nepal's National Tuberculosis Programme is based on:", o:["Mass X-ray screening of the whole population every month","Isolation of all TB patients in sanatoria for two years","BCG vaccination of adults","DOTS, with sputum microscopy for diagnosis and directly observed standard treatment, including community-based DOT"], a:3, e:"DOTS ensures quality sputum diagnosis, uninterrupted drug supply and directly observed treatment; community and family based DOT improves adherence and cure rates.", rq:"A new pulmonary TB suspect for sputum examination is classically a person with cough for how long?", ra:"2 weeks or more", re:"Persistent cough of 2 weeks or more is the key symptom prompting sputum microscopy."},
+    {s:"Community Health Nursing", q:"Herd immunity refers to:", o:["Immunity developed after recovering from natural infection in one person","Resistance of a population to a disease when a sufficiently high proportion is immune, protecting even non-immune members","Immunity passed from mother to baby through the placenta","Immunity produced by antibiotics in a community"], a:1, e:"When enough people are immune, transmission chains break and susceptible individuals are indirectly protected; the threshold varies by disease, being about 95 percent for measles.", rq:"Herd immunity is most effective against diseases transmitted in which way?", ra:"Person to person", re:"Interrupting person-to-person spread is what protects the non-immune members of the herd."},
+    /* ---------- Nepal Health System & Programmes (25) ---------- */
+    {s:"Community Health Nursing", q:"At the federal level, the Ministry of Health and Population (MoHP) is primarily responsible for which function?", o:["Providing daily outpatient care in health posts","Formulating national health policy, plans and standards","Supervising Female Community Health Volunteers directly","Conducting Primary Health Care Outreach Clinics"], a:1, e:"The MoHP at federal level formulates health policy, national plans, standards and legislation and coordinates provinces, development partners and tertiary services. Direct service delivery is mainly the role of provincial and local levels.", rq:"Which department under the MoHP is mainly responsible for implementing national health programmes?", ra:"Department of Health Services (DoHS)", re:"The DoHS, through its divisions and centres, implements preventive, promotive and curative programmes nationwide."},
+    {s:"Community Health Nursing", q:"After federalisation under the Constitution of Nepal 2015, basic health services and sanitation fall under the responsibility of which level of government?", o:["Federal government only","Provincial government only","Local level (municipalities and rural municipalities)","District coordination committee"], a:2, e:"The Constitution places basic health services and sanitation under local level authority, so health posts and basic services are now managed by municipalities and rural municipalities. Federal and provincial levels retain policy, standard-setting and higher-level service roles.", rq:"How many tiers of government are recognised by the Constitution of Nepal 2015?", ra:"Three tiers: federal, provincial and local", re:"Nepal is a federal democratic republic with federal, provincial and local governments."},
+    {s:"Community Health Nursing", q:"Which health institution is the first contact point of the community with the formal health system in Nepal?", o:["Health post","Primary health care centre","District hospital","Provincial hospital"], a:0, e:"The health post is the lowest and first contact unit of the health service delivery system, providing basic preventive, promotive and simple curative services to its catchment population. Higher problems are referred upward from here.", rq:"A health post in Nepal usually serves approximately what population in the hills?", ra:"About 5,000 population (about 3,000 in mountains and 10,000 in the Terai in older planning norms)", re:"Catchment norms vary by ecological region because of terrain and population density."},
+    {s:"Community Health Nursing", q:"A Primary Health Care Centre (PHCC) differs from a health post mainly because the PHCC is headed by a:", o:["Female Community Health Volunteer","Auxiliary Nurse Midwife","Auxiliary Health Worker","Medical officer (doctor)"], a:3, e:"A PHCC is headed by a medical officer and provides 24-hour emergency and delivery services, basic laboratory and observation beds in addition to health post services. It also supervises health posts in its catchment area.", rq:"How many beds are generally available in a PHCC for observation?", ra:"3 to 5 observation beds (commonly cited as up to 5)", re:"PHCCs keep patients for short observation and stabilisation before discharge or referral."},
+    {s:"Community Health Nursing", q:"The Female Community Health Volunteer (FCHV) programme in Nepal was started in:", o:["1975/76 AD","1988/89 AD","1995/96 AD","2006/07 AD"], a:1, e:"The FCHV programme was established in 1988/89 AD (2045 BS), initially focusing on family planning motivation and later expanding to safe motherhood, child health, nutrition and immunisation. It is one of Nepal's most successful community health programmes.", rq:"FCHVs were initially selected mainly to promote which service?", ra:"Family planning", re:"The programme began with family planning motivation and distribution of pills and condoms at community level."},
+    {s:"Community Health Nursing", q:"Approximately how many FCHVs are currently working across Nepal?", o:["About 5,000","About 15,000","More than 50,000","More than 5,00,000"], a:2, e:"Nepal has more than 50,000 FCHVs (around 51,000-52,000), usually one for each ward and more in densely populated areas. They are unpaid volunteers who receive incentives, training and supplies rather than a salary.", rq:"How is an FCHV usually selected?", ra:"Selected by the local mothers' group / community from among local married women volunteers", re:"Local selection by the community increases trust, acceptance and retention of the volunteer."},
+    {s:"Community Health Nursing", q:"Which of the following is a major role of an FCHV?", o:["Health promotion, motivating mothers for immunisation, safe motherhood and family planning, and distributing pills, condoms and ORS","Performing caesarean sections at birthing centres","Prescribing antibiotics for all childhood illnesses independently","Managing the health post as in-charge"], a:0, e:"FCHVs work as health promoters and community mobilisers: they counsel on family planning, antenatal care and institutional delivery, distribute pills, condoms, ORS and vitamin A, support immunisation and refer sick children and mothers. They do not replace skilled clinical staff.", rq:"In the CB-IMNCI programme, an FCHV assesses and refers a child mainly with which danger conditions?", ra:"Fast breathing / chest indrawing (pneumonia), diarrhoea with dehydration and other danger signs", re:"FCHVs classify common childhood illnesses, give first-dose treatment where trained and refer severe cases promptly."},
+    {s:"Community Health Nursing", q:"Primary Health Care Outreach Clinics (PHC-ORC) are conducted in the community at what interval?", o:["Daily","Weekly","Every six months","Monthly"], a:3, e:"PHC outreach clinics are held monthly at a fixed site within the health post catchment area, usually within walking distance of remote households. Health post staff provide immunisation, antenatal care, family planning and growth monitoring there.", rq:"PHC outreach clinics are mainly conducted to reach which group?", ra:"Communities living far from the health facility (hard-to-reach populations)", re:"Outreach brings basic services closer to people who cannot easily travel to the health post."},
+    {s:"Community Health Nursing", q:"Deliveries in a birthing centre attached to a health post or PHCC are conducted by:", o:["Traditional birth attendants only","A Skilled Birth Attendant (ANM or staff nurse trained as SBA)","The Female Community Health Volunteer","The health post office assistant"], a:1, e:"Birthing centres provide 24-hour delivery services conducted by Skilled Birth Attendants, usually ANMs or staff nurses with SBA training. Complications beyond their capacity are stabilised and referred to a hospital with emergency obstetric care.", rq:"Under the Aama Programme, a woman delivering in a health institution receives what support?", ra:"Free delivery services plus a transport incentive (and a maternity incentive in eligible areas)", re:"The Aama Surakshya Programme removes cost barriers to promote institutional delivery and reduce maternal deaths."},
+    {s:"Community Health Nursing", q:"Community Health Units (CHUs) in Nepal were established mainly to:", o:["Replace all district hospitals","Provide tertiary specialist care in villages","Provide basic health services in remote and hard-to-reach areas without a health post","Train doctors at community level"], a:2, e:"Community Health Units extend basic health services to remote settlements that lie far from an existing health post, staffed usually by an AHW or ANM under the local level. They reduce geographical barriers to basic care.", rq:"Urban Health Clinics in Nepal were established mainly for which population?", ra:"Urban poor and slum populations in municipalities", re:"Urban health clinics bring free basic services to poor and marginalised urban communities."},
+    {s:"Community Health Nursing", q:"The National Health Policy 2076 BS (2019 AD) is mainly based on which constitutional provision?", o:["Health as a fundamental right of every citizen, including free basic health services","Health services only for government employees","Compulsory private health insurance for all citizens","Closing all public health facilities"], a:0, e:"The National Health Policy 2076 implements Article 35 of the Constitution, which guarantees health as a fundamental right and free basic health services from the state. It guides federal, provincial and local health programmes in the federal structure.", rq:"Which article of the Constitution of Nepal 2015 deals with the right relating to health?", ra:"Article 35", re:"Article 35 guarantees free basic health services and equal access to health care for every citizen."},
+    {s:"Community Health Nursing", q:"In the Health Management Information System (HMIS) of Nepal, routine health data from a health post are reported:", o:["Once every five years during census","Only when an outbreak occurs","Directly to the World Health Organization","Monthly to the local level and upward through province to the federal level"], a:3, e:"Facilities compile monthly HMIS reports that flow from the health facility to the municipality, province and federal level, now largely through the DHIS2-based electronic system. The data are used for planning, monitoring and programme evaluation.", rq:"HMIS data in Nepal are currently managed electronically through which software platform?", ra:"DHIS2 (District Health Information Software 2)", re:"Nepal adopted DHIS2 for routine health information reporting and analysis at all levels."},
+    {s:"Community Health Nursing", q:"Which division of the Department of Health Services is responsible for the HMIS in Nepal?", o:["Family Welfare Division","Management Division","Nursing and Social Security Division","Curative Service Division"], a:1, e:"The Management Division of the DoHS manages the Health Management Information System, logistics and health infrastructure information. It compiles and disseminates routine service statistics for planning and decision-making.", rq:"The annual report of health programmes in Nepal is published by which body?", ra:"Department of Health Services (DoHS)", re:"The DoHS Annual Report summarises HMIS data and programme achievements each fiscal year."},
+    {s:"Community Health Nursing", q:"The CB-IMNCI programme of Nepal mainly aims to reduce morbidity and mortality from:", o:["Non-communicable diseases in adults","Road traffic injuries","Common illnesses of children under five years such as pneumonia, diarrhoea, measles, malaria and malnutrition","Mental illness in adolescents"], a:2, e:"Community-Based Integrated Management of Neonatal and Childhood Illness (CB-IMNCI) manages pneumonia, diarrhoea, malaria, measles, malnutrition and newborn problems at community and facility level. It merged the earlier CB-IMCI and newborn care programmes.", rq:"What does IMNCI stand for?", ra:"Integrated Management of Neonatal and Childhood Illness", re:"IMNCI integrates case management of the major killer diseases of newborns and under-five children."},
+    {s:"Community Health Nursing", q:"At health post level, the Auxiliary Nurse Midwife (ANM) is mainly responsible for:", o:["Maternal and child health services including antenatal care, delivery at the birthing centre, postnatal care, family planning and immunisation","Only cleaning and store keeping","Performing major surgery","Preparing the district health budget"], a:0, e:"The ANM provides reproductive, maternal, newborn and child health services: antenatal, delivery (if SBA trained), postnatal care, family planning, immunisation and health education. She is the key female health worker for mothers at health post level.", rq:"For SBA training eligibility, an ANM or staff nurse must have conducted at least how many deliveries (commonly cited criterion)?", ra:"Experience of conducting deliveries as per SBA training criteria set by the National Health Training Centre", re:"SBA training is a competency-based in-service training conducted through accredited sites under national standards."},
+    {s:"Community Health Nursing", q:"Who is usually the in-charge of a health post in Nepal?", o:["Medical officer","Staff nurse","Female Community Health Volunteer","Health Assistant (HA)"], a:3, e:"The Health Assistant is generally the in-charge of a health post, responsible for curative care, supervision of AHWs and ANMs, clinic and outreach management, reporting and coordination with the local level. In some health posts a senior AHW may act as in-charge where no HA is posted.", rq:"The minimum academic qualification for a Health Assistant in Nepal is:", ra:"Proficiency Certificate Level in General Medicine (PCL General Medicine) from CTEVT", re:"HA is a three-year PCL programme after SEE, registered with the Nepal Health Professional Council."},
+    {s:"Community Health Nursing", q:"Which task is mainly performed by an Auxiliary Health Worker (AHW) at a health post?", o:["Conducting all institutional deliveries alone","Providing basic curative care in the OPD, supporting disease control, sanitation and outreach clinics","Approving national health policy","Registering births at the federal level"], a:1, e:"AHWs provide basic curative services, dressings and first aid, support immunisation and outreach clinics, environmental sanitation and health education, and refer cases beyond their capacity. They form the backbone of day-to-day health post services with the HA and ANM.", rq:"What is the academic qualification required for the AHW course in Nepal?", ra:"Certificate in Medical Science (AHW) - an 18-month CTEVT programme after SEE (with required subjects)", re:"AHWs are mid-level paramedical workers trained through CTEVT-affiliated institutions."},
+    {s:"Community Health Nursing", q:"In Nepal's referral system, a seriously ill patient at a health post should be referred to:", o:["Back to the FCHV's home","A traditional healer first","The next higher facility such as a PHCC or hospital, with a referral slip","Directly to the Ministry of Health and Population"], a:2, e:"Referral moves upward step by step - health post to PHCC or district/provincial hospital, and then to tertiary or federal hospitals - using a referral slip describing the problem and treatment given. Feedback or back-referral returns information to the referring facility.", rq:"What is back-referral (counter-referral) in a referral system?", ra:"Sending the patient back to the lower facility with feedback and a follow-up care plan after treatment at the higher facility", re:"Back-referral ensures continuity of care and appropriate use of each level of facility."},
+    {s:"Community Health Nursing", q:"Under the free essential drug programme, how many types of essential medicines are provided free of cost at health post level (standard NLEN teaching)?", o:["35 types","58 types","70 types","98 types"], a:0, e:"In the standard classification taught for NLEN, 35 essential drugs are supplied free at health posts, 58 at PHCCs and 70 at district hospitals, with the list expanding at higher levels. The free drug programme supports the free basic health care policy.", rq:"Free essential health care services in Nepal were first declared in which year (BS)?", ra:"2063 BS (2006/07 AD)", re:"Nepal declared free essential health care services and free essential drugs as part of its commitment to health as a fundamental right."},
+    {s:"Community Health Nursing", q:"The Aama Surakshya Programme was introduced mainly to:", o:["Provide free education to girl children","Pay salaries of FCHVs","Provide free spectacles to elderly people","Encourage institutional delivery through free delivery care and transport incentives"], a:3, e:"The Aama Programme (Safe Motherhood Programme component) provides free delivery services at public institutions and designated private facilities, plus transport incentives to women. Its aim is to increase institutional delivery and reduce maternal and newborn deaths.", rq:"Safe delivery incentive under the Aama Programme is given for delivering at:", ra:"A government health institution or an accredited/listed private institution", re:"Incentives are paid only for institutional deliveries, not home deliveries."},
+    {s:"Community Health Nursing", q:"The Department of Health Services (DoHS) under the MoHP is mainly responsible for:", o:["Making laws in parliament","Delivering and managing health programmes and services through its divisions and centres","Collecting income tax for health","Appointing provincial ministers"], a:1, e:"The DoHS is the main implementing arm of the MoHP, working through divisions such as Family Welfare, Management, Epidemiology and Disease Control, and national centres. It translates national policy into programmes delivered through provincial and local structures.", rq:"Which division of the DoHS looks after family planning, safe motherhood and child health programmes?", ra:"Family Welfare Division", re:"The Family Welfare Division manages reproductive health, safe motherhood, family planning, immunisation support and child health programmes."},
+    {s:"Community Health Nursing", q:"At the provincial level, health services in Nepal are coordinated through:", o:["The federal parliament secretariat","Only non-governmental organisations","The Provincial Ministry responsible for health and the Provincial Health Directorate","The District Administration Office"], a:2, e:"Each province has a ministry responsible for health and a Provincial Health Directorate that plans, supervises and supports provincial hospitals and programmes. Local levels manage basic services, while provinces manage secondary-level services in the federal structure.", rq:"Provincial hospitals mainly provide which level of care?", ra:"Secondary level (specialist basic) curative and referral care", re:"Provincial hospitals act as referral centres for health posts, PHCCs and smaller hospitals within the province."},
+    {s:"Community Health Nursing", q:"According to the Public Health Service Act 2075 BS, basic health services in Nepal are to be provided:", o:["Free of cost at public health institutions","Only on full payment by the patient","Only to insured persons","Only in private hospitals"], a:0, e:"The Public Health Service Act 2075 defines the basic health service package and states that basic health services are provided free of charge at public health institutions. Every citizen is entitled to these services as a constitutional right.", rq:"What is included in the basic health service package of Nepal?", ra:"Immunisation, maternal and child health, family planning, OPD care for common illnesses, essential drugs and health promotion services", re:"The package lists services every citizen can obtain free at designated public facilities."},
+    {s:"Community Health Nursing", q:"In the National Vitamin A Programme, vitamin A capsules are distributed to children aged 6-59 months:", o:["Every month by doctors","Only during hospital admission","Only once in a lifetime","Twice a year, mainly through FCHVs during national campaigns"], a:3, e:"High-dose vitamin A is given to children 6-59 months twice yearly (in Kartik and Baisakh campaigns), distributed largely by FCHVs together with deworming for eligible children. The programme has greatly reduced vitamin A deficiency in Nepal.", rq:"Along with vitamin A, which medicine is given to children 12-59 months in the same campaign?", ra:"Albendazole (deworming tablet)", re:"Albendazole is given for intestinal worm control along with vitamin A supplementation."},
+    {s:"Community Health Nursing", q:"Which statement about the National Tuberculosis Programme (NTP) of Nepal is correct?", o:["TB treatment is charged fully to the patient","Diagnosis and first-line anti-TB drugs are provided free, with treatment given under DOTS","TB is managed only by private clinics","TB treatment lasts only seven days"], a:1, e:"The NTP provides free sputum examination and free first-line anti-tuberculosis drugs through DOTS centres and sub-centres, including health posts. Directly observed treatment improves adherence and cure rates and prevents drug resistance.", rq:"What does DOTS stand for?", ra:"Directly Observed Treatment, Short-course", re:"In DOTS, a trained observer watches the patient swallow each dose during the intensive phase."},
+    /* ---------- Immunisation & Cold Chain (25) ---------- */
+    {s:"Community Health Nursing", q:"Under Nepal's National Immunisation Programme, BCG vaccine is given at which time and by which route?", o:["At 6 weeks, intramuscular","At 9 months, subcutaneous","At birth, subcutaneous","At birth or as early as possible, intradermal"], a:3, e:"BCG is given at birth or as early as possible up to 1 year of age, 0.05 ml intradermally over the left upper arm, producing a characteristic scar.", rq:"What is the dose of BCG for an infant under 1 year?", ra:"0.05 ml intradermally", re:"The infant dose is half the 0.1 ml dose used in older children."},
+    {s:"Community Health Nursing", q:"Pentavalent vaccine (DPT-HepB-Hib) in Nepal is administered at which ages?", o:["At birth, 6 and 10 weeks","At 6, 10 and 14 weeks","At 9, 12 and 15 months","At 6, 10 and 14 months"], a:1, e:"Pentavalent vaccine is given as three doses at 6, 10 and 14 weeks of age, 0.5 ml intramuscularly into the anterolateral thigh.", rq:"By which route and site is pentavalent vaccine given?", ra:"Intramuscular, anterolateral aspect of the thigh", re:"In infants the vastus lateralis of the thigh is the preferred intramuscular site."},
+    {s:"Community Health Nursing", q:"A child comes for the 9-month visit in Nepal. Which vaccines are due at this visit?", o:["PCV 3rd dose and MR 1st dose","Pentavalent 3rd dose and OPV 3rd dose","BCG and OPV zero dose","JE vaccine and typhoid conjugate vaccine"], a:0, e:"At 9 months the child receives the third dose of pneumococcal conjugate vaccine (PCV) and the first dose of measles-rubella (MR) vaccine.", rq:"At what ages is PCV given in Nepal?", ra:"6 weeks, 10 weeks and 9 months", re:"Nepal uses a 2 primary plus 1 booster PCV schedule ending at 9 months."},
+    {s:"Community Health Nursing", q:"The second dose of measles-rubella (MR) vaccine in the Nepal schedule is given at:", o:["12 months","9 months","15 months","18 months"], a:2, e:"MR first dose is given at 9 months and the second dose at 15 months, 0.5 ml subcutaneously, usually in the right upper arm.", rq:"By which route is MR vaccine administered?", ra:"Subcutaneous route", re:"MR is a live attenuated freeze-dried vaccine given subcutaneously after reconstitution."},
+    {s:"Community Health Nursing", q:"Rotavirus vaccine in Nepal's schedule is given at which ages and by which route?", o:["6 and 10 weeks, orally","6, 10 and 14 weeks, intramuscularly","9 and 15 months, orally","At birth only, orally"], a:0, e:"Rotavirus vaccine is a live oral vaccine given in two doses at 6 and 10 weeks of age, along with the other infant vaccines.", rq:"Is rotavirus vaccine a live or killed vaccine?", ra:"Live attenuated vaccine", re:"Rotavirus vaccine contains live attenuated virus given orally to mimic natural infection."},
+    {s:"Community Health Nursing", q:"Typhoid conjugate vaccine (TCV) was introduced into Nepal's routine schedule as a single dose at:", o:["9 months","12 months","5 years","15 months"], a:3, e:"TCV is given as a single 0.5 ml intramuscular dose at 15 months of age, together with the second MR dose visit.", rq:"How many doses of TCV are needed in routine immunisation?", ra:"One single dose", re:"The conjugate formulation gives long-lasting protection after a single dose."},
+    {s:"Community Health Nursing", q:"Japanese encephalitis (JE) vaccine in endemic districts of Nepal is routinely given at:", o:["6 weeks","9 months","12 months","10 years"], a:2, e:"Live attenuated SA 14-14-2 JE vaccine is given as a single subcutaneous dose at 12 months in endemic districts of Nepal.", rq:"JE vaccine belongs to which category of vaccines?", ra:"Live attenuated vaccine", re:"The SA 14-14-2 strain used in Nepal is a live attenuated vaccine."},
+    {s:"Community Health Nursing", q:"HPV vaccine in Nepal's programme primarily targets which group?", o:["Boys aged 15 years","All women aged 20-30 years","Newborn infants","Girls aged 10-14 years, with routine vaccination of 10-year-old girls"], a:3, e:"Nepal introduced HPV vaccination in 2025 targeting adolescent girls aged 10-14 years in the campaign, with routine vaccination of 10-year-old (grade 6) girls to prevent cervical cancer.", rq:"HPV vaccination mainly prevents which disease?", ra:"Cervical cancer", re:"Persistent infection with high-risk HPV types is the main cause of cervical cancer."},
+    {s:"Community Health Nursing", q:"Which of the following is a live attenuated vaccine used in Nepal's NIP?", o:["BCG vaccine","Pentavalent vaccine","Hepatitis B vaccine","Typhoid conjugate vaccine"], a:0, e:"BCG contains live attenuated Mycobacterium bovis; OPV, rotavirus, MR and JE vaccines are also live, whereas pentavalent, HepB and TCV are killed, toxoid or conjugate vaccines.", rq:"Name two other live vaccines in the Nepal schedule.", ra:"OPV and MR vaccine", re:"Both contain live attenuated organisms that replicate in the body to produce immunity."},
+    {s:"Community Health Nursing", q:"Most vaccines at the health facility level must be stored in the ice-lined refrigerator at a temperature of:", o:["-20 to -15 °C","0 to +2 °C","+2 to +8 °C","+10 to +15 °C"], a:2, e:"Vaccines are stored between +2 °C and +8 °C in the main compartment of the ice-lined refrigerator, and temperature is recorded twice daily.", rq:"Which vaccines are damaged by freezing?", ra:"Freeze-sensitive vaccines such as pentavalent, HepB and PCV", re:"Freezing destroys the aluminium adjuvant in adsorbed vaccines, permanently reducing potency."},
+    {s:"Community Health Nursing", q:"On a vaccine vial monitor (VVM), the vaccine must be discarded when:", o:["The inner square is lighter than the outer circle","The vial is half empty","The expiry date is one month away","The inner square matches or is darker than the outer circle (stage 3 and 4)"], a:3, e:"VVM stages 3 and 4, where the inner square is the same colour as or darker than the outer circle, indicate cumulative heat exposure and the vaccine must not be used.", rq:"What does the VVM measure?", ra:"Cumulative heat exposure of the vaccine vial over time", re:"The VVM is a heat-sensitive label that changes colour irreversibly with heat exposure."},
+    {s:"Community Health Nursing", q:"The shake test is performed to detect damage to which type of vaccine?", o:["Adsorbed vaccines like pentavalent (DPT-HepB-Hib) suspected of freezing","Freeze-dried vaccines like BCG","Live oral vaccines like OPV","MR vaccine after reconstitution"], a:0, e:"The shake test compares a suspected vial with a deliberately frozen control vial; if the test vial sediments as fast as the frozen control, it has been freeze-damaged and must be discarded.", rq:"What happens to adsorbed vaccine when it freezes?", ra:"The adjuvant granules separate and potency is lost irreversibly", re:"Frozen adsorbed vaccine forms flakes that sediment rapidly, which the shake test detects."},
+    {s:"Community Health Nursing", q:"According to the open vial policy, a reconstituted vial of BCG or MR vaccine must be discarded:", o:["After 28 days","After 7 days if refrigerated","Within 6 hours or at the end of the session, whichever is earlier","Only when the VVM changes"], a:2, e:"Reconstituted vaccines such as BCG, MR and JE contain no preservative and must be discarded within 6 hours or at the end of the immunisation session, whichever comes first.", rq:"Which opened liquid vaccines may be kept and used for up to 28 days under the open vial policy?", ra:"OPV, pentavalent, PCV and similar liquid vaccines meeting all conditions", re:"Liquid vaccines with preservative may be reused if the expiry date, VVM and cold chain conditions are satisfactory and aseptic technique was used."},
+    {s:"Community Health Nursing", q:"A child develops anaphylaxis a few minutes after vaccination. The first-line drug and route are:", o:["Hydrocortisone intravenously","Adrenaline (epinephrine) 1:1000 intramuscularly","Chlorpheniramine orally","Adrenaline 1:10000 subcutaneously"], a:1, e:"Adrenaline 1 mg/ml (1:1000) given intramuscularly into the anterolateral thigh is the immediate first-line treatment of post-vaccination anaphylaxis, along with airway support and urgent referral.", rq:"What is the intramuscular dose of adrenaline for anaphylaxis in a child?", ra:"0.01 mg/kg of 1:1000 adrenaline", re:"Weight-based dosing avoids under-treatment, and the dose may be repeated every 5-15 minutes if needed."},
+    {s:"Community Health Nursing", q:"Which of the following is a FALSE contraindication to vaccination, meaning the child should still be vaccinated?", o:["Anaphylaxis to a previous dose of the same vaccine","Severe immunodeficiency for a live vaccine","Known severe allergy to a vaccine component","Mild fever, common cold and mild diarrhoea"], a:3, e:"Minor illness such as mild fever, upper respiratory infection, mild diarrhoea and malnutrition are false contraindications; vaccination should not be postponed for these.", rq:"Give another example of a false contraindication.", ra:"Being on antibiotic therapy (or prematurity)", re:"Postponing vaccination for minor conditions leaves children unprotected and creates missed opportunities."},
+    {s:"Community Health Nursing", q:"A true contraindication to giving a live vaccine such as BCG or OPV is:", o:["The child has severe immunodeficiency","The child is breastfed","The child was born prematurely","A family history of convulsions"], a:0, e:"Live vaccines are contraindicated in severe immunodeficiency because the attenuated organism may cause disseminated disease; inactivated vaccines remain safe in such children.", rq:"Why are live vaccines withheld in severe immunodeficiency?", ra:"The weakened organism can multiply unchecked and cause serious disease", re:"An intact immune system is needed to control replication of live vaccine organisms."},
+    {s:"Community Health Nursing", q:"Herd immunity threshold refers to:", o:["The percentage of vaccines that must remain potent in the cold chain","The proportion of the population that must be immune to interrupt transmission of a disease","The number of doses in a vaccine series","The coverage target for vitamin A supplementation"], a:1, e:"When the immune proportion of a population exceeds the herd immunity threshold, transmission is interrupted and even unvaccinated people are indirectly protected; for measles this threshold is about 95%.", rq:"Which disease requires one of the highest herd immunity thresholds, around 95%?", ra:"Measles", re:"Measles is extremely contagious, so a very high immune proportion is needed to stop its spread."},
+    {s:"Community Health Nursing", q:"National Immunisation Days (NIDs) in Nepal were conducted mainly as part of which global initiative?", o:["Elimination of maternal and neonatal tetanus","Measles elimination campaign","Vitamin A deficiency control","Global polio eradication initiative"], a:3, e:"NIDs delivered pulse polio (OPV) doses to all children under 5 years regardless of previous status, and Nepal was certified polio-free as part of the WHO South-East Asia Region in 2014.", rq:"What surveillance system detects possible polio cases in children?", ra:"Acute flaccid paralysis (AFP) surveillance", re:"Every case of acute flaccid paralysis in children under 15 years must be reported and investigated for poliovirus."},
+    {s:"Community Health Nursing", q:"Under the vitamin A supplementation programme linked with immunisation campaigns in Nepal, children aged 12-59 months receive:", o:["50,000 IU every month","100,000 IU every 6 months","200,000 IU every 6 months","200,000 IU once only"], a:2, e:"Children 12-59 months receive 200,000 IU vitamin A every 6 months, while infants 6-11 months receive 100,000 IU, distributed in the twice-yearly campaigns (Baishakh and Kartik).", rq:"What dose of vitamin A is given to a child aged 6-11 months?", ra:"100,000 IU", re:"The younger age group receives half the 200,000 IU dose given to children 1-5 years."},
+    {s:"Community Health Nursing", q:"Which equipment is used to transport vaccines to an outreach session while maintaining the cold chain for a few hours?", o:["Deep freezer","Walk-in cold room","Domestic refrigerator","Vaccine carrier with conditioned ice packs"], a:3, e:"A vaccine carrier with conditioned (sweated) ice packs keeps vaccines at +2 to +8 °C for several hours during outreach sessions; a cold box is used for larger quantities and longer transport.", rq:"Why should ice packs be conditioned before placing freeze-sensitive vaccines in a carrier?", ra:"Conditioning lets the surface reach about 0 °C so vaccines are not frozen by direct contact with -20 °C packs", re:"Unconditioned ice packs straight from the deep freezer can freeze and damage adsorbed vaccines."},
+    {s:"Community Health Nursing", q:"In the cold chain, OPV is the most heat-sensitive vaccine and at the district or higher level it is stored long-term in:", o:["The ice-lined refrigerator at +2 to +8 °C","A deep freezer at about -20 °C","A vaccine carrier","Room temperature away from sunlight"], a:1, e:"At national, regional and district stores OPV is kept frozen in deep freezers at around -20 °C for long-term storage, while at the session site it is kept at +2 to +8 °C and used within the recommended period.", rq:"Which vaccine is most sensitive to heat among routine vaccines?", ra:"Oral polio vaccine (OPV)", re:"OPV loses potency fastest at high temperatures, which is why it carries a sensitive VVM."},
+    {s:"Community Health Nursing", q:"After each immunisation session, the health worker records the doses given mainly in:", o:["The mother's personal diary only","The immunisation register, tally sheet and child's immunisation card, with monthly reporting through HMIS","A verbal report to the ward office","The cold chain temperature chart only"], a:1, e:"Doses are recorded on the child's immunisation (home-based) card and in the facility immunisation register and tally sheet, then compiled into the monthly HMIS report used to calculate coverage.", rq:"How is immunisation coverage calculated?", ra:"Children fully immunised divided by the target number of children, multiplied by 100", re:"Coverage monitoring compares the number vaccinated with the estimated target population."},
+    {s:"Community Health Nursing", q:"Which of the following is classified as a severe AEFI requiring immediate reporting and investigation?", o:["Anaphylaxis and hospitalisation following vaccination","Mild fever after pentavalent vaccine","Local redness at the injection site","Crying for one hour after injection"], a:0, e:"Serious AEFI such as anaphylaxis, hospitalisation, disability or death must be reported immediately and investigated; minor reactions like mild fever and local swelling are common, expected and managed symptomatically.", rq:"What is the full form of AEFI?", ra:"Adverse Event Following Immunisation", re:"An AEFI is any untoward medical occurrence after immunisation, whether or not it is caused by the vaccine."},
+    {s:"Community Health Nursing", q:"A 14-week-old infant has received pentavalent 1 and 2 but missed the third dose and presents at 6 months of age. The correct action is:", o:["Restart the whole pentavalent series from dose 1","Give the third dose now without restarting the series","Withhold vaccine because the schedule is broken","Give a double dose to compensate"], a:1, e:"An interrupted series is never restarted; the child simply receives the next due dose, because immune memory from earlier doses persists even if the interval is prolonged.", rq:"What is the minimum interval between doses of pentavalent vaccine?", ra:"4 weeks (one month)", re:"Doses given at intervals shorter than the minimum may not produce an adequate immune response."},
+    {s:"Community Health Nursing", q:"For safe injection practice during immunisation, the recommended syringe for administering most EPI vaccines in Nepal is:", o:["A sterilised glass syringe","Any syringe reused after boiling","A single-use auto-disable (AD) syringe of appropriate size","An insulin syringe for all vaccines"], a:2, e:"Auto-disable syringes (0.5 ml for most vaccines and 0.05/0.1 ml type for BCG) lock after a single use, preventing reuse and transmission of blood-borne infections, and used sharps go directly into a safety box.", rq:"Where should used needles and syringes be disposed of immediately after injection?", ra:"In a puncture-proof safety box at the point of use", re:"Immediate disposal in a safety box prevents needle-stick injuries to health workers and the community."},
+    /* ---------- Family Health Programmes (25) ---------- */
+    {s:"Community Health Nursing", q:"In Nepal's family planning programme, which of the following is a long-acting reversible contraceptive (LARC) method?", o:["Combined oral contraceptive pills","Depo-Provera injectable","Intrauterine contraceptive device (IUCD)","Male condom"], a:2, e:"The IUCD (Copper T 380A) protects for up to 12 years and the implant for 5 years; both are long-acting reversible methods, whereas pills, injectables and condoms are short-acting methods.", rq:"For how many years does the Jadelle implant provide effective contraception?", ra:"5 years", re:"Jadelle has two rods effective for 5 years, while Implanon (single rod) is effective for 3 years."},
+    {s:"Community Health Nursing", q:"Unmet need for family planning is best defined as the proportion of women who:", o:["Want to space or limit births but are not using any contraception","Have never heard of any contraceptive method","Are using a traditional method of contraception","Have more than two children and want sterilization only"], a:0, e:"Unmet need refers to fecund women of reproductive age who wish to delay the next birth or stop childbearing altogether but are not using any method of contraception.", rq:"Unmet need for spacing and unmet need for limiting together make up what indicator?", ra:"Total unmet need for family planning", re:"Total unmet need is the sum of unmet need for spacing births and unmet need for limiting births."},
+    {s:"Community Health Nursing", q:"Which contraceptive method is the most commonly used modern method among married women in Nepal?", o:["Implant","Oral contraceptive pills","Female condom","Female sterilization"], a:3, e:"Female sterilization (minilaparotomy) has consistently been the most used modern method in Nepal's method mix, followed by injectables, according to NDHS reports.", rq:"Which permanent method for males is promoted as a no-scalpel technique in Nepal?", ra:"No-scalpel vasectomy (NSV)", re:"NSV is a simple, quick permanent method for men performed through a tiny puncture without a scalpel incision."},
+    {s:"Community Health Nursing", q:"Family planning services in Nepal are delivered free of cost through all of the following EXCEPT:", o:["Health posts and primary health care centres","Private pharmacies charging full commercial price as a government outlet","Female Community Health Volunteers providing pills and condoms","Mobile voluntary surgical contraception (VSC) camps"], a:1, e:"Government family planning services, including commodities and VSC camps, are free at public facilities; FCHVs distribute condoms and resupply oral pills at community level.", rq:"Which community volunteer in Nepal resupplies oral pills and condoms and refers clients for clinical methods?", ra:"Female Community Health Volunteer (FCHV)", re:"FCHVs provide condoms, resupply oral contraceptive pills, and counsel and refer for IUCD, implant, injectable and sterilization services."},
+    {s:"Community Health Nursing", q:"The Aama Surakshya Karyakram (Safe Motherhood Programme) of Nepal mainly provides:", o:["Free treatment only for children under five years","Free delivery care and transport incentive for institutional delivery","Free contraceptives only to adolescents","Cash incentive only for home delivery with a traditional birth attendant"], a:1, e:"Aama Surakshya, launched in 2009 by merging earlier schemes, provides free institutional delivery care (normal, complicated and caesarean) plus a transport incentive to women delivering in health facilities.", rq:"In which year was the Aama Programme (Aama Surakshya Karyakram) launched in Nepal?", ra:"2009 AD (2065 BS)", re:"It unified the Safe Delivery Incentive Programme, free delivery policy and maternity incentive scheme under one programme."},
+    {s:"Community Health Nursing", q:"Under the Aama Surakshya Karyakram, the transport incentive given to a woman for institutional delivery is highest for which ecological region?", o:["Terai region","Hill region","Kathmandu Valley","Mountain region"], a:3, e:"The transport incentive is graded by geographical difficulty: it is highest in the mountain region, intermediate in the hills and lowest in the Terai, to offset travel costs and distance.", rq:"What is the purpose of providing a transport incentive under the Aama Programme?", ra:"To encourage institutional delivery by offsetting travel cost", re:"The cash incentive reduces the financial barrier of reaching a health facility for delivery, promoting skilled care at birth."},
+    {s:"Community Health Nursing", q:"The maternity incentive under the Safe Motherhood Programme is given to a woman who:", o:["Completes four antenatal check-ups as per protocol and delivers in a health institution","Delivers at home without any attendant","Registers her pregnancy in the first month only","Gives birth to a male child"], a:0, e:"The maternity incentive (Rs. 800) is provided to women who complete the recommended four ANC visits as per protocol and deliver in a health institution, encouraging continuity of maternity care.", rq:"How many antenatal visits are recommended as per the Nepal safe motherhood protocol for the incentive?", ra:"Four ANC visits", re:"The four focused ANC visits are at 16, 20-24, 28-32 and 36 weeks of pregnancy as per the national protocol."},
+    {s:"Community Health Nursing", q:"According to Nepal's National Skilled Birth Attendant (SBA) Policy 2006, a skilled birth attendant is:", o:["Any traditional birth attendant with long experience","Only an obstetrician working in a tertiary hospital","A health worker (doctor, nurse or ANM) accredited and trained in midwifery skills to manage normal delivery and refer complications","A female community health volunteer who assists delivery"], a:2, e:"The SBA policy defines an SBA as an accredited health professional such as a doctor, nurse or ANM, educated and trained in midwifery skills to manage normal labour and delivery and identify, manage and refer complications.", rq:"What is the key goal of the SBA policy of Nepal?", ra:"Skilled attendance at every birth", re:"The policy aims to ensure that every delivery is attended by a skilled birth attendant to reduce maternal and newborn deaths."},
+    {s:"Community Health Nursing", q:"A birthing centre in Nepal is a delivery service unit that is usually established at:", o:["Central hospitals only","District hospitals only","Health post level providing 24-hour delivery care by an SBA","Private nursing homes only"], a:2, e:"Birthing centres are established at health posts and PHCCs to provide round-the-clock (24-hour) normal delivery services by skilled birth attendants close to the community.", rq:"Which level facility in Nepal provides Comprehensive Emergency Obstetric Care (CEOC) including caesarean section and blood transfusion?", ra:"District (and above) hospital", re:"Basic EmOC is provided at PHCC/hospital level, while CEOC sites additionally perform caesarean section and blood transfusion."},
+    {s:"Community Health Nursing", q:"In Nepal, safe abortion service is legally permitted on request of the pregnant woman up to:", o:["8 weeks of pregnancy","12 weeks of pregnancy","20 weeks of pregnancy","28 weeks of pregnancy"], a:1, e:"Abortion was legalized in Nepal in 2002; it is permitted on request up to 12 weeks, up to 18 weeks in cases of rape or incest, and at any gestation if the woman's life or health is at risk or the fetus is deformed, with certification.", rq:"In which year was abortion legalized in Nepal?", ra:"2002 AD", re:"The 11th amendment of the Muluki Ain in 2002 legalized abortion, and safe abortion services began in 2004."},
+    {s:"Community Health Nursing", q:"The Community Based Newborn Care Programme (CB-NCP) of Nepal focuses mainly on reducing:", o:["Neonatal deaths through essential newborn care at community and household level","Maternal deaths from postpartum haemorrhage","Deaths from diarrhoea in children above 5 years","Stillbirths only in hospital settings"], a:0, e:"CB-NCP, introduced in 2009, is a package of preventive, promotive and curative newborn interventions delivered through FCHVs and health facilities to reduce neonatal mortality.", rq:"Which cadre delivers most CB-NCP interventions at household level in Nepal?", ra:"Female Community Health Volunteers (FCHVs)", re:"FCHVs make postnatal home visits, promote essential newborn care and identify and refer sick newborns."},
+    {s:"Community Health Nursing", q:"Chlorhexidine gel is applied to the newborn's umbilical cord stump in Nepal primarily to prevent:", o:["Neonatal jaundice","Birth asphyxia","Hypothermia","Omphalitis and neonatal sepsis"], a:3, e:"A single application of 7.1% chlorhexidine digluconate gel (delivering 4% free chlorhexidine), locally called Navi Malham, soon after cord cutting prevents cord infection and reduces neonatal sepsis and mortality.", rq:"When should chlorhexidine be applied to the cord stump?", ra:"As soon as possible within 24 hours of birth (immediately after cutting the cord)", re:"Early single application within the first 24 hours gives maximum protection against cord infection."},
+    {s:"Community Health Nursing", q:"Kangaroo Mother Care (KMC) is promoted in Nepal mainly for which group of newborns?", o:["All term newborns above 3 kg","Babies with congenital anomalies","Post-term babies","Preterm and low birth weight babies (below 2000 g)"], a:3, e:"KMC, with continuous skin-to-skin contact and exclusive breastfeeding, is promoted for stable preterm and low birth weight babies (less than 2000 g) to maintain temperature, promote breastfeeding and reduce infection.", rq:"What is the most essential component of Kangaroo Mother Care?", ra:"Continuous skin-to-skin contact between mother and baby", re:"Prolonged skin-to-skin contact keeps the baby warm and is the core of KMC, along with exclusive breastfeeding and early discharge with follow-up."},
+    {s:"Community Health Nursing", q:"Under CB-IMNCI, children are assessed and classified mainly in which two age groups?", o:["0-6 months and 6 months-5 years","0-1 year and 1-5 years","Young infant 0-2 months and child 2 months up to 5 years","Neonate 0-7 days and infant 7 days-1 year"], a:2, e:"CB-IMNCI uses two sets of charts: one for the young infant aged up to 2 months and another for the sick child aged 2 months up to 5 years.", rq:"CB-IMNCI in Nepal was formed by integrating which two earlier programmes?", ra:"CB-IMCI and Community Based Newborn Care Programme (CB-NCP)", re:"Nepal integrated newborn care into IMCI in 2014, renaming it CB-IMNCI to cover the full 0-59 months age range."},
+    {s:"Community Health Nursing", q:"In CB-IMNCI classification, a classification in a PINK row indicates that the child:", o:["Can be treated at home by the mother with simple advice","Has severe disease and needs urgent referral to hospital","Needs treatment at the health facility and follow-up in 2 days","Needs only immunization and feeding advice"], a:1, e:"IMNCI uses a colour-coded system: pink means severe classification requiring pre-referral treatment and urgent referral, yellow means treatment at the facility, and green means home management.", rq:"What does a YELLOW classification in IMNCI indicate?", ra:"The child needs specific treatment at the health facility and follow-up", re:"Yellow classifications need medicines such as antibiotics or ORS given at the facility, with a scheduled follow-up visit."},
+    {s:"Community Health Nursing", q:"Which of the following is a general danger sign assessed in every sick child under CB-IMNCI?", o:["Unable to drink or breastfeed","Running nose for two days","Mild rash on the trunk","Playing less than usual for one hour"], a:0, e:"The four general danger signs are: unable to drink or breastfeed, vomits everything, convulsions, and lethargic or unconscious; any one of them means severe disease needing urgent referral.", rq:"A child who vomits everything is classified under which colour in IMNCI?", ra:"Pink (severe classification)", re:"Vomiting everything is a general danger sign, so the child needs pre-referral treatment and urgent hospital referral."},
+    {s:"Community Health Nursing", q:"The first step in the CB-IMNCI case management process is to:", o:["Assess the child for general danger signs and main symptoms","Check the immunization status of the child","Give the first dose of antibiotic immediately","Counsel the mother on feeding"], a:0, e:"IMNCI assessment begins with checking for general danger signs, then asking about the main symptoms (cough/difficult breathing, diarrhoea, fever, ear problem), followed by checking malnutrition, anaemia and immunization status.", rq:"In IMNCI, fast breathing for a child aged 12 months to 5 years is defined as how many breaths per minute or more?", ra:"40 breaths per minute or more", re:"Cut-offs are 60/min for under 2 months, 50/min for 2-12 months, and 40/min for 12 months to 5 years."},
+    {s:"Community Health Nursing", q:"Under the National Vitamin A Programme of Nepal, high-dose vitamin A capsules are distributed to children of which age group?", o:["0-6 months","5-10 years","Only malnourished children of any age","6 months to 5 years (6-59 months)"], a:3, e:"Children aged 6-59 months receive high-dose vitamin A twice a year (in Kartik and Baisakh) through FCHVs during national campaigns to prevent deficiency and reduce child mortality.", rq:"What is the dose of vitamin A for a child aged 12-59 months?", ra:"200,000 IU (red capsule)", re:"Children 6-11 months receive 100,000 IU (blue capsule) and those 12-59 months receive 200,000 IU."},
+    {s:"Community Health Nursing", q:"Iron and folic acid supplementation for pregnant women in Nepal is recommended:", o:["Only in the first trimester for 30 days","Only if haemoglobin is below 7 g/dl","From the beginning of the second trimester, daily for 180 days in pregnancy and continued 45 days postpartum","Only after delivery for 45 days"], a:2, e:"Nepal's anaemia control programme provides free iron-folic acid tablets (60 mg elemental iron + 400 mcg folic acid) daily starting from the second trimester for 180 days during pregnancy and 45 days after delivery.", rq:"Why is iron supplementation started after the first trimester in pregnancy?", ra:"To avoid aggravating nausea of early pregnancy and because iron demand rises mainly in the second half", re:"Iron requirement increases greatly after the first trimester, and starting then also improves compliance."},
+    {s:"Community Health Nursing", q:"Bal Vita, distributed free in Nepal, is a micronutrient powder given to children of which age group?", o:["0-6 months","6-23 months","5-10 years","Pregnant women only"], a:1, e:"Bal Vita (micronutrient powder) containing 15 vitamins and minerals is given to children aged 6-23 months, mixed with complementary food, to prevent anaemia and micronutrient deficiencies.", rq:"How is Bal Vita administered to the child?", ra:"One sachet sprinkled over and mixed into the child's (semi-solid) food just before eating", re:"The powder is mixed into a small portion of food that the child will finish, and not cooked or added to hot liquids."},
+    {s:"Community Health Nursing", q:"In the school health and nutrition programme of Nepal, deworming of school children is done with:", o:["Mebendazole 100 mg daily for 3 days every month","Albendazole 400 mg single dose, given twice a year","Praziquantel single dose every year","No medicine, only health education"], a:1, e:"School-age children receive a single 400 mg dose of albendazole twice a year under the school deworming programme, often together with vitamin A and iron supplementation activities, to control soil-transmitted helminths.", rq:"Deworming in school children mainly helps to prevent which nutritional problem?", ra:"Anaemia (iron deficiency due to worm infestation)", re:"Hookworm and other soil-transmitted helminths cause intestinal blood and nutrient loss, contributing to anaemia and poor growth."},
+    {s:"Community Health Nursing", q:"Growth monitoring in Nepal's child health programme is routinely carried out for children up to which age, using the growth chart in the child health card?", o:["Up to 5 years","Up to 1 year only","Up to 2 years only","Up to 10 years"], a:0, e:"Growth monitoring and promotion is done for under-five children at health facilities and outreach clinics, plotting weight-for-age on the growth chart to detect growth faltering early.", rq:"A flattening or downward curve on a child's growth chart indicates what?", ra:"Growth faltering (the child is not growing adequately)", re:"Any flattening or fall in the growth curve is an early warning sign needing feeding counselling and follow-up before malnutrition develops."},
+    {s:"Community Health Nursing", q:"Adolescent-friendly health services under Nepal's National Adolescent Sexual and Reproductive Health (ASRH) programme are designed for the age group:", o:["5-9 years","15-24 years","Only married adolescents","10-19 years"], a:3, e:"Adolescents are defined as 10-19 years; the national ASRH programme (2011) provides adolescent-friendly services with privacy, confidentiality and non-judgemental care through trained providers.", rq:"Name one essential characteristic of an adolescent-friendly health service.", ra:"Privacy and confidentiality (with a non-judgemental provider)", re:"Privacy, confidentiality, convenient hours and respectful, non-judgemental staff make services acceptable and accessible to adolescents."},
+    {s:"Community Health Nursing", q:"Which of the following is a major focus of the adolescent health programme in Nepal?", o:["Only treatment of infertility","Only sports and physical fitness","Menstrual health management, prevention of early pregnancy and iron supplementation for adolescent girls","Screening for cervical cancer in all adolescents"], a:2, e:"The adolescent health programme addresses menstrual health, prevention of early marriage and teenage pregnancy, nutrition including weekly iron-folic acid for girls, and sexual and reproductive health education.", rq:"Why are adolescent girls given weekly iron and folic acid supplementation?", ra:"To prevent iron deficiency anaemia", re:"Adolescent girls are at high risk of anaemia due to growth, menstruation and poor diet, so weekly IFA is provided through schools and health facilities."},
+    {s:"Community Health Nursing", q:"The comprehensive reproductive health package in Nepal includes all of the following components EXCEPT:", o:["Treatment of non-communicable diseases like diabetes as a core RH component","Safe motherhood and newborn care","Family planning and infertility services","Management of STIs/HIV and reproductive tract cancers"], a:0, e:"The essential reproductive health care package covers safe motherhood, family planning, abortion care, STI/HIV, infertility, adolescent RH, and problems of ageing (menopause, cancers); general NCD treatment is not a core RH component.", rq:"Reproductive health rights include the right of couples to decide what?", ra:"The number and spacing of their children, freely and responsibly", re:"Reproductive rights rest on the recognition that all couples and individuals may decide freely on the number, spacing and timing of children and access information and services."},
+    /* ---------- Environmental & Occupational Health (25) ---------- */
+    {s:"Community Health Nursing", q:"Which of the following is the safest source of drinking water at community level?", o:["River water","Unprotected shallow well water","Pond water","Protected deep tube well water"], a:3, e:"A protected deep tube well draws water from a deeper aquifer protected from surface contamination, making it safer than surface or shallow sources.", rq:"What is the most common source of water-borne disease outbreaks in a community?", ra:"Contaminated drinking water supply", re:"Faecal contamination of drinking water spreads enteric pathogens to many people at once."},
+    {s:"Community Health Nursing", q:"What is the most reliable household method of water purification that kills all pathogens including viruses?", o:["Filtration through cloth","Boiling","Sedimentation","Storage in copper vessel"], a:1, e:"Boiling water to a rolling boil kills bacteria, viruses and protozoal cysts, making it the most reliable household purification method.", rq:"For how long should water be boiled to make it safe for drinking?", ra:"Brought to a rolling boil for 1 minute", re:"A rolling boil inactivates disease-causing organisms, including heat-resistant cysts."},
+    {s:"Community Health Nursing", q:"What is the recommended residual chlorine level in drinking water after 1 hour of contact period?", o:["0.5 mg/L","1.5 mg/L","2.5 mg/L","5.0 mg/L"], a:0, e:"Free residual chlorine of 0.5 mg/L after 1 hour contact ensures disinfection and protects against recontamination during storage.", rq:"Which chemical is most commonly used for chlorination of well water in Nepal?", ra:"Bleaching powder (calcium hypochlorite)", re:"Bleaching powder is cheap, widely available and releases chlorine for disinfection."},
+    {s:"Community Health Nursing", q:"In a slow sand filter, the biological layer responsible for purification is called?", o:["Sand bed","Gravel layer","Vital layer (Schmutzdecke)","Under-drainage system"], a:2, e:"The vital layer or Schmutzdecke forms on top of the sand bed and removes bacteria by biological action, oxidation and adsorption.", rq:"What is the filtration rate of a slow sand filter compared to a rapid sand filter?", ra:"Much slower, about 0.1-0.4 m/hour", re:"Slow sand filtration relies on biological purification, so its rate is far lower than rapid sand filtration."},
+    {s:"Community Health Nursing", q:"SODIS method of household water disinfection uses which of the following?", o:["Solar ultraviolet radiation","Chlorine tablets","Boiling under pressure","Activated charcoal"], a:0, e:"SODIS disinfects water filled in transparent PET bottles exposed to direct sunlight for at least 6 hours, using UV-A radiation and heat.", rq:"For how long should SODIS bottles be exposed on a cloudy day?", ra:"For 2 consecutive days", re:"Reduced sunlight on cloudy days requires longer exposure to achieve disinfection."},
+    {s:"Community Health Nursing", q:"Cholera and typhoid fever are classified as which type of water-related diseases?", o:["Water-borne diseases","Water-washed diseases","Water-based diseases","Water-related vector-borne diseases"], a:0, e:"Water-borne diseases are transmitted when pathogens in faecally contaminated water are ingested, as in cholera, typhoid and infective hepatitis.", rq:"Scabies and trachoma belong to which category of water-related diseases?", ra:"Water-washed diseases", re:"They occur due to inadequate quantity of water for personal hygiene rather than poor water quality."},
+    {s:"Community Health Nursing", q:"Which type of latrine is most suitable where the water table is high and water for flushing is scarce?", o:["Pour-flush latrine","Bore-hole latrine","Septic tank latrine","Raised pit latrine with sealed pit"], a:3, e:"A raised pit latrine keeps excreta above the high water table, preventing groundwater contamination where a deep pit cannot be dug.", rq:"What is the minimum recommended distance between a latrine pit and a drinking water source?", ra:"At least 15 metres (about 50 feet)", re:"This distance reduces the risk of faecal contamination reaching the water source through soil."},
+    {s:"Community Health Nursing", q:"Which of the following is NOT a criterion of a sanitary latrine?", o:["Excreta should not contaminate ground or surface water","Excreta should not pollute the soil","Excreta should not create odour nuisance","Excreta should be accessible to flies and animals"], a:3, e:"A sanitary latrine must prevent access of flies, rodents and animals to excreta; accessibility to flies defeats its purpose and spreads disease.", rq:"What feature in a pour-flush latrine prevents flies and odour?", ra:"Water seal in the trap", re:"The water seal blocks the passage of flies and foul gases from the pit to the pan."},
+    {s:"Community Health Nursing", q:"The most satisfactory method of excreta disposal in a large city with a sewerage system is?", o:["Composting of night soil","Water carriage system with sewage treatment","Service type latrine","Dumping in a river"], a:1, e:"The water carriage system removes excreta through sewers to a treatment plant, which is the most hygienic method for large urban populations.", rq:"What is the first stage of sewage treatment called?", ra:"Primary treatment (screening and sedimentation)", re:"Primary treatment removes suspended solids by screening and settling before biological treatment."},
+    {s:"Community Health Nursing", q:"Controlled tipping (sanitary landfill) differs from ordinary dumping mainly because?", o:["Waste is buried in trenches and covered daily with earth","Waste is burned in the open","Waste is thrown into the sea","Waste is left uncovered for scavengers"], a:0, e:"In controlled tipping, refuse is deposited in a trench or ramp, compacted and covered with earth daily, reducing flies, rodents, odour and fire risk.", rq:"What is the main disadvantage of the dumping method of solid waste disposal?", ra:"It breeds flies and rodents and pollutes water and air", re:"Open dumping creates nuisance and health hazards for nearby communities."},
+    {s:"Community Health Nursing", q:"Which method of solid waste disposal is most suitable for infectious hospital waste and combustible refuse in a limited space?", o:["Composting","Incineration","Dumping","Manure pit burial"], a:1, e:"Incineration burns combustible and infectious waste at high temperature, greatly reducing volume and destroying pathogens, though it needs space and pollution control.", rq:"What is the main drawback of incineration as a disposal method?", ra:"Air pollution from smoke and toxic gases if poorly controlled", re:"Incomplete combustion releases particulates and harmful gases into the atmosphere."},
+    {s:"Community Health Nursing", q:"In composting, refuse is disposed of together with?", o:["Industrial chemicals","Broken glass and sharps","Radioactive waste","Night soil or sewage sludge"], a:3, e:"Composting is a biological process in which organic refuse decomposes with night soil or sludge to form humus used as manure, as in the Bangalore method.", rq:"What is the end product of composting used in agriculture?", ra:"Humus-rich manure", re:"Composting converts organic waste into a soil conditioner while killing most pathogens by heat."},
+    {s:"Community Health Nursing", q:"According to biomedical waste colour coding used in Nepal following WHO guidance, human anatomical waste and soiled infectious waste should be placed in which bag?", o:["Black bag","Blue bag","Yellow bag","White translucent bag"], a:2, e:"Yellow bags are used for human anatomical waste, animal waste and soiled infectious waste, which are usually disposed of by incineration or deep burial.", rq:"Used needles and sharps should be disposed of in which container?", ra:"White translucent puncture-proof container", re:"Puncture-proof containers prevent needle-stick injuries from sharps waste."},
+    {s:"Community Health Nursing", q:"In hospital waste segregation, general non-infectious waste such as paper and food leftovers is collected in which colour bag?", o:["Yellow bag","Red bag","Black bag","Blue bag"], a:2, e:"Black bags are used for general, non-hazardous and non-infectious waste, which can be disposed of with municipal waste.", rq:"Broken glass and discarded medicines are collected in which colour bag in Nepal practice?", ra:"Blue bag", re:"Blue bags are used for glassware and pharmaceutical waste for separate safe handling."},
+    {s:"Community Health Nursing", q:"Which of the following is the most important primary air pollutant emitted by motor vehicles in cities?", o:["Ozone","Sulphur trioxide","Carbon monoxide","Lead oxide dust only"], a:2, e:"Motor vehicle exhaust is the major urban source of carbon monoxide, an odourless gas that reduces the oxygen-carrying capacity of blood.", rq:"Which air pollutant is mainly responsible for acid rain?", ra:"Sulphur dioxide", re:"Sulphur dioxide combines with atmospheric moisture to form sulphuric acid."},
+    {s:"Community Health Nursing", q:"Suspended particulate matter (SPM) in air mainly affects human health by causing?", o:["Skin cancer only","Respiratory diseases such as bronchitis and asthma aggravation","Water-borne infections","Hearing loss"], a:1, e:"Fine suspended particles penetrate deep into the lungs, causing or aggravating chronic bronchitis, asthma and other respiratory disorders.", rq:"What is the term for the mixture of smoke and fog in polluted urban air?", ra:"Smog", re:"Smog forms when smoke and pollutants combine with fog, reducing visibility and harming the lungs."},
+    {s:"Community Health Nursing", q:"Which mosquito control measure is an example of environmental (source reduction) control?", o:["Filling and draining breeding places","Spraying DDT on walls","Using mosquito repellent cream","Distributing insecticide-treated nets"], a:0, e:"Source reduction removes or modifies mosquito breeding sites such as stagnant water collections, giving long-lasting control without chemicals.", rq:"Gambusia fish are used in mosquito control as which type of measure?", ra:"Biological control", re:"Larvivorous fish eat mosquito larvae in wells and ponds."},
+    {s:"Community Health Nursing", q:"As per housing standards, overcrowding is considered to exist when more than how many persons occupy a single living room?", o:["One person","Two persons","Three persons","Five persons"], a:2, e:"By accepted housing criteria, a room occupied by more than two persons is generally taken as overcrowded; three or more persons per room clearly indicates overcrowding linked to respiratory infection spread.", rq:"What is the recommended minimum floor space per person in a living room?", ra:"About 50 square feet per person", re:"Adequate floor space reduces overcrowding and airborne disease transmission."},
+    {s:"Community Health Nursing", q:"In the holder method of pasteurisation of milk, milk is heated to which temperature and duration?", o:["63 degree Celsius for 30 minutes","72 degree Celsius for 15 seconds","100 degree Celsius for 5 minutes","45 degree Celsius for 2 hours"], a:0, e:"Holder method pasteurisation heats milk at 63 degree Celsius for 30 minutes followed by rapid cooling, killing tubercle bacilli and other pathogens without boiling.", rq:"HTST flash pasteurisation heats milk to what temperature?", ra:"72 degree Celsius for 15 seconds", re:"High temperature short time method achieves the same safety with faster processing."},
+    {s:"Community Health Nursing", q:"Noise, heat, radiation and vibration at the workplace are classified as which type of occupational hazard?", o:["Chemical hazards","Biological hazards","Physical hazards","Psychosocial hazards"], a:2, e:"Physical hazards are forms of energy such as noise, heat, cold, radiation, vibration and abnormal pressure that can injure workers.", rq:"Dusts, gases and solvents at work are examples of which hazard group?", ra:"Chemical hazards", re:"Chemical agents harm workers through inhalation, skin contact or ingestion."},
+    {s:"Community Health Nursing", q:"Silicosis, a pneumoconiosis common in miners and stone cutters, is caused by inhalation of?", o:["Coal dust","Free silica (silicon dioxide) dust","Asbestos fibres","Cotton dust"], a:1, e:"Silicosis results from prolonged inhalation of free silica dust in mining, quarrying, stone cutting and sand blasting, causing progressive lung fibrosis.", rq:"Byssinosis is caused by inhalation of which dust?", ra:"Cotton dust", re:"Textile workers exposed to cotton dust develop byssinosis, worst on the first working day of the week."},
+    {s:"Community Health Nursing", q:"A battery and paint industry worker presents with abdominal colic, wrist drop and a blue line on the gums. The most likely occupational poisoning is?", o:["Mercury poisoning","Arsenic poisoning","Lead poisoning","Cadmium poisoning"], a:2, e:"Chronic lead poisoning (plumbism) causes abdominal colic, peripheral neuropathy with wrist drop, anaemia and a blue Burtonian line on the gums.", rq:"What is the most useful laboratory marker for lead absorption in workers?", ra:"Blood lead level", re:"Blood lead concentration directly reflects recent lead exposure and body burden."},
+    {s:"Community Health Nursing", q:"Which personal protective equipment is most essential for a nurse handling cytotoxic drugs and infectious specimens?", o:["Only a cloth cap","Gloves, mask, gown and eye protection as indicated","Ordinary cotton uniform only","Sunglasses and ear plugs"], a:1, e:"Appropriate PPE including gloves, mask, gown and eye protection forms a barrier against chemical and biological exposure during handling of hazardous materials.", rq:"What is the correct order for removing PPE to avoid self-contamination?", ra:"Gloves first, then gown, eye protection and mask last", re:"Removing the most contaminated items first and the mask last reduces self-contamination."},
+    {s:"Community Health Nursing", q:"Ergonomics in occupational health is best defined as?", o:["Study of infectious diseases at work","Measurement of air pollution at work","Provision of free treatment to factory workers","Fitting the job to the worker by designing tools and tasks to match human capacity"], a:3, e:"Ergonomics adapts the work, equipment and environment to the physical and mental abilities of the worker, reducing fatigue, injury and musculoskeletal disorders.", rq:"Repetitive strain injury from poor workstation design is prevented mainly by applying which science?", ra:"Ergonomics", re:"Ergonomic redesign of posture, tools and work-rest cycles prevents cumulative trauma disorders."},
+    {s:"Community Health Nursing", q:"Under factory health legislation principles, a pre-placement medical examination of a worker is done mainly to?", o:["Treat all existing diseases free of cost","Place the worker in a job suited to his or her physical capacity and protect others","Decide the salary of the worker","Fulfil trade union demands"], a:1, e:"Pre-placement examination ensures the worker is fit for the specific job, is not placed in work that worsens a condition, and does not endanger co-workers.", rq:"Periodic medical examination of workers exposed to lead is an example of which level of prevention?", ra:"Secondary prevention (early detection)", re:"Periodic screening detects early effects of exposure so removal and treatment can begin promptly."},
+    /* ---------- School Health, Home Visiting & Health Education (25) ---------- */
+    {s:"Community Health Nursing", q:"Which of the following is a core component of a school health programme?", o:["Tertiary curative care in hospitals","Health appraisal, healthful school environment and health education","Only treatment of sick children","Only provision of school uniforms"], a:1, e:"School health services comprise health appraisal, prevention and control of communicable diseases, a healthful school environment, health education and care of emergencies.", rq:"What is health appraisal in school health?", ra:"Periodic medical examination and screening of school children", re:"Appraisal detects defects and diseases early so prompt treatment and follow-up can be arranged."},
+    {s:"Community Health Nursing", q:"The most important role of a school health nurse during routine school visits is to:", o:["Prescribe antibiotics for all infections","Replace the school teacher in class","Conduct screening, immunization checks and health education","Manage the school canteen accounts"], a:2, e:"The school health nurse screens children, checks immunization status, refers defects, supervises sanitation and provides health education to children, teachers and parents.", rq:"Which defect is commonly detected by school health screening?", ra:"Refractive error (visual defect)", re:"Vision screening is a priority because uncorrected refractive error impairs learning."},
+    {s:"Community Health Nursing", q:"The commonest dental problem among school children in Nepal is:", o:["Dental caries","Oral cancer","Cleft palate","Gingival hyperplasia"], a:0, e:"Dental caries is the most common dental disorder of school children, largely due to frequent sugar intake and poor oral hygiene.", rq:"What is the simplest preventive measure for dental caries in school children?", ra:"Regular tooth brushing with fluoridated toothpaste and reducing sugary snacks", re:"Fluoride strengthens enamel and plaque removal prevents acid formation by bacteria."},
+    {s:"Community Health Nursing", q:"A school child who holds books very close and complains of headache most likely has:", o:["Hypermetropia only","Trachoma","Cataract","Myopia (short sight)"], a:3, e:"Myopia causes blurred distant vision, so the child holds books close, squints and may develop eye strain and headache; it is corrected with concave lenses.", rq:"Which lens corrects myopia?", ra:"Concave (minus) lens", re:"A concave lens diverges rays so the image falls on the retina instead of in front of it."},
+    {s:"Community Health Nursing", q:"Worm infestation in school children most commonly leads to:", o:["Obesity","Iron deficiency anaemia and malnutrition","Diabetes mellitus","Hypertension"], a:1, e:"Hookworm and other soil-transmitted helminths cause blood and nutrient loss, leading to anaemia, growth retardation and poor school performance.", rq:"Which drug is used for mass deworming of school children?", ra:"Albendazole 400 mg single dose", re:"Albendazole is the drug of choice in school deworming programmes, usually given twice a year."},
+    {s:"Community Health Nursing", q:"For screening malnutrition in school children, the most practical anthropometric indicator is:", o:["BMI-for-age","Blood pressure","Blood glucose","Serum cholesterol"], a:0, e:"Height and weight plotted as BMI-for-age against WHO growth standards practically identifies underweight, stunting risk and obesity in school-age children.", rq:"What does stunting indicate in a child?", ra:"Chronic undernutrition (low height-for-age)", re:"Stunting reflects long-term nutritional deprivation, unlike wasting which reflects acute undernutrition."},
+    {s:"Community Health Nursing", q:"The first step in planning a health education programme for a community is to:", o:["Prepare posters and pamphlets","Fix the date of the programme","Assess the health needs, problems and existing knowledge of the target group","Evaluate the previous programme"], a:2, e:"Health education planning begins with need assessment, followed by setting objectives, selecting methods and aids, implementation and evaluation.", rq:"When should health appraisal of school children be carried out?", ra:"At school entry and periodically thereafter", re:"Regular appraisal detects defects early and allows treatment, referral and follow-up through school health records."},
+    {s:"Community Health Nursing", q:"The main objective of the mid-day meal programme in schools is to:", o:["Increase school revenue","Provide employment to teachers","Replace classroom teaching","Improve nutritional status and school enrolment and attendance"], a:3, e:"Mid-day meals improve child nutrition, attract children to school, increase attendance and retention, especially among poor and marginalized children.", rq:"Approximately how much energy should a school mid-day meal provide?", ra:"About one-third of the child's daily energy requirement", re:"The meal is a supplement, not a substitute, and should provide roughly one-third of daily energy and half of protein needs."},
+    {s:"Community Health Nursing", q:"Weekly iron and folic acid supplementation in schools mainly targets:", o:["Anaemia in adolescent girls and boys","Vitamin D deficiency","Goitre","Night blindness"], a:0, e:"Weekly iron-folic acid supplementation prevents and controls iron deficiency anaemia, which is highly prevalent among adolescents, especially girls.", rq:"Why are adolescent girls at higher risk of anaemia?", ra:"Menstrual blood loss plus increased iron demand of growth", re:"Growth spurt and menstruation together raise iron requirements beyond dietary intake."},
+    {s:"Community Health Nursing", q:"Which principle should guide a nurse during a home visit?", o:["Visit only homes of wealthy families","Plan the visit with a definite purpose and respect family customs","Criticize the family's traditional practices openly","Carry out procedures without explaining them"], a:1, e:"Home visiting must be purposeful and planned, flexible, and conducted with respect for the family's culture, privacy and felt needs.", rq:"What is the first step of a home visit?", ra:"Planning and preparation, including identifying the family and purpose of the visit", re:"Prior preparation of records, equipment and objectives makes the visit effective and efficient."},
+    {s:"Community Health Nursing", q:"The main purpose of home visiting by a community health nurse is to:", o:["Collect taxes from households","Sell health products to families","Inspect houses for legal action","Provide need-based health care and education in the family's own setting"], a:3, e:"Home visiting delivers promotive, preventive and follow-up care at the doorstep and allows assessment of the family's living conditions and health practices.", rq:"Which family is given priority for a home visit?", ra:"Families with a pregnant woman, newborn, sick child or non-communicable disease patient", re:"High-risk and vulnerable families benefit most and are prioritized when visits must be rationed."},
+    {s:"Community Health Nursing", q:"The correct sequence of steps in a home visit is:", o:["Evaluation, planning, introduction, nursing care","Recording, treatment, introduction, leaving","Introduction and rapport, assessment, nursing care, health education, evaluation and recording","Treatment first, assessment later"], a:2, e:"A home visit proceeds from greeting and rapport building to assessment, planned nursing action and health teaching, then evaluation, recording and planning follow-up.", rq:"Why is recording after a home visit essential?", ra:"It ensures continuity of care and provides data for evaluation and planning", re:"Records document problems, actions taken and the plan for the next visit."},
+    {s:"Community Health Nursing", q:"During counselling of a mother in the community, the nurse should primarily:", o:["Give orders and warnings","Listen actively, maintain confidentiality and help the client make her own informed decision","Discuss the client's problems with neighbours","Make decisions on behalf of the client"], a:1, e:"Counselling is a helping, confidential and non-judgmental process in which active listening and empathy enable the client to decide for herself.", rq:"What is an important advantage of home visiting?", ra:"The nurse can observe the real home environment and family relationships", re:"Seeing the family in its natural setting reveals risks and customs that cannot be assessed in a clinic, though visits are time-consuming."},
+    {s:"Community Health Nursing", q:"In the bag technique during a home visit, the nurse should first:", o:["Wash hands and set up a clean field before taking out needed articles","Take out all articles at once","Place the bag on the bed","Borrow soap from the family for the patient only"], a:0, e:"Bag technique prevents cross-infection: handwashing, creating a clean area, removing only needed items and keeping the bag closed protect both family and nurse.", rq:"Why should only needed articles be removed from the nursing bag?", ra:"To prevent contamination of the remaining contents", re:"Unnecessary exposure of sterile and clean supplies increases the risk of cross-infection."},
+    {s:"Community Health Nursing", q:"Which of the following is a basic principle of health education?", o:["Fear is the best motivator for all topics","Teach everything in a single session","Use only medical terminology","Start from what people know and proceed to new knowledge, using active participation"], a:3, e:"Health education proceeds from known to unknown, simple to complex, encourages participation and motivation, and reinforces learning by repetition.", rq:"What is meant by the principle of 'learning by doing' in health education?", ra:"People learn best when they actively practise the behaviour", re:"Active practice, such as preparing ORS, retains learning better than passive listening."},
+    {s:"Community Health Nursing", q:"A lecture method of health education is most suitable for:", o:["Teaching a psychomotor skill like handwashing","Changing deep-seated attitudes","Conveying information to a large group in a short time","Individual counselling"], a:2, e:"Lecture is an economical one-way method to give factual information to a large audience quickly, though it allows little participation or feedback.", rq:"What is a major disadvantage of the lecture method?", ra:"It is one-way communication with minimal learner participation", re:"Passive listening limits retention and does not clarify individual doubts."},
+    {s:"Community Health Nursing", q:"Group discussion as a health education method is most effective when the group size is:", o:["6-12 people","100-150 people","Only 2 people","More than 50 people"], a:0, e:"A group of about 6-12 allows every member to participate, share experiences and reach decisions, making discussion effective for attitude and behaviour change.", rq:"What is the role of the leader in a group discussion?", ra:"To guide discussion, encourage all to participate and summarize conclusions", re:"A skilled leader keeps discussion focused without dominating it."},
+    {s:"Community Health Nursing", q:"Demonstration is the preferred health education method for teaching:", o:["The history of public health","A skill such as preparing oral rehydration solution","National health policy","Disease statistics"], a:1, e:"Demonstration shows step-by-step performance of a procedure, and return demonstration by learners confirms the skill has been acquired.", rq:"What is a return demonstration?", ra:"The learner performs the procedure back to confirm correct learning", re:"Return demonstration lets the educator correct errors immediately."},
+    {s:"Community Health Nursing", q:"Role play as a health education method is particularly useful for:", o:["Memorizing drug doses","Laboratory teaching","Large-scale data collection","Exploring attitudes and practising social situations such as refusing tobacco"], a:3, e:"Role play lets participants act out real-life situations, develop empathy and practise new behaviours in a safe, non-threatening setting.", rq:"Which method is best for teaching a large audience facts quickly?", ra:"Lecture method", re:"Lecture covers maximum content for many people in minimum time."},
+    {s:"Community Health Nursing", q:"Flash cards, posters and flip charts used in health education are examples of:", o:["Audio aids","Audio-visual aids","Visual aids","Projected aids only"], a:2, e:"Posters, flash cards and flip charts are non-projected visual aids that support the spoken message with pictures and key words.", rq:"Which is an audio-visual aid?", ra:"Television or video film", re:"Audio-visual aids engage both hearing and sight, improving understanding and retention."},
+    {s:"Community Health Nursing", q:"Behaviour Change Communication (BCC) differs from IEC mainly because BCC:", o:["Only provides information","Focuses on bringing about and sustaining actual behaviour change, not just awareness","Uses only print media","Is used only in hospitals"], a:1, e:"IEC raises awareness and knowledge, whereas BCC goes further by addressing attitudes, skills and environment to achieve and maintain positive behaviour change.", rq:"What does IEC stand for?", ra:"Information, Education and Communication", re:"IEC activities disseminate information and education to promote healthy practices."},
+    {s:"Community Health Nursing", q:"In the communication process, feedback refers to:", o:["The receiver's response that tells the sender whether the message was understood","Noise in the channel","The medium used for the message","The sender's encoding of ideas"], a:0, e:"Feedback completes the two-way communication cycle by letting the sender confirm understanding and correct misunderstandings.", rq:"What are the elements of the communication process?", ra:"Sender, message, channel, receiver and feedback", re:"Communication is complete only when the receiver understands and responds to the message."},
+    {s:"Community Health Nursing", q:"Which of the following is a barrier to effective communication in health education?", o:["Using the local language","Listening actively","Maintaining eye contact","Use of technical jargon the audience does not understand"], a:3, e:"Jargon, along with cultural differences, noise, poor listening and preconceived ideas, distorts or blocks the intended message.", rq:"How can a nurse overcome a language barrier in the community?", ra:"Use simple local language, interpreters and visual aids", re:"Matching language and using pictures ensures the message is understood as intended."},
+    {s:"Community Health Nursing", q:"The first step in community diagnosis (community assessment) is to:", o:["Implement interventions immediately","Evaluate the programme","Collect data about the community's population, health status and resources","Write the final report"], a:2, e:"Community diagnosis begins with systematic data collection on demography, morbidity, mortality, environment and resources, followed by analysis, priority setting and planning.", rq:"What is a windshield survey?", ra:"A quick observational survey of a community done while driving or walking through it", re:"It gives an overall impression of housing, sanitation, services and community life."},
+    {s:"Community Health Nursing", q:"Participatory Rural Appraisal (PRA) is based on the principle that:", o:["Only experts can assess a community","Community members themselves analyse their situation and plan solutions","Data must be collected secretly","Surveys should exclude local leaders"], a:1, e:"PRA uses tools such as social mapping, transect walks and ranking with local people, valuing their knowledge and ensuring community ownership of plans.", rq:"Name a common PRA tool.", ra:"Social or resource mapping by villagers", re:"Participatory mapping reveals settlements, resources and vulnerable households from the community's own perspective."},
+    /* ---------- Demography, Indicators & Health Agencies (25) ---------- */
+    {s:"Community Health Nursing", q:"In which stage of the demographic cycle are both birth rate and death rate low?", o:["First stage","Second stage","Third stage","Fourth stage"], a:3, e:"The fourth (low stationary) stage has low birth and low death rates, so population growth is very slow or stationary.", rq:"What happens in the second stage of the demographic cycle?", ra:"Death rate falls but birth rate remains high, causing rapid population growth", re:"Improved health and sanitation first reduce mortality while fertility stays high."},
+    {s:"Community Health Nursing", q:"A population pyramid with a broad base and narrow apex indicates:", o:["An ageing population","A young, expanding population","A declining population","Equal numbers in all age groups"], a:1, e:"A broad base means a large proportion of children and young people, typical of a high-fertility expanding population like Nepal.", rq:"What does a constrictive pyramid with a narrow base indicate?", ra:"Low birth rate and an ageing population", re:"Fewer children are being born while the elderly proportion increases."},
+    {s:"Community Health Nursing", q:"Dependency ratio is calculated as:", o:["(Population 0-14 + 65 and above) / Population 15-64 x 100","Population 15-64 / Total population x 100","(Population 0-14) / Population 65 and above x 100","Total population / Working population x 100"], a:0, e:"Dependency ratio = number of dependents (0-14 years plus 65 years and above) divided by the working-age population (15-64 years) x 100.", rq:"What is the old-age dependency ratio?", ra:"Population aged 65 and above / population aged 15-64 x 100", re:"It measures only elderly dependents relative to the working-age population."},
+    {s:"Community Health Nursing", q:"Crude birth rate is defined as:", o:["Number of births per 1,000 women of reproductive age in a year","Number of live births per 100,000 population in a year","Number of births per 1,000 live births in a year","Number of live births per 1,000 mid-year population in a year"], a:3, e:"Crude birth rate = (number of live births during the year / mid-year population) x 1,000.", rq:"Why is crude birth rate called crude?", ra:"Because it uses total population, not only women at risk of childbearing", re:"It is not adjusted for age and sex structure of the population."},
+    {s:"Community Health Nursing", q:"Infant mortality rate (IMR) is expressed as deaths of infants under one year per:", o:["1,000 mid-year population","100,000 live births","1,000 live births","1,000 children under five years"], a:2, e:"IMR = (number of deaths of infants under 1 year / total number of live births in the same year) x 1,000 live births.", rq:"What age range defines an infant?", ra:"From birth to under 1 year (0-11 months)", re:"Deaths in this age group form the numerator of IMR."},
+    {s:"Community Health Nursing", q:"Neonatal mortality rate refers to deaths occurring within the first:", o:["7 days of life","6 weeks of life","1 year of life","28 days of life"], a:3, e:"The neonatal period is the first 28 days of life, and neonatal mortality rate is neonatal deaths per 1,000 live births.", rq:"What is early neonatal mortality?", ra:"Deaths within the first 7 days of life per 1,000 live births", re:"Most neonatal deaths occur in the first week, mainly from prematurity, asphyxia and sepsis."},
+    {s:"Community Health Nursing", q:"Maternal mortality ratio (MMR) is expressed per:", o:["1,000 live births","1,000 women of reproductive age","100,000 live births","100,000 total population"], a:2, e:"MMR = (number of maternal deaths during a period / number of live births during the same period) x 100,000 live births.", rq:"Up to what time after delivery can a death be counted as a maternal death?", ra:"Up to 42 days after termination of pregnancy", re:"A maternal death occurs during pregnancy or within 42 days of its termination from pregnancy-related causes."},
+    {s:"Community Health Nursing", q:"Total fertility rate (TFR) means:", o:["Total number of births in a country in one year","Average number of children a woman would have during her reproductive life","Number of daughters born to a woman","Births per 1,000 women aged 15-49 years"], a:1, e:"TFR is the average number of children born to a woman if she passes through her entire reproductive period (15-49 years) at current fertility rates.", rq:"What TFR level is called replacement level fertility?", ra:"About 2.1 children per woman", re:"At 2.1, a generation exactly replaces itself, allowing for some child mortality."},
+    {s:"Community Health Nursing", q:"Under-five mortality rate is the probability of a child dying before the age of five, expressed per:", o:["1,000 live births","100,000 population","1,000 mid-year population","100 live births"], a:0, e:"Under-five mortality rate = deaths of children under 5 years per 1,000 live births in the same year.", rq:"Which indicator includes IMR as a major component?", ra:"Under-five mortality rate", re:"Most under-five deaths occur in infancy, so IMR strongly influences it."},
+    {s:"Community Health Nursing", q:"Crude death rate is calculated as:", o:["Deaths per 1,000 mid-year population in a year","Deaths per 1,000 live births in a year","Deaths per 100,000 women in a year","Deaths per 1,000 hospital admissions in a year"], a:0, e:"Crude death rate = (number of deaths during the year / mid-year population) x 1,000.", rq:"What is age-specific death rate?", ra:"Deaths in a specific age group per 1,000 population of that age group", re:"It removes the effect of differing age structures when comparing mortality."},
+    {s:"Community Health Nursing", q:"Which of the following is a morbidity indicator?", o:["Incidence rate","Life expectancy","Infant mortality rate","Crude death rate"], a:0, e:"Incidence rate (new cases of a disease per population at risk in a given time) measures morbidity, while the others measure mortality or longevity.", rq:"What does prevalence rate measure?", ra:"All existing (old plus new) cases of a disease at a point or period of time", re:"Prevalence reflects the total burden of disease in the community."},
+    {s:"Community Health Nursing", q:"Life expectancy at birth is best defined as:", o:["Maximum age a person can live","Average age at death in a population","Number of years lived beyond 60 years","Average number of years a newborn is expected to live under current mortality conditions"], a:3, e:"Life expectancy at birth is the average years a newborn would live if current age-specific mortality rates continue throughout life; it is a sensitive indicator of overall health development.", rq:"Is life expectancy a mortality or positive health indicator?", ra:"A positive indicator of health and development", re:"Higher life expectancy reflects better nutrition, sanitation and health services."},
+    {s:"Community Health Nursing", q:"According to the National Population and Housing Census 2078 BS (2021 AD), the total population of Nepal was approximately:", o:["26.5 million","29.2 million","30.5 million","31.8 million"], a:1, e:"The 2021 census (2078 BS) counted about 29.2 million (2,91,64,578) people in Nepal, conducted by the Central Bureau of Statistics every 10 years.", rq:"How often is the national census conducted in Nepal?", ra:"Every 10 years", re:"Nepal has conducted a decennial census since 1911 AD (1968 BS)."},
+    {s:"Community Health Nursing", q:"In Nepal, birth and death registration is legally the responsibility of the:", o:["District Health Office","Central Bureau of Statistics","Local registrar at ward/municipality office","Ministry of Health and Population"], a:2, e:"Under the Birth, Death and Other Personal Events (Registration) Act, events are registered with the local registrar (ward office of the local level) where the event occurred.", rq:"Within how many days should a birth be registered in Nepal?", ra:"Within 35 days of occurrence", re:"Registration within 35 days is free; late registration may require additional process and fee."},
+    {s:"Community Health Nursing", q:"The World Health Organization (WHO) was established on:", o:["7 April 1948","24 October 1945","16 November 1945","10 December 1948"], a:0, e:"WHO came into force on 7 April 1948, which is celebrated every year as World Health Day; its headquarters is in Geneva, Switzerland.", rq:"Where is the headquarters of WHO?", ra:"Geneva, Switzerland", re:"Geneva also hosts the annual World Health Assembly of WHO member states."},
+    {s:"Community Health Nursing", q:"The WHO Regional Office for South-East Asia (SEARO), to which Nepal belongs, is located in:", o:["Kathmandu, Nepal","Bangkok, Thailand","New Delhi, India","Colombo, Sri Lanka"], a:2, e:"Nepal is a member of the WHO South-East Asia Region, whose regional office (SEARO) is in New Delhi, India.", rq:"How many regional offices does WHO have?", ra:"Six regional offices", re:"They are for Africa, the Americas, South-East Asia, Europe, the Eastern Mediterranean and the Western Pacific."},
+    {s:"Community Health Nursing", q:"UNICEF primarily works for the welfare of:", o:["Children and mothers","Refugees only","Elderly people","Industrial workers"], a:0, e:"UNICEF (United Nations Children's Fund), established in 1946 with HQ in New York, works for child survival, nutrition, immunization, education and protection, and maternal welfare.", rq:"What was UNICEF originally created to provide?", ra:"Emergency food and health care to children after World War II", re:"It began in 1946 as the United Nations International Children's Emergency Fund."},
+    {s:"Community Health Nursing", q:"UNFPA mainly focuses on:", o:["Food security and agriculture","Child labour abolition","Water supply engineering","Reproductive health and population issues"], a:3, e:"UNFPA (United Nations Population Fund) supports reproductive health, family planning, safe motherhood and population and development programmes.", rq:"Which agency is the main UN body for food assistance?", ra:"World Food Programme (WFP)", re:"WFP provides food aid in emergencies and development programmes worldwide."},
+    {s:"Community Health Nursing", q:"The main role of the World Bank in health is to:", o:["Set international health regulations","Supply vaccines free of cost","Train nurses for member countries","Provide loans and financial assistance for development including health projects"], a:3, e:"The World Bank (HQ Washington DC) provides loans, credits and technical assistance to developing countries, financing health, nutrition and population projects; it does not set health policy norms like WHO.", rq:"Which agency is called the world's health agency and sets norms and standards?", ra:"World Health Organization (WHO)", re:"WHO provides leadership on global health matters and sets norms, standards and guidelines."},
+    {s:"Community Health Nursing", q:"Which of the following is a natural disaster commonly experienced in Nepal?", o:["Tsunami","Earthquake","Volcanic eruption","Tornado outbreak"], a:1, e:"Nepal lies in a seismically active Himalayan zone and commonly faces earthquakes, floods and landslides, making disaster preparedness essential in community health nursing.", rq:"Which disaster is most common in the Terai region of Nepal during monsoon?", ra:"Flood", re:"Monsoon flooding annually affects Terai districts, displacing people and contaminating water sources."},
+    {s:"Community Health Nursing", q:"In the disaster management cycle, activities done BEFORE a disaster to reduce its impact are called:", o:["Response","Recovery","Mitigation and preparedness","Rehabilitation only"], a:2, e:"Mitigation (long-term measures to reduce risk) and preparedness (planning, training, stockpiling) are pre-disaster phases; response occurs during, and recovery after, the disaster.", rq:"What is the phase immediately following a disaster event?", ra:"Response phase", re:"Response includes search and rescue, first aid, triage and evacuation."},
+    {s:"Community Health Nursing", q:"In disaster triage, a casualty who needs immediate life-saving treatment and has a good chance of survival is tagged:", o:["Green","Yellow","Red","Black"], a:2, e:"In mass-casualty triage, red = immediate (life-threatening but salvageable), yellow = delayed, green = minor/walking wounded, black = dead or unsalvageable.", rq:"What colour tag is used for minor injuries who can wait?", ra:"Green tag", re:"Green-tagged casualties are the walking wounded needing minimal treatment."},
+    {s:"Community Health Nursing", q:"The most important role of a community health nurse immediately after an earthquake is to:", o:["Rebuild damaged houses","Provide first aid, triage casualties and prevent disease outbreaks","Prepare the district annual report","Conduct the population census"], a:1, e:"After a disaster the nurse prioritizes triage and first aid, safe water and sanitation, disease surveillance and health education to prevent post-disaster epidemics such as diarrhoea and cholera.", rq:"Which diseases commonly increase after floods?", ra:"Water-borne diseases like diarrhoea, cholera and typhoid", re:"Contamination of drinking water after flooding drives these outbreaks."},
+    {s:"Community Health Nursing", q:"Sex ratio is expressed as:", o:["Number of males per 100 females","Number of females per 100 males only","Ratio of births to deaths","Number of females per 1,000 males (in Nepal/India convention)"], a:3, e:"In Nepal and India, sex ratio is expressed as the number of females per 1,000 males in the population.", rq:"What does a sex ratio below 1,000 indicate?", ra:"Fewer females than males in the population", re:"It may reflect sex-selective practices and higher female mortality."},
+    {s:"Community Health Nursing", q:"General fertility rate (GFR) is calculated as births per 1,000:", o:["Total mid-year population","Women aged 15-49 years","Married women only","Live births"], a:1, e:"GFR = (number of live births in a year / number of women aged 15-49 years) x 1,000; it is a better fertility measure than crude birth rate because the denominator is the population actually at risk.", rq:"Why is GFR better than crude birth rate?", ra:"Because it relates births only to women of reproductive age", re:"It excludes men, children and elderly who cannot give birth."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Community Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>

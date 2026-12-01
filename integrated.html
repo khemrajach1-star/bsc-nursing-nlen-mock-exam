@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Integrated Health Sciences — NLEN Subject Mock Exam</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1f4;
+        --surface: #ffffff;
+        --surface-2: #f4f6f8;
+        --ink: #16222e;
+        --ink-soft: #43536a;
+        --line: #c9d2dc;
+        --accent: #0b5fa5;
+        --accent-ink: #ffffff;
+        --header-bg: #10314e;
+        --header-ink: #eef4fa;
+        --good: #1a7f43;
+        --good-bg: #e3f4e9;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e5;
+        --warn: #9a6a00;
+        --warn-bg: #fdf3d7;
+        --timer-bg: #10314e;
+        --timer-ink: #ffffff;
+        --timer-danger: #b3261e;
+        --answered: #1a7f43;
+        --unanswered: #d7dde4;
+        --current: #0b5fa5;
+        --focus: #f2b705;
+        --shadow: 0 1px 3px rgba(16, 49, 78, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e8eef4;
+          --ink-soft: #a9bccd;
+          --line: #33465a;
+          --accent: #4da3e0;
+          --accent-ink: #0b1c2c;
+          --header-bg: #0a2238;
+          --header-ink: #e8f1fa;
+          --good: #57c785;
+          --good-bg: #14301f;
+          --bad: #f28b82;
+          --bad-bg: #3a1d1a;
+          --warn: #f2c14e;
+          --warn-bg: #38300f;
+          --timer-bg: #0a2238;
+          --timer-ink: #ffffff;
+          --timer-danger: #d33a31;
+          --answered: #2e9e5b;
+          --unanswered: #2b3c4e;
+          --current: #4da3e0;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .5);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Start screen ---------- */
+      .masthead {
+        background: var(--header-bg);
+        color: var(--header-ink);
+        padding: 28px 16px 24px;
+        text-align: center;
+        border-bottom: 4px solid var(--focus);
+      }
+      .masthead .council { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+      .masthead h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); margin: 8px 0 4px; }
+      .masthead .sub { font-size: .95rem; opacity: .9; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+        margin-top: 20px;
+      }
+      .card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+      .fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; text-align: center; }
+      .fact b { display: block; font-size: 1.3rem; font-family: Georgia, serif; }
+      .fact span { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+      .instructions { padding-left: 20px; margin: 8px 0 0; }
+      .instructions li { margin-bottom: 7px; }
+      .dist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .95rem; }
+      .dist th, .dist td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+      .dist td:last-child, .dist th:last-child { text-align: right; }
+      .dist tr:last-child td { font-weight: 700; border-bottom: none; }
+      label.field { display: block; font-weight: 600; margin: 4px 0 6px; }
+      input[type="text"] {
+        width: 100%; padding: 12px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 6px; background: var(--surface); color: var(--ink); min-height: 48px;
+      }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 6px; padding: 10px 18px; font-weight: 600; min-height: 44px;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 16px; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .note { font-size: .88rem; color: var(--ink-soft); margin-top: 10px; }
+      .err { color: var(--bad); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+
+      /* ---------- Exam screen ---------- */
+      .exam-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--timer-bg); color: var(--timer-ink);
+        box-shadow: var(--shadow);
+      }
+      .exam-top-inner { max-width: 1100px; margin: 0 auto; padding: 10px 16px; }
+      .exam-top-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .exam-title { font-weight: 700; font-size: .95rem; }
+      .exam-title small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+      .timer {
+        margin-left: auto; text-align: center; background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 4px 14px; min-width: 118px;
+      }
+      .timer .t-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+      .timer .t-value { font-family: "Courier New", monospace; font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+      .timer.danger { background: var(--timer-danger); border-color: #ffb4ac; animation: pulse 1s infinite; }
+      @keyframes pulse { 50% { opacity: .72; } }
+      @media (prefers-reduced-motion: reduce) { .timer.danger { animation: none; } }
+      .progress-track { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+      .progress-fill { height: 100%; background: var(--focus); width: 0%; transition: width .3s ease; }
+      .progress-text { font-size: .8rem; opacity: .9; margin-top: 5px; }
+
+      .exam-layout { display: grid; grid-template-columns: 1fr 264px; gap: 18px; margin-top: 18px; align-items: start; }
+      @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+      .q-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+      .q-num { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+      .q-subject { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+      .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 14px;
+        cursor: pointer; background: var(--surface); min-height: 52px;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .option.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--accent); }
+      .option .letter { font-weight: 700; flex: none; }
+      .nav-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .nav-row .spacer { flex: 1; }
+      .palette-toggle { display: none; width: 100%; margin-top: 12px; }
+      @media (max-width: 820px) { .palette-toggle { display: block; } }
+
+      .palette-card { position: sticky; top: 118px; }
+      @media (max-width: 820px) {
+        .palette-card { position: static; display: none; }
+        .palette-card.open { display: block; }
+      }
+      .palette-card h3 { font-size: 1rem; margin-bottom: 10px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .pal-btn {
+        border: 1.5px solid var(--line); background: var(--unanswered); color: var(--ink);
+        border-radius: 5px; padding: 8px 0; font-weight: 600; min-height: 40px; font-size: .92rem;
+      }
+      .pal-btn.answered { background: var(--answered); border-color: var(--answered); color: #fff; }
+      .pal-btn.current { box-shadow: 0 0 0 3px var(--current); }
+      .legend { margin-top: 12px; font-size: .83rem; color: var(--ink-soft); display: grid; gap: 5px; }
+      .legend i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); }
+      .legend .lg-a { background: var(--answered); }
+      .legend .lg-u { background: var(--unanswered); }
+      .legend .lg-c { background: var(--surface); box-shadow: 0 0 0 2px var(--current); }
+
+      /* ---------- Modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(5, 15, 25, .62); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; padding: 24px; box-shadow: var(--shadow); }
+      .modal h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .modal .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; }
+
+      /* ---------- Results ---------- */
+      .result-head { text-align: center; }
+      .score-big { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; line-height: 1.1; }
+      .verdict { display: inline-block; font-weight: 800; letter-spacing: .08em; padding: 6px 22px; border-radius: 999px; margin-top: 8px; font-size: 1.05rem; }
+      .verdict.pass { background: var(--good-bg); color: var(--good); border: 1.5px solid var(--good); }
+      .verdict.fail { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad); }
+      .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 18px; }
+      .subj-row { margin-bottom: 12px; }
+      .subj-row .sr-top { display: flex; justify-content: space-between; gap: 10px; font-size: .93rem; margin-bottom: 4px; }
+      .subj-row .sr-top b { white-space: nowrap; }
+      .bar-track { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); }
+      .bar-fill.low { background: var(--bad); }
+
+      .review-item { border-top: 2px solid var(--line); padding: 18px 0 6px; }
+      .review-item:first-of-type { border-top: none; }
+      .rev-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-size: .75rem; font-weight: 800; letter-spacing: .05em; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; }
+      .badge.ok { background: var(--good-bg); color: var(--good); }
+      .badge.no { background: var(--bad-bg); color: var(--bad); }
+      .badge.skip { background: var(--warn-bg); color: var(--warn); }
+      .rev-q { font-weight: 600; margin: 8px 0 10px; }
+      .rev-opts { display: grid; gap: 6px; margin-bottom: 12px; }
+      .rev-opt { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .95rem; display: flex; gap: 10px; }
+      .rev-opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .rev-opt.yours-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .rev-opt .tag { margin-left: auto; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+      .why { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+      .why h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related { border: 1.5px dashed var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+      .related h4 { margin: 0 0 5px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-family: inherit; }
+      .related .rq { font-weight: 600; margin-bottom: 4px; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ START SCREEN ============ -->
+    <section id="startScreen">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · National Licensure Examination for Nurses (NLEN)</p>
+        <h1>Integrated Health Sciences — Subject Mock Examination</h1>
+        <p class="sub">Subject Mock · Integrated Health Sciences · Model, recalled past-year style and likely questions from the official NLEN syllabus</p>
+      </div>
+      <div class="wrap">
+        <div class="card">
+          <h2>Candidate details</h2>
+          <label class="field" for="studentName">Full name of the candidate</label>
+          <input type="text" id="studentName" placeholder="e.g. Sunita Sharma" autocomplete="name" />
+          <p class="err" id="nameError"></p>
+          <div class="facts">
+            <div class="fact"><b>200</b><span>Questions</span></div>
+            <div class="fact"><b>3 hrs 20 min</b><span>Duration</span></div>
+            <div class="fact"><b>200</b><span>Full marks</span></div>
+            <div class="fact"><b>50%</b><span>Pass mark</span></div>
+            <div class="fact"><b>None</b><span>Negative marking</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="startBtn" type="button">Start Examination</button>
+          <p class="note"><a href="index.html">&larr; Back to Exam Hub</a></p>
+          <p class="note">This is a practice model set based on the NLEN syllabus — it is not an official past paper of the Nepal Nursing Council.</p>
+        </div>
+
+        <div class="card">
+          <h2>Instructions to candidates</h2>
+          <ol class="instructions">
+            <li>The examination contains <b>200 multiple-choice questions</b> on Integrated Health Sciences. Each question has 4 options and only <b>one correct answer</b>. Each correct answer carries 1 mark.</li>
+            <li>Total time allowed is <b>3 hours 20 minutes (200 minutes)</b> — 1 minute per question, exactly as in the real NLEN. The countdown timer at the top keeps running once you start.</li>
+            <li>When the time ends, the exam is <b>submitted automatically</b>.</li>
+            <li>Use <b>Next</b> and <b>Previous</b> to move between questions. Use the <b>question palette</b> to jump to any question — green means answered, grey means not answered.</li>
+            <li>You may change your answer any number of times before submitting. Use <b>Clear Response</b> to remove an answer.</li>
+            <li>Answers, reasons and explanations are shown <b>only after you submit</b> — never during the exam.</li>
+            <li>Press <b>Submit Exam</b> when you finish. You will be warned if any questions are still unanswered.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Topic-wise distribution</h2>
+          <table class="dist">
+            <tr><th>Topic</th><th>Questions</th></tr>
+            <tr><td>Anatomy: Skeletal & Muscular Systems</td><td>25</td></tr>
+            <tr><td>Cardiovascular & Respiratory Anatomy/Physiology</td><td>25</td></tr>
+            <tr><td>Nervous System, Special Senses & Endocrine Physiology</td><td>25</td></tr>
+            <tr><td>Digestive, Renal, Blood & Biochemistry</td><td>25</td></tr>
+            <tr><td>Microbiology & Immunity</td><td>25</td></tr>
+            <tr><td>Pathology</td><td>25</td></tr>
+            <tr><td>Pharmacology: Principles, Autonomic & Antimicrobials</td><td>25</td></tr>
+            <tr><td>Pharmacology: Drugs, Calculations & Antidotes</td><td>25</td></tr>
+            <tr><td>Total</td><td>200</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXAM SCREEN ============ -->
+    <section id="examScreen" class="hidden">
+      <div class="exam-top">
+        <div class="exam-top-inner">
+          <div class="exam-top-row">
+            <div class="exam-title">Integrated Health Sciences — Subject Mock
+              <small>Candidate: <span id="candName"></span></small>
+            </div>
+            <div class="timer" id="timerBox" role="timer" aria-label="Time remaining">
+              <div class="t-label">Time remaining</div>
+              <div class="t-value" id="timerValue">3:20:00</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-text" id="progressText">0 of 200 answered</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="exam-layout">
+          <div class="card" style="margin-top:0">
+            <div class="q-meta">
+              <span class="q-num" id="qNum">Question 1</span>
+              <span class="q-subject" id="qSubject"></span>
+            </div>
+            <p class="q-text" id="qText"></p>
+            <div class="options" id="optionsBox" role="radiogroup" aria-label="Answer options"></div>
+            <div class="nav-row">
+              <button class="btn" id="prevBtn" type="button">← Previous</button>
+              <button class="btn" id="clearBtn" type="button">Clear Response</button>
+              <span class="spacer"></span>
+              <button class="btn" id="nextBtn" type="button">Next →</button>
+              <button class="btn btn-danger" id="submitBtn" type="button">Submit Exam</button>
+            </div>
+            <button class="btn palette-toggle" id="paletteToggle" type="button">Show / Hide Question Palette</button>
+          </div>
+
+          <div class="card palette-card" id="paletteCard" style="margin-top:0">
+            <h3>Question Palette</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend">
+              <span><i class="lg-a"></i>Answered</span>
+              <span><i class="lg-u"></i>Not answered</span>
+              <span><i class="lg-c"></i>Current question</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <section id="resultScreen" class="hidden">
+      <div class="masthead">
+        <p class="council">Nepal Nursing Council · NLEN Mock Examination</p>
+        <h1>Examination Result</h1>
+        <p class="sub">Integrated Health Sciences Subject Mock · Candidate: <span id="resultName"></span></p>
+      </div>
+      <div class="wrap">
+        <div class="card result-head">
+          <p style="color:var(--ink-soft)">Your score</p>
+          <p class="score-big"><span id="scoreNum">0</span> / 200</p>
+          <p id="scorePct" style="font-size:1.1rem; font-weight:600"></p>
+          <span class="verdict" id="verdict"></span>
+          <p class="note" id="timeNote"></p>
+          <div class="stat-grid">
+            <div class="fact"><b id="statCorrect">0</b><span>Correct</span></div>
+            <div class="fact"><b id="statWrong">0</b><span>Wrong</span></div>
+            <div class="fact"><b id="statSkip">0</b><span>Unanswered</span></div>
+            <div class="fact"><b>75</b><span>Marks to pass</span></div>
+          </div>
+          <button class="btn btn-primary btn-big" id="retakeBtn" type="button">Retake This Mock Exam</button>
+        </div>
+
+        <div class="card">
+          <h2>Subject-wise performance</h2>
+          <div id="subjectBreakdown" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Answer review — with reasons &amp; likely exam questions</h2>
+          <p class="note" style="margin:0 0 6px">For every question: your answer, the correct answer, the reason, and one related question that is likely to be asked in the real NLEN on the same topic.</p>
+          <div id="reviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBMIT CONFIRM MODAL ============ -->
+    <div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h2 id="modalTitle">Submit examination?</h2>
+        <p id="modalText"></p>
+        <div class="row">
+          <button class="btn" id="modalCancel" type="button">Keep Writing</button>
+          <button class="btn btn-danger" id="modalConfirm" type="button">Yes, Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    /* ============ QUESTION BANK — Integrated Health Sciences Subject Mock ============
+       Model questions prepared from the official NLEN B.Sc. Nursing syllabus
+       (Nepal Nursing Council) in past-year / model-question style.
+       s = subject, q = question, o = options, a = index of correct option,
+       e = explanation, rq/ra/re = related likely question / answer / reason. */
+    var QUESTIONS = [
+    /* ---------- Anatomy: Skeletal & Muscular Systems (25) ---------- */
+    {s:"Integrated Health Sciences", q:"In the standard anatomical position, the body is described as?", o:["Lying supine with arms crossed over the chest","Standing erect, facing forward, arms at the sides with palms facing forward","Standing erect, facing forward, arms at the sides with palms facing backward","Sitting upright with the head turned to the right"], a:1, e:"Anatomical position is standing erect, head and eyes facing forward, upper limbs at the sides, palms facing forward and feet together. All directional terms are described relative to this position.", rq:"Which directional term means nearer to the midline of the body?", ra:"Medial", re:"Medial means toward the midline, while lateral means away from it."},
+    {s:"Integrated Health Sciences", q:"The sagittal plane divides the body into?", o:["Upper and lower parts","Anterior and posterior parts","Right and left parts","Proximal and distal parts"], a:2, e:"The sagittal plane is a vertical plane that divides the body into right and left parts; the midsagittal plane divides it into equal halves. The coronal plane divides it into front and back parts.", rq:"Which plane divides the body into anterior and posterior parts?", ra:"Coronal (frontal) plane", re:"The coronal plane runs vertically from side to side, separating front from back."},
+    {s:"Integrated Health Sciences", q:"A transverse (horizontal) section through the abdomen divides the body into?", o:["Superior and inferior parts","Right and left parts","Anterior and posterior parts","Medial and lateral parts"], a:0, e:"The transverse plane is horizontal and divides the body into superior (upper) and inferior (lower) parts. CT and MRI scans are commonly viewed in this plane.", rq:"Imaging in which plane shows the body as if viewed from the front?", ra:"Coronal plane", re:"Coronal sections are viewed from the front, showing right-left and superior-inferior dimensions."},
+    {s:"Integrated Health Sciences", q:"The thoracic cavity is separated from the abdominal cavity by the?", o:["Pericardium","Peritoneum","Pleura","Diaphragm"], a:3, e:"The diaphragm, a dome-shaped skeletal muscle, separates the thoracic cavity (heart and lungs) above from the abdominal cavity below. The cranial cavity houses the brain and the pelvic cavity lies below the abdominal cavity.", rq:"Which body cavity contains the urinary bladder and reproductive organs?", ra:"Pelvic cavity", re:"The pelvic cavity, enclosed by the pelvic bones, contains the bladder, rectum and internal reproductive organs."},
+    {s:"Integrated Health Sciences", q:"Which of the following bones belongs to the axial skeleton?", o:["Scapula","Sternum","Femur","Humerus"], a:1, e:"The axial skeleton (80 bones) consists of the skull, vertebral column, sternum and ribs, forming the central axis of the body. The scapula, femur and humerus belong to the appendicular skeleton (126 bones).", rq:"How many bones are there in the adult human skeleton?", ra:"206 bones", re:"The 206 bones comprise 80 axial and 126 appendicular bones."},
+    {s:"Integrated Health Sciences", q:"The patella (kneecap) is classified as which type of bone?", o:["Flat bone","Irregular bone","Sesamoid bone","Short bone"], a:2, e:"The patella is a sesamoid bone, embedded within the tendon of the quadriceps femoris muscle, and it protects the knee joint and improves leverage. Long bones include the femur and humerus, flat bones include the sternum and scapula, and short bones include the carpals.", rq:"Which type of bone is the sternum?", ra:"Flat bone", re:"Flat bones such as the sternum, ribs and skull vault protect internal organs and provide broad surfaces for muscle attachment."},
+    {s:"Integrated Health Sciences", q:"The longest and strongest bone in the human body is the?", o:["Femur","Tibia","Humerus","Fibula"], a:0, e:"The femur (thigh bone) is the longest and strongest bone, bearing the weight of the body during standing and walking. Its head articulates with the acetabulum of the hip bone to form the hip joint.", rq:"Fracture of which part of the femur is common in elderly patients with osteoporosis?", ra:"Neck of the femur", re:"The femoral neck is a frequent fracture site in the elderly because of age-related bone loss."},
+    {s:"Integrated Health Sciences", q:"The surgical neck of the humerus is clinically important because fracture there may damage the?", o:["Median nerve","Radial nerve","Ulnar nerve","Axillary nerve"], a:3, e:"The axillary nerve winds around the surgical neck of the humerus and may be injured in fractures there, paralysing the deltoid muscle. The head of the humerus articulates with the glenoid cavity of the scapula at the shoulder joint.", rq:"Which nerve is commonly injured in a fracture of the shaft of the humerus?", ra:"Radial nerve", re:"The radial nerve runs in the spiral (radial) groove on the humeral shaft and its injury causes wrist drop."},
+    {s:"Integrated Health Sciences", q:"The glenoid cavity, which receives the head of the humerus, is a feature of the?", o:["Clavicle","Scapula","Sternum","Radius"], a:1, e:"The glenoid cavity is a shallow socket on the lateral angle of the scapula (shoulder blade) that forms the shoulder joint with the humeral head. The spine and acromion process are other key landmarks of the scapula.", rq:"Which process of the scapula articulates with the clavicle?", ra:"Acromion process", re:"The acromion articulates with the lateral end of the clavicle at the acromioclavicular joint."},
+    {s:"Integrated Health Sciences", q:"The anterior fontanelle of an infant's skull normally closes by about?", o:["2 months of age","6 months of age","12 to 18 months of age","5 years of age"], a:2, e:"The anterior fontanelle, at the junction of the frontal and parietal bones, normally closes by 12 to 18 months; the posterior fontanelle closes by about 2 to 3 months. A sunken fontanelle suggests dehydration and a bulging one suggests raised intracranial pressure.", rq:"The skull bones are joined by immovable joints called?", ra:"Sutures", re:"Sutures are fibrous joints between skull bones that allow growth and slight moulding during birth."},
+    {s:"Integrated Health Sciences", q:"The correct number of vertebrae in each region of the vertebral column is?", o:["7 cervical, 12 thoracic, 5 lumbar, 5 sacral (fused)","5 cervical, 12 thoracic, 7 lumbar, 5 sacral (fused)","7 cervical, 10 thoracic, 5 lumbar, 5 sacral (fused)","12 cervical, 7 thoracic, 5 lumbar, 5 sacral (fused)"], a:0, e:"The vertebral column has 33 vertebrae: 7 cervical, 12 thoracic, 5 lumbar, 5 sacral fused into the sacrum, and 4 coccygeal fused into the coccyx. This 7-12-5-5 arrangement is a frequently tested NLEN fact.", rq:"Which cervical vertebra has no body and no spinous process?", ra:"Atlas (C1)", re:"The atlas supports the skull and permits nodding, having no body or spinous process."},
+    {s:"Integrated Health Sciences", q:"The tooth-like dens (odontoid process) that allows rotation of the head is a feature of the?", o:["Atlas (C1)","Axis (C2)","Seventh cervical vertebra","First thoracic vertebra"], a:1, e:"The axis (C2) bears the dens, which acts as a pivot around which the atlas and skull rotate, as in shaking the head 'no'. A typical vertebra consists of a body, vertebral arch, spinous and transverse processes, and a vertebral foramen protecting the spinal cord.", rq:"Which vertebra is called the vertebra prominens?", ra:"Seventh cervical vertebra (C7)", re:"C7 has a long, prominent, non-bifid spinous process easily felt at the base of the neck."},
+    {s:"Integrated Health Sciences", q:"Regarding the curves of the vertebral column, which statement is correct?", o:["Cervical and lumbar curves are lordotic (secondary) curves","Thoracic and sacral curves are lordotic curves","All spinal curves are present at birth","The lumbar curve is a primary kyphotic curve"], a:0, e:"The cervical and lumbar curves are secondary lordotic curves that develop after birth (holding the head up and walking), while the thoracic and sacral curves are primary kyphotic curves present at birth. Exaggerated lumbar lordosis and thoracic kyphosis are common postural abnormalities assessed in nursing practice.", rq:"Excessive thoracic kyphosis is commonly known as?", ra:"Hunchback (dowager's hump)", re:"Kyphosis is an exaggerated posterior thoracic curve, often seen in elderly patients with osteoporosis."},
+    {s:"Integrated Health Sciences", q:"Which statement about the ribs is correct?", o:["Ribs 1 to 7 are false ribs","Ribs 8 to 10 are floating ribs","Ribs 11 and 12 are floating ribs","All 12 pairs of ribs attach directly to the sternum"], a:2, e:"Ribs 1 to 7 are true ribs attached directly to the sternum by their own costal cartilages, ribs 8 to 10 are false ribs joining the cartilage above, and ribs 11 and 12 are floating ribs with no anterior attachment. There are normally 12 pairs of ribs.", rq:"The first rib lies immediately behind which bone?", ra:"Clavicle", re:"The first rib is largely hidden behind the clavicle, with the subclavian vessels passing over it."},
+    {s:"Integrated Health Sciences", q:"The sutures between the bones of the skull are an example of which type of joint?", o:["Synovial joint","Cartilaginous joint","Fibrous joint","Ball-and-socket joint"], a:2, e:"Sutures are fibrous joints in which bones are united by dense fibrous tissue, permitting no appreciable movement. Cartilaginous joints, such as the intervertebral discs and the pubic symphysis, are united by cartilage and allow slight movement.", rq:"The intervertebral discs are examples of which joint type?", ra:"Cartilaginous joints", re:"Fibrocartilage between vertebral bodies permits slight movement and absorbs shock."},
+    {s:"Integrated Health Sciences", q:"Compared with the male pelvis, the female pelvis is adapted for childbirth because it is?", o:["Narrower with a smaller pelvic inlet","Broader with a larger pelvic inlet and outlet and a wider subpubic angle","Heavier with thicker bones","Heart-shaped at the pelvic brim"], a:1, e:"The female pelvis is broader and shallower, with a round or oval pelvic inlet, a wider outlet and a subpubic angle greater than 90 degrees, adaptations that facilitate passage of the fetus. The male pelvis is narrower, deeper and heart-shaped at the brim.", rq:"The subpubic angle in a normal female pelvis is approximately?", ra:"Greater than 90 degrees (about 100 degrees)", re:"A wide subpubic angle is a reliable feature distinguishing the female from the male pelvis."},
+    {s:"Integrated Health Sciences", q:"Which of the following is a ball-and-socket joint?", o:["Hip joint","Elbow joint","Knee joint","Interphalangeal joint"], a:0, e:"The hip joint, between the femoral head and the acetabulum, and the shoulder joint are ball-and-socket joints allowing movement in all planes. The elbow and interphalangeal joints are hinge joints permitting mainly flexion and extension.", rq:"The elbow joint is an example of which synovial joint type?", ra:"Hinge joint", re:"Hinge joints allow movement in one plane only, like the hinge of a door."},
+    {s:"Integrated Health Sciences", q:"Which feature is characteristic of a synovial joint?", o:["Bones united directly by fibrocartilage","A joint cavity containing synovial fluid that lubricates the joint","Absence of articular cartilage","Complete absence of movement"], a:1, e:"Synovial joints have a joint cavity filled with synovial fluid, articular (hyaline) cartilage covering the bone ends, and a fibrous capsule lined by synovial membrane. Synovial fluid nourishes the cartilage and reduces friction during movement.", rq:"Inflammation of a synovial joint is called?", ra:"Arthritis", re:"Arthritis is joint inflammation causing pain, swelling, stiffness and reduced movement."},
+    {s:"Integrated Health Sciences", q:"Cardiac muscle is best described as?", o:["Voluntary, striated and multinucleated","Involuntary, non-striated and spindle-shaped","Involuntary, striated with intercalated discs","Voluntary and found in the walls of blood vessels"], a:2, e:"Cardiac muscle is involuntary and striated, with branched fibres joined by intercalated discs that allow rapid spread of contraction in the heart. Skeletal muscle is voluntary and striated, while smooth muscle is involuntary, non-striated and found in viscera and vessel walls.", rq:"Which muscle type forms the wall of the stomach and intestines?", ra:"Smooth muscle", re:"Smooth muscle produces the slow, involuntary contractions of peristalsis in the gut."},
+    {s:"Integrated Health Sciences", q:"The deltoid muscle, commonly used as an intramuscular injection site in adults, chiefly produces?", o:["Flexion of the elbow","Abduction of the arm at the shoulder joint","Extension of the wrist","Adduction of the arm across the chest"], a:1, e:"The deltoid covers the shoulder and is the main abductor of the arm (15 to 90 degrees), supplied by the axillary nerve. For deltoid IM injections, the site is about 2.5 to 5 cm below the acromion process to avoid the axillary nerve and vessels.", rq:"Which muscle is the main flexor of the elbow joint in the arm?", ra:"Biceps brachii", re:"The biceps brachii flexes the elbow and supinates the forearm."},
+    {s:"Integrated Health Sciences", q:"The diaphragm, the principal muscle of inspiration, is supplied by the phrenic nerve arising from spinal levels?", o:["C3, C4 and C5","T1 to T3","C7 and C8","T8 to T10"], a:0, e:"The diaphragm is supplied by the phrenic nerve (C3, C4, C5 - 'C3, 4, 5 keep the diaphragm alive') and contracts and flattens during inspiration. The external intercostal muscles assist inspiration by elevating the ribs.", rq:"Which muscles lie between the ribs and assist in respiration?", ra:"Intercostal muscles", re:"External intercostals elevate the ribs in inspiration; internal intercostals depress them in forced expiration."},
+    {s:"Integrated Health Sciences", q:"The quadriceps femoris muscle group, situated in the anterior compartment of the thigh, mainly produces?", o:["Flexion of the knee","Extension of the knee","Abduction of the hip","Plantar flexion of the foot"], a:1, e:"The quadriceps femoris (rectus femoris, vastus lateralis, vastus medialis and vastus intermedius) extends the knee and is supplied by the femoral nerve; the vastus lateralis is a common IM injection site in infants. Its antagonist group, the hamstrings, lies posteriorly.", rq:"Which nerve supplies the quadriceps femoris muscle?", ra:"Femoral nerve", re:"The femoral nerve (L2, L3, L4) supplies the anterior thigh muscles that extend the knee."},
+    {s:"Integrated Health Sciences", q:"The hamstring muscles of the posterior thigh primarily act to?", o:["Extend the knee and abduct the thigh","Flex the knee and extend the hip","Dorsiflex the foot","Rotate the trunk"], a:1, e:"The hamstrings (biceps femoris, semitendinosus and semimembranosus) flex the knee and extend the hip, and are supplied mainly by the tibial division of the sciatic nerve. Hamstring strains are common in athletes during sprinting.", rq:"Which is the largest nerve in the body, passing through the posterior thigh?", ra:"Sciatic nerve", re:"The sciatic nerve (L4 to S3) is the body's largest nerve and supplies the hamstrings and all muscles below the knee."},
+    {s:"Integrated Health Sciences", q:"The strongest muscle of mastication, which elevates the mandible and can be felt over the ramus of the jaw when the teeth are clenched, is the?", o:["Temporalis","Medial pterygoid","Masseter","Buccinator"], a:2, e:"The masseter is the most powerful muscle of mastication; it runs from the zygomatic arch to the ramus of the mandible and elevates the jaw in chewing. The four muscles of mastication are the masseter, temporalis, and medial and lateral pterygoids, all supplied by the mandibular division of the trigeminal nerve.", rq:"Which cranial nerve supplies the muscles of mastication?", ra:"Trigeminal nerve (mandibular division, CN V3)", re:"The mandibular branch of the trigeminal nerve is motor to all four muscles of mastication."},
+    {s:"Integrated Health Sciences", q:"The appendicular skeleton consists of the bones of the limbs together with the?", o:["Skull and vertebral column","Ribs and sternum","Hyoid bone and auditory ossicles","Pectoral and pelvic girdles"], a:3, e:"The appendicular skeleton (126 bones) comprises the upper and lower limb bones plus the pectoral (shoulder) and pelvic girdles that attach the limbs to the axial skeleton. The skull, vertebrae, ribs and sternum form the axial skeleton.", rq:"How many bones make up the appendicular skeleton?", ra:"126 bones", re:"Together with the 80 axial bones, this gives the adult total of 206 bones."},
+    /* ---------- Cardiovascular & Respiratory Anatomy/Physiology (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Which sequence correctly shows the pathway of blood through the heart?", o:["Right atrium → right ventricle → pulmonary artery → lungs → pulmonary veins → left atrium → left ventricle → aorta","Right atrium → left atrium → right ventricle → left ventricle → aorta","Left atrium → left ventricle → pulmonary artery → lungs → right atrium → right ventricle → vena cava","Right ventricle → right atrium → aorta → lungs → left ventricle → left atrium"], a:0, e:"Deoxygenated blood enters the right atrium, passes to the right ventricle and lungs, returns oxygenated via pulmonary veins to the left atrium and ventricle, then enters the aorta.", rq:"Which vessels carry oxygenated blood from the lungs to the heart?", ra:"The four pulmonary veins", re:"Pulmonary veins are the exception to the rule that veins carry deoxygenated blood."},
+    {s:"Integrated Health Sciences", q:"The mitral valve is located between which chambers?", o:["Right atrium and right ventricle","Right ventricle and pulmonary artery","Left ventricle and aorta","Left atrium and left ventricle"], a:3, e:"The mitral (bicuspid) valve, with two cusps, guards the left atrioventricular opening between the left atrium and left ventricle.", rq:"How many cusps does the tricuspid valve have?", ra:"Three cusps", re:"The tricuspid valve guards the right atrioventricular opening."},
+    {s:"Integrated Health Sciences", q:"Which structure is known as the natural pacemaker of the heart?", o:["Atrioventricular node","Sinoatrial node","Bundle of His","Purkinje fibres"], a:1, e:"The sinoatrial (SA) node in the right atrial wall near the superior vena cava opening initiates impulses at about 70-80 per minute, the fastest intrinsic rate.", rq:"What is the intrinsic firing rate of the AV node?", ra:"About 40-60 impulses per minute", re:"The AV node acts as a backup pacemaker at a slower rate than the SA node."},
+    {s:"Integrated Health Sciences", q:"What is the main function of the delay at the atrioventricular node?", o:["To allow the ventricles to fill completely before they contract","To increase the heart rate","To prevent blood entering the atria","To close the semilunar valves"], a:0, e:"The AV nodal delay of about 0.1 second lets atrial contraction finish filling the ventricles before ventricular contraction begins.", rq:"Which fibres rapidly distribute the impulse through the ventricular walls?", ra:"Purkinje fibres", re:"Purkinje fibres conduct impulses quickly so both ventricles contract almost simultaneously."},
+    {s:"Integrated Health Sciences", q:"In a resting adult with a heart rate of 72/min, the duration of one cardiac cycle is approximately:", o:["0.4 second","1.2 seconds","0.8 second","2.0 seconds"], a:2, e:"Cardiac cycle duration = 60 ÷ heart rate, so 60 ÷ 72 ≈ 0.8 second, comprising atrial systole, ventricular systole and diastole.", rq:"How long does ventricular systole last in a normal cardiac cycle?", ra:"About 0.3 second", re:"Ventricular diastole lasts longer, about 0.5 second, allowing time for filling."},
+    {s:"Integrated Health Sciences", q:"The first heart sound (S1) is produced by:", o:["Closure of the aortic and pulmonary valves","Opening of the mitral and tricuspid valves","Closure of the mitral and tricuspid valves","Rapid filling of the ventricles"], a:2, e:"S1 (lub) occurs at the start of ventricular systole when rising ventricular pressure closes the atrioventricular (mitral and tricuspid) valves.", rq:"When is the second heart sound (S2) heard?", ra:"At the beginning of ventricular diastole", re:"S2 marks the start of diastole as ventricular pressure falls."},
+    {s:"Integrated Health Sciences", q:"The second heart sound (S2) is caused by closure of the:", o:["Mitral and tricuspid valves","Aortic and pulmonary valves","Mitral and aortic valves","Tricuspid and pulmonary valves"], a:1, e:"S2 (dub) is produced by closure of the semilunar valves — aortic and pulmonary — when ventricular pressure falls below arterial pressure at the end of systole.", rq:"Which heart sound is best heard at the apex of the heart?", ra:"The first heart sound (S1)", re:"S1 is loudest at the apex, where the mitral valve is best auscultated."},
+    {s:"Integrated Health Sciences", q:"A patient has a stroke volume of 70 mL and a heart rate of 72/min. What is the cardiac output?", o:["About 3.5 L/min","About 7.2 L/min","About 10 L/min","About 5.0 L/min"], a:3, e:"Cardiac output = stroke volume × heart rate = 70 mL × 72 = 5,040 mL/min, approximately 5 L/min, the normal resting value.", rq:"What is the normal stroke volume of a healthy resting adult?", ra:"About 70 mL per beat", re:"Each ventricle ejects roughly 70 mL with each contraction at rest."},
+    {s:"Integrated Health Sciences", q:"Which layer of an artery is mainly responsible for vasoconstriction and vasodilation?", o:["Tunica intima","Tunica media","Tunica adventitia","Endothelium only"], a:1, e:"The tunica media contains smooth muscle and elastic fibres; its contraction and relaxation, under sympathetic control, change vessel diameter.", rq:"Which blood vessels have valves to prevent backflow of blood?", ra:"Veins", re:"Valves in veins ensure one-way flow of blood toward the heart against gravity."},
+    {s:"Integrated Health Sciences", q:"Pulmonary circulation is best described as circulation that:", o:["Carries blood between the heart and the lungs for gas exchange","Supplies oxygen to the heart muscle itself","Carries blood between the heart and the rest of the body","Drains blood from the digestive organs to the liver"], a:0, e:"Pulmonary circulation moves deoxygenated blood from the right ventricle to the lungs and returns oxygenated blood to the left atrium.", rq:"Which circulation supplies the myocardium with oxygen and nutrients?", ra:"Coronary circulation", re:"The coronary arteries arising from the aorta supply the heart muscle itself."},
+    {s:"Integrated Health Sciences", q:"The right and left coronary arteries arise from the:", o:["Pulmonary trunk","Left ventricle","Ascending aorta just above the aortic valve","Superior vena cava"], a:2, e:"Both coronary arteries originate from the aortic sinuses of the ascending aorta immediately above the aortic semilunar valve cusps.", rq:"Which vein drains most of the blood from the heart wall into the right atrium?", ra:"The coronary sinus", re:"Cardiac veins collect into the coronary sinus, which opens into the right atrium."},
+    {s:"Integrated Health Sciences", q:"Exchange of gases, nutrients and wastes between blood and tissues occurs mainly across the walls of the:", o:["Arteries","Arterioles","Veins","Capillaries"], a:3, e:"Capillaries have walls only one endothelial cell thick, allowing rapid diffusion and exchange between blood and tissue fluid.", rq:"What is the normal capillary refill time in a healthy adult?", ra:"Less than 2 seconds", re:"Prolonged capillary refill suggests poor peripheral perfusion."},
+    {s:"Integrated Health Sciences", q:"Which part of the respiratory tract belongs to the conducting zone?", o:["Trachea and bronchi","Alveoli","Alveolar ducts","Respiratory bronchioles"], a:0, e:"The conducting zone (nose, pharynx, larynx, trachea, bronchi and terminal bronchioles) conducts, warms, moistens and filters air but takes no part in gas exchange.", rq:"Where does actual gas exchange begin in the respiratory tree?", ra:"In the respiratory bronchioles and alveoli", re:"These form the respiratory zone where alveoli are present."},
+    {s:"Integrated Health Sciences", q:"Gas exchange in the lungs occurs across the alveolar-capillary membrane mainly by:", o:["Active transport","Osmosis","Simple diffusion","Filtration"], a:2, e:"Oxygen and carbon dioxide move by simple diffusion down their partial pressure gradients across the thin alveolar-capillary membrane.", rq:"Which cells in the alveoli secrete surfactant?", ra:"Type II alveolar (septal) cells", re:"Surfactant reduces surface tension and prevents alveolar collapse."},
+    {s:"Integrated Health Sciences", q:"The visceral pleura is the membrane that:", o:["Lines the inner thoracic wall","Covers the outer surface of the lungs","Forms the mediastinum","Covers the diaphragm only"], a:1, e:"Visceral pleura adheres closely to the lung surface and fissures, while parietal pleura lines the thoracic cavity; pleural fluid between them reduces friction.", rq:"What is the accumulation of air in the pleural cavity called?", ra:"Pneumothorax", re:"Air in the pleural space can cause partial or complete lung collapse."},
+    {s:"Integrated Health Sciences", q:"During quiet inspiration, the main muscle of breathing is the:", o:["External intercostal muscle","Diaphragm","Sternocleidomastoid","Abdominal muscles"], a:1, e:"Contraction of the diaphragm flattens its dome and accounts for about 75% of air entering the lungs during quiet breathing.", rq:"Which nerve supplies the diaphragm?", ra:"The phrenic nerve (C3, C4, C5)", re:"Phrenic nerve injury can paralyse one half of the diaphragm."},
+    {s:"Integrated Health Sciences", q:"According to Boyle's law, when the volume of the thoracic cavity increases during inspiration, intrapulmonary pressure:", o:["Increases above atmospheric pressure","Remains unchanged","Decreases below atmospheric pressure, so air flows in","Becomes equal to intrapleural pressure"], a:2, e:"Boyle's law states pressure varies inversely with volume; expansion lowers intrapulmonary pressure by about 1 mmHg, drawing air into the lungs.", rq:"Quiet expiration is mainly a passive process due to what?", ra:"Elastic recoil of the lungs and relaxation of the diaphragm", re:"Recoil raises intrapulmonary pressure so air is expelled without muscular effort."},
+    {s:"Integrated Health Sciences", q:"The tidal volume of a healthy resting adult is approximately:", o:["150 mL","500 mL","1,200 mL","3,000 mL"], a:1, e:"Tidal volume is the air inspired or expired in one quiet breath, about 500 mL in a healthy adult.", rq:"How much of each tidal breath remains in the anatomical dead space?", ra:"About 150 mL", re:"Only about 350 mL of a 500 mL breath reaches the alveoli for gas exchange."},
+    {s:"Integrated Health Sciences", q:"Vital capacity is the sum of:", o:["Tidal volume and residual volume","Inspiratory reserve volume, tidal volume and expiratory reserve volume","Expiratory reserve volume and residual volume","Tidal volume and inspiratory reserve volume only"], a:1, e:"Vital capacity (about 4,600 mL) = inspiratory reserve volume + tidal volume + expiratory reserve volume; it is the maximum air exhaled after a maximum inspiration.", rq:"What is the average vital capacity in a healthy adult male?", ra:"About 4,600 mL (4.6 L)", re:"Vital capacity is slightly lower in females, about 3,100 mL."},
+    {s:"Integrated Health Sciences", q:"Residual volume is best defined as the air that:", o:["Is breathed in and out during quiet breathing","Remains in the lungs after a forceful expiration","Can be inspired beyond a normal breath","Is present in the conducting airways only"], a:1, e:"Residual volume, about 1,200 mL, cannot be expelled even by forceful expiration and keeps the alveoli partly inflated between breaths.", rq:"Which lung volume cannot be measured directly by simple spirometry?", ra:"Residual volume", re:"Because it never leaves the lungs, residual volume needs special techniques such as helium dilution."},
+    {s:"Integrated Health Sciences", q:"The primary respiratory centre that controls the basic rhythm of breathing is located in the:", o:["Cerebral cortex","Pons","Cerebellum","Medulla oblongata"], a:3, e:"The respiratory centre in the medulla oblongata (with the pontine centres modifying it) generates the basic rhythm of inspiration and expiration.", rq:"What is the main chemical stimulus monitored by central chemoreceptors?", ra:"Hydrogen ion (pH) changes from carbon dioxide in cerebrospinal fluid", re:"Rising CO2 lowers CSF pH, which strongly stimulates increased ventilation."},
+    {s:"Integrated Health Sciences", q:"Peripheral chemoreceptors that respond mainly to a fall in arterial oxygen are located in the:", o:["Carotid and aortic bodies","Medulla oblongata","Carotid sinus only","Lung alveoli"], a:0, e:"Carotid bodies (at the carotid bifurcation) and aortic bodies sense low PaO2, raised PaCO2 and low pH, and signal the medulla via the glossopharyngeal and vagus nerves.", rq:"Which blood gas change is the strongest normal drive to increase breathing?", ra:"A rise in arterial carbon dioxide (PaCO2)", re:"Ventilation is far more sensitive to CO2 than to falling oxygen levels."},
+    {s:"Integrated Health Sciences", q:"Most oxygen is transported in the blood:", o:["Dissolved in plasma","Bound to haemoglobin as oxyhaemoglobin","As bicarbonate ions","Bound to plasma proteins"], a:1, e:"About 97% of oxygen is carried reversibly bound to haemoglobin in red blood cells as oxyhaemoglobin; only about 3% is dissolved in plasma.", rq:"How many oxygen molecules can one haemoglobin molecule carry?", ra:"Four oxygen molecules", re:"Each of the four haem groups in haemoglobin binds one oxygen molecule."},
+    {s:"Integrated Health Sciences", q:"A shift of the oxyhaemoglobin dissociation curve to the right indicates:", o:["Increased affinity of haemoglobin for oxygen","Decreased release of oxygen to the tissues","Decreased affinity of haemoglobin, so oxygen is released more easily to tissues","Complete saturation of haemoglobin at low PO2"], a:2, e:"A right shift (from raised CO2, H+, temperature or 2,3-BPG — the Bohr effect) lowers haemoglobin affinity so more oxygen unloads where tissues need it.", rq:"What percentage saturated is haemoglobin at a normal arterial PO2 of about 100 mmHg?", ra:"About 97-98% saturated", re:"The flat upper part of the curve keeps saturation high despite moderate falls in PO2."},
+    {s:"Integrated Health Sciences", q:"Most carbon dioxide is transported in the blood in the form of:", o:["Dissolved CO2 in plasma","Carbaminohaemoglobin","Carbonic acid in red cells","Bicarbonate ions in plasma"], a:3, e:"About 70% of CO2 is carried as bicarbonate ions formed in red blood cells by carbonic anhydrase and moved into plasma; about 23% binds haemoglobin and 7% is dissolved.", rq:"Which enzyme in red blood cells speeds up the formation of bicarbonate from CO2?", ra:"Carbonic anhydrase", re:"Carbonic anhydrase rapidly converts CO2 and water to carbonic acid, which dissociates into H+ and bicarbonate."},
+    /* ---------- Nervous System, Special Senses & Endocrine Physiology (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Which part of a neuron receives impulses and conducts them toward the cell body?", o:["Axon","Dendrites","Node of Ranvier","Axon terminal"], a:1, e:"Dendrites are short branching processes that receive signals and carry them toward the soma. The axon conducts impulses away from the cell body.", rq:"What is the function of myelin sheath?", ra:"It insulates the axon and speeds impulse conduction", re:"Myelin allows rapid saltatory conduction between nodes of Ranvier."},
+    {s:"Integrated Health Sciences", q:"Which neurotransmitter is released at the neuromuscular junction to stimulate skeletal muscle contraction?", o:["Dopamine","Serotonin","Acetylcholine","GABA"], a:2, e:"Motor neurons release acetylcholine at the neuromuscular junction, which binds receptors on the muscle fibre and triggers contraction. It is then broken down by acetylcholinesterase.", rq:"Which enzyme destroys acetylcholine in the synaptic cleft?", ra:"Acetylcholinesterase", re:"Acetylcholinesterase rapidly hydrolyses acetylcholine to stop continuous muscle stimulation."},
+    {s:"Integrated Health Sciences", q:"The central nervous system (CNS) consists of:", o:["Brain and spinal cord","Brain and cranial nerves","Spinal cord and spinal nerves","Cranial and spinal nerves"], a:0, e:"The CNS is made up of the brain and spinal cord only. Cranial and spinal nerves belong to the peripheral nervous system.", rq:"How many pairs of spinal nerves are there in humans?", ra:"31 pairs", re:"There are 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 1 coccygeal pair."},
+    {s:"Integrated Health Sciences", q:"The primary motor area, personality, judgement and voluntary movement are mainly functions of which cerebral lobe?", o:["Parietal lobe","Temporal lobe","Occipital lobe","Frontal lobe"], a:3, e:"The frontal lobe contains the primary motor cortex and is responsible for voluntary movement, personality, judgement and higher mental functions. Broca's speech area also lies in the frontal lobe.", rq:"In which lobe is the primary visual cortex located?", ra:"Occipital lobe", re:"Visual impulses from the retina are interpreted in the occipital lobe."},
+    {s:"Integrated Health Sciences", q:"The main function of the cerebellum is to:", o:["Control heart rate and respiration","Coordinate voluntary movement, balance and posture","Relay sensory impulses to the cerebrum","Control hunger and thirst"], a:1, e:"The cerebellum coordinates skilled voluntary movements and maintains balance, posture and muscle tone. Damage causes ataxia and an unsteady gait.", rq:"What is the loss of coordination due to cerebellar damage called?", ra:"Ataxia", re:"Cerebellar lesions disturb coordination so movements become jerky and unsteady."},
+    {s:"Integrated Health Sciences", q:"The respiratory and cardiac centres that control vital functions are located in the:", o:["Cerebellum","Hypothalamus","Medulla oblongata","Midbrain"], a:2, e:"The medulla oblongata, the lowest part of the brainstem, contains the cardiac, respiratory and vasomotor centres. Injury to the medulla is therefore life-threatening.", rq:"Which part of the brainstem connects the brain to the spinal cord?", ra:"Medulla oblongata", re:"The medulla is continuous below with the spinal cord at the foramen magnum."},
+    {s:"Integrated Health Sciences", q:"Which is the correct sequence of a simple reflex arc?", o:["Receptor, sensory neuron, CNS, motor neuron, effector","Effector, motor neuron, CNS, sensory neuron, receptor","Receptor, motor neuron, CNS, sensory neuron, effector","Effector, sensory neuron, CNS, motor neuron, receptor"], a:0, e:"In a reflex arc the impulse travels from receptor through a sensory neuron to the CNS, then via a motor neuron to the effector, such as a muscle or gland. This produces a rapid involuntary response.", rq:"What is the effector in the knee-jerk reflex?", ra:"Quadriceps femoris muscle", re:"Striking the patellar tendon stretches the quadriceps, which then contracts."},
+    {s:"Integrated Health Sciences", q:"The optic nerve (cranial nerve II) carries impulses concerned with:", o:["Movement of the eyeball","Smell","Hearing","Vision"], a:3, e:"The optic nerve is a purely sensory nerve carrying visual impulses from the retina to the brain. Cranial nerves III, IV and VI move the eyeball.", rq:"Which cranial nerve carries the sense of smell?", ra:"Olfactory nerve (I)", re:"Olfactory receptors in the nasal mucosa send smell impulses through cranial nerve I."},
+    {s:"Integrated Health Sciences", q:"Which cranial nerve is the longest and supplies parasympathetic fibres to most thoracic and abdominal organs?", o:["Trigeminal nerve (V)","Glossopharyngeal nerve (IX)","Vagus nerve (X)","Accessory nerve (XI)"], a:2, e:"The vagus nerve (X) has the widest distribution, supplying the heart, lungs and most of the gastrointestinal tract with parasympathetic fibres. It slows the heart and increases gut activity.", rq:"Which cranial nerve supplies the muscles of facial expression?", ra:"Facial nerve (VII)", re:"The facial nerve controls facial expression, so its lesion causes Bell's palsy."},
+    {s:"Integrated Health Sciences", q:"Damage to the facial nerve (VII) most commonly presents as:", o:["Loss of vision in one eye","Paralysis of the muscles of facial expression on one side","Loss of hearing","Inability to shrug the shoulders"], a:1, e:"The facial nerve supplies the muscles of facial expression, so its palsy (Bell's palsy) causes drooping of one side of the face and inability to close the eye. It also carries taste from the anterior two-thirds of the tongue.", rq:"Which nerve carries taste from the anterior two-thirds of the tongue?", ra:"Facial nerve (VII)", re:"Taste from the anterior two-thirds travels in the facial nerve, while the posterior third uses the glossopharyngeal nerve."},
+    {s:"Integrated Health Sciences", q:"Stimulation of the sympathetic nervous system causes all of the following EXCEPT:", o:["Increased heart rate","Dilatation of the pupils","Increased blood flow to skeletal muscles","Increased gastrointestinal motility"], a:3, e:"Sympathetic stimulation prepares the body for fight or flight: heart rate rises, pupils dilate and blood is diverted to muscles, while gut motility decreases. Increased gut motility is a parasympathetic effect.", rq:"Which division of the autonomic system slows the heart rate?", ra:"Parasympathetic nervous system", re:"Parasympathetic fibres through the vagus nerve slow the heart and promote rest and digestion."},
+    {s:"Integrated Health Sciences", q:"Cerebrospinal fluid (CSF) is mainly produced by the:", o:["Choroid plexuses of the ventricles","Arachnoid villi","Pituitary gland","Spinal cord"], a:0, e:"CSF is secreted by the choroid plexuses in the ventricles of the brain, and the total volume in an adult is about 150 mL. It is absorbed into the venous sinuses through arachnoid villi.", rq:"What is the approximate total volume of CSF in an adult?", ra:"About 150 mL", re:"About 500 mL of CSF is formed daily, but the total circulating volume stays near 150 mL because of continuous absorption."},
+    {s:"Integrated Health Sciences", q:"Which photoreceptor cells in the retina function best in dim light and give black-and-white vision?", o:["Cones","Bipolar cells","Rods","Ganglion cells"], a:2, e:"Rods are highly sensitive to low light and provide black-and-white (night) vision, while cones function in bright light and give colour vision. Cones are concentrated at the fovea of the macula lutea.", rq:"Which cells are responsible for colour vision?", ra:"Cones", re:"Three types of cones respond to red, green and blue light to produce colour vision."},
+    {s:"Integrated Health Sciences", q:"During accommodation for near vision, the lens becomes more convex due to:", o:["Relaxation of the ciliary muscle","Contraction of the ciliary muscle","Dilatation of the pupil","Contraction of the iris sphincter only"], a:1, e:"For near vision the ciliary muscle contracts, loosening the suspensory ligaments so the elastic lens bulges and becomes more convex, increasing its refractive power. The pupil also constricts slightly.", rq:"Which structure controls the amount of light entering the eye?", ra:"Iris", re:"The iris adjusts pupil size, admitting more light in dim conditions and less in bright light."},
+    {s:"Integrated Health Sciences", q:"Balance and equilibrium of the body are detected by receptors in the:", o:["Cochlea","Eustachian tube","Tympanic membrane","Semicircular canals"], a:3, e:"The semicircular canals and vestibule of the inner ear detect head movement and position, maintaining balance. The cochlea is concerned with hearing.", rq:"Which part of the ear contains the organ of Corti?", ra:"Cochlea", re:"The organ of Corti in the cochlea contains hair cells that convert sound vibrations into nerve impulses."},
+    {s:"Integrated Health Sciences", q:"The sense of smell is detected by receptors located in the:", o:["Olfactory epithelium of the upper nasal cavity","Taste buds of the tongue","Lower nasal conchae","Nasopharynx"], a:0, e:"Olfactory receptors lie in the olfactory epithelium in the roof of the nasal cavity and send impulses through the olfactory nerve (I) to the brain. Smell also greatly influences the perception of taste.", rq:"How many basic tastes can the tongue detect?", ra:"Five: sweet, sour, salty, bitter and umami", re:"Taste buds respond to these five basic taste qualities in different regions of the tongue."},
+    {s:"Integrated Health Sciences", q:"Growth hormone (GH) is secreted by the:", o:["Posterior pituitary gland","Thyroid gland","Anterior pituitary gland","Adrenal cortex"], a:2, e:"Growth hormone is secreted by the anterior pituitary and stimulates growth of bones and tissues. Excess in adults causes acromegaly, while deficiency in children causes dwarfism.", rq:"Excess growth hormone in adults causes which condition?", ra:"Acromegaly", re:"After epiphyseal closure, excess GH enlarges the jaw, hands and feet instead of increasing height."},
+    {s:"Integrated Health Sciences", q:"Adrenocorticotropic hormone (ACTH) secreted by the anterior pituitary stimulates the:", o:["Thyroid gland to release thyroxine","Adrenal cortex to release cortisol","Pancreas to release insulin","Parathyroid gland to release parathormone"], a:1, e:"ACTH acts on the adrenal cortex, especially to stimulate cortisol secretion. Similarly, TSH from the anterior pituitary stimulates the thyroid gland.", rq:"Which pituitary hormone stimulates the thyroid gland?", ra:"Thyroid stimulating hormone (TSH)", re:"TSH causes the thyroid to grow and release T3 and T4."},
+    {s:"Integrated Health Sciences", q:"Thyroid hormones T3 and T4 mainly act to:", o:["Decrease the metabolic rate","Lower blood calcium level","Reduce oxygen consumption of tissues","Increase the basal metabolic rate"], a:3, e:"Tri-iodothyronine (T3) and thyroxine (T4) increase basal metabolic rate, oxygen consumption and heat production. Their secretion requires iodine and is controlled by TSH.", rq:"Deficiency of thyroid hormone in infancy causes which condition?", ra:"Cretinism", re:"Untreated congenital hypothyroidism impairs physical growth and mental development."},
+    {s:"Integrated Health Sciences", q:"Parathyroid hormone (parathormone) maintains blood calcium level by:", o:["Increasing calcium release from bones and absorption from gut and kidneys","Depositing calcium into the bones","Increasing calcium excretion in urine","Inhibiting vitamin D activation"], a:0, e:"Parathormone raises blood calcium by stimulating bone resorption, increasing intestinal absorption and reducing urinary excretion of calcium. Calcitonin from the thyroid has the opposite effect.", rq:"Which hormone lowers blood calcium level?", ra:"Calcitonin", re:"Calcitonin, from the parafollicular C cells of the thyroid, deposits calcium in bone and lowers blood calcium."},
+    {s:"Integrated Health Sciences", q:"Aldosterone, secreted by the adrenal cortex, acts on the kidneys to:", o:["Increase excretion of sodium and water","Decrease reabsorption of sodium","Retain sodium and water and excrete potassium","Decrease blood pressure markedly"], a:2, e:"Aldosterone is a mineralocorticoid that increases sodium and water reabsorption in the renal tubules and promotes potassium excretion, thus raising blood volume and pressure. It is regulated mainly by the renin-angiotensin system.", rq:"Which adrenal cortex hormone is the main glucocorticoid?", ra:"Cortisol", re:"Cortisol regulates glucose metabolism and helps the body respond to stress."},
+    {s:"Integrated Health Sciences", q:"Adrenaline (epinephrine) is secreted by the:", o:["Adrenal cortex","Adrenal medulla","Anterior pituitary","Pancreatic islets"], a:1, e:"The adrenal medulla secretes adrenaline and noradrenaline, which prepare the body for emergency by increasing heart rate, blood pressure and blood glucose. The cortex secretes steroid hormones such as cortisol and aldosterone.", rq:"Which hormone is known as the emergency or fight-or-flight hormone?", ra:"Adrenaline (epinephrine)", re:"Adrenaline rapidly mobilises the body to face stress or danger."},
+    {s:"Integrated Health Sciences", q:"Which statement about pancreatic hormones is correct?", o:["Insulin raises blood glucose and glucagon lowers it","Both insulin and glucagon raise blood glucose","Glucagon is secreted by beta cells of the islets","Insulin lowers blood glucose and glucagon raises it"], a:3, e:"Insulin, from the beta cells of the islets of Langerhans, lowers blood glucose by promoting its uptake and storage. Glucagon, from the alpha cells, raises blood glucose by stimulating glycogen breakdown in the liver.", rq:"Which pancreatic cells secrete insulin?", ra:"Beta cells of the islets of Langerhans", re:"Beta cell failure or insulin resistance leads to diabetes mellitus."},
+    {s:"Integrated Health Sciences", q:"Melatonin, which regulates the sleep-wake cycle, is secreted by the:", o:["Pineal gland","Hypothalamus","Thymus gland","Posterior pituitary"], a:0, e:"The pineal gland secretes melatonin, mainly at night, which regulates circadian rhythm and the sleep-wake cycle. Light exposure suppresses its secretion.", rq:"Which gland is called the master gland of the body?", ra:"Pituitary gland", re:"The pituitary controls many other endocrine glands through its tropic hormones, under hypothalamic regulation."},
+    {s:"Integrated Health Sciences", q:"In negative feedback control of thyroid hormones, a rise in blood T3 and T4 level will:", o:["Increase secretion of TSH","Stimulate the hypothalamus to release more TRH","Inhibit secretion of TSH from the anterior pituitary","Increase iodine uptake indefinitely"], a:2, e:"Most endocrine glands are controlled by negative feedback: high levels of T3 and T4 inhibit TSH release from the anterior pituitary, reducing further thyroid stimulation. This keeps hormone levels within a normal range.", rq:"Low blood thyroxine level leads to increased secretion of which hormone?", ra:"Thyroid stimulating hormone (TSH)", re:"Reduced negative feedback allows the pituitary to release more TSH to stimulate the thyroid."},
+    /* ---------- Digestive, Renal, Blood & Biochemistry (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Which of the following is an accessory gland of the digestive system and does NOT form part of the alimentary canal?", o:["Stomach","Jejunum","Liver","Oesophagus"], a:2, e:"The liver is an accessory gland that secretes bile into the duodenum; the stomach, jejunum and oesophagus are parts of the alimentary canal itself.", rq:"Which accessory glands pour their secretions into the duodenum?", ra:"Liver, pancreas and gallbladder (via bile)", re:"Bile and pancreatic juice enter the duodenum through the hepatopancreatic ampulla."},
+    {s:"Integrated Health Sciences", q:"Salivary amylase (ptyalin) acts mainly in the mouth on which substrate?", o:["Proteins to peptides","Starch to maltose","Fats to fatty acids","Maltose to glucose"], a:1, e:"Salivary amylase secreted by the salivary glands begins carbohydrate digestion in the mouth, converting cooked starch into maltose.", rq:"Why does amylase action stop in the stomach?", ra:"Gastric hydrochloric acid inactivates it", re:"Salivary amylase works at near-neutral pH and is denatured by strongly acidic gastric juice."},
+    {s:"Integrated Health Sciences", q:"Pepsin, secreted as pepsinogen by the stomach, mainly digests:", o:["Fats into glycerol","Proteins into peptides","Starch into maltose","Milk into curd only"], a:1, e:"Pepsinogen is activated by hydrochloric acid to pepsin, which breaks proteins into smaller peptides in the acidic stomach (pH 1.5-2).", rq:"Which cells of the gastric glands secrete hydrochloric acid?", ra:"Parietal (oxyntic) cells", re:"Parietal cells secrete HCl and intrinsic factor needed for vitamin B12 absorption."},
+    {s:"Integrated Health Sciences", q:"Pancreatic lipase is the most powerful enzyme for digestion of:", o:["Starch","Proteins","Lactose","Fats (triglycerides)"], a:3, e:"Pancreatic lipase, aided by bile salts that emulsify fat, hydrolyses triglycerides into fatty acids and monoglycerides in the small intestine.", rq:"What is the role of bile salts in fat digestion?", ra:"Emulsification of large fat globules", re:"Bile contains no enzymes; its salts increase the surface area of fat for lipase action."},
+    {s:"Integrated Health Sciences", q:"Trypsin is a proteolytic enzyme that acts in the:", o:["Small intestine on proteins","Mouth on starch","Stomach on fats","Colon on cellulose"], a:0, e:"Trypsin is secreted by the pancreas as trypsinogen, activated by enterokinase in the small intestine, where it digests proteins into peptides.", rq:"Which enzyme activates trypsinogen to trypsin?", ra:"Enterokinase (enteropeptidase)", re:"Enterokinase from the intestinal mucosa converts inactive trypsinogen into active trypsin."},
+    {s:"Integrated Health Sciences", q:"Absorption of most digested food takes place in the small intestine because its mucosa has:", o:["Gastric glands","Rugae","Villi and microvilli","Haustra"], a:2, e:"Finger-like villi and microvilli greatly increase the surface area of the small intestine, making it the main site of absorption of nutrients into blood and lymph.", rq:"Into which vessel in a villus are fats absorbed?", ra:"The lacteal (lymph capillary)", re:"Fatty acids and glycerol enter the lacteal as chylomicrons, while sugars and amino acids enter blood capillaries."},
+    {s:"Integrated Health Sciences", q:"Which of the following is a function of the liver?", o:["Production of insulin","Filtration of blood to form urine","Production of red blood cells in adults","Storage of glycogen and vitamins"], a:3, e:"The liver stores glycogen, iron and vitamins A, D and B12, produces bile and plasma proteins, and detoxifies drugs and ammonia; insulin is made by the pancreas.", rq:"The liver converts toxic ammonia into which substance?", ra:"Urea", re:"Urea formed in the liver is carried by blood to the kidneys for excretion in urine."},
+    {s:"Integrated Health Sciences", q:"The structural and functional unit of the kidney, where urine formation begins with filtration at the glomerulus, is the:", o:["Neuron","Alveolus","Nephron","Lobule"], a:2, e:"Each kidney contains about one million nephrons, each consisting of a glomerulus, Bowman's capsule, proximal and distal tubules, loop of Henle and collecting duct.", rq:"Which part of the nephron is mainly responsible for concentrating urine?", ra:"Loop of Henle", re:"The loop of Henle creates the medullary osmotic gradient that allows water reabsorption and concentrated urine."},
+    {s:"Integrated Health Sciences", q:"The normal glomerular filtration rate (GFR) in a healthy adult is approximately:", o:["45 mL/min","125 mL/min","85 mL/min","250 mL/min"], a:1, e:"Normal GFR is about 125 mL/min (about 180 litres per day), of which more than 99% is reabsorbed, leaving 1-1.5 litres of urine daily.", rq:"A persistently reduced GFR is an indicator of which condition?", ra:"Chronic kidney disease", re:"Falling GFR means the kidneys filter less blood, so waste products accumulate."},
+    {s:"Integrated Health Sciences", q:"In urine formation, almost 100% of glucose is normally reabsorbed from the filtrate in the:", o:["Proximal convoluted tubule","Collecting duct","Bowman's capsule","Ureter"], a:0, e:"The proximal convoluted tubule reabsorbs all glucose and amino acids and most sodium and water; secretion of substances like hydrogen and potassium ions occurs mainly in the distal tubule.", rq:"Glucose appears in urine (glycosuria) most commonly in which disease?", ra:"Diabetes mellitus", re:"When blood glucose exceeds the renal threshold (about 180 mg/dL), excess glucose is excreted in urine."},
+    {s:"Integrated Health Sciences", q:"Normal urine is composed of approximately:", o:["95% water and 5% solids, mainly urea and salts","75% water and 25% urea","50% water and 50% salts","99% solids and 1% water"], a:0, e:"Urine is about 95% water and 5% dissolved solids, of which urea is the chief nitrogenous waste, along with sodium chloride and other salts.", rq:"What is the normal pH range of urine?", ra:"Slightly acidic, about 4.6-8 (average 6)", re:"Urine pH varies with diet but is usually slightly acidic due to excretion of metabolic acids."},
+    {s:"Integrated Health Sciences", q:"Plasma constitutes approximately what percentage of whole blood volume?", o:["35%","45%","55%","65%"], a:2, e:"Plasma forms about 55% of blood volume and formed elements (RBCs, WBCs and platelets) about 45%; plasma itself is about 91-92% water with plasma proteins.", rq:"What is the most abundant plasma protein?", ra:"Albumin", re:"Albumin maintains plasma osmotic pressure and is synthesised by the liver."},
+    {s:"Integrated Health Sciences", q:"The average lifespan of a mature red blood cell in circulation is about:", o:["30 days","60 days","90 days","120 days"], a:3, e:"RBCs live about 120 days, number about 4.5-5.5 million per cubic mm of blood, and are finally destroyed in the spleen and liver.", rq:"Which organ is known as the graveyard of RBCs?", ra:"Spleen", re:"Old and worn-out RBCs are phagocytosed mainly by macrophages in the spleen."},
+    {s:"Integrated Health Sciences", q:"The normal total white blood cell (WBC) count in an adult is approximately:", o:["500-1,500 per cubic mm","15,000-20,000 per cubic mm","50,000-1,00,000 per cubic mm","4,000-11,000 per cubic mm"], a:3, e:"Normal WBC count is 4,000-11,000 per cubic mm; neutrophils are the most abundant type, and a raised count (leucocytosis) usually indicates infection.", rq:"Which WBC is increased in allergic conditions and parasitic infestations?", ra:"Eosinophil", re:"Eosinophils rise in allergy and helminth infections and moderate allergic reactions."},
+    {s:"Integrated Health Sciences", q:"One molecule of haemoglobin can carry a maximum of how many molecules of oxygen?", o:["Four","One","Two","Eight"], a:0, e:"Haemoglobin has four haem groups, each containing one iron atom that binds one oxygen molecule, so one haemoglobin molecule carries four oxygen molecules as oxyhaemoglobin.", rq:"Normal haemoglobin level in an adult female is approximately?", ra:"12-15.5 g/dL", re:"Values below the normal range indicate anaemia, commonly due to iron deficiency."},
+    {s:"Integrated Health Sciences", q:"Which blood group is called the universal donor for red cell transfusion?", o:["AB positive","AB negative","O positive","O negative"], a:3, e:"Group O negative RBCs have no A, B or Rh D antigens, so they can be given in emergency to patients of any ABO and Rh group.", rq:"Which blood group is the universal recipient for red cells?", ra:"AB positive", re:"AB positive blood has no anti-A or anti-B antibodies and is Rh positive, so it can receive red cells from all groups."},
+    {s:"Integrated Health Sciences", q:"Haemolytic disease of the newborn (erythroblastosis fetalis) occurs when:", o:["Mother is Rh positive and baby is Rh negative","Mother is Rh negative and second baby is Rh positive","Both mother and baby are Rh negative","Father is Rh negative and mother is Rh positive"], a:1, e:"An Rh negative mother sensitised by a first Rh positive pregnancy produces anti-D antibodies that cross the placenta in later pregnancies and destroy the Rh positive baby's RBCs.", rq:"How is haemolytic disease of the newborn prevented?", ra:"Anti-D immunoglobulin given to the Rh negative mother after delivery", re:"Anti-D given within 72 hours of delivery or abortion prevents the mother from forming her own anti-D antibodies."},
+    {s:"Integrated Health Sciences", q:"Vitamin K is essential for blood coagulation because it is required for the synthesis of:", o:["Prothrombin and clotting factors II, VII, IX and X","Fibrinogen only","Platelets in bone marrow","Haemoglobin"], a:0, e:"Vitamin K is needed by the liver to synthesise prothrombin (factor II) and factors VII, IX and X; its deficiency prolongs clotting time and causes bleeding tendency.", rq:"What is the normal platelet count in blood?", ra:"1.5-4 lakh per cubic mm (150,000-400,000)", re:"Platelets live about 7-10 days and are essential for plug formation and clotting."},
+    {s:"Integrated Health Sciences", q:"Which property of enzymes means that each enzyme acts only on a specific substrate?", o:["Denaturation","Saturation","Inhibition","Specificity"], a:3, e:"Enzymes are highly specific because the substrate fits the enzyme's active site (lock and key / induced fit model); enzymes are protein catalysts that remain unchanged and reusable after the reaction.", rq:"Enzymes speed up a reaction by lowering what?", ra:"Activation energy", re:"By lowering activation energy, enzymes allow biochemical reactions to occur rapidly at body temperature."},
+    {s:"Integrated Health Sciences", q:"Enzyme activity is markedly reduced or lost at high temperature mainly because the enzyme:", o:["Becomes a carbohydrate","Is denatured and its active site is destroyed","Turns into a substrate","Loses its weight"], a:1, e:"Most human enzymes work best at about 37 degrees C and near their optimum pH; high temperature denatures the protein, destroying the active site, while low temperature only inactivates reversibly.", rq:"What is the optimum pH for pepsin activity?", ra:"About 1.5-2 (strongly acidic)", re:"Pepsin is adapted to the acidic medium of gastric juice, unlike most enzymes that prefer near-neutral pH."},
+    {s:"Integrated Health Sciences", q:"Glucose, fructose and galactose are classified as:", o:["Disaccharides","Polysaccharides","Monosaccharides","Oligosaccharides"], a:2, e:"Monosaccharides are the simplest carbohydrates that cannot be hydrolysed further; sucrose and lactose are disaccharides, while starch and glycogen are polysaccharides.", rq:"Which polysaccharide is the storage form of carbohydrate in humans?", ra:"Glycogen", re:"Glycogen is stored mainly in the liver and skeletal muscles and is broken down to glucose when needed."},
+    {s:"Integrated Health Sciences", q:"A triglyceride (neutral fat) is formed by combining glycerol with:", o:["Three amino acids","Three fatty acids","One fatty acid and two phosphates","Three glucose molecules"], a:1, e:"Fats are esters of glycerol with three fatty acids; saturated fats have no double bonds and are usually solid, while unsaturated fats have double bonds and are usually liquid oils.", rq:"Which type of protein contains all essential amino acids in adequate proportion?", ra:"Complete (first-class) protein, e.g. egg and milk", re:"Animal proteins are generally complete, whereas most plant proteins lack one or more essential amino acids."},
+    {s:"Integrated Health Sciences", q:"Which set of vitamins is fat-soluble and stored in the liver?", o:["B complex and C","B1, B2 and B12","A, D, E and K","C, D and folic acid"], a:2, e:"Vitamins A, D, E and K are fat-soluble, absorbed with dietary fat and stored in the liver, whereas B complex and C are water-soluble and excess is excreted in urine.", rq:"Excess intake of which vitamin type is more likely to cause toxicity?", ra:"Fat-soluble vitamins", re:"Because they are stored in body fat and liver, fat-soluble vitamins can accumulate to toxic levels."},
+    {s:"Integrated Health Sciences", q:"Night blindness is an early sign of deficiency of which vitamin?", o:["Vitamin C","Vitamin B1 (thiamine)","Vitamin D","Vitamin A"], a:3, e:"Vitamin A is needed to form the visual pigment rhodopsin; its deficiency causes night blindness and xerophthalmia, while vitamin C deficiency causes scurvy, B1 deficiency beriberi and vitamin D deficiency rickets.", rq:"Rickets in children is caused by deficiency of which vitamin?", ra:"Vitamin D", re:"Vitamin D deficiency impairs calcium absorption, causing soft, deformed bones in growing children."},
+    {s:"Integrated Health Sciences", q:"Endemic goitre (enlarged thyroid gland) is caused by dietary deficiency of:", o:["Iodine","Iron","Calcium","Zinc"], a:0, e:"Iodine is essential for synthesis of thyroid hormones T3 and T4; its deficiency causes goitre and, in pregnancy, cretinism in the child, which is why salt is iodised.", rq:"Deficiency of which mineral causes iron-deficiency anaemia?", ra:"Iron", re:"Iron is a component of haemoglobin, and calcium is needed for bones, teeth, muscle contraction and blood clotting; their deficiencies cause anaemia and osteoporosis/tetany respectively."},
+    /* ---------- Microbiology & Immunity (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Bacteria that are spherical in shape are classified as?", o:["Cocci","Bacilli","Spirilla","Vibrios"], a:0, e:"Cocci are round or spherical bacteria, bacilli are rod-shaped, and spirilla are spiral-shaped.", rq:"What is the shape of rod-shaped bacteria?", ra:"Bacilli (rod-shaped)", re:"Bacterial morphology is a basic basis for classification and identification."},
+    {s:"Integrated Health Sciences", q:"Gram-negative bacteria appear pink after Gram staining mainly because they have?", o:["A thick peptidoglycan layer that retains crystal violet","A thin peptidoglycan layer and an outer membrane that does not retain crystal violet","No cell wall at all","Teichoic acid in the cell wall"], a:1, e:"Gram-negative bacteria lose crystal violet during decolourisation and take up the safranin counterstain, appearing pink; Gram-positive bacteria have thick peptidoglycan and appear violet.", rq:"What colour are Gram-positive bacteria after Gram staining?", ra:"Violet (purple)", re:"They retain the crystal violet-iodine complex in their thick peptidoglycan layer."},
+    {s:"Integrated Health Sciences", q:"Which of the following is a DNA virus?", o:["HIV","Influenza virus","Poliovirus","Hepatitis B virus"], a:3, e:"Hepatitis B virus is a DNA virus, whereas HIV, influenza virus and poliovirus contain RNA as their genetic material.", rq:"HIV belongs to which virus family?", ra:"Retroviridae (retrovirus)", re:"HIV is an RNA retrovirus that uses reverse transcriptase to copy its RNA into DNA."},
+    {s:"Integrated Health Sciences", q:"Fungi differ from bacteria mainly because fungi are?", o:["Eukaryotic with a cell wall containing chitin","Prokaryotic and lack a nucleus","Always motile with flagella","Able to photosynthesise"], a:0, e:"Fungi are eukaryotic organisms with a true nucleus and a rigid cell wall made of chitin, unlike prokaryotic bacteria.", rq:"Which fungus commonly causes oral thrush in immunocompromised patients?", ra:"Candida albicans", re:"Candida is normal flora that becomes an opportunistic pathogen when immunity falls."},
+    {s:"Integrated Health Sciences", q:"Malaria is caused by which type of microorganism?", o:["A bacterium","A virus","A fungus","A protozoan parasite"], a:3, e:"Malaria is caused by Plasmodium species, which are protozoan parasites transmitted by the female Anopheles mosquito.", rq:"Which Plasmodium species causes the most severe malaria?", ra:"Plasmodium falciparum", re:"P. falciparum causes cerebral malaria and the highest mortality."},
+    {s:"Integrated Health Sciences", q:"The main function of the bacterial capsule is to?", o:["Help in locomotion","Protect the bacterium from phagocytosis","Form spores during unfavourable conditions","Carry genetic material for conjugation"], a:1, e:"The capsule is a slimy outer layer that protects bacteria such as Streptococcus pneumoniae from phagocytosis and drying.", rq:"Which bacterial structure is responsible for motility?", ra:"Flagella", re:"Flagella are whip-like appendages that rotate to move the bacterium."},
+    {s:"Integrated Health Sciences", q:"Bacterial endospores are clinically important because they?", o:["Help bacteria reproduce rapidly","Make bacteria Gram-negative","Allow bacteria to fix nitrogen","Are highly resistant to heat, drying and disinfectants"], a:3, e:"Endospores formed by Bacillus and Clostridium species survive boiling and many disinfectants, so sterilisation methods must be able to destroy them.", rq:"Which organism forms spores and causes tetanus?", ra:"Clostridium tetani", re:"Its spores enter wounds and germinate to produce tetanospasmin toxin."},
+    {s:"Integrated Health Sciences", q:"The standard condition for sterilisation by autoclave is?", o:["100°C at 10 lbs pressure for 10 minutes","160°C for 1 hour","121°C at 15 lbs pressure for 15-20 minutes","134°C at 5 lbs pressure for 5 minutes"], a:2, e:"Moist heat sterilisation in an autoclave at 121°C, 15 lbs pressure for 15-20 minutes kills all microorganisms including spores.", rq:"Autoclaving is an example of which type of sterilisation?", ra:"Moist heat sterilisation", re:"Steam under pressure penetrates materials and denatures microbial proteins."},
+    {s:"Integrated Health Sciences", q:"A hot air oven is most suitable for sterilising?", o:["Glassware, powders and oils","Rubber gloves and plastic syringes","Culture media","Heat-labile serum"], a:0, e:"Dry heat in a hot air oven, usually 160°C for 1 hour, sterilises glassware, powders and oils that moist heat cannot penetrate well.", rq:"Why is moist heat more effective than dry heat?", ra:"It penetrates better and denatures proteins at a lower temperature", re:"Steam transfers heat efficiently and coagulates microbial proteins."},
+    {s:"Integrated Health Sciences", q:"Heat-labile liquids such as serum and some vaccine preparations are best sterilised by?", o:["Autoclaving","Hot air oven","Filtration","Flaming"], a:2, e:"Filtration through membrane or HEPA filters removes microorganisms from heat-sensitive liquids and air without using heat.", rq:"What pore size of membrane filter is commonly used to sterilise liquids?", ra:"0.22 micrometre", re:"This pore size retains bacteria while allowing the fluid to pass."},
+    {s:"Integrated Health Sciences", q:"An antiseptic differs from a disinfectant in that an antiseptic is?", o:["Used only on instruments","Safe for application on living tissue","Always sporicidal","Used only in gaseous form"], a:1, e:"Antiseptics such as savlon and betadine are chemical agents applied to living tissue, while disinfectants are used on inanimate objects and surfaces.", rq:"Phenol derivatives used on floors and surfaces are examples of what?", ra:"Disinfectants", re:"Disinfectants destroy pathogens on non-living surfaces but may damage living tissue."},
+    {s:"Integrated Health Sciences", q:"On MacConkey agar, Escherichia coli colonies appear pink because E. coli?", o:["Produces haemolysis","Is Gram-positive","Produces black colonies","Ferments lactose"], a:3, e:"MacConkey agar is a selective and differential medium; lactose-fermenting bacteria like E. coli produce pink colonies.", rq:"Blood agar is an example of which type of medium?", ra:"Enriched medium", re:"It contains blood that supports the growth of fastidious organisms."},
+    {s:"Integrated Health Sciences", q:"Which of the following is a part of innate (natural) immunity?", o:["Antibodies produced after vaccination","Intact skin and gastric acid","Memory T lymphocytes","Immunoglobulin given by injection"], a:1, e:"Innate immunity is present from birth and includes physical barriers like skin, gastric acid, lysozyme and phagocytic cells.", rq:"Innate immunity is specific or non-specific?", ra:"Non-specific", re:"It acts against any foreign substance in the same way, without memory."},
+    {s:"Integrated Health Sciences", q:"Active immunity is characterised by?", o:["Immediate protection that lasts only a few weeks","Antibodies received ready-made from another source","The body producing its own antibodies with immunological memory","Protection transferred through the placenta only"], a:2, e:"In active immunity the person's own immune system produces antibodies and memory cells after infection or vaccination, giving long-lasting protection.", rq:"Passive immunity provides protection for how long?", ra:"Short duration, a few weeks to months", re:"Ready-made antibodies are gradually broken down and no memory is formed."},
+    {s:"Integrated Health Sciences", q:"Injection of anti-tetanus serum (ATS) or immunoglobulin gives which type of immunity?", o:["Natural active immunity","Artificial active immunity","Natural passive immunity","Artificial passive immunity"], a:3, e:"Artificial passive immunity is obtained by injecting ready-made antibodies prepared outside the body, giving immediate but temporary protection.", rq:"Vaccination with BCG gives which type of immunity?", ra:"Artificial active immunity", re:"The vaccine stimulates the body to produce its own antibodies and memory cells."},
+    {s:"Integrated Health Sciences", q:"The immunoglobulin that is most abundant in serum and crosses the placenta is?", o:["IgA","IgM","IgG","IgE"], a:2, e:"IgG makes up about 75-80% of serum immunoglobulins and is the only antibody that crosses the placenta to protect the newborn.", rq:"Which immunoglobulin is found mainly in secretions like saliva and breast milk?", ra:"IgA", re:"Secretory IgA protects mucosal surfaces of the gut and respiratory tract."},
+    {s:"Integrated Health Sciences", q:"The first immunoglobulin produced in a primary immune response is?", o:["IgM","IgG","IgA","IgD"], a:0, e:"IgM is the largest immunoglobulin and the first to appear after first exposure to an antigen; IgG dominates the secondary response.", rq:"Presence of IgM against a pathogen in a patient usually indicates what?", ra:"Recent or acute infection", re:"IgM rises first, so it is a marker of current or recent infection."},
+    {s:"Integrated Health Sciences", q:"Secretory IgA provides protection mainly at?", o:["The placenta","Mucosal surfaces such as gut and respiratory tract","The bone marrow","The site of allergic reactions"], a:1, e:"IgA is the main immunoglobulin in saliva, tears, breast milk and mucosal secretions, preventing pathogens from attaching to mucosal surfaces.", rq:"A baby receiving IgA through breastfeeding gets which type of immunity?", ra:"Natural passive immunity", re:"The antibodies are naturally transferred ready-made from mother to child."},
+    {s:"Integrated Health Sciences", q:"Type I hypersensitivity reactions such as anaphylaxis and asthma are mediated by?", o:["IgM and complement","Immune complex deposition","IgE bound to mast cells","Sensitised T lymphocytes"], a:2, e:"In Type I (immediate) hypersensitivity, IgE attached to mast cells triggers release of histamine on re-exposure, causing allergy, asthma and anaphylaxis.", rq:"Which chemical mediator is mainly responsible for the symptoms of anaphylaxis?", ra:"Histamine", re:"Histamine causes vasodilation, bronchospasm and increased capillary permeability."},
+    {s:"Integrated Health Sciences", q:"An ABO-incompatible blood transfusion reaction is an example of which hypersensitivity type?", o:["Type I","Type II","Type III","Type IV"], a:1, e:"Type II (cytotoxic) hypersensitivity involves antibodies destroying target cells, as in transfusion reactions and haemolytic disease of the newborn.", rq:"Haemolytic disease of the newborn is caused by antibodies of which class?", ra:"IgG anti-Rh antibodies", re:"Maternal IgG crosses the placenta and destroys fetal red blood cells."},
+    {s:"Integrated Health Sciences", q:"Systemic lupus erythematosus (SLE) and serum sickness are examples of which hypersensitivity type?", o:["Type I anaphylactic","Type II cytotoxic","Type III immune complex","Type IV delayed"], a:2, e:"Type III hypersensitivity results from deposition of antigen-antibody immune complexes in tissues, causing inflammation as in SLE and serum sickness.", rq:"Immune complex deposition in glomeruli can cause which condition?", ra:"Glomerulonephritis", re:"Deposited complexes activate complement and damage the glomerular membrane."},
+    {s:"Integrated Health Sciences", q:"A positive Mantoux (tuberculin) test is an example of which hypersensitivity type?", o:["Type I","Type II","Type III","Type IV"], a:3, e:"Type IV is delayed, cell-mediated hypersensitivity involving sensitised T lymphocytes, seen in the Mantoux test and contact dermatitis after 48-72 hours.", rq:"Contact dermatitis due to nickel is which type of hypersensitivity?", ra:"Type IV (delayed)", re:"It is T-cell mediated and appears 1-3 days after contact."},
+    {s:"Integrated Health Sciences", q:"The most common cause of skin abscesses, boils and wound infections is?", o:["Streptococcus pyogenes","Escherichia coli","Candida albicans","Staphylococcus aureus"], a:3, e:"Staphylococcus aureus is a Gram-positive coccus in clusters that commonly causes boils, abscesses, wound infections and food poisoning.", rq:"Streptococcus pyogenes infection can later lead to which complication?", ra:"Rheumatic fever", re:"Untreated streptococcal sore throat can trigger rheumatic heart disease."},
+    {s:"Integrated Health Sciences", q:"Rice-water stool is a characteristic feature of infection with?", o:["Vibrio cholerae","Salmonella typhi","Shigella dysenteriae","Entamoeba histolytica"], a:0, e:"Vibrio cholerae causes cholera with profuse painless watery diarrhoea described as rice-water stool, leading to severe dehydration.", rq:"Typhoid (enteric) fever is caused by which organism?", ra:"Salmonella typhi", re:"It spreads through contaminated food and water and is diagnosed by the Widal test and blood culture."},
+    {s:"Integrated Health Sciences", q:"Mycobacterium tuberculosis is identified as acid-fast mainly because its cell wall contains?", o:["Teichoic acid","Peptidoglycan only","Mycolic acid","Lipopolysaccharide"], a:2, e:"The high mycolic acid (lipid) content of the mycobacterial cell wall retains carbol fuchsin in Ziehl-Neelsen staining despite acid-alcohol decolourisation.", rq:"Which stain is used to demonstrate Mycobacterium tuberculosis in sputum?", ra:"Ziehl-Neelsen (acid-fast) stain", re:"Acid-fast bacilli appear red against a blue background."},
+    /* ---------- Pathology (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Which is the most common cause of cell injury?", o:["Hypoxia","Vitamin deficiency","Immunologic reaction","Physical trauma"], a:0, e:"Hypoxia, most often from ischaemia, is the most common cause of cell injury and impairs aerobic oxidative phosphorylation and ATP production.", rq:"What is the most common cause of hypoxia at the tissue level?", ra:"Ischaemia due to reduced blood flow", re:"Loss of arterial supply or venous drainage reduces oxygen delivery more often than low blood oxygen alone."},
+    {s:"Integrated Health Sciences", q:"Which feature indicates reversible cell injury rather than irreversible injury?", o:["Rupture of lysosomes with enzyme release","Severe plasma membrane damage","Cellular swelling with fatty change","Fragmentation of the nucleus"], a:2, e:"Cellular swelling and fatty change are early reversible changes if the cause is removed. Membrane rupture, lysosomal enzyme release and nuclear fragmentation mark irreversible injury and cell death.", rq:"What is the earliest morphological change in reversible cell injury?", ra:"Cellular (hydropic) swelling", re:"Failure of the sodium-potassium ATPase pump lets sodium and water accumulate inside the cell."},
+    {s:"Integrated Health Sciences", q:"Which pairing of a cellular adaptation with its example is correct?", o:["Atrophy - enlargement of the heart in hypertension","Hypertrophy - increase in the number of endometrial cells","Hyperplasia - shrinkage of an immobilised limb muscle","Metaplasia - squamous change in the bronchus of a smoker"], a:3, e:"In smokers, ciliated columnar bronchial epithelium is replaced by tougher stratified squamous epithelium, which is metaplasia. Atrophy is shrinkage of an immobilised muscle, hypertrophy is increased cell size as in the hypertensive heart, and hyperplasia is an increased cell number as in the endometrium.", rq:"What is hypertrophy?", ra:"An increase in cell size causing enlargement of the organ", re:"Hypertrophy increases structural proteins and organelles within each cell without increasing cell number."},
+    {s:"Integrated Health Sciences", q:"Dysplasia is best described as:", o:["Disordered growth with loss of uniformity and architectural orientation, often precancerous","Replacement of one adult cell type by another","A decrease in cell size due to loss of cell substance","An increase in cell number under hormonal stimulation"], a:0, e:"Dysplasia is abnormal, disordered maturation and growth, seen for example in the cervix after HPV infection, and it may progress to carcinoma in situ and invasive cancer.", rq:"Dysplasia of the cervix is most strongly associated with which infection?", ra:"Human papillomavirus (HPV)", re:"Persistent high-risk HPV infection drives cervical intraepithelial neoplasia, which is dysplasia of cervical epithelium."},
+    {s:"Integrated Health Sciences", q:"A wedge-shaped pale infarct of the kidney shows preservation of tissue outlines with dead, anucleate cells. This is:", o:["Liquefactive necrosis","Caseous necrosis","Coagulative necrosis","Fat necrosis"], a:2, e:"Coagulative necrosis, typical of ischaemic infarcts in solid organs such as the heart and kidney, denatures enzymes so tissue architecture is preserved for some days.", rq:"Which type of necrosis occurs in a cerebral infarct?", ra:"Liquefactive necrosis", re:"The brain is rich in enzymes and lipids, so dead tissue is digested and liquefied rather than kept firm."},
+    {s:"Integrated Health Sciences", q:"Liquefactive necrosis is characteristically seen in:", o:["Myocardial infarction","A tuberculous lymph node","A bacterial abscess and cerebral infarct","Dry gangrene of the toes"], a:2, e:"Powerful hydrolytic enzymes from neutrophils and from dead brain tissue digest the tissue into a liquid mass, as in abscesses and brain infarcts.", rq:"What type of necrosis is seen in myocardial infarction?", ra:"Coagulative necrosis", re:"Ischaemia in solid organs denatures structural and enzymatic proteins, preserving tissue outlines."},
+    {s:"Integrated Health Sciences", q:"A lung granuloma in tuberculosis shows soft, cheese-like white necrotic material. This is:", o:["Fat necrosis","Caseous necrosis","Fibrinoid necrosis","Gangrenous necrosis"], a:1, e:"Caseous necrosis is the classic necrosis of tuberculosis, with amorphous cheese-like debris in which tissue architecture is completely lost, usually within a granuloma.", rq:"What is the characteristic inflammatory pattern in tuberculosis?", ra:"Granulomatous inflammation", re:"Activated macrophages form epithelioid cell granulomas, often with central caseous necrosis and Langhans giant cells."},
+    {s:"Integrated Health Sciences", q:"Chalky white deposits in the fat around an inflamed pancreas, due to released lipases, represent:", o:["Dystrophic calcification only","Caseous necrosis","Gangrenous necrosis","Fat necrosis"], a:3, e:"In acute pancreatitis, activated lipases split fat cells and the released fatty acids combine with calcium to form chalky soaps, which is enzymatic fat necrosis.", rq:"Gangrenous necrosis most commonly results from which process?", ra:"Ischaemia of a limb, often with superimposed bacterial infection in wet gangrene", re:"Loss of blood supply causes coagulative necrosis of a large tissue mass, classically in a diabetic or atherosclerotic limb."},
+    {s:"Integrated Health Sciences", q:"Apoptosis differs from necrosis in that apoptosis:", o:["Causes marked inflammation in surrounding tissue","Is programmed single-cell death without inflammation","Always follows severe ATP depletion","Involves swelling and rupture of the cell"], a:1, e:"Apoptosis is energy-dependent programmed death of individual cells; the cell shrinks, forms apoptotic bodies and is phagocytosed without inflammation. Necrosis involves swelling, membrane rupture and inflammation.", rq:"Which morphological change is typical of apoptosis?", ra:"Cell shrinkage with chromatin condensation and apoptotic bodies", re:"The apoptotic cell shrinks and fragments into membrane-bound bodies while the membrane stays intact."},
+    {s:"Integrated Health Sciences", q:"Which set lists the cardinal signs of inflammation described by Celsus, with the fifth sign added later?", o:["Fever, chills, sweating and rash","Rubor, calor, tumor, dolor and functio laesa","Pain, pallor, coldness and numbness","Redness, dryness, itching and scaling"], a:1, e:"The cardinal signs are redness (rubor), heat (calor), swelling (tumor) and pain (dolor), with loss of function (functio laesa) added as the fifth sign.", rq:"Swelling in acute inflammation is mainly due to what?", ra:"Increased vascular permeability causing fluid exudation", re:"Endothelial gaps in venules let protein-rich fluid escape into the tissue, producing oedema."},
+    {s:"Integrated Health Sciences", q:"Which statement correctly contrasts acute and chronic inflammation?", o:["Acute inflammation is dominated by lymphocytes and plasma cells","Chronic inflammation is dominated by neutrophils and lasts hours","Acute inflammation is short, with neutrophils and oedema; chronic inflammation is prolonged, with lymphocytes and macrophages","Chronic inflammation never causes tissue destruction or fibrosis"], a:2, e:"Acute inflammation develops in minutes to days with vasodilation, exudation and neutrophils. Chronic inflammation lasts weeks to months with mononuclear cells, tissue destruction and repair by fibrosis.", rq:"Which cell is the key cell of chronic inflammation?", ra:"The macrophage", re:"Macrophages dominate chronic inflammation, phagocytosing debris and releasing mediators that drive tissue injury and fibrosis."},
+    {s:"Integrated Health Sciences", q:"Histamine, the main mediator of the immediate phase of increased vascular permeability, is stored chiefly in:", o:["Platelets","Neutrophils","Endothelial cells","Mast cells"], a:3, e:"Histamine is preformed and stored in mast cell granules (also in basophils and platelets); released after injury or IgE binding, it dilates arterioles and opens gaps in venules.", rq:"Which mediator is mainly responsible for pain in inflammation?", ra:"Bradykinin (with prostaglandins sensitising nerve endings)", re:"Bradykinin directly stimulates pain receptors, while prostaglandin E2 lowers their threshold."},
+    {s:"Integrated Health Sciences", q:"Prostaglandins in inflammation are mainly responsible for:", o:["Fever and pain","Platelet aggregation only","Vasoconstriction and bronchospasm only","Formation of pus"], a:0, e:"Prostaglandins, especially PGE2, are produced from arachidonic acid by cyclo-oxygenase; they contribute to vasodilation, pain and fever, which is why NSAIDs that block COX are antipyretic and analgesic.", rq:"Aspirin and other NSAIDs act mainly by inhibiting which enzyme?", ra:"Cyclo-oxygenase (COX)", re:"Blocking COX reduces prostaglandin synthesis, lowering fever, pain and inflammation."},
+    {s:"Integrated Health Sciences", q:"An exudate differs from a transudate in that an exudate:", o:["Has low protein content and low specific gravity","Is caused only by increased hydrostatic pressure","Has high protein content, high specific gravity and inflammatory cells","Never occurs in inflammation"], a:2, e:"An exudate is protein-rich fluid (specific gravity above about 1.020) that escapes because of increased vascular permeability in inflammation. A transudate is protein-poor and results from hydrostatic or oncotic imbalance with intact permeability.", rq:"Pleural fluid in heart failure is usually what type of fluid?", ra:"A transudate", re:"Raised hydrostatic pressure in heart failure pushes protein-poor fluid across an intact, normally permeable membrane."},
+    {s:"Integrated Health Sciences", q:"Healing by primary intention occurs in:", o:["A large open wound with extensive tissue loss","A clean, sutured surgical incision with closely opposed edges","An infected wound left open to granulate","A chronic venous ulcer"], a:1, e:"Primary intention healing occurs when wound edges are closely apposed, as in a sutured incision, giving rapid healing with minimal granulation tissue and a small scar. Large or infected wounds heal by secondary intention with more granulation tissue and contraction.", rq:"Which vitamin deficiency impairs collagen synthesis and wound healing?", ra:"Vitamin C deficiency", re:"Vitamin C is needed for hydroxylation of proline and lysine in collagen, so deficiency weakens scar formation."},
+    {s:"Integrated Health Sciences", q:"Which is the correct order of the phases of wound healing?", o:["Proliferation, haemostasis, maturation, inflammation","Haemostasis, inflammation, proliferation, maturation (remodelling)","Inflammation, maturation, haemostasis, proliferation","Maturation, proliferation, inflammation, haemostasis"], a:1, e:"Healing proceeds through haemostasis, the inflammatory phase, the proliferative phase with granulation tissue, angiogenesis and collagen deposition, and finally maturation and remodelling.", rq:"Granulation tissue consists of what?", ra:"New capillaries, fibroblasts and loose connective tissue with inflammatory cells", re:"Proliferating capillaries and fibroblasts fill the wound during the proliferative phase, giving a pink granular surface."},
+    {s:"Integrated Health Sciences", q:"Neoplasia is best defined as:", o:["An abnormal growth that persists after the initiating stimulus is removed and is uncoordinated with normal tissue","Any increase in cell number caused by a hormone","A reversible increase in cell size","An inflammatory swelling that resolves completely"], a:0, e:"A neoplasm is an abnormal mass of tissue whose growth is excessive, uncoordinated and persists in the same excessive manner after the stimulus that evoked it is removed.", rq:"What is a hamartoma?", ra:"A disorganised mass of tissues normally present at that site", re:"A hamartoma is a developmental malformation-like overgrowth of native tissues, not a true neoplasm."},
+    {s:"Integrated Health Sciences", q:"Which feature favours a benign rather than a malignant tumour?", o:["Invasion of surrounding tissue","Poor differentiation with many mitoses","Well differentiated, encapsulated and no metastasis","Spread through the bloodstream"], a:2, e:"Benign tumours are well differentiated, grow slowly by expansion, are often encapsulated and never metastasise. Malignant tumours invade, are less differentiated, grow faster and can metastasise.", rq:"What does anaplasia mean?", ra:"Lack of differentiation of tumour cells", re:"Anaplastic cells show pleomorphism, hyperchromatic nuclei and abnormal mitoses, and anaplasia is a hallmark of malignancy."},
+    {s:"Integrated Health Sciences", q:"A malignant tumour arising from connective tissue such as bone or muscle is called a:", o:["Carcinoma","Sarcoma","Adenoma","Papilloma"], a:1, e:"Malignant tumours of mesenchymal (connective) tissue are sarcomas, for example osteosarcoma. Carcinoma is a malignant tumour of epithelial origin, while adenoma and papilloma are benign epithelial tumours.", rq:"What does the suffix -oma usually indicate, as in lipoma?", ra:"A benign tumour (lipoma is a benign tumour of fat)", re:"Most -oma tumours are benign, though exceptions such as melanoma and lymphoma are malignant."},
+    {s:"Integrated Health Sciences", q:"An oncogene promotes cancer when it is:", o:["Deleted from both chromosomes","Inactivated by mutation","Activated or overexpressed, driving uncontrolled cell growth","Replaced by a tumour suppressor gene"], a:2, e:"Oncogenes are mutated or overexpressed versions of normal proto-oncogenes that drive cell proliferation, for example RAS and HER2. Tumour suppressor genes such as p53 and RB cause cancer when they are inactivated.", rq:"Which chemical carcinogen is strongly linked to hepatocellular carcinoma?", ra:"Aflatoxin B1 (from Aspergillus in stored grains)", re:"Aflatoxin B1 is a potent hepatic carcinogen and acts together with hepatitis B infection in causing liver cancer."},
+    {s:"Integrated Health Sciences", q:"Which route of metastasis is most typical for carcinomas in their early spread?", o:["Lymphatic spread to regional lymph nodes","Seeding across the peritoneal cavity only","Direct extension into bone only","Spread only through the cerebrospinal fluid"], a:0, e:"Carcinomas typically spread first through lymphatics to regional nodes, whereas sarcomas more often spread through the bloodstream, commonly to the lungs; some tumours also seed body cavities.", rq:"Ovarian cancer commonly spreads by which route?", ra:"Transcoelomic (peritoneal) seeding", re:"Tumour cells shed into the peritoneal cavity implant on peritoneal and omental surfaces, often causing ascites."},
+    {s:"Integrated Health Sciences", q:"Generalised oedema in congestive heart failure results mainly from:", o:["Decreased plasma oncotic pressure only","Increased capillary hydrostatic pressure with sodium and water retention","Blocked lymphatic drainage of one limb","Increased vascular permeability in inflammation"], a:1, e:"In heart failure, raised venous and capillary hydrostatic pressure plus renal sodium and water retention expand extracellular fluid and cause dependent oedema.", rq:"Oedema in the nephrotic syndrome is mainly due to what mechanism?", ra:"Loss of albumin in urine lowering plasma oncotic pressure", re:"Albumin provides most of the plasma oncotic pressure, so heavy proteinuria lets fluid leave the capillaries, often causing periorbital oedema."},
+    {s:"Integrated Health Sciences", q:"A patient bleeding heavily after trauma develops cold clammy skin and a weak rapid pulse. This is which type of shock?", o:["Cardiogenic shock","Distributive (septic) shock","Hypovolaemic shock","Neurogenic shock"], a:2, e:"Hypovolaemic shock follows loss of blood or fluid volume, reducing venous return and cardiac output, with compensatory vasoconstriction causing cold, clammy skin.", rq:"Cardiogenic shock is most commonly caused by what?", ra:"Acute myocardial infarction with pump failure", re:"Loss of contractile function after a large infarction reduces cardiac output despite adequate blood volume."},
+    {s:"Integrated Health Sciences", q:"In the stages of shock, the irreversible stage is characterised by:", o:["Full recovery once the cause is corrected","Compensatory vasoconstriction maintaining blood pressure","Widespread cell injury and organ failure that does not recover even if circulation is restored","Increased urine output and warm skin"], a:2, e:"Shock progresses from a compensatory stage to a progressive stage with lactic acidosis and organ dysfunction, and finally an irreversible stage of widespread cellular injury and death despite treatment.", rq:"What metabolic change is typical of progressive shock?", ra:"Lactic (metabolic) acidosis", re:"Tissue hypoperfusion forces anaerobic glycolysis, accumulating lactate and lowering blood pH."},
+    {s:"Integrated Health Sciences", q:"Virchow triad for thrombosis consists of:", o:["Fever, pain and swelling","Endothelial injury, abnormal blood flow (stasis or turbulence) and hypercoagulability","Low platelets, low fibrinogen and prolonged bleeding time","Vasodilation, increased permeability and leucocyte migration"], a:1, e:"Thrombosis is promoted by the three components of Virchow triad: endothelial injury, stasis or turbulent blood flow, and a hypercoagulable state of the blood.", rq:"A thrombus detaching from a deep leg vein most commonly embolises to which organ?", ra:"The lungs, causing pulmonary embolism", re:"Venous emboli travel through the right side of the heart into the pulmonary arteries."},
+    /* ---------- Pharmacology: Principles, Autonomic & Antimicrobials (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Which factor most increases the absorption of a drug from the gastrointestinal tract?", o:["High water solubility with complete ionization at gastric pH","Large molecular size and extensive plasma protein binding","Lipid solubility and a non-ionized form at absorption site pH","Rapid excretion by the kidney before distribution occurs"], a:2, e:"Non-ionized, lipid-soluble drugs cross cell membranes easily, so they are absorbed faster. Ionized and large molecules cross membranes poorly.", rq:"Why is aspirin absorbed better from the acidic stomach than from alkaline intestine?", ra:"In acid, aspirin remains largely non-ionized and lipid soluble", re:"Weak acids stay non-ionized in acidic medium, which favours membrane crossing."},
+    {s:"Integrated Health Sciences", q:"A drug that is highly bound to plasma albumin will mainly show which effect?", o:["A large free fraction available for action","A smaller free fraction, with the bound part acting as a reservoir","Complete failure to reach the systemic circulation","Immediate excretion of the whole dose in urine"], a:1, e:"Only the free, unbound drug can act, cross membranes and be eliminated. The albumin-bound fraction is inactive and is released gradually as free drug falls.", rq:"In hypoalbuminaemia, what happens to the effect of a highly protein-bound drug like phenytoin?", ra:"The free fraction rises, increasing effect and toxicity risk", re:"Less albumin means less binding, so more active free drug is present."},
+    {s:"Integrated Health Sciences", q:"The main organ responsible for drug metabolism (biotransformation) is the:", o:["Kidney","Lung","Spleen","Liver"], a:3, e:"Most drugs are metabolised in the liver, largely by the cytochrome P450 enzyme system, usually into more water-soluble forms that can be excreted.", rq:"What is a prodrug?", ra:"An inactive drug converted in the body into its active form", re:"For example, enalapril is converted in the liver to active enalaprilat."},
+    {s:"Integrated Health Sciences", q:"Most water-soluble drugs and their metabolites are excreted mainly through the:", o:["Kidneys into urine","Lungs into expired air","Skin through sweat only","Salivary glands into saliva"], a:0, e:"The kidney is the principal route of excretion, by glomerular filtration and tubular secretion. Renal impairment therefore causes accumulation of many drugs.", rq:"Why is the dose of gentamicin reduced in renal failure?", ra:"Because it is excreted by the kidney and accumulates to toxic levels", re:"Aminoglycosides depend on renal excretion, so poor kidney function prolongs their stay in the body."},
+    {s:"Integrated Health Sciences", q:"The first-pass effect refers to:", o:["The first dose producing the strongest response","Excretion of a drug during its first passage through the kidney","Binding of a drug to plasma protein on first entering blood","Metabolism of an orally given drug in the gut wall and liver before it reaches systemic circulation"], a:3, e:"After oral absorption, drug in the portal blood passes through the liver and may be extensively metabolised before reaching the systemic circulation, reducing its effect.", rq:"Why is nitroglycerin given sublingually rather than swallowed?", ra:"To avoid extensive first-pass metabolism in the liver", re:"The sublingual route drains directly into systemic circulation, bypassing the portal system."},
+    {s:"Integrated Health Sciences", q:"Bioavailability of a drug is best defined as the:", o:["Fraction of the administered dose that reaches systemic circulation in unchanged form","Time taken for half the drug to be eliminated","Maximum response a drug can produce at any dose","Ratio of the lethal dose to the effective dose"], a:0, e:"Bioavailability is the proportion of a dose reaching the systemic circulation unchanged. By definition it is 100 percent for the intravenous route.", rq:"Why does an intravenous drug have 100 percent bioavailability?", ra:"It is placed directly into the circulation with no absorption step or first-pass loss", re:"Nothing is lost in absorption or hepatic first-pass metabolism with IV administration."},
+    {s:"Integrated Health Sciences", q:"The half-life (t-half) of a drug is the time required for:", o:["The full dose to be completely eliminated","The drug to reach its peak plasma level","The plasma concentration to fall by one half","Tolerance to develop to the drug effect"], a:2, e:"Half-life is the time for plasma concentration to decline by 50 percent. After about 4 to 5 half-lives a drug is almost completely eliminated and steady state is reached on repeated dosing.", rq:"A drug has a half-life of 4 hours. Roughly how long until it is almost completely eliminated after stopping?", ra:"About 16 to 20 hours (4 to 5 half-lives)", re:"Each half-life removes half of what remains, so 4 to 5 half-lives clear over 90 percent."},
+    {s:"Integrated Health Sciences", q:"Naloxone reverses morphine overdose because naloxone is a:", o:["Full agonist at opioid receptors","Partial agonist at opioid receptors","Competitive antagonist at opioid receptors","Enzyme inducer that speeds morphine metabolism"], a:2, e:"An antagonist binds the receptor without activating it and blocks the agonist. Naloxone competitively antagonises morphine at opioid receptors, reversing respiratory depression.", rq:"What is an agonist?", ra:"A drug that binds a receptor and activates it to produce a response", re:"Agonists have both affinity for the receptor and intrinsic activity to trigger an effect."},
+    {s:"Integrated Health Sciences", q:"A drug with a low therapeutic index is one in which:", o:["The effective dose and the toxic dose are close together","The drug is weak and needs a very large dose","The drug has no toxic effects at any dose","The effective dose is far below the toxic dose"], a:0, e:"Therapeutic index is the ratio of the toxic or lethal dose to the effective dose. A low index, as with digoxin, lithium and warfarin, means a narrow safety margin and need for monitoring.", rq:"Which drug needs plasma level monitoring because of a narrow therapeutic index: paracetamol or lithium?", ra:"Lithium", re:"Lithium has a small gap between therapeutic and toxic levels, so blood levels are checked regularly."},
+    {s:"Integrated Health Sciences", q:"Which statement correctly distinguishes potency from efficacy?", o:["Potency is the maximum effect; efficacy is the dose needed","Both terms mean exactly the same property of a drug","Efficacy depends only on the route of administration","Potency refers to the dose needed for an effect, while efficacy is the maximum effect achievable"], a:3, e:"A more potent drug needs a smaller dose to produce a given effect. Efficacy is the ceiling of effect: for example, furosemide has greater diuretic efficacy than a thiazide, whatever the dose.", rq:"If drug A works at 5 mg and drug B at 50 mg for the same effect, which is more potent?", ra:"Drug A", re:"Potency is inversely related to the dose required to produce the effect."},
+    {s:"Integrated Health Sciences", q:"For a patient with acute severe asthma needing rapid bronchodilation with minimal systemic side effects, the preferred route for salbutamol is:", o:["Oral tablet","Inhalation by metered-dose inhaler or nebuliser","Topical application to the chest","Slow intravenous infusion as first choice in all cases"], a:1, e:"Inhalation delivers salbutamol directly to the bronchi, giving rapid local action with a small dose and fewer systemic effects. Topical drugs act locally on skin, while oral dosing is slower.", rq:"What is the main advantage of the intravenous route in an emergency?", ra:"Immediate, complete and predictable drug action", re:"IV administration has no absorption delay, so onset is fastest and dosing is precise."},
+    {s:"Integrated Health Sciences", q:"Adrenaline (epinephrine) is the drug of choice in anaphylactic shock, and it is given by which route?", o:["Oral","Subcutaneous insulin syringe into the abdomen only","Intramuscular injection into the mid-outer thigh","Topical application over the chest"], a:2, e:"Adrenaline is a sympathomimetic that constricts vessels, raises blood pressure, relaxes bronchi and stabilises mast cells. IM injection into the vastus lateralis is the recommended route in anaphylaxis.", rq:"Apart from anaphylaxis, name one other emergency use of adrenaline.", ra:"Cardiac arrest (also severe acute asthma and as an adjunct to local anaesthetics)", re:"Adrenaline stimulates alpha and beta receptors, restoring circulation and bronchodilation."},
+    {s:"Integrated Health Sciences", q:"Pilocarpine eye drops used in glaucoma act as a:", o:["Parasympathomimetic (cholinomimetic) that constricts the pupil","Anticholinergic that dilates the pupil","Beta blocker that raises intraocular pressure","Sympathomimetic that blocks aqueous outflow"], a:0, e:"Pilocarpine mimics acetylcholine at muscarinic receptors. It causes miosis and opens the drainage angle, increasing aqueous outflow and lowering intraocular pressure.", rq:"Which signs suggest cholinergic (parasympathomimetic) excess?", ra:"Salivation, lacrimation, miosis, diarrhoea and bradycardia", re:"Excess muscarinic stimulation increases secretions and gut activity while slowing the heart."},
+    {s:"Integrated Health Sciences", q:"Atropine, an anticholinergic drug, is used before general anaesthesia mainly to:", o:["Increase salivary and bronchial secretions","Reduce salivary and respiratory secretions and prevent vagal bradycardia","Constrict the pupil for eye surgery","Speed up gastric emptying before surgery"], a:1, e:"Atropine blocks muscarinic receptors, drying secretions and blocking vagus-mediated slowing of the heart. It is also used for symptomatic bradycardia and as an antidote in organophosphate poisoning.", rq:"What are typical anticholinergic side effects of atropine?", ra:"Dry mouth, blurred vision, urinary retention, constipation and tachycardia", re:"Blocking muscarinic receptors reduces secretions and gut and bladder activity while raising heart rate."},
+    {s:"Integrated Health Sciences", q:"Propranolol and atenolol belong to which drug class, and in which condition must beta blockers be used with great caution or avoided?", o:["Beta blockers; bronchial asthma","Calcium channel blockers; hypertension","ACE inhibitors; heart failure","Diuretics; oedema"], a:0, e:"Beta blockers reduce heart rate, contractility and blood pressure and are used in hypertension, angina and after myocardial infarction. Blocking beta-2 receptors can provoke bronchospasm, so they are avoided in asthma.", rq:"Why should beta blockers not be stopped abruptly after long use?", ra:"Abrupt withdrawal can cause rebound tachycardia, angina or myocardial infarction", re:"Receptor up-regulation during therapy makes the heart hypersensitive to catecholamines on sudden withdrawal."},
+    {s:"Integrated Health Sciences", q:"Neostigmine is used in myasthenia gravis because it is a:", o:["Direct muscle relaxant","Drug that destroys acetylcholine receptors","Beta receptor antagonist","Cholinesterase inhibitor that increases acetylcholine at the neuromuscular junction"], a:3, e:"Cholinesterase inhibitors block the enzyme that breaks down acetylcholine, so more acetylcholine remains at the neuromuscular junction and muscle strength improves. Neostigmine also reverses non-depolarising muscle relaxants after surgery.", rq:"Edrophonium or neostigmine worsening weakness may indicate which crisis in myasthenia gravis?", ra:"Cholinergic crisis from excess anticholinesterase drug", re:"Too much acetylcholine also causes weakness, along with salivation and miosis."},
+    {s:"Integrated Health Sciences", q:"Penicillins such as amoxicillin kill bacteria mainly by:", o:["Inhibiting bacterial protein synthesis at the 30S subunit","Inhibiting cell wall synthesis, causing bacterial lysis","Blocking bacterial folate synthesis only","Damaging the fungal cell membrane"], a:1, e:"Penicillins are bactericidal beta-lactam antibiotics that inhibit enzymes building the peptidoglycan cell wall, so the bacterium ruptures. Penicillin was originally obtained from the Penicillium mould, an example of a microorganism drug source.", rq:"What is the most serious adverse reaction to penicillin?", ra:"Anaphylaxis (severe IgE-mediated allergy)", re:"Penicillin allergy can cause immediate hypersensitivity, so an allergy history is taken before the first dose."},
+    {s:"Integrated Health Sciences", q:"Ceftriaxone belongs to which antibiotic group, widely used for severe infections such as meningitis and pneumonia?", o:["Aminoglycosides","Macrolides","Third-generation cephalosporins","Fluoroquinolones"], a:2, e:"Cephalosporins are beta-lactam antibiotics related to penicillins and classified into generations. Ceftriaxone is a third-generation agent with good penetration, including into the cerebrospinal fluid.", rq:"Why is a penicillin allergy history relevant before giving a cephalosporin?", ra:"There is some cross-sensitivity between penicillins and cephalosporins", re:"Both groups share a beta-lactam structure, so allergic cross-reaction can occur."},
+    {s:"Integrated Health Sciences", q:"The two major toxicities the nurse must monitor for in a patient receiving gentamicin are:", o:["Liver failure and jaundice","Bone marrow suppression and alopecia","Hypoglycaemia and seizures in all patients","Nephrotoxicity and ototoxicity"], a:3, e:"Gentamicin is an aminoglycoside. It can damage the kidneys and the eighth cranial nerve, causing hearing loss and balance problems, so renal function, drug levels, urine output and hearing are monitored.", rq:"How do aminoglycosides kill bacteria?", ra:"They inhibit bacterial protein synthesis by binding the 30S ribosomal subunit", re:"This binding causes misreading of mRNA and is bactericidal."},
+    {s:"Integrated Health Sciences", q:"Azithromycin and erythromycin are macrolide antibiotics. Their mechanism of action is:", o:["Inhibition of protein synthesis by binding the 50S ribosomal subunit","Inhibition of DNA gyrase","Inhibition of cell wall synthesis","Inhibition of folate synthesis"], a:0, e:"Macrolides bind the 50S subunit and block bacterial protein synthesis; they are mainly bacteriostatic. They are useful alternatives in patients allergic to penicillin and for atypical pneumonia.", rq:"Which macrolide is commonly used as an alternative in penicillin-allergic patients?", ra:"Erythromycin (or azithromycin / clarithromycin)", re:"Macrolides cover many penicillin-sensitive organisms without a beta-lactam ring."},
+    {s:"Integrated Health Sciences", q:"Ciprofloxacin is a fluoroquinolone. Fluoroquinolones act by:", o:["Binding the 50S ribosomal subunit","Strengthening the bacterial cell wall","Neutralising bacterial toxins in the blood","Inhibiting bacterial DNA gyrase and topoisomerase, blocking DNA replication"], a:3, e:"Fluoroquinolones such as ciprofloxacin and levofloxacin inhibit DNA gyrase and topoisomerase IV, preventing bacterial DNA replication; they are bactericidal and cover many Gram-negative organisms.", rq:"Why are fluoroquinolones generally avoided in children and pregnancy?", ra:"Risk of cartilage and tendon damage, including tendon rupture", re:"Fluoroquinolones can injure growing cartilage and tendons, so safer alternatives are preferred."},
+    {s:"Integrated Health Sciences", q:"Metronidazole is the drug of choice mainly for infections caused by:", o:["Aerobic Gram-positive cocci only","Anaerobic bacteria and protozoa such as Entamoeba histolytica and Giardia","Viruses such as influenza","Fungi such as Candida albicans"], a:1, e:"Metronidazole is effective against anaerobic bacteria and protozoa and is used in amoebic dysentery, giardiasis, bacterial vaginosis and anaerobic abdominal infections. Patients are advised to avoid alcohol during therapy.", rq:"Why must alcohol be avoided while taking metronidazole?", ra:"It causes a disulfiram-like reaction with nausea, vomiting, flushing and headache", re:"Metronidazole blocks aldehyde dehydrogenase, so acetaldehyde accumulates after alcohol intake."},
+    {s:"Integrated Health Sciences", q:"Albendazole is classified as which type of drug?", o:["An antifungal","An antiviral","An anthelmintic used against intestinal worms","An antimalarial only"], a:2, e:"Albendazole and mebendazole are anthelmintics used for roundworm, hookworm and other intestinal worm infestations. By comparison, fluconazole is an antifungal, acyclovir is an antiviral, and clotrimazole cream is a topical antifungal.", rq:"Which drug is used to treat herpes simplex infection?", ra:"Acyclovir", re:"Acyclovir is an antiviral that inhibits viral DNA synthesis after activation in infected cells."},
+    {s:"Integrated Health Sciences", q:"Which practice is a major preventable cause of antimicrobial resistance?", o:["Taking a blood culture before starting antibiotics","Using antibiotics for viral common cold and stopping the course early","Completing the full prescribed antibiotic course","Using the narrowest-spectrum antibiotic that works"], a:1, e:"Unnecessary antibiotic use, wrong drug or dose, and incomplete courses expose bacteria to sub-lethal drug levels and select resistant strains. Resistance is also spread by poor infection control.", rq:"What is the single most effective general measure to prevent spread of resistant organisms in hospital?", ra:"Proper hand hygiene", re:"Hand washing breaks the chain of cross-infection between patients, staff and surfaces."},
+    {s:"Integrated Health Sciences", q:"Which nursing action follows the correct principle of antibiotic therapy when a patient is prescribed a new antibiotic for suspected sepsis?", o:["Give the antibiotic first and take cultures a day later","Wait for the full culture report before giving any antibiotic dose","Stop the antibiotic as soon as the fever settles, whatever the prescribed duration","Take blood and other cultures before the first antibiotic dose, then give the dose promptly"], a:3, e:"Cultures should be collected before the first dose so the causative organism is not suppressed, but treatment should not be delayed in sepsis. The full prescribed course is then completed even if symptoms improve early.", rq:"Why should a patient complete the full course of antibiotics even after feeling better?", ra:"To kill all pathogenic bacteria and prevent relapse and resistance", re:"Stopping early leaves the hardiest bacteria alive, which can regrow and become resistant."},
+    /* ---------- Pharmacology: Drugs, Calculations & Antidotes (25) ---------- */
+    {s:"Integrated Health Sciences", q:"Aspirin should be avoided in children and teenagers with viral fever mainly because of the risk of:", o:["Stevens-Johnson syndrome","Gastric perforation","Reye syndrome","Aplastic anaemia"], a:2, e:"Aspirin use during viral illness in children is associated with Reye syndrome, a rare but life-threatening condition causing acute encephalopathy and fatty liver degeneration.", rq:"What is the drug of choice for fever in a child with viral illness?", ra:"Paracetamol (acetaminophen)", re:"Paracetamol does not carry the Reye syndrome risk associated with aspirin in children."},
+    {s:"Integrated Health Sciences", q:"The maximum recommended adult dose of paracetamol in 24 hours for a healthy adult is:", o:["2 g","4 g","6 g","8 g"], a:1, e:"The maximum dose of paracetamol for a healthy adult is 4 g in 24 hours; exceeding this risks hepatotoxicity from accumulation of the toxic metabolite NAPQI.", rq:"What is the specific antidote for paracetamol overdose?", ra:"N-acetylcysteine (NAC)", re:"NAC replenishes glutathione, which detoxifies NAPQI, and is most effective when given within 8 hours of ingestion."},
+    {s:"Integrated Health Sciences", q:"Which adverse effect is most characteristic of non-selective NSAIDs such as ibuprofen?", o:["Gastric irritation and ulceration","Hypoglycaemia","Bradycardia","Dry cough"], a:0, e:"Ibuprofen inhibits COX-1, reducing protective gastric prostaglandins, so gastric irritation, ulceration and GI bleeding are its most characteristic adverse effects; it should be taken with food.", rq:"Which NSAID-related effect results from inhibition of platelet COX-1?", ra:"Prolonged bleeding time due to reduced thromboxane A2", re:"Aspirin irreversibly inhibits platelet COX-1, suppressing thromboxane A2 and platelet aggregation for the life of the platelet."},
+    {s:"Integrated Health Sciences", q:"A patient receiving morphine must be monitored most closely for which serious adverse effect?", o:["Hypertension","Diarrhoea","Urinary incontinence","Respiratory depression"], a:3, e:"Morphine is an opioid agonist that depresses the brainstem respiratory centre, so respiratory depression is its most dangerous adverse effect; constipation, nausea, sedation and miosis are also common.", rq:"Which opioid effect does NOT develop tolerance with prolonged use?", ra:"Constipation (and miosis)", re:"Tolerance develops to analgesia, sedation and respiratory depression, but constipation persists, so a laxative is routinely co-prescribed."},
+    {s:"Integrated Health Sciences", q:"A patient on morphine becomes unresponsive with a respiratory rate of 6/min and pinpoint pupils. The antidote to give is:", o:["Flumazenil","Naloxone","Atropine","Protamine sulfate"], a:1, e:"Naloxone is a competitive opioid receptor antagonist that rapidly reverses opioid-induced respiratory depression; it may need repeating because its duration is shorter than that of morphine.", rq:"What is the antidote for benzodiazepine overdose?", ra:"Flumazenil", re:"Flumazenil antagonises benzodiazepines at the GABA-benzodiazepine receptor complex."},
+    {s:"Integrated Health Sciences", q:"Which set of findings most strongly suggests digoxin toxicity?", o:["Hypertension, tachycardia and diarrhoea","Fever, rash and sore throat","Nausea, yellow-green visual disturbance and arrhythmia","Weight gain, cold intolerance and bradycardia alone"], a:2, e:"Digoxin toxicity presents with GI symptoms (anorexia, nausea, vomiting), visual changes such as yellow-green vision or halos, and cardiac arrhythmias; hypokalaemia increases myocardial sensitivity to digoxin.", rq:"Which electrolyte imbalance most commonly precipitates digoxin toxicity?", ra:"Hypokalaemia", re:"Low potassium increases digoxin binding to cardiac Na-K ATPase, so potassium must be monitored in patients on digoxin and diuretics."},
+    {s:"Integrated Health Sciences", q:"A patient on enalapril develops a persistent dry cough. This adverse effect of ACE inhibitors is due to accumulation of:", o:["Bradykinin","Angiotensin II","Aldosterone","Renin"], a:0, e:"ACE normally breaks down bradykinin; ACE inhibitors allow bradykinin to accumulate in the airways, causing the characteristic persistent dry cough, which resolves on stopping the drug.", rq:"Which class is a suitable alternative when ACE-inhibitor cough or angioedema occurs?", ra:"Angiotensin receptor blockers (ARBs), e.g. losartan", re:"ARBs block angiotensin II at its receptor without raising bradykinin, so cough is much less common."},
+    {s:"Integrated Health Sciences", q:"A patient on long-term furosemide therapy should be monitored mainly for:", o:["Hyperkalaemia and hypercalcaemia","Hypernatraemia and weight gain","Hypotension only, with no electrolyte change","Hypokalaemia and hypomagnesaemia"], a:3, e:"Furosemide is a loop diuretic that increases urinary loss of potassium and magnesium, so hypokalaemia and hypomagnesaemia are key risks; high doses can also cause ototoxicity.", rq:"Thiazide diuretics such as hydrochlorothiazide commonly cause which metabolic effect?", ra:"Hyperglycaemia (and hyperuricaemia)", re:"Thiazides can raise blood glucose and uric acid, and may precipitate gout in susceptible patients."},
+    {s:"Integrated Health Sciences", q:"Sublingual glyceryl trinitrate (GTN) relieves angina primarily by:", o:["Blocking beta receptors in the heart","Venodilation, reducing preload and myocardial oxygen demand","Dissolving the coronary thrombus","Increasing platelet aggregation"], a:1, e:"GTN is a nitrate vasodilator; venodilation reduces preload and myocardial oxygen demand, relieving angina within 1-3 minutes sublingually, with headache and postural hypotension as common side effects.", rq:"Why should GTN tablets be stored in a dark, airtight container?", ra:"GTN is volatile and light-sensitive and loses potency on exposure to air and light", re:"Tablets should be kept in their original amber glass bottle and replaced about 8 weeks after opening."},
+    {s:"Integrated Health Sciences", q:"Heparin therapy is monitored by which laboratory test, and its antidote is:", o:["INR; vitamin K","Platelet count; naloxone","aPTT; protamine sulfate","PT; fresh frozen plasma only"], a:2, e:"Unfractionated heparin is monitored by the activated partial thromboplastin time (aPTT), and protamine sulfate is its specific antidote, neutralising heparin by binding to it.", rq:"Which serious complication of heparin requires stopping the drug immediately?", ra:"Heparin-induced thrombocytopenia (HIT)", re:"HIT is an immune-mediated fall in platelets with paradoxical thrombosis, so heparin must be stopped and a non-heparin anticoagulant used."},
+    {s:"Integrated Health Sciences", q:"Warfarin therapy is monitored by the INR, and serious warfarin bleeding is reversed with:", o:["Vitamin K","Protamine sulfate","Naloxone","Calcium gluconate"], a:0, e:"Warfarin inhibits vitamin K-dependent clotting factors (II, VII, IX, X), so its effect is monitored by PT/INR (usual target 2.0-3.0) and reversed with vitamin K.", rq:"Why does warfarin take several days to reach full anticoagulant effect?", ra:"Existing clotting factors must be cleared from the circulation first", re:"Warfarin only blocks synthesis of new factors, so full effect awaits depletion of factors already present, especially factor II."},
+    {s:"Integrated Health Sciences", q:"Clopidogrel prevents arterial thrombosis by:", o:["Inhibiting vitamin K-dependent factor synthesis","Directly dissolving fibrin clots","Irreversibly blocking the platelet ADP (P2Y12) receptor","Activating antithrombin III"], a:2, e:"Clopidogrel is an antiplatelet drug that irreversibly blocks the platelet P2Y12 ADP receptor, preventing platelet activation and aggregation; it is often combined with aspirin after coronary stenting.", rq:"For how long does a single dose of aspirin suppress platelet function?", ra:"For the life of the platelet, about 7-10 days", re:"Aspirin irreversibly acetylates platelet COX-1, and anucleate platelets cannot synthesise new enzyme."},
+    {s:"Integrated Health Sciences", q:"Which statement about insulin types is correct?", o:["Insulin glargine has a rapid onset of 10 minutes","Regular insulin is the only insulin that can be given intravenously","Rapid-acting insulin lispro has an onset of about 10-15 minutes","Intermediate-acting NPH insulin lasts more than 24 hours"], a:2, e:"Rapid-acting analogues such as lispro and aspart begin acting in about 10-15 minutes; regular (soluble) insulin has an onset of about 30 minutes and is the only insulin given IV, while glargine is long-acting at about 24 hours.", rq:"What is the peak action time of regular (soluble) insulin?", ra:"About 2-4 hours after subcutaneous injection", re:"Hypoglycaemia risk is greatest at the peak of insulin action, so meals and monitoring are timed accordingly."},
+    {s:"Integrated Health Sciences", q:"Metformin, the first-line oral drug for type 2 diabetes, works mainly by:", o:["Stimulating pancreatic insulin release","Delaying intestinal carbohydrate absorption only","Increasing renal glucose excretion","Decreasing hepatic glucose production and improving insulin sensitivity"], a:3, e:"Metformin decreases hepatic glucose output and improves peripheral insulin sensitivity; it does not cause hypoglycaemia or weight gain when used alone, but carries a rare risk of lactic acidosis in renal failure.", rq:"Why is metformin withheld before an iodinated contrast CT scan?", ra:"Contrast may impair renal function, raising the risk of metformin-associated lactic acidosis", re:"Metformin is paused around contrast studies in patients with reduced kidney function and restarted after renal function is rechecked."},
+    {s:"Integrated Health Sciences", q:"The most important adverse effect of sulfonylureas such as glibenclamide is:", o:["Hypoglycaemia","Lactic acidosis","Hepatotoxicity","Ototoxicity"], a:0, e:"Sulfonylureas stimulate pancreatic beta cells to release insulin regardless of glucose level, so hypoglycaemia — especially in the elderly, with missed meals or renal impairment — and weight gain are their main adverse effects.", rq:"What is the immediate treatment of a conscious patient with hypoglycaemia?", ra:"Fast-acting oral carbohydrate, e.g. glucose tablets or sweet drink", re:"About 15 g of fast-acting carbohydrate is given and blood glucose rechecked after 15 minutes (the 15-15 rule)."},
+    {s:"Integrated Health Sciences", q:"A patient on prednisolone for 3 months must not stop it abruptly because sudden withdrawal can cause:", o:["Hyperthyroidism","Acute adrenal insufficiency (adrenal crisis)","Rebound hypertension only","Hypocalcaemia"], a:1, e:"Prolonged corticosteroids suppress the hypothalamic-pituitary-adrenal axis, so the dose must be tapered gradually; abrupt withdrawal can precipitate life-threatening adrenal crisis, and other steroid effects include hyperglycaemia, hypertension, osteoporosis and infection risk.", rq:"Which corticosteroid effect requires monitoring of blood glucose?", ra:"Steroid-induced hyperglycaemia", re:"Corticosteroids increase hepatic glucose production and insulin resistance, so glucose is monitored, especially in diabetics."},
+    {s:"Integrated Health Sciences", q:"Levothyroxine for hypothyroidism is best administered:", o:["With an iron supplement at bedtime","In the morning on an empty stomach, 30-60 minutes before food","Only when the TSH is high on that day","With a calcium-rich breakfast"], a:1, e:"Levothyroxine absorption is reduced by food, iron and calcium, so it is taken once daily in the morning on an empty stomach, 30-60 minutes before breakfast, and TSH is used to monitor replacement.", rq:"What are the signs of levothyroxine over-replacement?", ra:"Palpitations, tremor, heat intolerance and weight loss", re:"Excess thyroid hormone produces hyperthyroid features and increases the risk of atrial fibrillation and bone loss."},
+    {s:"Integrated Health Sciences", q:"CALCULATION: The doctor orders amoxicillin 500 mg. The suspension contains 250 mg in 5 mL. How many mL should be given? (Dose = Desired/Stock x Volume)", o:["5 mL","15 mL","10 mL","2.5 mL"], a:2, e:"Worked answer: 500 mg / 250 mg x 5 mL = 2 x 5 = 10 mL. Always use the formula Desired divided by Stock, multiplied by the Volume the stock is contained in.", rq:"The doctor orders 750 mg of a drug stocked as 250 mg tablets. How many tablets are given?", ra:"3 tablets", re:"750 / 250 = 3 tablets."},
+    {s:"Integrated Health Sciences", q:"CALCULATION: 1000 mL of normal saline is to run over 8 hours with a giving set delivering 15 drops/mL. The drip rate is:", o:["21 drops/min","42 drops/min","31 drops/min","60 drops/min"], a:2, e:"Worked answer: (Volume in mL x Drop factor) / Time in minutes = (1000 x 15) / (8 x 60) = 15000 / 480 = 31.25, rounded to 31 drops/min.", rq:"What is the drip rate for 500 mL over 4 hours with a 20 drops/mL set?", ra:"About 42 drops/min", re:"(500 x 20) / 240 = 41.7, rounded to 42 drops/min."},
+    {s:"Integrated Health Sciences", q:"CALCULATION: A drug dose is prescribed as 0.25 mg. Expressed in micrograms (mcg), this is:", o:["25 mcg","2500 mcg","2.5 mcg","250 mcg"], a:3, e:"Worked answer: 1 mg = 1000 mcg, so 0.25 mg x 1000 = 250 mcg. To convert mg to mcg, multiply by 1000 (move the decimal point three places right).", rq:"How many milligrams are there in 1500 mcg?", ra:"1.5 mg", re:"To convert mcg to mg, divide by 1000: 1500 / 1000 = 1.5 mg."},
+    {s:"Integrated Health Sciences", q:"CALCULATION: A child weighing 18 kg is prescribed paracetamol 15 mg/kg per dose. The dose to give is:", o:["270 mg","150 mg","180 mg","300 mg"], a:0, e:"Worked answer: 18 kg x 15 mg/kg = 270 mg per dose. Body-weight dosing multiplies the prescribed mg/kg by the patient's weight in kilograms.", rq:"A 20 kg child is prescribed amoxicillin 25 mg/kg. What is the dose?", ra:"500 mg", re:"20 kg x 25 mg/kg = 500 mg."},
+    {s:"Integrated Health Sciences", q:"CALCULATION: 500 mL of IV fluid is prescribed over 4 hours using a set with a drop factor of 20 drops/mL. The correct drip rate is:", o:["21 drops/min","83 drops/min","42 drops/min","125 drops/min"], a:2, e:"Worked answer: (500 mL x 20 drops/mL) / (4 x 60 min) = 10000 / 240 = 41.7, rounded to 42 drops/min.", rq:"What volume is infused in 1 hour if 500 mL runs evenly over 4 hours?", ra:"125 mL/hour", re:"500 mL / 4 hours = 125 mL per hour."},
+    {s:"Integrated Health Sciences", q:"In organophosphate (insecticide) poisoning with salivation, miosis, bradycardia and bronchorrhoea, the drug of choice is:", o:["Atropine","Flumazenil","Physostigmine","Adrenaline"], a:0, e:"Atropine blocks muscarinic cholinergic receptors and reverses the muscarinic features of organophosphate poisoning; it is given IV and titrated to drying of secretions and adequate heart rate.", rq:"What is the antidote for benzodiazepine (diazepam) overdose?", ra:"Flumazenil", re:"Flumazenil is a benzodiazepine receptor antagonist, used cautiously because it can precipitate seizures in dependent patients."},
+    {s:"Integrated Health Sciences", q:"A predictable, dose-related adverse drug reaction that is an extension of the drug's pharmacological action (e.g. hypoglycaemia from insulin) is classified as:", o:["Type B (bizarre) reaction","Type A (augmented) reaction","Idiosyncratic reaction","Anaphylactic reaction"], a:1, e:"Type A reactions are augmented, predictable and dose-related extensions of known pharmacology, whereas Type B reactions are bizarre, unpredictable and not dose-related, such as anaphylaxis to penicillin.", rq:"Anaphylaxis after penicillin is which type of adverse reaction?", ra:"Type B (bizarre, immune-mediated) reaction", re:"Type B reactions are unpredictable, unrelated to dose, and include allergic and idiosyncratic responses."},
+    {s:"Integrated Health Sciences", q:"The most serious and dose-limiting toxicity of most cytotoxic chemotherapy drugs, requiring regular blood count monitoring, is:", o:["Alopecia","Constipation","Myelosuppression (bone marrow suppression)","Ototoxicity"], a:2, e:"Cytotoxic drugs kill rapidly dividing cells, so bone marrow suppression causes neutropenia (infection risk), anaemia and thrombocytopenia; nausea/vomiting and alopecia are also very common, and nadir counts usually occur 7-14 days after treatment.", rq:"Why must chemotherapy drugs be handled with gloves and protective equipment?", ra:"They are cytotoxic and hazardous to staff through skin contact and inhalation", re:"Safe handling with PPE, avoiding exposure especially in pregnancy, and correct disposal of spills and waste protect nurses and handlers."}
+    ];
+
+    /* ============ EXAM ENGINE ============ */
+    var TOTAL = QUESTIONS.length;
+    var TOTAL_SECONDS = 200 * 60; /* 3 hours 20 minutes */
+    var answers = new Array(TOTAL).fill(null);
+    var current = 0;
+    var secondsLeft = TOTAL_SECONDS;
+    var timerId = null;
+    var submitted = false;
+    var candidateName = "";
+    var startTime = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var letters = ["A", "B", "C", "D"];
+
+    function answeredCount() {
+      var n = 0;
+      for (var i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+      return n;
+    }
+
+    /* ---------- Start ---------- */
+    $("startBtn").addEventListener("click", function () {
+      var name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "Please enter the candidate's full name before starting the exam.";
+        $("studentName").focus();
+        return;
+      }
+      candidateName = name;
+      $("candName").textContent = name;
+      $("startScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+
+    /* ---------- Timer ---------- */
+    function fmtTime(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return h + ":" + pad(m) + ":" + pad(s);
+    }
+    function tickTimer() {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        secondsLeft = 0;
+        $("timerValue").textContent = fmtTime(0);
+        finishExam(true);
+        return;
+      }
+      $("timerValue").textContent = fmtTime(secondsLeft);
+      if (secondsLeft <= 5 * 60) $("timerBox").classList.add("danger");
+    }
+
+    /* ---------- Question rendering ---------- */
+    function renderQuestion() {
+      var q = QUESTIONS[current];
+      $("qNum").textContent = "Question " + (current + 1) + " of " + TOTAL;
+      $("qSubject").textContent = q.s;
+      $("qText").textContent = q.q;
+      var box = $("optionsBox");
+      box.innerHTML = "";
+      for (var i = 0; i < q.o.length; i++) {
+        (function (idx) {
+          var lab = document.createElement("label");
+          lab.className = "option" + (answers[current] === idx ? " selected" : "");
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "qopt";
+          radio.setAttribute("aria-label", "Option " + letters[idx] + ": " + q.o[idx]);
+          radio.checked = answers[current] === idx;
+          radio.addEventListener("change", function () {
+            answers[current] = idx;
+            renderQuestion();
+            updateProgress();
+          });
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = letters[idx] + ".";
+          var txt = document.createElement("span");
+          txt.textContent = q.o[idx];
+          lab.appendChild(radio);
+          lab.appendChild(letter);
+          lab.appendChild(txt);
+          box.appendChild(lab);
+        })(i);
+      }
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === TOTAL - 1;
+      markPaletteCurrent();
+    }
+
+    function updateProgress() {
+      var n = answeredCount();
+      $("progressFill").style.width = (n / TOTAL * 100) + "%";
+      $("progressText").textContent = n + " of " + TOTAL + " answered";
+    }
+
+    /* ---------- Palette ---------- */
+    function buildPalette() {
+      var grid = $("paletteGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = idx + 1;
+          b.setAttribute("aria-label", "Go to question " + (idx + 1));
+          b.addEventListener("click", function () {
+            current = idx;
+            renderQuestion();
+            if (window.innerWidth <= 820) $("paletteCard").classList.remove("open");
+            window.scrollTo(0, 0);
+          });
+          grid.appendChild(b);
+        })(i);
+      }
+    }
+    function markPaletteCurrent() {
+      var btns = $("paletteGrid").children;
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle("answered", answers[i] !== null);
+        btns[i].classList.toggle("current", i === current);
+      }
+    }
+
+    /* ---------- Navigation ---------- */
+    $("prevBtn").addEventListener("click", function () {
+      if (current > 0) { current--; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("nextBtn").addEventListener("click", function () {
+      if (current < TOTAL - 1) { current++; renderQuestion(); window.scrollTo(0, 0); }
+    });
+    $("clearBtn").addEventListener("click", function () {
+      answers[current] = null;
+      renderQuestion();
+      updateProgress();
+    });
+    $("paletteToggle").addEventListener("click", function () {
+      $("paletteCard").classList.toggle("open");
+    });
+
+    /* ---------- Submit ---------- */
+    $("submitBtn").addEventListener("click", function () {
+      var un = TOTAL - answeredCount();
+      $("modalTitle").textContent = un > 0 ? "Submit with unanswered questions?" : "Submit examination?";
+      $("modalText").textContent = un > 0
+        ? "You have answered " + answeredCount() + " of " + TOTAL + " questions. " + un + " question(s) are still unanswered and will get 0 marks. Once submitted, you cannot change your answers."
+        : "You have answered all " + TOTAL + " questions. Once submitted, you cannot change your answers. Your result, correct answers and explanations will be shown.";
+      $("submitModal").classList.add("show");
+    });
+    $("modalCancel").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+    });
+    $("modalConfirm").addEventListener("click", function () {
+      $("submitModal").classList.remove("show");
+      finishExam(false);
+    });
+
+    function finishExam(auto) {
+      if (submitted) return;
+      submitted = true;
+      if (timerId) clearInterval(timerId);
+      var elapsed = Math.round((new Date() - startTime) / 1000);
+      showResults(auto, elapsed);
+    }
+
+    /* ---------- Results backend (Google Sheet) ---------- */
+    /* Paste the Apps Script Web App URL here after deploying (Part 3, step 16).
+       Leave it as "" and the exam still works normally — results just stay on the student's device. */
+    var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrpqCKhYezwgd0VX86ya4_IXS3_5Sm5BF5DL-LjJNU3S9vx8nitTDa5HPZDs4sBgsd/exec";
+
+    /* Sends one row to Parbati's Sheet. Fire-and-forget: the result screen always
+       shows even if the Sheet is unreachable, so a backend failure never blocks a student. */
+    function sendResults(payload) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) { /* result already shown on screen; nothing to block on */ }
+    }
+
+    /* ---------- Results ---------- */
+    function showResults(auto, elapsedSec) {
+      var correct = 0, wrong = 0, skip = 0;
+      var subj = {};
+      for (var i = 0; i < TOTAL; i++) {
+        var s = QUESTIONS[i].s;
+        if (!subj[s]) subj[s] = { total: 0, got: 0 };
+        subj[s].total++;
+        if (answers[i] === null) skip++;
+        else if (answers[i] === QUESTIONS[i].a) { correct++; subj[s].got++; }
+        else wrong++;
+      }
+      var pct = Math.round(correct / TOTAL * 1000) / 10;
+      var pass = correct >= TOTAL / 2;
+
+      $("examScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+      $("resultName").textContent = candidateName;
+      $("scoreNum").textContent = correct;
+      $("scorePct").textContent = pct + "%  ·  Pass mark 50% (100 marks)";
+      var v = $("verdict");
+      v.textContent = pass ? "PASS" : "FAIL";
+      v.className = "verdict " + (pass ? "pass" : "fail");
+      var em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+      $("timeNote").textContent = (auto ? "Time expired — the exam was submitted automatically. " : "")
+        + "Time used: " + em + " min " + (es < 10 ? "0" : "") + es + " sec of 200 minutes.";
+      $("statCorrect").textContent = correct;
+      $("statWrong").textContent = wrong;
+      $("statSkip").textContent = skip;
+
+      /* Subject-wise breakdown */
+      var sb = $("subjectBreakdown");
+      sb.innerHTML = "";
+      var order = [];
+      for (var j = 0; j < TOTAL; j++) if (order.indexOf(QUESTIONS[j].s) === -1) order.push(QUESTIONS[j].s);
+      order.forEach(function (name) {
+        var d = subj[name];
+        var p = d.total ? Math.round(d.got / d.total * 100) : 0;
+        var row = document.createElement("div");
+        row.className = "subj-row";
+        var top = document.createElement("div");
+        top.className = "sr-top";
+        var nm = document.createElement("span"); nm.textContent = name;
+        var sc = document.createElement("b"); sc.textContent = d.got + " / " + d.total + " (" + p + "%)";
+        top.appendChild(nm); top.appendChild(sc);
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill" + (p < 50 ? " low" : "");
+        fill.style.width = p + "%";
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        sb.appendChild(row);
+      });
+
+      buildReview();
+
+      /* Send the result to Parbati's Sheet (subject names match the Sheet headers exactly). */
+      var subjOut = {};
+      order.forEach(function (name) { subjOut[name] = subj[name].got + " / " + subj[name].total; });
+      sendResults({
+        name: candidateName + " [Integrated Mock]",
+        score: correct,
+        percentage: pct,
+        result: pass ? "PASS" : "FAIL",
+        correct: correct,
+        wrong: wrong,
+        unanswered: skip,
+        subjects: {
+          "Fundamentals of Nursing": subjOut["Fundamentals of Nursing"],
+          "Adult & Geriatric Nursing": subjOut["Adult & Geriatric Nursing"],
+          "Midwifery & Gynaecological Nursing": subjOut["Midwifery & Gynaecological Nursing"],
+          "Community Health Nursing": subjOut["Community Health Nursing"],
+          "Child Health Nursing": subjOut["Child Health Nursing"],
+          "Integrated Health Sciences": subjOut["Integrated Health Sciences"],
+          "Management & Health Economics": subjOut["Management & Health Economics"],
+          "Behavioural Science & Psychiatric Nursing": subjOut["Behavioural Science & Psychiatric Nursing"],
+          "Research & Biostatistics": subjOut["Research & Biostatistics"],
+          "Educational Science": subjOut["Educational Science"],
+          "Nutrition in Health & Illness": subjOut["Nutrition in Health & Illness"]
+        },
+        timeUsed: em + " min " + (es < 10 ? "0" : "") + es + " sec"
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- Review ---------- */
+    function buildReview() {
+      var box = $("reviewBox");
+      box.innerHTML = "";
+      for (var i = 0; i < TOTAL; i++) {
+        (function (idx) {
+          var q = QUESTIONS[idx];
+          var mine = answers[idx];
+          var status = mine === null ? "skip" : (mine === q.a ? "ok" : "no");
+          var item = document.createElement("div");
+          item.className = "review-item";
+
+          var head = document.createElement("div");
+          head.className = "rev-head";
+          var num = document.createElement("b");
+          num.textContent = "Q" + (idx + 1) + ".";
+          var subjTag = document.createElement("span");
+          subjTag.className = "q-subject"; subjTag.textContent = q.s;
+          var badge = document.createElement("span");
+          badge.className = "badge " + status;
+          badge.textContent = status === "ok" ? "Correct +1" : (status === "no" ? "Wrong" : "Not answered");
+          head.appendChild(num); head.appendChild(subjTag); head.appendChild(badge);
+          item.appendChild(head);
+
+          var qt = document.createElement("p");
+          qt.className = "rev-q"; qt.textContent = q.q;
+          item.appendChild(qt);
+
+          var opts = document.createElement("div");
+          opts.className = "rev-opts";
+          for (var k = 0; k < q.o.length; k++) {
+            var od = document.createElement("div");
+            od.className = "rev-opt";
+            if (k === q.a) od.classList.add("correct");
+            if (k === mine && mine !== q.a) od.classList.add("yours-wrong");
+            var lt = document.createElement("b"); lt.textContent = letters[k] + ".";
+            var tx = document.createElement("span"); tx.textContent = q.o[k];
+            od.appendChild(lt); od.appendChild(tx);
+            if (k === q.a) {
+              var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "✓ Correct answer";
+              od.appendChild(tg);
+            } else if (k === mine) {
+              var tg2 = document.createElement("span"); tg2.className = "tag"; tg2.textContent = "Your answer";
+              od.appendChild(tg2);
+            }
+            opts.appendChild(od);
+          }
+          item.appendChild(opts);
+
+          var why = document.createElement("div");
+          why.className = "why";
+          var wh = document.createElement("h4"); wh.textContent = "Reason";
+          var wp = document.createElement("p"); wp.textContent = q.e;
+          why.appendChild(wh); why.appendChild(wp);
+          item.appendChild(why);
+
+          var rel = document.createElement("div");
+          rel.className = "related";
+          var rh = document.createElement("h4"); rh.textContent = "Likely question in the real exam (same topic)";
+          var rq = document.createElement("p"); rq.className = "rq"; rq.textContent = q.rq;
+          var ra = document.createElement("p");
+          var rab = document.createElement("b"); rab.textContent = "Answer: ";
+          ra.appendChild(rab); ra.appendChild(document.createTextNode(q.ra));
+          var re = document.createElement("p"); re.textContent = q.re;
+          rel.appendChild(rh); rel.appendChild(rq); rel.appendChild(ra); rel.appendChild(re);
+          item.appendChild(rel);
+
+          box.appendChild(item);
+        })(i);
+      }
+    }
+
+    /* ---------- Retake ---------- */
+    $("retakeBtn").addEventListener("click", function () {
+      answers = new Array(TOTAL).fill(null);
+      current = 0;
+      secondsLeft = TOTAL_SECONDS;
+      submitted = false;
+      $("timerBox").classList.remove("danger");
+      $("timerValue").textContent = fmtTime(TOTAL_SECONDS);
+      $("resultScreen").classList.add("hidden");
+      $("examScreen").classList.remove("hidden");
+      $("candName").textContent = candidateName;
+      startTime = new Date();
+      buildPalette();
+      renderQuestion();
+      updateProgress();
+      timerId = setInterval(tickTimer, 1000);
+      window.scrollTo(0, 0);
+    });
+    </script>
+  </body>
+</html>
